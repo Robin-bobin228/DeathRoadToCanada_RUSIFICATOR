@@ -1,0 +1,126 @@
+[*] module loaded @ 0x400000 size=6684672
+[*] mod path: C:\Program Files (x86)\Steam\steamapps\common\DeathRoadToCanada\prog.exe  C:\Program Files (x86)\Steam\steamapps\common\DeathRoadToCanada
+[+] main_build_stamp JUN-20-2024.10.25
+[+] Loading nested mod script: C:\Program Files (x86)\Steam\steamapps\common\DeathRoadToCanada/mods/dr2c-mod-loader
+[*] module loaded @ 0x400000 size=6684672
+[*] mod path: C:\Program Files (x86)\Steam\steamapps\common\DeathRoadToCanada\prog.exe C:\Program Files (x86)\Steam\steamapps\common\DeathRoadToCanada/mods C:\Program Files (x86)\Steam\steamapps\common\DeathRoadToCanada/mods/dr2c-mod-loader
+[+] main_build_stamp JUN-20-2024.10.25
+[+] load lang C:\Program Files (x86)\Steam\steamapps\common\DeathRoadToCanada/mods/dr2c-mod-loader/assets/lang.json 446 ru
+[!] Windows SDL IME rectangle is unavailable: Error: unable to find global export 'SDL_SetTextInputRect'
+    at value (/frida/runtime/core.js:218)
+    at getGlobalExport (<input>:50)
+    at hookWindowsConsoleUtf8Input (<input>:1737)
+    at hook (<input>:7062)
+    at main_body (<input>:923)
+    at <anonymous> (<input>:970)
+    at fire (<input>:10013)
+    at waitForModule (<input>:10022)
+    at main (<input>:971)
+    at anonymous (<input>:10799)
+    at loadMods (index.js:367)
+    at main_body (index.js:824)
+    at <anonymous> (index.js:967)
+    at fire (index.js:10045)
+    at waitForModule (index.js:10053)
+    at main (index.js:970)
+    at index.js (/index.js:38168)
+    at __require (/index.js:9)
+    at <anonymous> (/index.js:38171)
+[!] Windows SDL IME UI controls are unavailable: Error: unable to find global export 'SDL_SetHint'
+    at value (/frida/runtime/core.js:218)
+    at getGlobalExport (<input>:50)
+    at hookWindowsConsoleUtf8Input (<input>:1749)
+    at hook (<input>:7062)
+    at main_body (<input>:923)
+    at <anonymous> (<input>:970)
+    at fire (<input>:10013)
+    at waitForModule (<input>:10022)
+    at main (<input>:971)
+    at anonymous (<input>:10799)
+    at loadMods (index.js:367)
+    at main_body (index.js:824)
+    at <anonymous> (index.js:967)
+    at fire (index.js:10045)
+    at waitForModule (index.js:10053)
+    at main (index.js:970)
+    at index.js (/index.js:38168)
+    at __require (/index.js:9)
+    at <anonymous> (/index.js:38171)
+[+] Windows console UTF-8 input hook installed
+[+] Windows custom-name native UTF-8 byte clipping disabled
+[+] Windows custom-name UTF-8 input hook installed
+[+] Windows mouse-motion cursor wake hook installed
+[+] Windows Team loot-name display hook installed
+[+] Windows late menu translation hooks installed
+[+] custom music hook active: SDL2_mixer.dll "0x6c688730"
+[*] hook inited
+[+] Windows gamemode capacity expanded 36 → 64; perks/traits already use 64
+[+] glyphs_set_callback 保留原生实现
+[+] Windows native Unicode remap ACTIVE; C UTF-8 mapping + native 8/12 scaling, sprite=32, yOffset=0
+[+] Attach load_gfx 已安装
+[+] Attach atlas_upload Unicode font init 已安装
+[+] hookUtf8 inited
+[+] Nested mod script registered: C:\Program Files (x86)\Steam\steamapps\common\DeathRoadToCanada/mods/dr2c-mod-loader
+[+] Windows main atlas ACTIVE: 2048x2048 → 4096x4096
+[+] Windows IMM candidate position set: 0
+[+] Unicode atlas_upload enter: atlas = 0x50c020, filter = 0x0, format = 0x3, load_gfx_hooking = 1
+[+] Unicode atlas_upload leave: 1
+[+] Unicode atlas upload complete; initializing font atlas
+[+] Unicode deferred font atlas path: C:/Program Files (x86)/Steam/steamapps/common/DeathRoadToCanada/mods/dr2c-mod-loader/assets/font_ucs2_12x12_padded.png
+[+] Unicode deferred font atlas loaded: texture = 0, base_id = 11722, total_sprites = 11723, added = 0, uploaded = 1
+[+] Unicode deferred font atlas ready: sprite = 0x683900, origin = 1,1
+[+] Windows native font state READY; independent font atlas 4096², edge-extruded 14×14 cells with 12×12 sampling
+[+] forth_init
+[+] Windows native IME candidate UI window procedure installed
+[+] Windows IMM candidate position set: 0
+[+] settings Fast Text button grid: 3 2.25
+[+] settings Fast Text button grid: 3 2.25
+[+] custom music OFF
+[+] music replayed after toggle: ./data/music/Death Road to Canada.mp3
+[+] settings Fast Text button grid: 3 2.25
+[+] custom music ON
+[+] music replayed after toggle: ./data/music/Death Road to Canada.mp3
+[+] Windows custom-name post-input byte truncation disabled
+[+] Windows initial game text focus restored
+[+] Windows system IME candidate UI requested without restarting text input
+[+] Windows custom-name UTF-8 editor activated
+[+] Windows custom name accepted UTF-8 input: р
+[+] Windows custom name accepted UTF-8 input: у
+[+] Windows custom name accepted UTF-8 input: с
+[+] Windows custom name accepted UTF-8 input: и
+[+] Windows custom name accepted UTF-8 input: к
+[+] Windows custom name accepted UTF-8 input:  
+[+] Windows custom name accepted UTF-8 input: г
+[+] Windows custom name accepted UTF-8 input: а
+[+] Windows custom name accepted UTF-8 input: н
+[+] Windows custom name accepted UTF-8 input:  
+[+] Windows custom name accepted UTF-8 input: П
+[+] Windows custom name accepted UTF-8 input: И
+[+] Windows custom name accepted UTF-8 input: Д
+[+] Windows custom name accepted UTF-8 input: А
+[+] Windows custom name accepted UTF-8 input: Р
+[+] Windows custom name accepted UTF-8 input: А
+[+] Windows custom name accepted UTF-8 input: С
+[+] Windows custom name accepted UTF-8 input:  
+[+] Windows custom name accepted UTF-8 input: Я
+[+] Windows custom name accepted UTF-8 input: Б
+[+] Windows custom name accepted UTF-8 input: р
+[+] Windows custom name accepted UTF-8 input: у
+[+] Windows custom name accepted UTF-8 input: с
+[+] Windows custom name accepted UTF-8 input: и
+[+] Windows custom name accepted UTF-8 input: к
+[+] Windows custom name accepted UTF-8 input:  
+[+] Windows custom name accepted UTF-8 input: р
+[+] Windows custom name accepted UTF-8 input: у
+[+] Windows custom name accepted UTF-8 input: с
+[+] Windows custom name accepted UTF-8 input:  
+[+] Windows custom name accepted UTF-8 input: р
+[+] Windows custom name accepted UTF-8 input: у
+[+] Windows custom name accepted UTF-8 input: с
+[+] Windows custom name accepted UTF-8 input: и
+[+] Windows custom name accepted UTF-8 input: к
+[+] Windows custom name accepted UTF-8 input:  
+[+] Windows custom name accepted UTF-8 input: п
+[+] Windows custom name accepted UTF-8 input: о
+[+] Windows custom name accepted UTF-8 input: а
+[+] Windows custom name accepted UTF-8 input: п

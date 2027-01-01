@@ -1,5 +1,5 @@
 📦
-1519343 /index.js
+1529119 /index.js
 804743 /index.js.map
 ✄
 var __defProp = Object.defineProperty;
@@ -29623,6 +29623,7 @@ var require_index = __commonJS({
         file.write(JSON.stringify(o, null, 4));
         file.close();
         globalThis.language = o["selected_lang"];
+        globalThis.__DR2C_CUSTOM_MUSIC__ = o["custom_music"] !== false;
         refreshIOSLootSummaryTranslations();
         refreshIOSCharacterStorageTranslations();
         refreshIOSMapEventTranslations();
@@ -31276,6 +31277,198 @@ var require_index = __commonJS({
         }
       });
       log("Windows Team loot-name display hook installed");
+    }
+    function hookWindowsCustomMusic() {
+      if (Process.platform !== "windows" || globalThis.windowsCustomMusicInstalled)
+        return;
+      globalThis.windowsCustomMusicInstalled = true;
+      const musicDir = mod.dir + "/assets/music";
+      const customMusicDir = musicDir + "/custom music";
+      const replaceMapPath = musicDir + "/replace.txt";
+      const pathPtrs = {};
+      function loadReplaceMap() {
+        const map = {};
+        try {
+          const text = File.readAllText(replaceMapPath);
+          for (const raw of text.split(/\r?\n/)) {
+            const line = raw.replace(/#.*$/, "").trim();
+            if (!line) continue;
+            const eq = line.indexOf("=");
+            if (eq < 0) continue;
+            const k = line.slice(0, eq).trim().toLowerCase();
+            const v = line.slice(eq + 1).trim();
+            if (k && v) map[k] = v;
+          }
+        } catch (e) {
+        }
+        return map;
+      }
+      function resolveReplacement(name) {
+        for (const candidate of [customMusicDir + "/" + name, musicDir + "/" + name]) {
+          try {
+            const f = new File(candidate, "r");
+            f.close();
+            return candidate;
+          } catch (e) {
+          }
+        }
+        return null;
+      }
+      function ptrFor(path) {
+        if (!pathPtrs[path]) pathPtrs[path] = Memory.allocUtf8String(path);
+        return pathPtrs[path];
+      }
+      const mixState = {
+        lastTrackPath: null,
+        lastFreed: 0,
+        playMode: "play",
+        playLoops: 0,
+        playMs: 0,
+        playPosVal: null,
+        posBuf: null,
+        fns: null
+      };
+      function findMixerModule() {
+        try {
+          return Process.getModuleByName("SDL2_mixer.dll");
+        } catch (e) {
+        }
+        try {
+          const modules = Process.enumerateModules();
+          for (const m of modules) {
+            if (/sdl2_mixer/i.test(m.name)) return m;
+          }
+        } catch (e) {
+        }
+        return null;
+      }
+      function install() {
+        const mixer = findMixerModule();
+        if (!mixer) {
+          setTimeout(install, 500);
+          return;
+        }
+        const exp = (n) => {
+          try {
+            return mixer.findExportByName(n);
+          } catch (e) {
+            return null;
+          }
+        };
+        const loadAddr = exp("Mix_LoadMUS");
+        const playAddr = exp("Mix_PlayMusic");
+        const fadeAddr = exp("Mix_FadeInMusic");
+        const fadePosAddr = exp("Mix_FadeInMusicPos");
+        const haltAddr = exp("Mix_HaltMusic");
+        if (!loadAddr || loadAddr.isNull()) {
+          warn("customMusic", "Mix_LoadMUS export not found in", mixer.name);
+          return;
+        }
+        mixState.fns = {
+          load: new NativeFunction(loadAddr, "pointer", ["pointer", "int"]),
+          play: playAddr && !playAddr.isNull() ? new NativeFunction(playAddr, "int", ["pointer", "int"]) : null,
+          fade: fadeAddr && !fadeAddr.isNull() ? new NativeFunction(fadeAddr, "int", ["pointer", "int", "int"]) : null,
+          fadePos: fadePosAddr && !fadePosAddr.isNull() ? new NativeFunction(fadePosAddr, "int", ["pointer", "int", "int", "pointer"]) : null,
+          halt: haltAddr && !haltAddr.isNull() ? new NativeFunction(haltAddr, "void", []) : null
+        };
+        Interceptor.attach(loadAddr, {
+          onEnter(args) {
+            try {
+              const p = args[0];
+              if (!p.isNull()) {
+                const s = p.readCString();
+                if (s) {
+                  mixState.lastTrackPath = s;
+                  mixState.lastFreed = args[1].toInt32();
+                }
+              }
+            } catch (e) {
+            }
+            try {
+              if (globalThis.__DR2C_CUSTOM_MUSIC__ === false) return;
+              const p2 = args[0];
+              if (p2.isNull()) return;
+              const s2 = p2.readCString();
+              if (!s2) return;
+              const slash = Math.max(s2.lastIndexOf("/"), s2.lastIndexOf("\\"));
+              const base = s2.substring(slash + 1);
+              if (!base) return;
+              const key = base.toLowerCase();
+              const map = loadReplaceMap();
+              const mapped = map[key];
+              let candidate = mapped ? resolveReplacement(mapped) : null;
+              if (!candidate) candidate = resolveReplacement(base);
+              if (candidate) args[0] = ptrFor(candidate);
+            } catch (e) {
+            }
+          }
+        });
+        if (playAddr && !playAddr.isNull()) Interceptor.attach(playAddr, {
+          onEnter(args) {
+            try {
+              mixState.playMode = "play";
+              mixState.playLoops = args[1].toInt32();
+            } catch (e) {
+            }
+          }
+        });
+        if (fadeAddr && !fadeAddr.isNull()) Interceptor.attach(fadeAddr, {
+          onEnter(args) {
+            try {
+              mixState.playMode = "fade";
+              mixState.playLoops = args[1].toInt32();
+              mixState.playMs = args[2].toInt32();
+            } catch (e) {
+            }
+          }
+        });
+        if (fadePosAddr && !fadePosAddr.isNull()) Interceptor.attach(fadePosAddr, {
+          onEnter(args) {
+            try {
+              mixState.playMode = "fadepos";
+              mixState.playLoops = args[1].toInt32();
+              mixState.playMs = args[2].toInt32();
+              mixState.playPosVal = args[3].isNull() ? null : args[3].readDouble();
+            } catch (e) {
+            }
+          }
+        });
+        globalThis.__dr2cReplayMusic = function() {
+          try {
+            if (!mixState.lastTrackPath || !mixState.fns || !mixState.fns.halt || !mixState.fns.load) return;
+            mixState.fns.halt();
+            mixState.replayDepth = (mixState.replayDepth || 0) + 1;
+            const music = mixState.fns.load(Memory.allocUtf8String(mixState.lastTrackPath), mixState.lastFreed);
+            mixState.replayDepth--;
+            if (music.isNull()) {
+              warn("music replay: reload failed");
+              return;
+            }
+            if (mixState.playMode === "fade" && mixState.fns.fade) {
+              mixState.fns.fade(music, mixState.playLoops, mixState.playMs);
+            } else if (mixState.playMode === "fadepos" && mixState.fns.fadePos) {
+              if (mixState.playPosVal !== null) {
+                if (!mixState.posBuf) mixState.posBuf = Memory.alloc(8);
+                mixState.posBuf.writeDouble(mixState.playPosVal);
+                mixState.fns.fadePos(music, mixState.playLoops, mixState.playMs, mixState.posBuf);
+              } else {
+                mixState.fns.fadePos(music, mixState.playLoops, mixState.playMs, NULL);
+              }
+            } else if (mixState.fns.play) {
+              mixState.fns.play(music, mixState.playLoops);
+            }
+            log("music replayed after toggle:", mixState.lastTrackPath);
+          } catch (e) {
+            warn("music replay", e);
+          }
+        };
+        log("custom music hook active:", mixer.name, loadAddr);
+      }
+      try {
+        install();
+      } catch (e) {
+        warn("customMusic install", e);
+      }
     }
     function hookWindowsLateMenuTranslations() {
       if (Process.platform !== "windows" || globalThis.windowsLateMenuTranslationsInstalled)
@@ -34370,6 +34563,58 @@ var require_index = __commonJS({
         main_push_popup_state(LangLayout);
         return 1;
       }, "uint", []);
+      function applyDr2cMusicToggle() {
+        const enabled = !(globalThis.__DR2C_CUSTOM_MUSIC__ !== false);
+        globalThis.__DR2C_CUSTOM_MUSIC__ = enabled;
+        try {
+          const langPath = mod.dir + "/assets/lang.json";
+          const langObj = JSON.parse(File.readAllText(langPath));
+          langObj["custom_music"] = enabled;
+          const langFile = new File(langPath, "w");
+          langFile.write(JSON.stringify(langObj, null, 4));
+          langFile.close();
+        } catch (e) {
+          warn("musicCallback", e);
+        }
+        log("custom music", enabled ? "ON" : "OFF");
+        const btn = globalThis.__dr2cMusicButton;
+        if (btn) {
+          try {
+            btn.add(200).writePointer(L(enabled ? "Custom music: ON" : "Custom music: OFF"));
+          } catch (e) {
+          }
+        }
+        try {
+          if (globalThis.__dr2cReplayMusic) globalThis.__dr2cReplayMusic();
+        } catch (e) {
+        }
+      }
+      const musicCallback = new NativeCallback(() => {
+        const enabling = globalThis.__DR2C_CUSTOM_MUSIC__ === false;
+        try {
+          const cyoa_yesno = new NativeFunction(findSymbol("cyoa_yesno"), "int", ["pointer", "pointer", "pointer", "pointer"]);
+          const cyoa_add_choice = new NativeFunction(findSymbol("cyoa_add_choice"), "int", []);
+          cyoa_yesno(
+            L(enabling ? "Enable custom music?" : "Disable custom music?"),
+            L("YES"),
+            L("NO"),
+            navFun("dr2c_music_toggle_confirm", (ptr) => {
+              try {
+                if (ptr instanceof NativePointer && ptr.add(80).readInt()) {
+                  applyDr2cMusicToggle();
+                }
+              } catch (e) {
+                warn("musicCallback confirm", e);
+              }
+            }, "void", ["pointer"])
+          );
+          cyoa_add_choice();
+        } catch (e) {
+          warn("musicCallback dialog", e);
+          applyDr2cMusicToggle();
+        }
+        return 1;
+      }, "uint", []);
       if (Process.platform === "darwin")
         globalThis.__DR2C_LANG_CALLBACK_PTR__ = langCallback;
       if (globalThis.__DR2C_EARLY_BUTTON_REPLACEMENT__) {
@@ -34396,8 +34641,12 @@ var require_index = __commonJS({
             setOnClickListenerEx(btn, modCallback);
           }
           if (str === "Fast Text" || a4.equals(L("Fast Text"))) {
+            log("settings Fast Text button grid:", a1, a2);
             const btn = button_ex(a1, a2 + 2, 0, L("Language"), findSymbol("main_btn_data_func"));
             setOnClickListenerEx(btn, langCallback);
+            const musicBtn = button_ex(a1 - 1, a2 + 2, 0, L(globalThis.__DR2C_CUSTOM_MUSIC__ === false ? "Custom music: OFF" : "Custom music: ON"), findSymbol("main_btn_data_func"));
+            setOnClickListenerEx(musicBtn, musicCallback);
+            globalThis.__dr2cMusicButton = musicBtn;
           }
           return ret;
         }, "pointer", ["float", "float", "int", "pointer", "pointer"]));
@@ -34899,6 +35148,7 @@ var require_index = __commonJS({
         hookWindowsMouseCursorWake();
         hookWindowsTeamLootNameDisplay();
         hookWindowsLateMenuTranslations();
+        hookWindowsCustomMusic();
       } else if (Process.platform === "linux" && globalThis.isAndroid) {
         hookAndroidTextFeatures();
       }
@@ -34956,6 +35206,7 @@ var require_index = __commonJS({
       const customFontAtlasEnabled = true;
       const customGlyphRemapEnabled = true;
       let unifont2 = null;
+      let fontAtlasInitBusy = false;
       let iosFontAtlas2 = null;
       let unifont_x2 = 0;
       let unifont_y2 = 0;
@@ -36114,17 +36365,19 @@ var require_index = __commonJS({
       if (separateFontAtlasEnabled) {
         globalThis.iosAtlasUploadInitHook = Interceptor.attach(ATLAS_UPLOAD_PTR, {
           onEnter(args) {
-            this.initFontAtlas = load_gfx_hooking && !unifont2;
+            this.initFontAtlas = !unifont2 && !fontAtlasInitBusy;
             if (this.initFontAtlas)
-              log(`Unicode main atlas_upload enter: atlas = ${args[0]}, filter = ${args[1]}, format = ${args[2]}`);
+              log(`Unicode atlas_upload enter: atlas = ${args[0]}, filter = ${args[1]}, format = ${args[2]}, load_gfx_hooking = ${load_gfx_hooking}`);
           },
           onLeave(retval) {
             if (!this.initFontAtlas) return;
-            log(`Unicode main atlas_upload leave: ${retval.toInt32()}`);
+            log(`Unicode atlas_upload leave: ${retval.toInt32()}`);
             if (retval.toInt32() === 0) return;
             load_gfx_hooking = 0;
-            log("Unicode main atlas upload complete; initializing font atlas");
+            fontAtlasInitBusy = true;
+            log("Unicode atlas upload complete; initializing font atlas");
             initIOSFontAtlas();
+            fontAtlasInitBusy = false;
           }
         });
         if (isWindowsUnicodeRuntime || isAndroidUnicodeRuntime) {

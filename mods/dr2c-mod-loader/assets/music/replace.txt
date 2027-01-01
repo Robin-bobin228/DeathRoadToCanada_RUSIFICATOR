@@ -1,0 +1,41 @@
+============================================================
+  ЗАМЕНА МУЗЫКИ — настройка для обычных людей
+============================================================
+
+  1. Закинь свои аудиофайлы (mp3, ogg, wav) в папку
+     "custom music" — она лежит рядом с этим файлом.
+  2. Впиши ниже строки формата:  ТрекИгры.mp3 = ТвойФайл.mp3
+  3. Сохрани файл. Замена подхватится при следующем
+     включении трека, перезапуск игры не нужен.
+
+  Как вернуть оригинал: удали строку или поставь # в начале.
+  Имя файла замены можно писать из папок "custom music"
+  и "music" (т.е. assets/music/). Регистр не важен.
+
+  Все треки игры (подсказка — имена слева):
+#   Canada, Ho!.mp3
+#   Death Road to Canada.mp3
+#   Every Step of the Way.mp3
+#   Four Under the Floor.mp3
+#   Frankenstein Goes to Jamaica.mp3
+#   Green on Green.mp3
+#   Half-a-Brain Boogie.mp3
+#   Horsemann Shuffle.mp3
+#   How Unfortunate.mp3
+#   I Think He's Dead.mp3
+#   Lootin'.mp3
+#   Nobody Cooled It.mp3
+#   One More Road.mp3
+#   Rigor Mortis Rag.mp3
+#   RNG; MEGA CHEESED.mp3
+#   Rotten Shotgun.mp3
+#   Stop and Smell the Flesh.mp3
+#   The City of Lost Hope.mp3
+#   They Can't Be Stopped.mp3
+#   What Could Possibly Go Wrong.mp3
+#   Without a Reason.mp3
+#   Zombonita Beach.mp3
+
+# --- ЗАПОЛНЕННЫЕ ЗАМЕНЫ (строка без # = активна) --- #
+
+# Death Road to Canada.mp3 = 1-03 Dreams Of Love and Literature.mp3

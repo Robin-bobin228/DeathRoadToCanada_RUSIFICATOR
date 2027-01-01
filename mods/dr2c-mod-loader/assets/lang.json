@@ -442,7 +442,13 @@
             "PUNCH": "PUNCH",
             "Butter knife": "Butter knife",
             "Fork": "Fork",
-            "Trailer + Wishlist Now! [Steam]": "Trailer + Wishlist Now! [Steam]"
+            "Trailer + Wishlist Now! [Steam]": "Trailer + Wishlist Now! [Steam]",
+            "Enable custom music?": "Enable custom music?",
+            "Disable custom music?": "Disable custom music?",
+            "YES": "YES",
+            "NO": "NO",
+            "Custom music: ON": "Custom music: ON",
+            "Custom music: OFF": "Custom music: OFF"
         },
         "zh": {
             "Mods": "模组",
@@ -884,7 +890,13 @@
             "Knitting needle": "针织针",
             "PUNCH": "拳头",
             "Butter knife": "黄油刀",
-            "Fork": "餐叉"
+            "Fork": "餐叉",
+            "Enable custom music?": "启用自定义音乐？",
+            "Disable custom music?": "关闭自定义音乐？",
+            "YES": "是",
+            "NO": "否",
+            "Custom music: ON": "自定义音乐: 开",
+            "Custom music: OFF": "自定义音乐: 关"
         },
         "ru": {
             "Mods": "Моды",
@@ -1326,7 +1338,14 @@
             "Knitting needle": "Вязальная спица",
             "PUNCH": "УДАР",
             "Butter knife": "Нож для масла",
-            "Fork": "Вилка"
+            "Fork": "Вилка",
+            "Enable custom music?": "Включить кастомную музыку?",
+            "Disable custom music?": "Отключить кастомную музыку?",
+            "YES": "ДА",
+            "NO": "НЕТ",
+            "Custom music: ON": "Кастом музыка: ВКЛ",
+            "Custom music: OFF": "Кастом музыка: ВЫКЛ"
         }
-    }
+    },
+    "custom_music": true
 }
