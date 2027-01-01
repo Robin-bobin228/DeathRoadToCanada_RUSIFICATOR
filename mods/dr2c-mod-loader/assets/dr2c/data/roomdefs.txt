@@ -1,0 +1,2 @@
+// Put stuff in here for easy CTRL+E map editing
+// This has almost never come up before, as usually we'd load a temp file /rooms/TEMPROOM.txt... Just put this in here as a failsafe

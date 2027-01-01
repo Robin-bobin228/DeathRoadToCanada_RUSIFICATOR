@@ -1,0 +1,604 @@
+
+(*
+
+- ouija board event "Weegee"
+	- Pick a question to ask
+	- Different if solo
+		- AM I PRETTY? [yes] Morale Boost
+		- WHERE'S THE LOOT? Shows hidden supplies nearby
+		- 
+
+	
+*)
+
+cyoa{ road{ 
+
+// Not a Ouija Board
+
+: weegeetm .. "Weegee Board [tm]" pbold .. ;
+: weegeecurse args( char ) 13 <- char .seed! ;
+
+: weegee-end
+	($ "text-block.8160722132419184752" i18n.id! Thegroup 0 i18n.arg! .. " now feels incredibly unlucky. Beware the " 0 i18n.strlit! .. "Curse of Weegee!" 1 i18n.strlit! rbold $) i18n.fmt +crtext
+	"cyoa-text.2686856452633817501" i18n.id! "LUCK MASSIVELY DECREASED!" 0 i18n.strlit! i18n.id@ fbold +crtext
+	"cyoa-text.11383177123190309430" i18n.id! "Somewhere in the distance, a goblin laughs." 0 i18n.strlit! i18n.id@ pbold +crtext goblin-laugh
+	
+;
+
+cyoa-choice: common4-weegee-pretty
+	choosehuman cicon
+	($ "text-block.12093696186387198214" i18n.id! "The " 0 i18n.strlit! weegeetm " spells out that " 1 i18n.strlit! .. cname 0 i18n.arg! .. " is " 2 i18n.strlit! .. "
+	V E R Y P R E T T Y" 3 i18n.strlit! pbold $) i18n.fmt text!
+	($ "text-block.17606542892579486001" i18n.id! "Nice! " 0 i18n.strlit! .. cname 0 i18n.arg! .. " Doesn't feel cursed at all by this delightful Weegee." 1 i18n.strlit! $) i18n.fmt +crtext
+	morale2+
+	"cyoa-text.12239636708957138001" i18n.id! "Somewhere in the distance, a goblin laughs, but in a nice way. As if to say 'hey.... what's up. have a nice day.'" 0 i18n.strlit! i18n.id@ pbold +crtext goblin-laugh
+	choice( "choice-block.15793003917175730131" i18n.id! "nice" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa-choice: common4-weegee-loot
+	($ "text-block.2257681053492510938" i18n.id! "The " 0 i18n.strlit! weegeetm " spells out the location of a hidden stash of loot in the house!" 1 i18n.strlit! $) i18n.fmt text!
+	homesearch1
+	weegee-end
+;
+
+cyoa-choice: common4-weegee-check
+	weaselest choosechar cicon
+	($ "text-block.16489563191469360840" i18n.id! "When asked who will betray the group, the " 0 i18n.strlit! weegeetm " spells out " 1 i18n.strlit! $) i18n.fmt text!
+	weaselest-pass if
+		($ "text-block.14568965988690767038" i18n.id! cname 0 i18n.arg! .. "'s name!" 0 i18n.strlit! $) i18n.fmt +text
+		loyaltyREV
+		weegee-end
+	else
+		"cyoa-text.9505604173980614862" i18n.id! "Y O U R B U T T" 0 i18n.strlit! i18n.id@ pbold +crtext
+		($ "text-block.4518264547716909130" i18n.id! "What could this mean? The group becomes uneasy, and doubt festers. Could this be the " 0 i18n.strlit! .. "Curse of Weegee?" 1 i18n.strlit! rbold $) i18n.fmt +crtext
+		morale--all goblin-laugh
+	then
+;
+
+cyoa-choice: common4-weegee-canada
+	($ "text-block.8906100201676304862" i18n.id! "The " 0 i18n.strlit! weegeetm " points to the word " 1 i18n.strlit! .. "NO" 2 i18n.strlit! pbold .. " with amazing speed. Then it points to " 3 i18n.strlit! .. "NO" 4 i18n.strlit! fbold .. " again, while somehow catching on fire." 5 i18n.strlit! $) i18n.fmt text!
+	($ "text-block.16253262342263769511" i18n.id! "Whatever! These things are always wrong, anyway! " 0 i18n.strlit! .. cname 0 i18n.arg! .. " throws the flaming " 1 i18n.strlit! weegeetm " across the room. This makes " 2 i18n.strlit! .. chim 1 i18n.arg! .. " also catch on fire." 3 i18n.strlit! $) i18n.fmt +crtext
+	cchar isfireproof? if 
+		($ "text-block.4508580318751663073" i18n.id! cname 0 i18n.arg! .. " loves being fireproof!" 0 i18n.strlit! $) i18n.fmt +crtext
+		morale++ goodfx
+	else
+		ouch-- alive? if bitefx then
+	then
+	alive? if
+		"cyoa-text.4162069318466957463" i18n.id! "It was good exercise, at least." 0 i18n.strlit! i18n.id@ +crtext fitness++
+	else
+		($ "text-block.6775084940094753529" i18n.id! "Don't mess with the " 0 i18n.strlit! .. "Curse of Weegee!" 1 i18n.strlit! rbold $) i18n.fmt +crtext goblin-laugh
+	then
+	
+;
+
+cyoa: common4-weegee
+	"cyoa-title.11528419075855935414" i18n.id! "Weegee Board" 0 i18n.strlit! i18n.id@ cyoa-title! choosehuman cicon
+	($ "text-block.11074417621690287655" i18n.id! Thegroup 0 i18n.arg! .. " is poking through an abandoned house and finds a " 0 i18n.strlit! weegeetm " on the kitchen table. It's a common game used to communicate with " 1 i18n.strlit! .. "GHOSTS" 2 i18n.strlit! fbold $) i18n.fmt text!
+		choice( "choice-block.6508790336783100672" i18n.id! "Leave this NONSENSE alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		($ "text-block.13697985740883736900" i18n.id! "These things are rumored to be " 0 i18n.strlit! .. "INCREDIBLY CURSED WITH BAD LUCK" 1 i18n.strlit! rbold .. ", so beware! Still, it may be worth asking it a question..." 2 i18n.strlit! $) i18n.fmt +crtext
+		solohuman if
+			choice( "choice-block.7337008883908452113" i18n.id! "AM I PRETTY?" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-weegee-pretty
+		else
+			choice( "choice-block.1092847686978184583" i18n.id! "WHO WILL BETRAY THE TEAM?" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-weegee-check
+		then
+			choice( "choice-block.758706029607154256" i18n.id! "WILL" 0 i18n.strlit! .. I-or-WE 0 i18n.arg! .. "MAKE IT TO CANADA?" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-weegee-canada
+			choice( "choice-block.2897646954090647472" i18n.id! "WHERE'S THE LOOT?" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-weegee-loot
+;
+
+// Dog Poop
+
+: common4-dogpoo-trueend 16 trunk-food+ goblin-laugh ;
+: common4-dogpoo-reward 16 trunk-food+ badfx ;
+
+cyoa-choice: common4-dogpoo-ignore
+	($ "text-block.14690292968813789860" i18n.id! Thegroup 0 i18n.arg! .. " ignores the supply box and all the food inside of it.
+	" 0 i18n.strlit! .. gThey 1 i18n.arg! .. " find" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " a couple cans of food while searching the rest of the house, but must wonder what " 2 i18n.strlit! .. gthey 3 i18n.arg! .. " missed." 3 i18n.strlit! $) i18n.fmt text!
+	2 trunk-food+ goodfx
+;
+
+cyoa-choice: common4-dogpoo-pick
+
+	cdog? if
+		($ "text-block.10347265769253449802" i18n.id! "The dog poop mysteriously disappears before " 0 i18n.strlit! .. cname 0 i18n.arg! .. " nudges the box open!
+		" 1 i18n.strlit! .. cname 1 i18n.arg! .. " looks really guilty." 2 i18n.strlit! $) i18n.fmt text!
+		morale--
+		common4-dogpoo-reward
+	then;
+	ccat? if
+		($ "text-block.13157537151458732456" i18n.id! cname 0 i18n.arg! .. " seems especially angry that it had to bat the dog poop out of the way to open the box. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " really feels like mauling something, moreso than usual." 1 i18n.strlit! $) i18n.fmt text!
+		morale4-
+		common4-dogpoo-reward
+	then;
+	cpet? if
+		($ "text-block.3573109565754526268" i18n.id! cname 0 i18n.arg! .. " kicks the supply box open. As an animal, " 0 i18n.strlit! .. che 1 i18n.arg! .. " really doesn't care either way for dog poo, so it wasn't much of an obstacle." 1 i18n.strlit! $) i18n.fmt text!
+		16 trunk-food+ goodfx
+	then;
+	cchar isdogpal? if
+		($ "text-block.11068054390926260065" i18n.id! cname 0 i18n.arg! .. " loves dogs, and is no stranger to picking up dog poop and putting it in a plastic bag.
+		In fact, doing so reminds " 0 i18n.strlit! .. cname 1 i18n.arg! .. " of civilization. Feeling that warmth in your hand, feeling alive!" 1 i18n.strlit! $) i18n.fmt text!
+		morale2+ 16 trunk-food+ goodfx
+	then;
+	cchar oblivious? if
+	($ "text-block.6442344732948220610" i18n.id! cname 0 i18n.arg! .. " opens up the supply box. What was the big deal?
+		" 0 i18n.strlit! .. cHe 1 i18n.arg! .. " never noticed the dog poo." 1 i18n.strlit! $) i18n.fmt text!
+		solo if
+			goodfx
+		else
+			($ "text-block.17659080551721353337" i18n.id! Everyone 0 i18n.arg! .. " is grossed out!" 0 i18n.strlit! $) i18n.fmt +crtext cchar morale2-all-except badfx
+		then 16 trunk-food+
+	then;
+	($ "text-block.2354108409029712736" i18n.id! cname 0 i18n.arg! .. " tries to nudge the poo off the box with a piece of wood, but it goes HORRIBLY wrong. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " gets grossed out pretty bad!" 1 i18n.strlit! $) i18n.fmt text!
+		cattitude+ if
+			badfx
+			($ "text-block.8319179796789060784" i18n.id! cHe 0 i18n.arg! .. " attempts to keep up a positive attitude. One day, " 0 i18n.strlit! .. cname 1 i18n.arg! .. " will be able to look at this and laugh. But not today." 1 i18n.strlit! $) i18n.fmt
+		else
+			($ "text-block.9245083962073162239" i18n.id! "This is, by far, the worst thing to happen to " 0 i18n.strlit! .. cname 0 i18n.arg! .. " in the zombie apocalypse. " 1 i18n.strlit! .. cHe 1 i18n.arg! .. " will never, ever be the same." 2 i18n.strlit! $) i18n.fmt +crtext
+			($ "text-block.9424913625492006629" i18n.id! cname 0 i18n.arg! .. ":" 0 i18n.strlit! pbold .. " PERMANENT MORALE PENALTY!" 1 i18n.strlit! fbold $) i18n.fmt
+			-1 STAT_MORALE cchar .bonus+ sfx{ creepy }
+		then +crtext morale2- 16 trunk-food+
+	
+;
+
+cyoa-bridge: common4-dogpoo-stick
+	"cyoa-title.10019107325700790493" i18n.id! "YOU WIN" 0 i18n.strlit! i18n.id@ cyoa-title! end-music
+	"cyoa-text.17052214010769798282" i18n.id! "Every child knows that the only surefire way to move a piece of dog poo is to use a stick from a tree branch. It's nature's perfect poop remover.
+	You channeled your sense of whimsy and child-like wonder to triumph over this dangerous situation." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.11363733698785484904" i18n.id! "Congratulations!" 0 i18n.strlit! i18n.id@ rainbold +crtext
+	"cyoa-text.8911493770386155918" i18n.id! "YOU'VE FOUND THE TRUE ENDING TO DEATH ROAD TO CANADA!" 0 i18n.strlit! i18n.id@ fbold +crtext
+	choice( "choice-block.5514501861482039784" i18n.id! "I did it!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-dogpoo-trueend
+;
+
+cyoa-bridge: common4-dogpoo-open
+	solo if
+		soloer choosechar common4-dogpoo-pick
+	then;
+	($ "text-block.17155178686341296144" i18n.id! "Who should open the crate?" 0 i18n.strlit! .. "
+		WARNING: THIS IS REALLY GROSS
+		THERE IS A DOG POO ON THE CRATE" 1 i18n.strlit! rbold .. "
+		THIS COULD BE A BIG DEAL" 2 i18n.strlit! fbold $) i18n.fmt text!
+	' common4-dogpoo-pick cyoa-team-choice
+;
+
+cyoa: common4-dogpoo
+	"cyoa-title.888322435861585763" i18n.id! "TRUE DESPAIR" 0 i18n.strlit! i18n.id@ cyoa-title! picon!
+	($ "text-block.1908583271203759705" i18n.id! "As " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " searches an abandoned house, a miracle happens. " 1 i18n.strlit! .. gThey 1 i18n.arg! .. " find" 2 i18n.strlit! .. g1s 2 i18n.arg! .. " a government ration box, unopened." 3 i18n.strlit! $) i18n.fmt text!
+	($ "text-block.5293581401193629967" i18n.id! "To " 0 i18n.strlit! .. ghis 0 i18n.arg! .. " HORROR" 1 i18n.strlit! rbold .. ", it turns out there is a " 2 i18n.strlit! .. "dog poop" 3 i18n.strlit! fbold .. " sitting " 4 i18n.strlit! .. "RIGHT ON THE HANDLE" 5 i18n.strlit! rbold .. " of the supply box." 6 i18n.strlit! .. " There is no way to open it without touching the poo." 7 i18n.strlit! rbold $) i18n.fmt +crtext
+	WEAPON_TREEBRANCH roadtrip-has-weapon? not if
+		"cyoa-text.3689435942299746112" i18n.id! "This could be the biggest challenge, yet!" 0 i18n.strlit! i18n.id@ +crtext
+	then
+		choice( "choice-block.18279310384824645886" i18n.id! "No Way, Gross, Ignore It" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-dogpoo-ignore
+		solo if
+			soloer charchoice( "choice-block.13320771179032605095" i18n.id! " opens it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-dogpoo-open
+		else
+			choice( "choice-block.2616045802790034014" i18n.id! "Have someone open it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-dogpoo-open
+		then
+		WEAPON_TREEBRANCH roadtrip-has-weapon? if
+			choice( "choice-block.11910909020532492544" i18n.id! "Use tree branch to open it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-dogpoo-stick
+		then
+;
+
+// Losing a sneeze
+
+cyoa-choice: common4-sneeze-try
+	($ "text-block.6346869306653177913" i18n.id! cname 0 i18n.arg! .. " can't sneeze on command. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " loses the sneeze! It's very annoying!" 1 i18n.strlit! $) i18n.fmt text!
+	morale--
+	cattitude- if
+		($ "text-block.8611224001189208365" i18n.id! "This is the " 0 i18n.strlit! .. "worst thing to happen to ANYONE" 1 i18n.strlit! rbold .. " in the zombocaylpse!" 2 i18n.strlit! $) i18n.fmt +crtext morale-- attitudeREV
+	then
+;
+
+cyoa-choice: common4-sneeze-smash
+	bitefx
+	cchar .trait@ "BERSERK!" $= if
+		($ "text-block.2032185946830498116" i18n.id! cname 0 i18n.arg! .. " screams " 0 i18n.strlit! .. "BERSERKEERRR!" 1 i18n.strlit! fbold .. " and then punches " 2 i18n.strlit! .. chim 1 i18n.arg! .. "self in the nose, as hard as possible. No self preservation instinct at all." 3 i18n.strlit! $) i18n.fmt text!
+		ouch--
+	then;
+	($ "text-block.12725661607888281034" i18n.id! cname 0 i18n.arg! .. " smashes " 0 i18n.strlit! .. chis 1 i18n.arg! .. " own nose on a wall." 1 i18n.strlit! $) i18n.fmt text!
+	sting--
+	($ "text-block.1928073873438876141" i18n.id! "It's an old trick! The blinding pain makes " 0 i18n.strlit! .. cname 0 i18n.arg! .. " forget about the lost sneeze." 1 i18n.strlit! $) i18n.fmt +crtext
+;
+
+cyoa-choice: common4-sneeze-animal
+	cchar to victim
+	somepet if choosechar then
+	($ "text-block.3292478333587605539" i18n.id! vname 0 i18n.arg! .. " really stuffs " 0 i18n.strlit! .. vhis 1 i18n.arg! .. " nose on " 1 i18n.strlit! .. cname 2 i18n.arg! .. " and snorts.
+	This coaxes out a good sneeze!" 2 i18n.strlit! $) i18n.fmt text! goodfx
+;
+
+cyoa-choice: common4-sneeze-spicy
+	($ "text-block.16895800327994670177" i18n.id! cname 0 i18n.arg! .. " opens up a bag of super spicy chips. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " takes a big sniff." 1 i18n.strlit! $) i18n.fmt text!
+	($ "text-block.8231252251491721243" i18n.id! cname 0 i18n.arg! .. " accidentally sneezes into the bag!
+	" 0 i18n.strlit! .. cHe 1 i18n.arg! .. " may as well eat the entire bag of chips now." 1 i18n.strlit! $) i18n.fmt +crtext
+	-2 trunk-food+
+	morale++
+;
+
+cyoa: common4-sneeze
+	"cyoa-title.556188083289822702" i18n.id! "THE LOST SNEEZE" 0 i18n.strlit! i18n.id@ cyoa-title! choosehuman cicon
+	($ "text-block.10362673911495473654" i18n.id! cname 0 i18n.arg! .. " really feels that " 0 i18n.strlit! .. che 1 i18n.arg! .. " has to sneeze. This feeling drags on, but there's no sneeze.
+	This may turn into one of those times a sneeze is lost! Combined with the pressures of the zombocalypse, this could break " 1 i18n.strlit! .. cname 2 i18n.arg! .. "'s morale!" 2 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.12635277357409125766" i18n.id! "Try to sneeze" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-sneeze-try
+		choice( "choice-block.14282585700679653265" i18n.id! "Smash self on nose" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-sneeze-smash
+		numpets 0 > if choice( "choice-block.12573876239292155435" i18n.id! "Snort animal dander" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-sneeze-animal then
+		trunk-food 1 > if choice( "choice-block.14948517124224050134" i18n.id! "Snort spicy food - Costs 2 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-sneeze-spicy then
+;
+
+// Game Bronus Entertainment System
+
+: common4-gamebro-ender
+	($ "text-block.8834312994633266157" i18n.id! "This game is way too difficult! " 0 i18n.strlit! .. "AAAAAAAAAARGH!" 1 i18n.strlit! fbold $) i18n.fmt +crtext
+	($ "text-block.9012275874427100737" i18n.id! cname 0 i18n.arg! .. " throws the GameBronus hard, destroying it." 0 i18n.strlit! $) i18n.fmt +crtext
+	cattitude- if morale3- attitudeREV else morale2- then badfx
+;
+
+cyoa-choice: common4-gamebro-shoot
+	($ "text-block.13710802892503087877" i18n.id! "Drobnus Squadron" 0 i18n.strlit! bbold .. " is a game about Drobnus blasting aliens with a machinegun. Most deaths happen due to bad jumping controls mixed with instant-kill pits." 1 i18n.strlit! $) i18n.fmt text!
+	shooting++
+	common4-gamebro-ender
+;
+
+cyoa-choice: common4-gamebro-med
+	($ "text-block.9713477354948849159" i18n.id! "Dr. Drobnus Deluxe" 0 i18n.strlit! bbold .. " is an overly detailed surgery sim, rendered in 8 bit graphics. Most players lose by failing proper sterile surgical gloves procedure." 1 i18n.strlit! $) i18n.fmt text!
+	medical++
+	common4-gamebro-ender
+;
+
+cyoa-choice: common4-gamebro-mech
+	($ "text-block.9324033845764868143" i18n.id! "Drobnus Kart" 0 i18n.strlit! bbold .. " is a racing game starring the popular character Drobnus and all his pals. Even if you're in first place, you can get hit by a Homing Toilet and end up in last place." 1 i18n.strlit! $) i18n.fmt text!
+	mechanic++
+	common4-gamebro-ender
+;
+
+cyoa-bridge: common4-gamebro-med-pick
+	solohuman if
+		choosehuman common4-gamebro-med
+	then;
+	($ "text-block.3421057772111626781" i18n.id! "Who should get to play " 0 i18n.strlit! .. "Dr. Drobnus Deluxe" 1 i18n.strlit! bbold .. "?" 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	"cyoa-text.2136397877440238720" i18n.id! "WARNING: It's going to be rough on morale!" 0 i18n.strlit! i18n.id@ rbold +crtext
+	' common4-gamebro-med cyoa-human-choice
+;
+
+cyoa-bridge: common4-gamebro-mech-pick
+	solohuman if
+		choosehuman common4-gamebro-mech
+	then;
+	($ "text-block.4263672601915253110" i18n.id! "Who should get to play " 0 i18n.strlit! .. "Drobnus Kart" 1 i18n.strlit! bbold .. "?" 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	"cyoa-text.2136397877440238720" i18n.id! "WARNING: It's going to be rough on morale!" 0 i18n.strlit! i18n.id@ rbold +crtext
+	' common4-gamebro-mech cyoa-human-choice
+;
+
+cyoa-bridge: common4-gamebro-shoot-pick
+	solohuman if
+		choosehuman common4-gamebro-shoot
+	then;
+	($ "text-block.3886926136222904991" i18n.id! "Who should get to play " 0 i18n.strlit! .. "Drobnus Squadron" 1 i18n.strlit! bbold .. "?" 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	"cyoa-text.2136397877440238720" i18n.id! "WARNING: It's going to be rough on morale!" 0 i18n.strlit! i18n.id@ rbold +crtext
+	' common4-gamebro-shoot cyoa-human-choice
+;
+
+cyoa: common4-gamebro
+	"cyoa-title.8150564967706317610" i18n.id! "GameBronus Entertainment System" 0 i18n.strlit! i18n.id@ cyoa-title! someicon
+	($ "text-block.7535387766633552240" i18n.id! Thegroup 0 i18n.arg! .. " finds an old " 0 i18n.strlit! .. "GameBronus [TM]" 1 i18n.strlit! bbold .. "
+	It's a handheld videogame system that survived this long because it's built like a brick.
+	There were a few games with it, all known for their " 2 i18n.strlit! .. "extremely frustrating difficulty:" 3 i18n.strlit! rbold $) i18n.fmt text!
+		choice( "choice-block.10954010595999771291" i18n.id! "Leave GameBronus behind" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.13488329494668760785" i18n.id! "Dr. Drobnus Deluxe" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-gamebro-med-pick
+		choice( "choice-block.4264413639236577256" i18n.id! "Drobnus Kart" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-gamebro-mech-pick
+		choice( "choice-block.18139510289163775771" i18n.id! "Drobnus Squadron" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-gamebro-shoot-pick
+;
+
+// Baked Beans on Garbage Mountain
+
+: common4-beans-ender
+	sting--
+	($ "text-block.16941553571666293402" i18n.id! "Garbage gets all over " 0 i18n.strlit! .. cname 0 i18n.arg! .. "! It was worth it! It was all for the beans!" 1 i18n.strlit! $) i18n.fmt +crtext
+	morale2- 3 trunk-food+ badfx
+	
+;
+
+cyoa-choice: common4-beans-eat
+	($ "text-block.13252021937244589920" i18n.id! cname 0 i18n.arg! .. " eats some of the garbage pile! This jostles the can of beans at the top loose, without the whole pile coming down on " 0 i18n.strlit! .. chim 1 i18n.arg! .. ".
+	What a delicious solution!" 1 i18n.strlit! $) i18n.fmt text!
+	morale2+ 3 trunk-food+ goodfx
+;
+
+cyoa-choice: common4-beans-smash
+	($ "text-block.2793160512165453030" i18n.id! cname 0 i18n.arg! .. " smashes the garbage pile! It collapses right onto " 0 i18n.strlit! .. chim 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt text!
+	strength++ common4-beans-ender
+;
+
+cyoa-choice: common4-beans-climb
+	($ "text-block.6848583267832675858" i18n.id! cname 0 i18n.arg! .. " climbs the garbage pile! It collapses with " 0 i18n.strlit! .. chim 1 i18n.arg! .. " on it." 1 i18n.strlit! $) i18n.fmt text!
+	fitness++ common4-beans-ender
+;
+
+cyoa-bridge: common4-beans-smash-pick
+	solohuman if
+		choosehuman common4-beans-smash
+	then;
+	($ "text-block.18442297842268614033" i18n.id! "Who should fight the garbage pile?" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	' common4-beans-smash cyoa-human-choice
+;
+
+cyoa-bridge: common4-beans-climb-pick
+	solo if
+		soloer choosechar common4-beans-climb
+	then;
+	($ "text-block.7328562393400632193" i18n.id! "Who should climb the garbage pile?" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	' common4-beans-climb cyoa-team-choice
+;
+
+cyoa-bridge: common4-beans-eat-pick
+	solopet if
+		choosepet common4-beans-eat
+	then;
+	($ "text-block.5938656848717170966" i18n.id! "Who should eat the garbage pile?" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	' common4-beans-eat cyoa-pet-choice
+;
+
+cyoa: common4-beans
+	"cyoa-title.14307981356063818459" i18n.id! "The Battle of Garbage Mountain" 0 i18n.strlit! i18n.id@ cyoa-title! someicon
+	($ "text-block.12478122447678449912" i18n.id! Thegroup 0 i18n.arg! .. " spots an extra tall pile of garbage near some buildings. It's maybe over 12 feet tall. Littering got pretty bad near the collapse of civilization.
+	An " 0 i18n.strlit! .. "Extra Large Can O' Baked Beans" 1 i18n.strlit! rbold .. " is stuck near the top of the pile. It shines like a beacon of hope." 2 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.12315263286175444109" i18n.id! "Leave it alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.4080260444992461065" i18n.id! "Smash garbage pile" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-beans-smash-pick
+		choice( "choice-block.9451308722436768218" i18n.id! "Climb garbage pile" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-beans-climb-pick
+		numpets 0 > if choice( "choice-block.16100955665905318510" i18n.id! "Eat garbage pile" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-beans-eat-pick then
+;
+
+// Old VHS tape
+
+: common4-vhs-end
+	morale++all
+	($ "cyoa-text.16177692566501187960" i18n.id! "The TV shorts out after the movie, and is left behind." 0 i18n.strlit! i18n.id@ +crtext
+;
+
+: sumo-vhs args( char )
+	<- char ispet? if 
+		<- char dog? if
+			($ "text-block.5954645777001971434" i18n.id! <- char .name@ 0 i18n.arg! .. " learns sumo, despite being a dog." 0 i18n.strlit! $) i18n.fmt +crtext
+			WEAPON_SUMO <- char .weapon_default!
+		then
+	then;	
+	<- char .weapon_default@ WEAPON_SUMO = if
+		($ "text-block.2269377948211960847" i18n.id! <- char .name@ 0 i18n.arg! .. " learns superior sumo techniques!" 0 i18n.strlit! $) i18n.fmt +crtext
+		WEAPON_SUPERSUMO <- char .weapon_default!
+	else WEAPON_SUMO <- char .weapon_default! then
+;
+
+cyoa-blank: common4-vhs-sumo
+	"cyoa-text.4958015749892556404" i18n.id! "Sumo Wrestling was in the top 5 sports in America before the zombocalypse. This lead to a lot of sumo movies, sumo TV dramas, sumo cartoons, so on and so forth." 0 i18n.strlit! i18n.id@ text!
+	($ "text-block.17292208551918718273" i18n.id! Thegroup 0 i18n.arg! .. " picks up some sumo moves by watching the film!" 0 i18n.strlit! $) i18n.fmt +crtext
+	' sumo-vhs foreach-team-char common4-vhs-end
+;
+
+cyoa-blank: common4-vhs-shoot
+	($ "text-block.2139399291959928011" i18n.id! "The videotape is a movie adaptation of the arcade game " 0 i18n.strlit! .. "DEATHSPLOSIONAL!" 1 i18n.strlit! fbold .. " It's better than no movie at all." 2 i18n.strlit! $) i18n.fmt text!
+	
+	' .shooting++ foreach-team-char common4-vhs-end
+;
+
+cyoa-blank: common4-vhs-fit
+	($ "text-block.9901599204898590124" i18n.id! Thegroup 0 i18n.arg! .. " follows the the fitness instructor on the videotape. Everyone's wearing neon sweatbands." 0 i18n.strlit! $) i18n.fmt text!
+	
+	' .fitness++ foreach-team-char common4-vhs-end
+;
+
+cyoa-blank: common4-vhs-morale
+	($ "text-block.16802731931203148938" i18n.id! "The comedy film turns out to be terrible by most standards, but " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " is completely absorbed by it. It's very rare to see a movie anymore." 1 i18n.strlit! $) i18n.fmt text!	morale3+all
+	"cyoa-text.16968980359153957738" i18n.id! "The TV shorts out during the middle of the second viewing, and never comes back on." 0 i18n.strlit! i18n.id@ +crtext
+;
+
+cyoa: common4-vhs-rare
+	"cyoa-title.3042023988206673617" i18n.id! "Video Cassette Player" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.1403970290754894913" i18n.id! Thegroup 0 i18n.arg! .. " finds someone's abandoned hideout in a boarded up house.
+	There's not much left in here, except a small battery powered TV hooked up to an old VHS player.
+	There's only one movie in the videotape player:" 0 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.17500265371439494573" i18n.id! "Action Movie" 0 i18n.strlit! $) i18n.fmt ($ swap )choice:  common4-vhs-shoot
+		choice( "choice-block.1499458268708964387" i18n.id! "Fitness Tape" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-vhs-fit
+		choice( "choice-block.6152084685250415526" i18n.id! "Comedy Film" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-vhs-morale
+		choice( "choice-block.6602690514831107480" i18n.id! "Sumo Movie" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-vhs-sumo
+;
+
+// Spider attack based on a true story where I ate a spider
+
+cyoa-choice: common4-spider-run
+	($ "text-block.15111188323236291273" i18n.id! Thegroup 0 i18n.arg! .. " runs out of that house!
+	The spider continues slowly walking on the walls in a creepy, disgusting manner." 0 i18n.strlit! $) i18n.fmt text!
+	morale--all badfx
+;
+
+cyoa-choice: common4-spider-smoosh
+	cchar .trait@ "BERSERK!" $= if
+		($ "text-block.16529069422381244781" i18n.id! cname 0 i18n.arg! .. " screams " 0 i18n.strlit! .. "BERSERKEERRR!" 1 i18n.strlit! fbold .. " and then " 2 i18n.strlit! .. "OBLITERATES" 3 i18n.strlit! fbold .. " the spider. Only a wisp of smoke remains of it." 4 i18n.strlit! $) i18n.fmt text!
+		morale2+ goodfx
+	else
+		($ "text-block.9238742308426009191" i18n.id! cname 0 i18n.arg! .. " smooshes the spider. There's a particularly gross crunching noise." 0 i18n.strlit! $) i18n.fmt text!
+		cattitude+ if morale-- else morale2- then badfx
+	then
+		($ "text-block.4947017539482753435" i18n.id! Thegroup 0 i18n.arg! .. " searches the house and finds some food!" 0 i18n.strlit! $) i18n.fmt +crtext 2 5 rnd trunk-food+
+;
+
+cyoa-bridge: common4-spider-smoosh-pick
+	solohuman if
+		choosehuman common4-spider-smoosh
+	then;
+	($ "text-block.17573870931934579378" i18n.id! "Who should have to smoosh the spider?" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	' common4-spider-smoosh cyoa-human-choice
+;
+
+// Gourmand logic below, also used in a bandit event but not enough to move and untangle dependencies
+: isgourmand? .trait@ "Gourmand" $= ;
+: numgourmandfilt args( chara ) <- chara isgourmand? ;
+: numgourmands team-stack ' numgourmandfilt stack-filter nip ;
+
+: gourmandcheck
+	checkchar isgourmand?
+;
+
+: gourmandfilt ' isgourmand? stack-filter drop ;
+: cyoa-gourmand-choice team-stack gourmandfilt cyoa-char-stack-choice ;
+
+cyoa-choice: common4-spider-eat
+	($ "text-block.10777693265783612093" i18n.id! cname 0 i18n.arg! .. " looks around to make sure no one is watching, then quickly eats the spider.
+	It's crunchy." 0 i18n.strlit! $) i18n.fmt text! goodfx
+	morale++
+	cchar isgourmand? if
+		($ "text-block.5430123485719227468" i18n.id! "I was hungry..." 0 i18n.strlit! pbold .. "
+		-- " 1 i18n.strlit! .. cname 0 i18n.arg! $) i18n.fmt +crtext
+	then
+;
+
+cyoa-bridge: common4-spider-eat-pick
+	solopet numgourmands 1 < and if
+		choosepet common4-spider-eat
+	then;
+	($ "text-block.7097693885841151749" i18n.id! "Who should eat the spider?" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	' common4-spider-eat cyoa-pet-choice
+	' common4-spider-eat cyoa-gourmand-choice
+;
+
+cyoa-choice: common4-spider-devour 
+	($ "text-block.13777367565376924866" i18n.id! cname 0 i18n.arg! .. " demands that his pet devour the spider." 0 i18n.strlit! $) i18n.fmt text! goodfx
+	($ "text-block.3414421092113656406" i18n.id! "Spidey" 0 i18n.strlit! pbold " leaps at the inferior spider and eats it, whole, in a single gulp." 1 i18n.strlit! .. $) i18n.fmt +crtext
+	($ "text-block.8881085785564023978" i18n.id! "CRUNCH CRUNCH CRUNCH CRUNCH" 0 i18n.strlit! fbold $) i18n.fmt +crtext
+	($ "text-block.13496092957594936428" i18n.id! cname 0 i18n.arg! .. " feels pride!" 0 i18n.strlit! $) i18n.fmt +crtext
+	morale++
+;
+
+cyoa: common4-spider
+	"cyoa-title.17536481553940889317" i18n.id! "Giant Spider Attack" 0 i18n.strlit! i18n.id@ cyoa-title! someicon
+	($ "text-block.14252481786992174020" i18n.id! Thegroup 0 i18n.arg! .. " tries to rest in a house but is ambushed by a " 0 i18n.strlit! .. "giant spider!" 1 i18n.strlit! fbold $) i18n.fmt text!
+	($ "text-block.6759182593940332921" i18n.id! "Well maybe it's a normal spider but it's gross looking. The spider is rapidly draining " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. "'s morale!" 1 i18n.strlit! $) i18n.fmt +crtext
+		choice( "choice-block.15990629408427594454" i18n.id! "Run in disgust" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-spider-run
+		choice( "choice-block.14173037812176503827" i18n.id! "Smoosh spider" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-spider-smoosh-pick
+		numpets 0 > numgourmands 0 > or if choice( "choice-block.10340370982307025956" i18n.id! "Eat Spider" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-spider-eat-pick then
+		
+		134 stpick if 
+			charchoice( "choice-block.18031220785511008660" i18n.id! ": Predator meet prey!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-spider-devour 
+		then \ stomach 
+		
+		// choosepet cchar charchoice( ": Eat Spider"
+;
+
+// Strange Vending Machine
+
+0 value common4-vending-num
+
+cyoa-choice: common4-vending-go
+	"cyoa-text.5878025611263189808" i18n.id! "It takes forever to feed in the dollar bills. The vending machine keeps spitting them out." 0 i18n.strlit! i18n.id@ text!
+	cattitude+ if morale-- attitudeREV else morale2- then goodfx
+	common4-vending-num case 
+	1 of 
+		"cyoa-text.6299148622200691224" i18n.id! "A fully loaded shotgun pops out of the vending machine!" 0 i18n.strlit! i18n.id@ +crtext
+		1 WEAPON_SHOTGUN trunk.weapon+ 6 trunk-shotgun-shell+
+	endof
+	2 of 
+		"cyoa-text.17357482810480655689" i18n.id! "A loaded cowboy rifle pops out of the vending machine!" 0 i18n.strlit! i18n.id@ +crtext
+		1 WEAPON_RIFLE trunk.weapon+ 10 trunk-rifle-shell+
+	endof
+	3 of 
+		"cyoa-text.2026606959120370044" i18n.id! "A loaded Dolt revolver pops out of the vending machine!" 0 i18n.strlit! i18n.id@ +crtext
+		1 WEAPON_DOLT trunk.weapon+ 6 trunk-bullet+
+	endof
+	4 of 
+		"cyoa-text.14169319208715933042" i18n.id! "A bag of chips drops out! Not the usual vending machine size, it's the enormous family size." 0 i18n.strlit! i18n.id@ +crtext 4 trunk-food+
+	endof
+	5 of 
+		"cyoa-text.13248017115362582365" i18n.id! "A jerrycan of gasoline plops out of the vending machine!" 0 i18n.strlit! i18n.id@ +crtext 30 trunk-gas+
+	endof
+	6 of 
+		"cyoa-text.17892589630961816724" i18n.id! "A large box of medicated bandages pops out of the vending machine!" 0 i18n.strlit! i18n.id@ +crtext 3 trunk-medical+
+	endof 
+	7 of 
+		($ "text-block.12287094862935380777" i18n.id! "The vending machine's shape changes! It transforms into an electric car!
+			" 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " gets in." 1 i18n.strlit! $) i18n.fmt +crtext CAR_HYBRID2 get-car 30 trunk-gas+
+	endof
+	8 of 
+		"cyoa-text.5738656263146863220" i18n.id! "A stick drops out of the vending machine! I'm not sure what you were expecting, it's a stick." 0 i18n.strlit! i18n.id@ +crtext
+		1 WEAPON_TREEBRANCH trunk.weapon+
+	endof
+	9 of 
+		($ "text-block.3157910743548009444" i18n.id! "A hat pops out of the vending machine!
+		" 0 i18n.strlit! .. cname 0 i18n.arg! .. " puts it on." 1 i18n.strlit! $) i18n.fmt +crtext
+		1 27 rnd cchar .hattype! morale++
+	endof 
+	endcase
+;
+
+cyoa-bridge: common4-vending-pick
+	solohuman if
+		choosehuman cicon
+		($ "text-block.15349374563521590293" i18n.id! cname 0 i18n.arg! .. " is going to have to feed the torn and wrinkled bills into the vending machine. This will be annoying." 0 i18n.strlit! $) i18n.fmt text!
+		cchar charchoice( "choice-block.14890047365920592042" i18n.id! ": Feed bills in" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-vending-go
+		choice( "choice-block.12315263286175444109" i18n.id! "Leave it alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then;
+	($ "text-block.10971344888016163647" i18n.id! "Who should feed the mostly-rotted dollar bills into the machine?" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	"cyoa-text.13745281660853711092" i18n.id! "WARNING: This will be a very annoying process" 0 i18n.strlit! i18n.id@ rbold +crtext
+	' common4-vending-go cyoa-human-choice
+	choice( "choice-block.3569258040959953791" i18n.id! "Leave it alone after all" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+: common4-vending-1 1 to common4-vending-num common4-vending-pick ;
+: common4-vending-2 2 to common4-vending-num common4-vending-pick ;
+: common4-vending-3 3 to common4-vending-num common4-vending-pick ;
+: common4-vending-4 4 to common4-vending-num common4-vending-pick ;
+: common4-vending-5 5 to common4-vending-num common4-vending-pick ;
+: common4-vending-6 6 to common4-vending-num common4-vending-pick ;
+: common4-vending-7 7 to common4-vending-num common4-vending-pick ;
+: common4-vending-8 8 to common4-vending-num common4-vending-pick ;
+: common4-vending-9 9 to common4-vending-num common4-vending-pick ;
+
+cyoa: common4-vending
+	"cyoa-title.5589211133742383472" i18n.id! "Strange Vending Machine" 0 i18n.strlit! i18n.id@ cyoa-title! someicon
+	($ "text-block.3148211535810972693" i18n.id! Thegroup 0 i18n.arg! .. " runs into a very out of place vending machine. It looks like someone made it from chunks of scrap iron. Its lights are still on.
+	Everything in the machine costs $20, and " 0 i18n.strlit! .. thegroup 1 i18n.arg! .. " has about that much in wrinkled and frayed bills." 1 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.12315263286175444109" i18n.id! "Leave it alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		
+		33 %chance if
+			choice( "choice-block.11968306742979729587" i18n.id! "SHOTGUN FUN PACK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-vending-1
+		else
+			50 %chance if
+				choice( "choice-block.578062078647898174" i18n.id! "ROOTEM TOOTEM RIFLE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-vending-2
+			else
+				choice( "choice-block.4800636498838538272" i18n.id! "REAL REVOLVER SET" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-vending-3
+			then
+		then
+		
+		33 %chance if
+			choice( "choice-block.2377087395710912045" i18n.id! "BAG OF CHIPS" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-vending-4
+		else
+			50 %chance if
+				choice( "choice-block.7905969661098603269" i18n.id! "GASOLINE CAN" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-vending-5
+			else
+				choice( "choice-block.1505698104132069824" i18n.id! "BOX O' BANDAGE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-vending-6
+			then
+		then
+		
+		10 %chance if
+			choice( "choice-block.4725234148063284661" i18n.id! "A BRAND NEW CAR!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-vending-7
+		else
+			50 %chance if
+				choice( "choice-block.5672929991651543781" i18n.id! "A STICK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-vending-8
+			else
+				choice( "choice-block.1489254955727927670" i18n.id! "A NEW HAT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common4-vending-9
+			then
+		then		
+;
+
+} }
+
+// Blank
+(*
+cyoa-choice: common4--
+
+;
+
+cyoa: common4-
+	"cyoa-title.7610740842974171016" i18n.id! " " 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.15801628374258362215" i18n.id! " " 0 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.210545438009727287" i18n.id! " " 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.210545438009727287" i18n.id! " " 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+*)

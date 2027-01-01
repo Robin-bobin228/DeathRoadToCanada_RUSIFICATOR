@@ -1,0 +1,234 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+cyoa{ road{
+
+cyoa-choice: gimme8a
+	"GOT THE POOL NOODLE"
+	cyoa-text! goodfx 1 WEAPON_POOL1 trunk.weapon+
+;
+cyoa-choice: gimme8b
+	"GOT THE MEDIEVAL AXE"
+	cyoa-text! goodfx 1 WEAPON_MEDIEVAL trunk.weapon+
+;
+cyoa-choice: gimme8c
+	"GOT THE CLAYMORE"
+	cyoa-text! goodfx 1 WEAPON_CLAYMORE trunk.weapon+
+;
+cyoa-choice: gimme8d
+	"GOT THE PARKING METER"
+	cyoa-text! goodfx 1 WEAPON_PARKING trunk.weapon+
+;
+cyoa: gimmeweapon8
+	"cyoa-title.14524399514668850986" i18n.id! "Weirder Weapons" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.16356555679212299281" i18n.id! "PICK A DIFFERENT WEAPON THEN" 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+	
+		choice( "choice-block.3068661150407772820" i18n.id! "XTREME*tm* Hockey Stick" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme8a
+		choice( "choice-block.9656707933540918948" i18n.id! "Medieval Axe" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme8b
+		choice( "choice-block.7104780198092450829" i18n.id! "Claymore" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme8c
+		choice( "choice-block.17146895321627846078" i18n.id! "Parking Meter" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme8d
+;
+
+cyoa-choice: gimme7a
+	"GOT THE TOY HAMMER"
+	cyoa-text! goodfx 1 WEAPON_TOY trunk.weapon+
+;
+cyoa-choice: gimme7b
+	"GOT THE TREE BRANCH"
+	cyoa-text! goodfx 1 WEAPON_TREEBRANCH trunk.weapon+
+;
+cyoa-choice: gimme7c
+	"GOT THE MASTER SWORD"
+	cyoa-text! goodfx 1 WEAPON_HERO trunk.weapon+
+;
+cyoa: gimmeweapon7
+	"cyoa-title.12945197635043455651" i18n.id! "Weird Weapons" 0 i18n.strlit! i18n.id@ cyoa-title! 0 to cyoaicon cyoaicon
+	($ "text-block.13525196196055641842" i18n.id! "PICK A WEAPON" 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+
+		choice( "choice-block.14861109034531947620" i18n.id! "Toy Hammer" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme7a
+		choice( "choice-block.12600488838148120437" i18n.id! "Tree Branch" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme7b
+		choice( "choice-block.3261673090981380160" i18n.id! "Lunk's Master Sword" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme7c
+		choice( "choice-block.1596731499798943965" i18n.id! "Pool Noodle" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme8a
+;
+
+
+
+
+cyoa-choice: gimme6a
+	"GOT THE METAL PIPE"
+	cyoa-text! goodfx 1 WEAPON_METAL trunk.weapon+
+;
+cyoa-choice: gimme6b
+	"GOT THE KNIGHT'S SWORD"
+	cyoa-text! goodfx 1 WEAPON_KNIGHT trunk.weapon+
+;
+cyoa-choice: gimme6c
+	"GOT THE PITCHFORK"
+	cyoa-text! goodfx 1 WEAPON_PITCHFORK trunk.weapon+
+;
+cyoa-choice: gimme6d
+	"GOT THE MORNING STAR"
+	cyoa-text! goodfx 1 WEAPON_MORNING trunk.weapon+
+;
+cyoa: gimmeweapon6
+	"cyoa-title.13860217476416167817" i18n.id! "So Metal" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.16356555679212299281" i18n.id! "PICK A DIFFERENT WEAPON THEN" 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+	
+		choice( "choice-block.6483746761535779888" i18n.id! "Metal Pipe" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme6a
+		choice( "choice-block.10824468871673742537" i18n.id! "Knight Sword" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme6b
+		choice( "choice-block.4823551681239387562" i18n.id! "Pitchfork" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme6c
+		choice( "choice-block.10602434970328860541" i18n.id! "Morning Star" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme6d
+;
+
+cyoa-choice: gimme5a
+	"GOT THE MACHETES"
+	cyoa-text! goodfx 1 WEAPON_MACHETE1 trunk.weapon+ 1 WEAPON_MACHETE2 trunk.weapon+
+;
+cyoa-choice: gimme5b
+	"GOT THE MEDIEVAL AXE"
+	cyoa-text! goodfx 1 WEAPON_MEDIEVAL trunk.weapon+
+;
+cyoa-choice: gimme5c
+	"GOT THE RAPIER"
+	cyoa-text! goodfx 1 WEAPON_RAPIER trunk.weapon+
+;
+cyoa: gimmeweapon5
+	"cyoa-title.15341893573443039603" i18n.id! "Metal Weapons" 0 i18n.strlit! i18n.id@ cyoa-title! 0 to cyoaicon cyoaicon
+	($ "text-block.13525196196055641842" i18n.id! "PICK A WEAPON" 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+
+		choice( "choice-block.9432511578282373440" i18n.id! "Two Machete Types" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme5a
+		choice( "choice-block.9656707933540918948" i18n.id! "Medieval Axe" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme5b
+		choice( "choice-block.6417979171386089710" i18n.id! "Rapier" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme5c
+		choice( "choice-block.13486761807055313703" i18n.id! "More options..." 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimmeweapon6
+;
+
+cyoa-choice: gimme4a
+	"GOT THE XTREME HOCKEY STICK"
+	cyoa-text! goodfx 1 WEAPON_XTREME trunk.weapon+
+;
+cyoa-choice: gimme4b
+	"GOT THE MEDIEVAL AXE"
+	cyoa-text! goodfx 1 WEAPON_MEDIEVAL trunk.weapon+
+;
+cyoa-choice: gimme4c
+	"GOT THE CLAYMORE"
+	cyoa-text! goodfx 1 WEAPON_CLAYMORE trunk.weapon+
+;
+cyoa-choice: gimme4d
+	"GOT THE PARKING METER"
+	cyoa-text! goodfx 1 WEAPON_PARKING trunk.weapon+
+;
+cyoa: gimmeweapon4
+	"cyoa-title.17322502043293638154" i18n.id! "Heavy-er Weapons" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.16356555679212299281" i18n.id! "PICK A DIFFERENT WEAPON THEN" 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+	
+		choice( "choice-block.3068661150407772820" i18n.id! "XTREME*tm* Hockey Stick" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme4a
+		choice( "choice-block.9656707933540918948" i18n.id! "Medieval Axe" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme4b
+		choice( "choice-block.7104780198092450829" i18n.id! "Claymore" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme4c
+		choice( "choice-block.17146895321627846078" i18n.id! "Parking Meter" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme4d
+;
+
+cyoa-choice: gimme3a
+	"GOT THE HOCKEY STICK"
+	cyoa-text! goodfx 1 WEAPON_HOCKEY trunk.weapon+
+;
+cyoa-choice: gimme3b
+	"GOT THE BEACH UMBRELLA"
+	cyoa-text! goodfx 1 WEAPON_BEACH trunk.weapon+
+;
+cyoa-choice: gimme3c
+	"GOT THE METAL PIPE"
+	cyoa-text! goodfx 1 WEAPON_METAL trunk.weapon+
+;
+cyoa: gimmeweapon3
+	"cyoa-title.10898750455119066165" i18n.id! "Heavy Weapons" 0 i18n.strlit! i18n.id@ cyoa-title! 0 to cyoaicon cyoaicon
+	($ "text-block.13525196196055641842" i18n.id! "PICK A WEAPON" 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+
+		choice( "choice-block.14324164502842943113" i18n.id! "Hockey Stick" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme3a
+		choice( "choice-block.4040624423179262065" i18n.id! "Beach Umbrella" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme3b
+		choice( "choice-block.6483746761535779888" i18n.id! "Metal Pipe" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme3c
+		choice( "choice-block.13486761807055313703" i18n.id! "More options..." 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimmeweapon4
+;
+
+
+
+
+cyoa-choice: gimme2a
+	"GOT THE FIRE AXE"
+	cyoa-text! goodfx 1 WEAPON_FIRE trunk.weapon+
+;
+cyoa-choice: gimme2b
+	"GOT THE UMBRELLA"
+	cyoa-text! goodfx 1 WEAPON_UMBRELLA trunk.weapon+
+;
+cyoa-choice: gimme2c
+	"GOT THE SHOVEL"
+	cyoa-text! goodfx 1 WEAPON_SHOVEL trunk.weapon+
+;
+cyoa-choice: gimme2d
+	"GOT THE CARDBOARD TUBE"
+	cyoa-text! goodfx 1 WEAPON_CARDBOARD trunk.weapon+
+;
+cyoa: gimmeweapon2
+	"cyoa-title.5088589294432266038" i18n.id! "Locking and Loading... AGAIN" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.16356555679212299281" i18n.id! "PICK A DIFFERENT WEAPON THEN" 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+	
+		choice( "choice-block.10954804397673749224" i18n.id! "Fire Axe" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme2a
+		choice( "choice-block.10480753116195738487" i18n.id! "Umbrella" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme2b
+		choice( "choice-block.1391952066090556010" i18n.id! "Shovel" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme2c
+		choice( "choice-block.4686536851591434518" i18n.id! "Cardboard Tube" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme2d
+;
+
+cyoa-choice: gimme1a
+	"GOT THE CANE"
+	cyoa-text! goodfx 1 WEAPON_CANE trunk.weapon+
+;
+cyoa-choice: gimme1b
+	"GOT THE GOLF CLUB"
+	cyoa-text! goodfx 1 WEAPON_GOLF trunk.weapon+
+;
+cyoa-choice: gimme1c
+	"GOT THE FRYING PAN"
+	cyoa-text! goodfx 1 WEAPON_FRYING trunk.weapon+
+;
+cyoa: gimmeweapon1
+	"cyoa-title.149766045375924182" i18n.id! "Locking and Loading" 0 i18n.strlit! i18n.id@ cyoa-title! 0 to cyoaicon cyoaicon
+	($ "text-block.13525196196055641842" i18n.id! "PICK A WEAPON" 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+
+		choice( "choice-block.10268981065211333604" i18n.id! "Cane" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme1a
+		choice( "choice-block.4061882124298744434" i18n.id! "Golf Club" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme1b
+		choice( "choice-block.7742301666083258240" i18n.id! "Frying Pan" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimme1c
+		choice( "choice-block.13486761807055313703" i18n.id! "More options..." 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimmeweapon2
+;
+
+: gimmestatupdate  
+($ "text-block.9196893723059920406" i18n.id! cname 0 i18n.arg! .. " now has " 0 i18n.strlit! .. cchar .strength@ 1 i18n.arg! .. " strength and " 1 i18n.strlit! .. cchar .fitness@ 2 i18n.arg! .. " fitness." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+;
+cyoa-choice: gimmestata
+	6 STAT_STRENGTH cchar .stat! 6 STAT_FITNESS cchar .stat!
+	gimmestatupdate
+;
+cyoa-choice: gimmestatb
+	6 STAT_FITNESS cchar .stat!
+	gimmestatupdate
+;
+cyoa-choice: gimmestatc
+	6 STAT_STRENGTH cchar .stat!
+	gimmestatupdate
+;
+cyoa: gimmestats
+	"cyoa-title.149766045375924182" i18n.id! "Locking and Loading" 0 i18n.strlit! i18n.id@ cyoa-title! 0 to cyoaicon cyoaicon
+	soloer choosechar
+	($ "text-block.10087999339242240383" i18n.id! cname 0 i18n.arg! .. " has " 0 i18n.strlit! .. cchar .strength@ 1 i18n.arg! .. " strength and " 1 i18n.strlit! .. cchar .fitness@ 2 i18n.arg! .. " fitness. Change " 2 i18n.strlit! .. chis 3 i18n.arg! .. " stats?" 3 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+
+		choice( "choice-block.6692735003320139960" i18n.id! "MAX FITNESS AND STRENGTH! YEAH!!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimmestata
+		choice( "choice-block.9988695328667981492" i18n.id! "6 fitness" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimmestatb
+		choice( "choice-block.6163803372406249386" i18n.id! "6 strength" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimmestatc
+		choice( "choice-block.11172568014151710309" i18n.id! "Don't change them" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+} }
+
+

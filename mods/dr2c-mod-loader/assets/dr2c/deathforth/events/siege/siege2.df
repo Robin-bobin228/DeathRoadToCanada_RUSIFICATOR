@@ -1,0 +1,67 @@
+cyoa{ road{
+
+cyoa: siege2-mall
+	"cyoa-title.10240230867806366076" i18n.id! "Mall of the Dead" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.14998582868817641478" i18n.id! Thegroup 0 i18n.arg! .. " is driving through a ruined city when " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " end" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " up being surrounded at all sides by a horde. " 2 i18n.strlit! .. gTheyare 3 i18n.arg! .. " funneled into the only place that looks defendable: a ruined mall." 3 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone	
+		2.3 9 16 rnd 0.5 + 1.5 siegecast // 1.5 before ... Change to 3 difficulty later after adding mall cops
+		"events/siege/region/mall.df" $load-region
+		choice( "choice-block.8691834358159581173" i18n.id! "Try to Survive" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+cyoa: siege2-yall
+	"cyoa-title.11403023464912270283" i18n.id! "Last Sale at Yallmart" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.3787142251151445060" i18n.id! Thegroup 0 i18n.arg! .. " tries to evade a large horde. Blocked by debris, " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " get" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " stuck in a Yallmart parking lot. " 2 i18n.strlit! .. gTheyare 3 i18n.arg! .. " going to have to fight here for awhile." 3 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone	
+		2.2 9 16 rnd 1 siegecast // 1.4
+		"events/siege/region/yallmart.df" $load-region
+		choice( "choice-block.8691834358159581173" i18n.id! "Try to Survive" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+cyoa: siege2-tunnel
+	"cyoa-title.14263991590003664758" i18n.id! "Tunnel Gauntlet" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13169716838431709571" i18n.id! Thegroup 0 i18n.arg! .. " accidentally disturbs a lot of undead while scouting a city. This causes a chain reaction of blunders, and " 0 i18n.strlit! .. gtheyare 1 i18n.arg! .. " soon surrounded. " 1 i18n.strlit! .. gHis 2 i18n.arg! .. " only chance is running through a tunnel in the road." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone	
+		2.4 9 20 rnd 3 4 rnd zforecast
+		"events/siege/region/road-tunnel.df" $load-region
+		choice( "choice-block.8691834358159581173" i18n.id! "Try to Survive" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+cyoa: siege2-road
+	"cyoa-title.4166526202016889609" i18n.id! "Caught in the Open" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.14512342195617115889" i18n.id! Thegroup 0 i18n.arg! .. " runs into a section of city that has too much debris to drive through. While " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " attempt" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " to find a way past, a horde moves in. With nowhere to run, " 2 i18n.strlit! .. gtheyare 3 i18n.arg! .. " forced to fight on the street." 3 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone	
+		2.5 7 18 rnd 1 siegecast // 1.3 before
+		"events/siege/region/road-city.df" $load-region
+		choice( "choice-block.8691834358159581173" i18n.id! "Try to Survive" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+cyoa: siege2-block
+	"cyoa-title.5830005108811639902" i18n.id! "Backs to the Wall" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.4532822768149885497" i18n.id! Thegroup 0 i18n.arg! .. " runs into a horde too thick to drive past, and gets cornered. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " run" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " for a good place to fight a siege, but the nearby buildings all look ruined. " 2 i18n.strlit! .. gTheyare 3 i18n.arg! .. " in a bad spot to fight." 3 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone	
+		2.4 7 18 rnd 1 siegecast // 1.3 before
+		"events/siege/region/deathblock.df" $load-region
+		choice( "choice-block.8691834358159581173" i18n.id! "Try to Survive" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+cyoa: siege2-houses
+	"cyoa-title.16494536530471222026" i18n.id! "Suburb Siege" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.17110719429302217170" i18n.id! "From a distance, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " sees some skeletons and loot in the middle of a debris-blocked street. " 1 i18n.strlit! .. gThey 1 i18n.arg! .. " walk" 2 i18n.strlit! .. g1s 2 i18n.arg! .. " over to get a closer look. This gets the attention of a horde of zombies that rush out from all sides." 3 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone	
+		2.4 7 18 rnd 1 siegecast // 1.3 before
+		"events/siege/region/intersection.df" $load-region
+		choice( "choice-block.8691834358159581173" i18n.id! "Try to Survive" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+
+cyoa: siege2-viaduct
+	"cyoa-title.860170051068909692" i18n.id! "Crossing The Viaduct" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.18375274111582776636" i18n.id! Thegroup 0 i18n.arg! .. " runs into an old river viaduct whilst exploring on foot. While " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " attempt" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " to find a way past, a horde moves in. With nowhere to run, " 2 i18n.strlit! .. gtheyare 3 i18n.arg! .. " forced to attempt the perilous viaduct crossing." 3 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone	
+	($ "text-block.12758092050539944915" i18n.id! "Don't look back!" 0 i18n.strlit! rbold $) i18n.fmt +crtext 
+		1.5 7 22 frnd 4 zforecast
+		"events/retina/viaduct.df" $load-region
+		choice( "choice-block.6212811701263302708" i18n.id! "Pay NO Tolls" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+
+// Above: Hazards
+
+} }
+
+
+

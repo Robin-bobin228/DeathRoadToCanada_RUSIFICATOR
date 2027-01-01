@@ -1,0 +1,67 @@
+
+: find-car-gas
+	50 100 rnd trunk-gas+
+;
+
+cyoa{ road{ 
+
+: carinfo-SUV
+	"cyoa-text.1792015618926200961" i18n.id! "SUV's have crappy gas mileage and are slow. They're also very durable, and they break down slowly! Just don't bother taking it off jumps." 0 i18n.strlit! i18n.id@ +crtext
+;
+: carinfo-muscle
+	"cyoa-text.1137256416074558267" i18n.id! "Muscle cars like this have slightly worse gas mileage than average and break down fast. They're easy to repair and very fast, take it off a sweet jump!" 0 i18n.strlit! i18n.id@ +crtext
+;
+: carinfo-hybrid
+	"cyoa-text.17046814499849194608" i18n.id! "Hybrid cars have amazing gas mileage, but are fairly fragile. They're also very difficult to repair, so enjoy it while you can." 0 i18n.strlit! i18n.id@ +crtext
+;
+: carinfo-little
+	"cyoa-text.13577343805746019132" i18n.id! "Smaller cars have good gas mileage. They're also fragile. Don't crash them into anything!" 0 i18n.strlit! i18n.id@ +crtext
+;
+: carinfo-grandpa
+	"cyoa-text.1480903488683228982" i18n.id! "They don't make them like this anymore! This older model car is built real sturdy. It's also easy to repair, but has slightly worse gas mileage." 0 i18n.strlit! i18n.id@ +crtext
+;
+: carinfo-van
+	"cyoa-text.12528523683065175689" i18n.id! "Vans are big, slow, heavy, and guzzle gas. They break down slowly and are built like tanks! They're also easy to repair." 0 i18n.strlit! i18n.id@ +crtext
+;
+
+cyoa: find-car-SUV
+	image-suv
+	"cyoa-title.10762216350442774036" i18n.id! "RUN IT ALL OVER" 0 i18n.strlit! i18n.id@ cyoa-title!
+	choosehuman
+	($ "text-block.2816496971918412311" i18n.id! "While walking along the outskirts of town " 0 i18n.strlit! .. cname 0 i18n.arg! .. " finds a small sporting goods store. It's picked clean of loot. Thinking all is lost, " 1 i18n.strlit! .. cname 1 i18n.arg! .. " spots an old SUV in the back of the store." 2 i18n.strlit! $) i18n.fmt cyoa-text! carinfo-SUV CAR_SUV get-car
+		choice( "choice-block.7152915821008619709" i18n.id! "Start it up!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: find-car-gas
+;
+
+cyoa: find-car-muscle
+	image-sports-car
+	"cyoa-title.8620572682296536271" i18n.id! "BURNIN RUBBER" 0 i18n.strlit! i18n.id@ cyoa-title!
+	choosehuman
+	($ "text-block.15202967704368817223" i18n.id! "While walking along the road " 0 i18n.strlit! .. cname 0 i18n.arg! .. " spots a gas station in the distance. Not a lot is there other than a cool looking muscle car next to the gas pump. It has the keys sitting on the dash!" 1 i18n.strlit! $) i18n.fmt cyoa-text! carinfo-muscle CAR_MUSCLE2 get-car
+		choice( "choice-block.7152915821008619709" i18n.id! "Start it up!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: find-car-gas
+;	
+
+0 value gator-ate-key
+
+cyoa: find-car-starter
+	// NEED IMAGE
+	"cyoa-title.501601393931723946" i18n.id! "DEJA VU" 0 i18n.strlit! i18n.id@ cyoa-title!
+	choosehuman
+	($ "text-block.9602078940217233559" i18n.id! cname 0 i18n.arg! .. " spots a car parked in the middle of the road. They rush over to discover a car that looks suspiciously like the car they started their journey in." 0 i18n.strlit! $) i18n.fmt text!
+	gator-ate-key 1 < if 
+		($ "text-block.9362178631951588391" i18n.id! cname 0 i18n.arg! .. " takes the keys that " 0 i18n.strlit! .. che 1 i18n.arg! .. " kept from the old car and sticks it into the ignition. It starts." 1 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.16074653159034360579" i18n.id! cname 0 i18n.arg! .. " checks for the car keys. There are none. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " steps out of the car for a moment and puts " 1 i18n.strlit! .. chis 2 i18n.arg! .. " foot right into some gator poop. There are some keys inside!" 2 i18n.strlit! $) i18n.fmt
+	then
+		+crtext starting-car get-car
+		choice( "choice-block.12907048930215767147" i18n.id! "Here we go again!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: find-car-gas
+;
+
+cyoa: find-car-hybrid
+	image-hybrid-battery
+	"cyoa-title.1343423271000546014" i18n.id! "EM PEE GEES" 0 i18n.strlit! i18n.id@ cyoa-title!
+	choosehuman
+	($ "text-block.14092169393024052180" i18n.id! "While wandering through a small town " 0 i18n.strlit! .. cname 0 i18n.arg! .. " discovers a newer hybrid car in front of a store. The battery is dead, but the store turns out to be a car parts store. Finding a working battery was easy!" 1 i18n.strlit! $) i18n.fmt cyoa-text! carinfo-hybrid CAR_HYBRID1 get-car
+		choice( "choice-block.7152915821008619709" i18n.id! "Start it up!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: find-car-gas
+;	
+	
+} }

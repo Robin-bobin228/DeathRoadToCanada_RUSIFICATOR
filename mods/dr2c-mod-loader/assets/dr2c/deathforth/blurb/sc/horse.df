@@ -1,0 +1,52 @@
+	: HORSE-oneline1 "colon-def.8956555251746222212" i18n.id! "*NEIIIIGGGGGHHHH*" 0 i18n.strlit! ;
+	: HORSE-oneline2 "colon-def.4457034537019888937" i18n.id! "BRRRBRRRRBRRRRRTH" 0 i18n.strlit! ;
+	: HORSE-oneline3 "colon-def.6833788372328942805" i18n.id! "*neighs*" 0 i18n.strlit! ;
+	: HORSE-oneline4 "colon-def.15503107741833975066" i18n.id! "NEEIIIIGH!" 0 i18n.strlit! ;
+	: HORSE-oneline5 "colon-def.1164144279279337298" i18n.id! "NEIGH!" 0 i18n.strlit! ;
+
+	deck-new
+		card: HORSE-oneline1
+		card: HORSE-oneline2
+		card: HORSE-oneline3
+		card: HORSE-oneline4
+		card: HORSE-oneline5
+	constant HORSE-ONELINERS
+	HORSE-ONELINERS var horse-oneliners
+	HORSE-ONELINERS shuffles to horse-oneliners
+
+	: HORSE-emote1 "colon-def.327025382035570078" i18n.id! " neighs." 0 i18n.strlit! ;
+	: HORSE-emote2 "colon-def.14059026343928830639" i18n.id! " whinnies." 0 i18n.strlit! ;
+	: HORSE-emote3 "colon-def.15514050072899774181" i18n.id! " stares blankly." 0 i18n.strlit! ;
+	: HORSE-emote4 "colon-def.3225115177280786324" i18n.id! " horses it up." 0 i18n.strlit! ;
+
+	deck-new
+		card: HORSE-emote1
+		card: HORSE-emote2
+		card: HORSE-emote3
+		card: HORSE-emote4
+	constant HORSE-EMOTES
+	HORSE-EMOTES var horse-emotes
+	HORSE-EMOTES shuffles to horse-emotes	
+	
+: horse-oneliner
+	horse-oneliners depths 0= if HORSE-ONELINERS shuffles to horse-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+: horse-emote
+	horse-emotes depths 0= if HORSE-EMOTES shuffles to horse-emotes then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. horse-emotes drawcard $) txt
+	then
+;
+
+	deck-new
+	4 cards: ...say
+	4 cards: horse-emote
+	5 cards: horse-oneliner
+
+	constant BLURB-HORSE-DECK
+	BLURB-HORSE-DECK var blurb-horse-deck
+	BLURB-HORSE-DECK shuffles to blurb-horse-deck

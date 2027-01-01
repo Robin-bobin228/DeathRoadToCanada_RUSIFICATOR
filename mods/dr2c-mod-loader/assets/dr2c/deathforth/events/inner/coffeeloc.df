@@ -1,0 +1,73 @@
+cyoa{
+
+: coffeed pchar statmod{ dup .coffee .untired } ;
+: coffeed? pchar statmod{ .coffee? } ;
+
+cyoa-choice: coffee-get2
+	($ "text-block.15065435339446954228" i18n.id! cname 0 i18n.arg! .. " uses all " 0 i18n.strlit! .. chis 1 i18n.arg! .. " mechanical skills to figure out what the many, many buttons on the coffee brewer do.
+	" 1 i18n.strlit! .. cHe 2 i18n.arg! .. " makes the perfect cup of coffee! It's delicious!
+	The coffee machine sparks, emits smoke, and dies." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+		coffeed	pchar statmod{ .unsick }
+		morale2+ dexterity++ goodfx clear-cyoa mechanicREV
+;
+
+cyoa-choice: coffee-get1
+	pchar statmod{ .sick? } if
+		($ "text-block.4071910841415357471" i18n.id! cname 0 i18n.arg! .. " is feeling too sick to enjoy coffee that's been sitting in a machine for what might be years." 0 i18n.strlit! $) i18n.fmt cyoa-text! badfx 50 %chance if sting-- then
+	then;
+	coffeed? if
+		($ "text-block.10396949356204443180" i18n.id! cname 0 i18n.arg! .. " drinks EVEN MORE coffee and then feels pretty sick afterwards.
+		It's hard to say if it was the massive amount of caffeine, the filthy cups, or how the coffee has been rotting for an unknown amount of time." 0 i18n.strlit! $) i18n.fmt cyoa-text! badfx pchar statmod{ dup .sick .uncoffee }
+	else
+		($ "text-block.2967510247713687664" i18n.id! cname 0 i18n.arg! .. " sprays some coffee into an old cup lying around and then drinks it.
+		" 0 i18n.strlit! .. cHe 1 i18n.arg! .. " feels all COFFEE'D UP." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+			goodfx coffeed
+	then
+;
+
+cyoa: coffee-get
+	"cyoa-title.15561258998543253789" i18n.id! "Apocalyptic Coffee" 0 i18n.strlit! i18n.id@ cyoa-title!
+	picon!
+	"cyoa-text.15744936075643579282" i18n.id! "This enormous and complex coffee machine was built to survive a few different kinds of end of the world scenarios. This was a big part of this coffee shop's marketing campaign.
+	Truth in advertising, it still works!" 0 i18n.strlit! i18n.id@ cyoa-text!
+	chumany? not if
+		($ "text-block.12061638000514061193" i18n.id! pname 0 i18n.arg! .. " doesn't have the first idea as to how to operate this thing. And really, " 0 i18n.strlit! .. cdogcat 1 i18n.arg! .. "s shouldn't drink coffee anyway." 1 i18n.strlit! $) i18n.fmt +crtext	
+	then;
+		pchar charchoice( "choice-block.12245689828690412785" i18n.id! " gets some COFFEE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: coffee-get1
+		cmechanic+ if
+			pchar charchoice( "choice-block.11891957772642572033" i18n.id! " messes with the settings" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: coffee-get2
+		then
+	choice( "choice-block.12315263286175444109" i18n.id! "Leave it alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+}
+		
+map{ roomgen{
+
+: coffeemachine
+	spawn special_objects48_base_id 0x 6 + lt .spriteid!
+	rndflip bbox immovable as-metal
+	cyoa{ ' coffee-get cyoa! }
+;
+} }
+
+locdef{
+	
+location: coffee
+		max-rooms: 2
+		entry-tags: coffee
+		script: set-theme-restaurant
+
+		room-choice: coffee
+			room-weight: 10
+			room-count: 1
+			room-script: 
+			room-post-script: 10diff %zombs map{ room-garbage }
+			filter-only		
+
+		room-choice: restroom
+			room-weight: 10
+			room-count: 1
+			room-script: floor-bath
+			
+}

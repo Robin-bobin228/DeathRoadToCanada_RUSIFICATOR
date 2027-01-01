@@ -1,0 +1,507 @@
+
+cyoa{ road{ 
+
+// Twinkie Truck
+
+: common1-twinkie-get
+	($ "text-block.3748768100804788165" i18n.id! Thegroup 0 i18n.arg! .. " collects the twinkies that weren't all smashed up and raided by ants after the truck flipped. " 0 i18n.strlit! $) i18n.fmt +cr +text 8 trunk-food+ goodfx
+;
+
+cyoa-choice: common1-twinkie-mech
+	($ "text-block.623191987813800457" i18n.id! cname 0 i18n.arg! .. " starts messing with the lock. " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		cmechanic+ if
+			($ "text-block.10128541047927645488" i18n.id! "It's no problem for " 0 i18n.strlit! .. chim 0 i18n.arg! .. " to get open." 1 i18n.strlit! $) i18n.fmt +text common1-twinkie-get
+		then;
+		mechanicroll if
+			"cyoa-text-append.13714274090200747697" i18n.id! "It takes a little bit, but eventually the lock snaps open." 0 i18n.strlit! i18n.id@ +text common1-twinkie-get mechanic++
+		else
+			($ "text-block.6266895567963834230" i18n.id! cHe 0 i18n.arg! .. " gets nowhere, and gives up in frustration." 0 i18n.strlit! $) i18n.fmt +text
+			badfx morale--
+		then mechanicREV
+;
+
+cyoa-choice: common1-twinkie-smash
+	cpet? if
+		($ "text-block.8874688832489027728" i18n.id! cname 0 i18n.arg! .. " starts chomping on the lock. " 0 i18n.strlit! $) i18n.fmt 
+	else
+		($ "text-block.9406576236668838102" i18n.id! cname 0 i18n.arg! .. " finds a big rock and then swings hard at the lock. " 0 i18n.strlit! $) i18n.fmt 
+	then cyoa-text!
+		cstrength+ if
+			($ "text-block.9293235292259933452" i18n.id! "WHAAAAAAM!" 0 i18n.strlit! rbold .. " The lock shatters. " 1 i18n.strlit! $) i18n.fmt +text common1-twinkie-get
+		then;
+		strengthroll if
+			"cyoa-text-append.14636624696908414824" i18n.id! "The lock breaks!" 0 i18n.strlit! i18n.id@ +text common1-twinkie-get strength++
+		else
+			cpet? if
+				($ "text-block.6333315859233570067" i18n.id! cHe 0 i18n.arg! .. " messes up " 0 i18n.strlit! .. chis 1 i18n.arg! .. " teeth against the solid metal!" 1 i18n.strlit! $) i18n.fmt
+			else
+				($ "text-block.16948236367296882777" i18n.id! cHe 0 i18n.arg! .. " ends up smashing " 0 i18n.strlit! .. chis 1 i18n.arg! .. " hand up pretty bad instead of getting the truck open!" 1 i18n.strlit! $) i18n.fmt 
+			then +text bitefx sting-- strength--
+		then strengthREV
+;
+
+cyoa-choice: common1-twinkie-shoot
+	($ "text-block.5575058440387885061" i18n.id! cname 0 i18n.arg! .. " takes aim at the lock on the back of the truck. " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		cshooting+ if
+			"cyoa-text-append.12155976844784083909" i18n.id! "Perfect shot! The latch pops open. " 0 i18n.strlit! i18n.id@ +text common1-twinkie-get
+		then;
+		shootingroll if
+			($ "text-block.13950236923178679499" i18n.id! cHe 0 i18n.arg! .. " manages to make the shot, destroying the lock!" 0 i18n.strlit! $) i18n.fmt +text common1-twinkie-get shooting++
+		else
+			($ "text-block.3661699641695928715" i18n.id! "The shot misses and goes through the back.
+			Sparks from the bullet ignite the " 0 i18n.strlit! .. "EXTREMELY FLAMMABLE" 1 i18n.strlit! rbold .. " goo inside. The truck is consumed by a huge explosion!" 2 i18n.strlit! $) i18n.fmt +text
+			bitefx sting--
+		then shootingREV
+;
+
+cyoa: common1-twinkie
+	image-twinkie
+	"cyoa-title.16730657610559409163" i18n.id! "Twinkie Truckin" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.12296430028275961323" i18n.id! "There's a Twinkie truck on the road. It's upside down, and the door to the back is locked tight. " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " salivates about the bounty of processed corn syrup that must be inside." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		choice( "choice-block.5278078978247621401" i18n.id! "Ignore it for health reasons" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		mechanicest charchoice( "choice-block.10953711882700027805" i18n.id! " tries to jimmy it open" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common1-twinkie-mech
+		strongest charchoice( "choice-block.3434412390940547754" i18n.id! " smashes it with something heavy" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common1-twinkie-smash
+		shootest charchoice( "choice-block.16300614351341699914" i18n.id! " shoots the lock" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common1-twinkie-shoot
+;
+
+// Deer Hunter
+
+: common1-deer-eat
+	($ "text-block.2564514641400149335" i18n.id! Thegroup 0 i18n.arg! .. " doesn't know much about preserving game, but " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " clumsily cook" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " some meat to pack into the car." 2 i18n.strlit! $) i18n.fmt +cr +text 8 12 rnd trunk-food+ goodfx
+;
+
+cyoa-choice: common1-deer-leave
+	($ "text-block.13399669245552274800" i18n.id! "The deer quickly runs off. The quiet encounter lifts " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. "'s spirits!" 1 i18n.strlit! $) i18n.fmt cyoa-text! morale++all
+;
+
+cyoa-choice: common1-deer-runover
+	choosehuman
+	($ "text-block.15824676559318529405" i18n.id! cname 0 i18n.arg! .. " slams onto the gas and crashes the car through the deer." 0 i18n.strlit! $) i18n.fmt cyoa-text! 
+	common1-deer-eat car-plowthrough
+;
+
+cyoa-choice: common1-deer-shoot
+	($ "text-block.4107248656801844960" i18n.id! cname 0 i18n.arg! .. " takes a shot at the deer" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	vehicle.which@ 0 > if " from one of the car windows. " else ". " then +text
+		shooting+roll if
+			($ "text-block.11601738252685255299" i18n.id! cHe 0 i18n.arg! .. " makes the shot" 0 i18n.strlit! $) i18n.fmt +crtext 
+			vehicle.which@ 0 > if 
+				", bagging the deer while also going against any sense of hunter ethics."
+			else
+				"!"
+			then +text
+			shooting++ common1-deer-eat
+		else
+			($ "text-block.7525629051956905078" i18n.id! cHe 0 i18n.arg! .. " completely whiffs it." 0 i18n.strlit! $) i18n.fmt +crtext badfx
+		then shootingREV
+;
+
+cyoa: common1-deer
+	image-deer-in-road
+	"cyoa-title.6956892124410876929" i18n.id! "Deer Crossing" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.9541753935715845009" i18n.id! "A deer has stopped in the middle of the road. " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	vehicle.which@ 0 > if "It stares at the car." else ($ "text-block.13893879257951277459" i18n.id! "It stares at " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt then +text
+		choice( "choice-block.12315263286175444109" i18n.id! "Leave it alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common1-deer-leave
+		vehicle.which@ 0 > if
+			choice( "choice-block.14884923655063822440" i18n.id! "Run the deer over" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common1-deer-runover
+		then
+		roadtrip-has-firearm? if
+			shootest charchoice( "choice-block.13601722204917246835" i18n.id! " tries to shoot it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common1-deer-shoot
+		then
+;
+
+// Cauterize or stitch wound
+
+cyoa-choice: common1-stitches-no
+	($ "text-block.10903362659865630222" i18n.id! cname 0 i18n.arg! .. " decides " 0 i18n.strlit! .. che 1 i18n.arg! .. " doesn't need any stiches, and that it's best to just ignore the problem. " 1 i18n.strlit! .. cHe 2 i18n.arg! .. " ends up bleeding everywhere, and the arm never heals fully." 2 i18n.strlit! $) i18n.fmt cyoa-text! badfx strength-- sting-- 
+;
+
+cyoa-choice: common1-stitches-med
+	($ "text-block.3962299744261762115" i18n.id! cname 0 i18n.arg! .. " tries to suture up " 0 i18n.strlit! .. vname 1 i18n.arg! .. "'s arm." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		medical+roll if
+			trunk-medical 1 < if
+				($ "text-block.5995965212321994263" i18n.id! "With no medical supplies, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " does the best " 1 i18n.strlit! .. che 1 i18n.arg! .. " can. There are some issues later with infection." 2 i18n.strlit! $) i18n.fmt +crtext victim .morale--
+			else
+				($ "text-block.17346913207125088381" i18n.id! cHe 0 i18n.arg! .. " stiches up the arm with minimal pain." 0 i18n.strlit! $) i18n.fmt +crtext -1 trunk-medical+ medical++
+			then medicalREV
+		then;
+		($ "text-block.1814833464940421525" i18n.id! cHe 0 i18n.arg! .. " ends up botching the stitches and making the wound worse. The bleeding stops, but " 0 i18n.strlit! .. vname 1 i18n.arg! .. "'s arm heals poorly." 1 i18n.strlit! $) i18n.fmt +crtext badfx victim .strength-- victim .morale-- medicalREV
+;
+
+cyoa-choice: common1-stitches-cauter
+	($ "text-block.7857964413911976339" i18n.id! cname 0 i18n.arg! .. " imitates something " 0 i18n.strlit! .. che 1 i18n.arg! .. " saw while watching the movie 'Rambeux'. " 1 i18n.strlit! .. cHe 2 i18n.arg! .. " gets a knife really hot and then puts it right on the cut to try to cauterize the wound.
+	It was a pretty bad idea! The pain is extreme, though the bleeding stops and there's no loss of strength in the arm." 2 i18n.strlit! $) i18n.fmt cyoa-text! badfx morale3-
+;
+
+cyoa: common1-stitches
+	image-arm-gash
+	"cyoa-title.15285870172528653214" i18n.id! "Deep Cut" 0 i18n.strlit! i18n.id@ cyoa-title!
+	choosehuman
+	cchar to victim
+	($ "text-block.12157600023696194073" i18n.id! cname 0 i18n.arg! .. " cuts " 0 i18n.strlit! .. chim 1 i18n.arg! .. "self pretty bad while goofing off in the post-apocalypse. " 1 i18n.strlit! .. cHe 2 i18n.arg! .. " will probably need stitches for " 2 i18n.strlit! .. chis 3 i18n.arg! .. " arm." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+		choice( "choice-block.14315501689500699471" i18n.id! "Ignore it / Walk it off" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common1-stitches-no
+		medicalest charchoice( "choice-block.4013711944760201405" i18n.id! " attempts to stitch it up" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common1-stitches-med
+		cchar charchoice( "choice-block.2686182303251464894" i18n.id! " cauterizes it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common1-stitches-cauter
+;
+
+// Lonely Gas Station
+
+: common1-gas-get 
+	($ "text-block.7723989931528230550" i18n.id! Thegroup 0 i18n.arg! .. " collects up that precious gas. " 0 i18n.strlit! $) i18n.fmt +crtext 70 110 rnd trunk-gas+ goodfx
+;
+
+cyoa-choice: common1-gas-mech
+	($ "text-block.6348254706963714575" i18n.id! cname 0 i18n.arg! .. " attempts to fix the pumps. " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		cmechanic+ if
+			($ "text-block.13003750248377655964" i18n.id! cHe 0 i18n.arg! .. " gets them pumping in no time." 0 i18n.strlit! $) i18n.fmt +text common1-gas-get
+		then;
+		mechanicroll if
+			($ "text-block.6523106530137194180" i18n.id! "It takes some fumbling, but " 0 i18n.strlit! .. che 0 i18n.arg! .. " gets the pumps running." 1 i18n.strlit! $) i18n.fmt +text common1-gas-get mechanic++
+		else
+			($ "text-block.8188266058335211518" i18n.id! cHe 0 i18n.arg! .. " tries, but gets nowhere with them." 0 i18n.strlit! $) i18n.fmt +text
+			badfx morale--
+		then mechanicREV
+;
+
+cyoa-choice: common1-gas-climb
+	($ "text-block.148507214227502694" i18n.id! cname 0 i18n.arg! .. " volunteers to climb into the tanks. " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		cpet? if
+			($ "text-block.2217240563172946630" i18n.id! cHe 0 i18n.arg! .. " gets stuck in there and it takes a long time to get out. " 0 i18n.strlit! .. cname 1 i18n.arg! .. " emerges completely soaked in gas." 1 i18n.strlit! $) i18n.fmt +text
+			morale2- sting-- 
+			notsolo if
+				($ "text-block.2893798246507476890" i18n.id! notcname 0 i18n.arg! .. " wrings " 0 i18n.strlit! .. chim 1 i18n.arg! .. " out and collects the gas!" 1 i18n.strlit! $) i18n.fmt
+				+crtext 70 110 rnd trunk-gas+ goodfx
+			then
+		then;
+		fitnessroll if
+			($ "text-block.4130933318890545110" i18n.id! "There's a lot of struggling and blind luck involved, but " 0 i18n.strlit! .. che 0 i18n.arg! .. " squirms into the tank." 1 i18n.strlit! $) i18n.fmt +text common1-gas-get fitness++
+		else
+			($ "text-block.15121464337575370216" i18n.id! cHe 0 i18n.arg! .. " discovers that climbing into the tank is completely exhausting. " 0 i18n.strlit! .. cname 1 i18n.arg! .. " gets into the tank, but is injured on the way. Getting out is another matter." 1 i18n.strlit! $) i18n.fmt +text
+			badfx morale-- ouch--
+		then fitnessREV
+;
+
+cyoa: common1-gas
+	image-lonely-gas
+	"cyoa-title.2477522690144651365" i18n.id! "Lonely Gas Station" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.62822828893107991" i18n.id! Thegroup 0 i18n.arg! .. " finds a gas station far off the main road. Someone has looted the store, and there's no zombies in sight.
+	The gas pumps are old, and don't seem to be functioning." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		choice( "choice-block.6750858455879984248" i18n.id! "Leave pumps alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		mechanicest charchoice( "choice-block.6468510989687196415" i18n.id! " attempts to fix pumps" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common1-gas-mech
+		dumbest charchoice( "choice-block.2050677402379363125" i18n.id! " crawls into the tank" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common1-gas-climb
+;
+
+// Jon's tooth pain event and revamped version of his radio event
+
+: cardJ4-mcheck 
+	medicalroll if
+		($ "text-block.2852900357175827510" i18n.id! cname 0 i18n.arg! .. " really did know what they were doing. Using the tools and medical supplies available, " 0 i18n.strlit! .. che 1 i18n.arg! .. " is able to pull the tooth out cleanly and with relatively little pain. " 1 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		medical++
+	then;
+	
+		($ "text-block.9289709359726082770" i18n.id! cname 0 i18n.arg! .. " ended up having a lot of trouble. The tooth extraction was messy, clumsy, and painful. To make it worse, " 0 i18n.strlit! .. che 1 i18n.arg! .. " pulled the wrong tooth and had to do it again.  " 1 i18n.strlit! $) i18n.fmt cyoa-text! bitefx ouch-- morale3-
+		
+	dead? if
+		+cr ($ "text-block.10856679953492380525" i18n.id! "After pulling the second tooth " 0 i18n.strlit! .. cname 0 i18n.arg! .. " was heard to exclaim " 1 i18n.strlit! .. "YEAH SCREW THIS NOISE" 2 i18n.strlit! pbold .. " and then " 3 i18n.strlit! .. che 1 i18n.arg! .. " spontaneously died." 4 i18n.strlit! $) i18n.fmt +text
+	then
+	
+;
+
+cyoa-choice: cardJ4-dentist cardJ4-mcheck medicalREV ;
+
+: cardJ4-mecheck 
+	mechanicroll if
+		 ($ "text-block.17082750454006956170" i18n.id! "Using the added leverage, " 0 i18n.strlit! .. che 0 i18n.arg! .. " slams the car door, cleanly pulling the tooth out." 1 i18n.strlit! $) i18n.fmt +text goodfx
+		mechanic++ 
+	then;
+	
+		($ "text-block.3254521901105088952" i18n.id! "Unprepared for the sudden force of slamming the door, " 0 i18n.strlit! .. che 0 i18n.arg! .. " is pulled towards the car and hits " 1 i18n.strlit! .. chis 1 i18n.arg! .. " head on the door. " 2 i18n.strlit! $) i18n.fmt +text bitefx ouch-- morale--
+		
+	dead? if
+		+cr ($ "text-block.3163148950283184331" i18n.id! "This exact scenario was actually a pretty common way to die before the zombie apocalypse. These accidents got kept out of the news due to " 0 i18n.strlit! .. "BIG AUTO CORPORATIONS" 1 i18n.strlit! rbold .. "." 2 i18n.strlit! $) i18n.fmt +text
+	then
+;
+
+cyoa-choice: cardJ4-mechanical
+	($ "text-block.12900059236425065566" i18n.id! cname 0 i18n.arg! .. ", using old cartoon shows as inspiration, decides to tie " 0 i18n.strlit! .. chis 1 i18n.arg! .. " tooth to the car door." 1 i18n.strlit! $) i18n.fmt cyoa-text! 
+		+cr cardJ4-mecheck mechanicREV
+;
+
+: cardJ4-scheck 
+	cpet? if
+		($ "text-block.12018789672396483695" i18n.id! cname 0 i18n.arg! .. " tries to get rid of the busted tooth by chomping down on a rock. A few teeth fall out, and the pain is excrutiating. But at least the bad tooth fell out, too." 0 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+		nonfatal if
+			ouch--
+		then morale3- attitude--
+	then;
+	strengthroll if
+		($ "text-block.14925849211166365026" i18n.id! cname 0 i18n.arg! .. " grabs a pair of pliers and goes to town, pulling the tooth as hard as possible. Using nothing but will to fight through the pain, " 0 i18n.strlit! .. che 1 i18n.arg! .. " gets the tooth out quickly and with surprisingly little trouble." 1 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		strength++ 
+	then;
+		($ "text-block.1906536597837341812" i18n.id! cname 0 i18n.arg! .. " grabs a pair of pliers and goes to town. The extraction doesn't go well. After a lot of pain and blood the tooth eventually comes out." 0 i18n.strlit! $) i18n.fmt cyoa-text! bitefx ouch-- morale2-
+		
+		dead? if
+			+cr ($ "text-block.6964315695032770107" i18n.id! "Somehow " 0 i18n.strlit! .. cname 0 i18n.arg! .. " dies from this." 1 i18n.strlit! $) i18n.fmt +text
+		then
+		
+;
+
+cyoa-choice: cardJ4-force cardJ4-scheck strengthREV ;
+
+cyoa: cardJ4-test
+	"cyoa-title.2325568679617184123" i18n.id! "Ma Hooth" 0 i18n.strlit! i18n.id@ cyoa-title!
+	choosehuman cicon
+	($ "text-block.9196592939690952727" i18n.id! cname 0 i18n.arg! .. " is having near crippling tooth pain. Without access to the precision tools needed the only option is to pull the tooth out. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " weighs the current options." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	
+		choice( "choice-block.7367821659997501398" i18n.id! "Force it out!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: cardJ4-force
+		cnotpet? if
+			choice( "choice-block.7713458249454266299" i18n.id! "I used to be a dentist!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: cardJ4-dentist
+			vehicle.which@ 0 > if choice( "choice-block.2067777216784572531" i18n.id! "I saw this once in a cartoon!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: cardJ4-mechanical then
+		then
+;
+
+: cardJ2-broke "cyoa-text.10631188330973749292" i18n.id! "The CD player remains broken and annoying." 0 i18n.strlit! i18n.id@ +crtext badfx morale--all ;
+
+cyoa-choice: cardJ2-fix
+	"cyoa-title.14291993285137579606" i18n.id! "Fixing the CD Player" 0 i18n.strlit! i18n.id@ cyoa-title!
+	chumany? not if
+		cpetderp cyoa-text! cardJ2-broke
+	then;
+	cwits- cattitude- notsolo and and if
+		cpet? if
+			($ "text-block.6038773372375011564" i18n.id! cname 0 i18n.arg! .. " performs a really long fart, which doesn't distract at all from the jammed CD's music. It also doesn't fix the CD player." 0 i18n.strlit! $) i18n.fmt cyoa-text! badfx morale2-all
+		else
+				($ "text-block.6151616326184177896" i18n.id! cname 0 i18n.arg! .. " tells " 0 i18n.strlit! .. everyone 1 i18n.arg! .. " to" 1 i18n.strlit! .. " COOL IT!" 2 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+			cool-it-7 if
+				($ "text-block.12201181936294494023" i18n.id! cname 0 i18n.arg! .. "'s nasal voice happens at just the right time during the looping song. A new " 0 i18n.strlit! .. "HIT HIP-HOP SONG" 1 i18n.strlit! rbold .. " is accidentally invented, increasing the group's morale considerably!" 2 i18n.strlit! $) i18n.fmt +crtext goodfx
+				morale3+all
+			else cool-it++
+				"cyoa-text.12453633531426960876" i18n.id! "This, of course, doesn't help the situation at all." 0 i18n.strlit! i18n.id@ +crtext cardJ2-broke
+			then
+		then
+	then;	
+	cmechanic+ if
+		($ "text-block.6243685467765460861" i18n.id! cname 0 i18n.arg! .. " fixes the CD player with minimal difficultly!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx morale++all
+	then;
+	ctemper- cstrength+ and if
+		($ "text-block.1450331741806281553" i18n.id! cname 0 i18n.arg! .. " rips the CD player out of the dashboard and then chucks it out the window.
+		Problem solved!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx morale++all strengthREV
+	then;
+	($ "text-block.5408434285198395948" i18n.id! cname 0 i18n.arg! .. " removes the CD player and puzzles over how to fix it. " 0 i18n.strlit! $) i18n.fmt cyoa-text! 
+	mechanicroll if
+		($ "text-block.12190507896730323641" i18n.id! cHe 0 i18n.arg! .. " figures out what was wrong, and repairs it!" 0 i18n.strlit! $) i18n.fmt +crtext goodfx mechanic++ morale++all 
+	else
+		($ "text-block.15236210985295833651" i18n.id! cHe 0 i18n.arg! .. " doesn't manage to repair it." 0 i18n.strlit! $) i18n.fmt +text cardJ2-broke
+	then mechanicREV
+;
+
+cyoa-choice: cardJ2-quit
+	($ "text-block.18231535220216318137" i18n.id! Thegroup 0 i18n.arg! .. " just decides to turn the CD player off.
+	That was easy!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+;
+
+cyoa-bridge: cardJ2-fix4
+	someicon
+	"cyoa-text.7896879207490086764" i18n.id! "Who should try to repair the CD player?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' cardJ2-fix cyoa-team-choice
+;
+
+cyoa: cardJ2-test 
+	vehicle.which@ 0 = if 
+		image-road-end
+		"cyoa-title.13448184005746720050" i18n.id! "Grueling March" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.18103905131448916258" i18n.id! Thegroup 0 i18n.arg! .. " walks at a relentless pace. There are no safe places to hide, so stopping for a break would be too dangerous." 0 i18n.strlit! $) i18n.fmt text! 
+		(*	solo if ($ "text-block.15744807615761012135" i18n.id! cname 0 i18n.arg! .. " becomes very tired! " 0 i18n.strlit! $) i18n.fmt else "Everyone becomes very tired! " then +crtext
+		($ "text-block.9683067794813535826" i18n.id! gThey 0 i18n.arg! .. " will be exhausted during the next fight." 0 i18n.strlit! $) i18n.fmt +text
+		nosleep *) morale--all badfx
+	then;
+	"cyoa-title.13857941301407963511" i18n.id! "Audio Repair" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.4230254265916571082" i18n.id! Thegroup 0 i18n.arg! .. " gets frustrated because the CD player in the car is jammed, playing the same song over and over again.
+	Who should try to repair it?" 0 i18n.strlit! $) i18n.fmt cyoa-text! 4 500 tone 
+		team-count 3 > if
+			' cardJ2-fix 2 #cyoa-team-choice
+			choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: cardJ2-fix4
+		else
+			' cardJ2-fix 3 #cyoa-team-choice
+		then
+		choice( "choice-block.1803943320245143084" i18n.id! "Just turn it off" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: cardJ2-quit
+;
+
+// END jon events
+
+// Reading related events
+
+cyoa-choice: magazine1-butts
+	"cyoa-title.8994985229294139729" i18n.id! "Disappointment" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.7338593161785559851" i18n.id! "" 0 i18n.strlit! i18n.id@ cyoa-text!
+	solo not if ($ "text-block.17554344463982680582" i18n.id! "This weird choice of reading offends " 0 i18n.strlit! .. theothers 0 i18n.arg! .. ". Undeterred, " 1 i18n.strlit! $) i18n.fmt +text then
+	cchar dsyp? if
+		"cyoa-title.15336488554434280888" i18n.id! "Farting Safety" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.4577455004888959350" i18n.id! cname 0 i18n.arg! .. " kicks back and reads Giant Farts Monthly. It teaches him a lot about farting safely, and it will now be harder for him to poop his pants." 0 i18n.strlit! $) i18n.fmt +text goodfx
+		statmod{ -5 to dsyp-farted }
+	else
+		($ "text-block.10390922000382818716" i18n.id! cname 0 i18n.arg! .. " kicks back and reads Giant Farts Monthly. It turns out to be a dry medical journal with a misleading name." 0 i18n.strlit! $) i18n.fmt +text 2 400 tone medical++
+	then
+		attitude-- cchar morale--all-except
+;
+
+cyoa-choice: magazine1-guns
+	"cyoa-title.16556538951806998735" i18n.id! "American G*U*N*S" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.12489017499831689411" i18n.id! "The magazine is full of gun pictures, gun info, gun tips, and bizarre hyper-patriotic rants. " 0 i18n.strlit! .. cname 0 i18n.arg! .. " absorbs all of these things." 1 i18n.strlit! $) i18n.fmt cyoa-text! 1 400 tone
+		temper-- shooting++
+;
+
+cyoa-choice: magazine1-mech
+	"cyoa-title.6686904323025973968" i18n.id! "Turnkey & Good2Go" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.1442398063478412133" i18n.id! "This was THE car magazine before society exploded. The insightful articles have a calming effect on " 0 i18n.strlit! .. cname 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt cyoa-text! 2 300 tone
+		temper++ mechanic++
+;
+
+cyoa-choice: magazine1-cats
+	"cyoa-title.14477649189531296281" i18n.id! "-cat videos pictures-" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.17967756129185427093" i18n.id! "It's what the title says, just pictures of cat videos. It was pointless in better times, but got really popular after the internet went down." 0 i18n.strlit! i18n.id@ cyoa-text! goodfx
+		cdog? if
+			($ "text-block.13694397117677284322" i18n.id! cname 0 i18n.arg! .. " is " 0 i18n.strlit! .. "COMPLETELY DEMORALIZED" 1 i18n.strlit! fbold .. " by reading this!
+			It fills " 2 i18n.strlit! .. chim 1 i18n.arg! .. " with rage!" 3 i18n.strlit! $) i18n.fmt +crtext
+			morale2- attitude-- temper-- WEAPON_FIERCE cchar .weapon_default!
+		else
+			ccat? if
+				($ "text-block.3964066917524403674" i18n.id! cname 0 i18n.arg! .. " is " 0 i18n.strlit! .. "COMPLETELY INTRIGUED" 1 i18n.strlit! fbold .. " by this magazine!
+				" 2 i18n.strlit! .. cHe 1 i18n.arg! .. " considers how tiny the cats of old were!" 3 i18n.strlit! $) i18n.fmt +crtext
+				morale4+
+			else
+				morale2+ attitude++
+			then 
+		then		
+;
+
+cyoa: magazine1-cyoa
+	"cyoa-title.3986229172992727910" i18n.id! "Magazines: Popular after the Apocalypse" 0 i18n.strlit! i18n.id@ cyoa-title!
+	choosehuman cicon
+	($ "text-block.554330229294272826" i18n.id! Thegroup 0 i18n.arg! .. " tries to loot a grocery store, but it has been picked absolutely clean. " 0 i18n.strlit! .. cname-He 1 i18n.arg! .. " finds a magazine rack, and decides to grab one to read." 1 i18n.strlit! .. "
+	Pick a magazine:" 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.18196580511857825759" i18n.id! "American G*U*N*S" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: magazine1-guns
+		choice( "choice-block.3551396691583451394" i18n.id! "Turnkey & Good2Go" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: magazine1-mech
+		choice( "choice-block.15398868960691829448" i18n.id! "-cat videos pictures-" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: magazine1-cats
+		choice( "choice-block.3060158686003334063" i18n.id! "GIANT FARTS MONTHLY" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: magazine1-butts
+;
+
+// END Magazines: Popular after the Apocalpyse
+
+// Dentist Office
+
+: magazine2-loot morale++ 2 LOOT_FOOD trunk.loot+ 2 3 rnd LOOT_MEDICAL trunk.loot+ ;
+
+cyoa-choice: magazine2-glu
+	"cyoa-title.9160552364338757076" i18n.id! "Uplifting Anecdotes" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.6015114392551030907" i18n.id! cname 0 i18n.arg! .. " realizes that this magazine has always been corny, but still enjoys the optimistic stories. One story is about a cat that saves its owner from choking at a buffet. Inspirational." 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 300 tone attitudeREV attitude++ magazine2-loot
+;	
+cyoa-choice: magazine2-sci
+	"cyoa-title.11340087270747770882" i18n.id! "Questionable Science" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.12493907214318616793" i18n.id! cname 0 i18n.arg! .. " feels pessimistic about the magazine's prediction of flying hovercars in a few years, now that civilization is more or less destroyed. It was still a pretty entertaining magazine." 0 i18n.strlit! $) i18n.fmt cyoa-text! 1 300 tone attitudeREV attitude-- magazine2-loot
+;
+cyoa-choice: magazine2-celeb
+	"cyoa-title.17534552369499995656" i18n.id! "Celebrity News" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13226404518152686896" i18n.id! "This magazine was always incredibly mean, possibly moreso now that most of the people in this are now eaten. " 0 i18n.strlit! .. cname 0 i18n.arg! .. " is a slightly worse person for even reading it." 1 i18n.strlit! $) i18n.fmt cyoa-text! 2 300 tone loyaltyREV loyalty-- witsREV wits-- morale2+ magazine2-loot
+;	
+cyoa: magazine2-cyoa
+	"cyoa-title.10796464742764669224" i18n.id! "Dentist Office" 0 i18n.strlit! i18n.id@ cyoa-title!
+	choosehuman cicon
+	($ "text-block.14571270663224082210" i18n.id! Thegroup 0 i18n.arg! .. " loots a dentist office, finding some left over medical supplies and many technically edible tubes of toothpaste. " 0 i18n.strlit! .. cname-He 1 i18n.arg! .. " goes to the waiting room and grabs a magazine from their sparse selection." 1 i18n.strlit! .. "
+	Pick a magazine:" 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.3186952916887092439" i18n.id! "Glurge for the Sensitive Soul" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: magazine2-glu
+		choice( "choice-block.7603722554468323608" i18n.id! "Questionable Science" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: magazine2-sci
+		choice( "choice-block.13132981775007734277" i18n.id! "CELEBZ news" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: magazine2-celeb
+;
+
+// END Dentist Office
+
+// Prepper Magazine - Person Pick CYOA if you have people, Instant Result if you don't.
+
+: mag3roll 30 %chance if .medical++ else 50 %chance if .shooting++ else .mechanic++ then then ;
+: mag3share cyoa-good-dialog "cyoa-text.16448676244588215380" i18n.id! "Everyone passes around the magazine, reading what articles appeal to them. Like always, eventually someone gets peanut butter stains all over the mag, to the point where it becomes unreadable." 0 i18n.strlit! i18n.id@ cyoa-text! 
+	' mag3roll foreach-team-char someone 50 70 rnd LOOT_GAS trunk.loot+ ; 
+
+: mag3solo shooting++ medical++ mechanic++ 50 70 rnd LOOT_GAS trunk.loot+ ;
+: mag3result cyoa-good-dialog
+	($ "text-block.2204532317981851780" i18n.id! "This was a hypothetical, at the time, zombie apocalypse special issue. " 0 i18n.strlit! .. cname 0 i18n.arg! .. " closely studies the firearm tips, emergency medicine article, and unusual but effective common repair tricks." 1 i18n.strlit! $) i18n.fmt cyoa-text! cicon mag3solo
+;
+
+cyoa-bridge: mag3share-pick 
+	someicon
+	"cyoa-text.3118193239100173009" i18n.id! "Who should read Preppared Preppers Magazine?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' mag3result cyoa-team-choice
+;
+
+: magazine3-cyoa
+	cyoa-start "cyoa-title.16744740590622988850" i18n.id! "Prepared Preppers Magazine" 0 i18n.strlit! i18n.id@ cyoa-title! 
+	image-gas-can
+	($ "text-block.6989881647894361284" i18n.id! Thegroup 0 i18n.arg! .. " siphons gas from some abandoned vehicles, and then spots a magazine in one of the cars. It's an issue of Prepared Preppers, the special edition, in mint condition! " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	solo if 
+		soloer choosechar ($ "text-block.13714579633771728309" i18n.id! cHe 0 i18n.arg! .. " studies its now justified wisdom." 0 i18n.strlit! $) i18n.fmt +text 
+		mag3solo goodfx
+	then;
+	+cr "cyoa-text-append.4920125354688879465" i18n.id! "Who gets to read it?" 0 i18n.strlit! i18n.id@ +text basic-tone
+	team-count 3 > if
+		' mag3result 2 #cyoa-team-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: mag3share-pick 
+	else
+		' mag3result 3 #cyoa-team-choice
+	then
+	choice( "choice-block.175855760624721536" i18n.id! "Share with everyone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: mag3share 
+; 
+
+// END Prepper Magazine
+
+// Burnt Library
+
+cyoa-choice: books-are-for-nerds 
+	"cyoa-title.14166667226806678587" i18n.id! "BOOKS ARE FOR NERDS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	cpet? if
+		($ "text-block.10517841818588732403" i18n.id! cname 0 i18n.arg! .. " leaps up, snatches the book in " 0 i18n.strlit! .. chis 1 i18n.arg! .. " jaws, and " 1 i18n.strlit! .. "SHREDS IT TO PIECES" 2 i18n.strlit! rbold .. " as " 3 i18n.strlit! .. che 2 i18n.arg! .. " shakes the book side to side. Take THAT, nerd." 4 i18n.strlit! $) i18n.fmt 
+	else
+		($ "text-block.17501313410646231940" i18n.id! cname 0 i18n.arg! .. " grabs the book and " 0 i18n.strlit! .. "tears it in half" 1 i18n.strlit! rbold .. " while grunting a lot. " 2 i18n.strlit! .. "
+		YEAH THAT'S WHAT I THINK ABOUT BOOKS." 3 i18n.strlit! pbold $) i18n.fmt 
+	then cyoa-text! goodfx
+	morale2+ temperREV strengthREV temper-- strength++ cchar morale--all-except
+;
+: book1-helproll 50 %chance if .attitude++ else .temper++ then ;
+: book1-mechroll 50 %chance if .mechanic++ then ;
+cyoa-choice: book1-improve
+	"cyoa-title.3496229211189762487" i18n.id! "Change Your Life Via Positivity" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.183520232147261820" i18n.id! Thegroup 0 i18n.arg! .. " learns a lot about the power of staying positive!" 0 i18n.strlit! $) i18n.fmt cyoa-text! 1 300 tone
+		attitude++ temper++ morale++ cchar ' book1-helproll foreach-team-char-except
+;
+cyoa-choice: book1-mechanic
+	"cyoa-title.15538389501367896756" i18n.id! "Encyclopedia of Tinkering" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.3877137357656593376" i18n.id! "This book is full of information about repairing or modifying lots of everyday things. It's also probably heavy enough to kill someone with. Bonus!" 0 i18n.strlit! i18n.id@ cyoa-text! 2 300 tone
+		mechanic++ cchar ' book1-mechroll foreach-team-char-except
+		1 WEAPON_GIGAMANUAL trunk.weapon+ 
+		
+;
+cyoa-choice: book1-morale
+	"cyoa-title.6461947856664238257" i18n.id! "Dr. Dink's Rhyme Time" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.11712422756896510900" i18n.id! "This book is full of colorful pictures and is great for children of all ages and " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " really enjoys having something, anything, new to read." 1 i18n.strlit! $) i18n.fmt cyoa-text! goodfx morale2+ cchar morale++all-except
+;
+: book1-swole 
+	// cchar angrystrong-revealed? not if then;	cchar angrystrong? if
+		most-angrystrong if
+			charchoice( "choice-block.16753654069197336040" i18n.id! ": BOOK RAGE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: books-are-for-nerds
+	then
+;
+cyoa: book1-cyoa
+	"cyoa-title.6594600648240181704" i18n.id! "Burnt Library" 0 i18n.strlit! i18n.id@ cyoa-title!
+	choosehuman cicon
+	($ "text-block.18227830438779581701" i18n.id! Thegroup 0 i18n.arg! .. " encounters a library in a town that seems to have mostly burnt down. " 0 i18n.strlit! .. cname-He 1 i18n.arg! .. " finds a single book that avoided being really damaged by the fire.
+	What was the book?" 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		book1-swole
+		choice( "choice-block.9538842543853144152" i18n.id! "Gigantic repair manual" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: book1-mechanic
+		choice( "choice-block.16371269827769876299" i18n.id! "Self-help book on positivity" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: book1-improve
+		choice( "choice-block.10669224019472240062" i18n.id! "Rhyming children's book" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: book1-morale
+;
+
+// END Burnt Library
+
+// END reading
+
+} }

@@ -1,0 +1,417 @@
+uses paul/region-layout.df
+uses paul/region-road-layout.df
+
+uses events/unlock/ztown-npc.df
+uses gstats.df
+
+// "../deathforth/rooms/TEMPROOM.txt" $load-rooms
+
+"
+:map 1
+:tags mode-place
+:scriptC only-chosen; bed
+:scriptA regiondef{ ran-chara }
+:scriptB regiondef{ chen-chara }
+:scriptE regiondef{ yukari-chara }
+:scriptD only-chosen; sink -1 movey
+:size 11 11
+:off 10 1
+:tiles
+22222222222
+23333333332
+2111CDC1112
+21111111112
+211E1A1B112
+21111111112
+21111111112
+21111111112
+21111111112
+22222222222
+33333333333
+
+"
+value MODE
+MODE $parse-rooms
+
+locdef{
+
+location: mode
+		max-rooms: 1
+		entry-tags: mode-place
+		pre-script: set-theme-bookstore
+		script: set-theme-bookstore
+		post-script:
+
+		room-choice: mode-place
+			room-weight: 10
+			room-count: 1
+			room-script: ndx
+			room-post-script:
+			filter-only
+}
+
+cyoa{ road{ regiondef{
+
+: challenge-mode
+
+	// Increment this 0 by 1 for each game mode with wins
+	0 gstats{
+		wins-shoot		if 1+ then
+		wins-zun		if 1+ then
+	}
+;
+
+0 value songs-mode
+
+// NORMAL
+
+
+
+
+: chen-events args( me eventid )
+  <- eventid THING_EVENT_TIMER = if
+  50 %chance if
+
+  50 %chance if
+  2 <- me .vel.y!
+  else
+  -2 <- me .vel.y!
+  then
+
+  else
+
+  50 %chance if
+  2 <- me .vel.x!
+  else
+  -2 <- me .vel.x!
+  then
+
+  then
+
+
+  100 <- me .timer!
+  then
+
+;
+
+: chen-chat dup .followed args( me eventid )
+     10 <- me .timer!
+	 ' chen-events <- me .events!
+
+	 50 %chance if
+	 ($ "喵喵" $)
+	 else
+	 ($ "喵呜" $)
+	 then
+	 <- me .sprayit
+;
+
+: yukari-events-last args( me yukari )
+	 <- yukari THING_EVENT_TIMER = if
+	"qwq"
+	 <- me .sprayit
+	 then
+;
+
+// kill
+
+: yukari-events-kill-ok args( me yukari )
+	 <- yukari THING_EVENT_TIMER = if
+	gstats{ total-kills }
+	 <- me .sprayit
+	 ' yukari-events-last <- me .events!
+	 100 <- me .timer!
+	 then
+;
+
+: yukari-events-kill args( me yukari )
+     <- yukari THING_EVENT_TIMER = if
+	 "击杀僵尸总数： " pbold
+	 <- me .sprayit
+		' yukari-events-kill-ok <- me .events!
+		100 <- me .timer!
+		then
+;
+
+// melee
+: yukari-events-melee-ok args( me yukari )
+	 <- yukari THING_EVENT_TIMER = if
+	gstats{ wins-shoot }
+	 <- me .sprayit
+	 ' yukari-events-kill <- me .events!
+	 100 <- me .timer!
+	 then
+;
+
+: yukari-events-melee args( me yukari )
+     <- yukari THING_EVENT_TIMER = if
+	 "近战模式通关次数： " pbold
+	 <- me .sprayit
+		' yukari-events-melee-ok <- me .events!
+		100 <- me .timer!
+		then
+;
+
+// touhou
+: yukari-events-touhou-ok args( me yukari )
+	 <- yukari THING_EVENT_TIMER = if
+	gstats{ wins-touhou }
+	 <- me .sprayit
+	 ' yukari-events-melee <- me .events!
+	 100 <- me .timer!
+	 then
+;
+
+: yukari-events-touhou args( me yukari )
+     <- yukari THING_EVENT_TIMER = if
+	 "东方模式通关次数： " pbold
+	 <- me .sprayit
+		' yukari-events-touhou-ok <- me .events!
+		100 <- me .timer!
+		then
+;
+
+// zun
+: yukari-events-zun-ok args( me yukari )
+	 <- yukari THING_EVENT_TIMER = if
+	gstats{ wins-zun }
+	 <- me .sprayit
+	 ' yukari-events-touhou <- me .events!
+	 100 <- me .timer!
+	 then
+;
+
+: yukari-events-zun args( me yukari )
+     <- yukari THING_EVENT_TIMER = if
+	 "Zun 模式通关次数： " pbold
+	 <- me .sprayit
+		' yukari-events-zun-ok <- me .events!
+		100 <- me .timer!
+		then
+;
+
+// siege
+: yukari-events args( me yukari )
+    <- yukari THING_EVENT_TIMER = if
+	 gstats{ wins-siege }
+	 <- me .sprayit
+	 ' yukari-events-zun <- me .events!
+	 100 <- me .timer!
+	 then
+;
+
+: yukari-chat dup .followed args( me yukari )
+
+	"围攻模式通关次数： " pbold
+	 <- me .sprayit
+		' yukari-events <- me .events!
+		100 <- me .timer!
+
+;
+
+cyoa-blank: ask-sure
+    iicon
+    "神话中的九尾狐" cyoa-title! iicon
+	($ "好啊" $) cyoa-text!
+	mode-music 1 to songs-mode
+;
+
+cyoa-blank: ask-cannot
+    iicon
+    "神话中的九尾狐" cyoa-title! iicon
+	($ "没问题，回头见" $) cyoa-text!
+;
+
+cyoa-blank: ask-done
+    iicon
+    "神话中的九尾狐" cyoa-title! iicon
+	($ "说到底，我还是得感谢像素画师 Hun'an。
+	在我刚入门、还是什么都不懂的新手时期，他帮我解决了不少难题。
+
+	嗯……对了，你想听听我的歌吗？" $) cyoa-text!
+	choice( "当然" )choice: ask-sure
+	choice( "这次就算了" )choice: ask-cannot
+
+;
+
+cyoa-blank: ask-mode
+    iicon
+    "神话中的九尾狐" cyoa-title! iicon
+	($ "区域、角色，还有一些很实用的小东西之类的。
+	现在回头想想，真不敢相信这些东西已经都被我做出来了。想到这里，我还挺自豪的。" $) cyoa-text!
+	choice( "……" )choice: ask-done
+;
+
+cyoa-blank: ask-time
+    iicon
+    "神话中的九尾狐" cyoa-title! iicon
+	($ "大概有一年了吧。时间过得真快！
+	我现在都快成这个游戏模式制作圈里的老手了！" $) cyoa-text!
+	choice( "你都做了哪些模式？" )choice: ask-mode
+;
+
+// Details
+
+cyoa-blank: song-change
+    iicon
+    "神话中的九尾狐" cyoa-title! iicon
+	($ "像素风版本" $) cyoa-text!
+	mode2-music 2 to songs-mode
+;
+
+cyoa-blank: song-change2
+    iicon
+    "神话中的九尾狐" cyoa-title! iicon
+	($ "歌词版风格" $) cyoa-text!
+	mode-music 1 to songs-mode
+;
+
+cyoa: ran-communication
+	"神话中的九尾狐" cyoa-title! iicon
+	"这是一只出现在本模式制作名单里的妖狐。
+
+	你好，我是八云蓝，是紫大人的式神。
+	你可以来问我一些和这个模式有关的事情。" bbold text!
+	choice( "这个模式做了多久？" )choice: ask-time
+
+	songs-mode 1 = if
+	choice( "换个风格" )choice: song-change
+	then
+
+	songs-mode 2 = if
+	choice( "换个风格" )choice: song-change2
+	then
+
+	choice( "先离开" )choice
+
+;
+
+
+} } }
+
+map{ regiondef{
+
+: ran-chara
+	nomove-npc
+	205 lt .character@ .specialtype!
+
+	' ran-communication lt .cyoa!
+;
+
+: chen-chara
+	nomove-npc
+	203 lt .character@ .specialtype!
+
+	' chen-chat lt .cyoa!
+	1 lt .timer!
+;
+
+: yukari-chara
+	nomove-npc
+	200 lt .character@ .specialtype!
+
+	' yukari-chat lt .cyoa!
+;
+
+trade-camp-reset
+
+: bldg1 tanchor!
+	"mode" $picklocid addloc "信息" sign-text! prefab{ 2 7 1 shop }
+;
+
+0 value bfx
+0 value bfy
+0 value snx
+0 value sny
+
+' plotgrass >defer ft
+
+: pt
+	xyp.xy ft // Plot the current floor by default
+	xyp.i char t = if wooded then;
+
+	xyp.i char 1 = if xyp.xy bldg1 then;
+
+	xyp.i char 2 = if xyp.xy yukari-chara then;
+
+	xyp.i char [ = if dirtstart then;
+	xyp.i char ] = if gravelendw then;
+;
+
+"
+............................
+...........2................
+..........t...t...t.........
+......t.............t.......
+...t.t........t.............
+.t......................t...
+...t.t...........t....t.....
+............................
+............................
+............................
+...........1................
+[...........................
+............................
+............................
+............................
+............................
+...........................]"
+constant maplayout1
+
+"
+............................
+............................
+............................
+...t....t......t............
+............................
+..................t.........
+............................
+..........t...t...t.........
+......t.............t.......
+...t.t........t.............
+.t..........................
+...t.t...........t....t.....
+............................
+............................
+..............1.............
+............................
+[...........................
+............................
+............................
+............................
+............................
+...........................]"
+constant maplayout2
+
+: maplayoutcheck
+		maplayout2
+;
+
+: plotmap ' plotgrass to ft	0 -1 maplayoutcheck xyplot: pt ;
+// : plotmap 0 -1 maplayout xyplot: pt ;
+
+: site-setup
+	1 no_time!
+	7 14 rnd o'clock
+	mission{ ' noop to main-event-mission-periodic }
+
+	pavement
+	plotmap
+
+	30 %chance if 0 0.5 frnd weather! -1 2 frnd wind_force! else -1 1 frnd wind_force! then
+
+	mission{ no-edge-spawns }
+
+;
+
+region: campsitefinal
+	w: maplayoutcheck layoutw
+	h: maplayoutcheck layouth
+
+	trade-mode
+	no-prefab
+	on-foot
+
+	post-script: site-setup
+
+} }

@@ -1,0 +1,115 @@
+
+0 value alienopen
+0 value grayalien
+
+cyoa{ mission{
+
+cyoa: cyoa-alien-car
+	alienopen 1 > if cyoa-car then;
+//	PRINTSTACK thing# to them# player .id@ to me#
+	alienopen 0 > if
+	"cyoa-title.9171329294713223183" i18n.id! "Let's Roll!" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.12516992632839262389" i18n.id! "The door slides open when " 0 i18n.strlit! .. pname 0 i18n.arg! .. " touches it!
+		This alien car is impressive already!" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+			morale++all
+			2 to alienopen goodfx
+			choice( "choice-block.3960926925265841284" i18n.id! "Get in the car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: get-into-car
+			choice( "choice-block.15957026471722130875" i18n.id! "Leave it be for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	else
+	"cyoa-title.11941273521964447614" i18n.id! "Unidentified Fast Object" 0 i18n.strlit! i18n.id@ cyoa-title!
+		"cyoa-text.13087722741207662349" i18n.id! "On closer inspection, this thing is not a UFO. It's some sort of weird car! There's no visible door on it." 0 i18n.strlit! i18n.id@ cyoa-text!
+		grayalien .alive? if
+			"The little gray alien must know how to open this."
+		else
+			"With the alien eaten by zombies, there's no longer any way to open this! There's nothing left to do but leave when you can."
+		then +crtext
+		choice( "choice-block.15957026471722130875" i18n.id! "Leave it be for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then
+	STAT_STRENGTH cyoachar .effstat 99 > if
+		choice( "choice-block.1533257509297754860" i18n.id! "Pick up the car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: lift-car
+	then
+
+;
+
+} }
+
+cyoa{
+
+cyoa: maninblack
+	nearest .character@ to recruitee
+	recruitee choosechar cicon
+	dead? if npc-died then;
+	"cyoa-title.11140857026916160504" i18n.id! "Man in Black" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.5900717733293426459" i18n.id! "He's an expressionless man in a black suit.
+	" 0 i18n.strlit! .. "There are no aliens here! There is no such thing as aliens! Also, zombies do not exist!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! clear-cyoa
+;
+
+cyoa: alien
+	1 nearest .character@ .party!
+	grayalien choosechar cicon
+	dead? if npc-died then;
+	"cyoa-title.8825838944347219872" i18n.id! "I Want to Believe" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.3280066087038669809" i18n.id! "Aliens exist for real!" 0 i18n.strlit! .. " YOU KNEW IT!" 1 i18n.strlit! rbold $) i18n.fmt text!
+	region.zombie_basespawn@ 1 < if
+		1 to alienopen clear-cyoa deleteme goodfx
+		($ "text-block.3402603798867567050" i18n.id! "The alien pokes " 0 i18n.strlit! .. pname 0 i18n.arg! .. " with a glowing finger. " 1 i18n.strlit! .. pHis 1 i18n.arg! .. " brain is filled with information about how to open slightly more complicated unlocked car doors!
+		The alien takes this opportunity to run away." 2 i18n.strlit! $) i18n.fmt
+	else
+		"The alien is a little busy at the moment! Try talking later, if it survives this siege!" 
+	then +crtext
+;
+
+}
+
+: .maninblack
+	47 over .specialtype!
+	4 over .strength!
+	3 over .fitness!
+	4 over .shooting!
+	0 over .female!
+	"MiB" over .name!
+	WEAPON_PISTOL over .weapona!
+	30 LOOT_BULLET 2 pick .lootamt!
+	drop
+;
+
+: alien map{ selected } . cr new-npc@ .alien lt .character@ to grayalien
+	lt cyoa{ ' alien cyoa! } drop ;
+
+: maninblack map{ selected } . cr new-npc@ .maninblack lt cyoa{ ' maninblack cyoa! } drop ;
+
+: spawn-alien-car 
+	18 spawncar mission{ cyoa{ ' cyoa-alien-car cyoa! } } 1 lt .no_hit!
+;
+
+: alien-trees map{
+	20 for
+		tree
+		-60 60 frnd anglexy 0.5 pixelw * xymul 0.6 0.4 frnd * lt .pos xyadd lt .pos!
+	next
+
+	1 light_mode!
+	0 1 0 tint_thing_near!
+} ;
+
+
+regiondef{
+
+	 region: forest ufo
+		w: 24
+		h: 15
+		on-foot
+		script: timeofday o'clock
+
+		no-prefab // Don't build that default city
+		
+		: setup-ufo-forest
+			map{ grass } spawn-alien-car
+			alien maninblack
+			mission{ siege-start-dig }
+			alien-trees
+			// ' garf-survived to post-mission-cyoa
+		;
+
+		post-script: setup-ufo-forest 
+}

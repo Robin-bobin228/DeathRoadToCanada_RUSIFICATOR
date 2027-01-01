@@ -1,0 +1,419 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+(* Basic Template
+: EFFECT cyoa-good-dialog ($ "text-block.7231666424927819649" i18n.id! cname 0 i18n.arg! .. " farts on " 0 i18n.strlit! .. someone .colourname 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+: OLDERSTYLE "CARD 1A EVENT EXAMPLE" $cyoa-ok-dialog 0 cyoa-image-icon! basic-tone ;
+: card1-cyoa
+	cyoa-start
+	"cyoa-title.7610740842974171016" i18n.id! " " 0 i18n.strlit! i18n.id@ cyoa-title!
+	0 to cyoaicon cyoaicon
+	"cyoa-text.15060134447299850726" i18n.id! " " 0 i18n.strlit! i18n.id@ cyoa-text! basic-tone
+	choice( "choice-block.14635679953033827633" i18n.id! "DESCRIPTION" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: EFFECT
+	// NOTE that only 4 choices are shown max, with choices on top/first taking priority.
+	; 
+*)
+
+(* CYOA standard types:
+1. INSTANT RESULT - Example: Muscle Fan
+No choice! Something happens instantly. Can do simple or complex rolls to modify the result. The most board-game like option. Keep these rare.
+2. PERSON PICK - Example: Candy Finding
+You're given an action and then have to pick a person to perform that action. The check/roll can be simple or complex. It should usually be a choice of up to 3 people, then a choice for an alternate group option. This makes things more interesting if you're currently solo.
+3. ACTION PICK - Example: Traffic Jam, Quiet Town, Abandoned Gun Range
+You're given a situation and provided 2-3 choices as to what to do. The choices then pick a person to carry out that action based on stats, or use the whole group. Gun Range has one of its options change to PERSON PICK.
+4. SPOTLIGHT - Example: Parkouuur
+A situation is presented and then a person is chosen from your group at random. You're given two, rarely three options for that person to perform. They can be pretty complex rolls or checks. The stats used for the rolls are then revealed, whether the check was good or bad.
+
+REVEALED STATS
+It's up to the CYOA writer as to whether or not the result should reveal stats to the group. Generally, loyalty is really rare to reveal, where something like making a really great shot in CYOA reveals your shooting stat outright.
+
+REVEALED STAT SPECIAL OPTIONS - Examples: Parkouuur
+All CYOA types have the option of checking your party for combinations of high, or really low, revealed stats. If the checks are successful, additional options can be added to the list of choices. Generally these should use combinations of stats instead of single stats, to make them rarer to trigger. If you can think of one or two of these to include in a CYOA, do so, but overall it should be hard for a single character to get a lot of these in succession.
+
+See charstats.df and charfilt.df for details on what the words do
+
+*)
+
+
+cyoa{ road{
+
+// Abandoned Gun Range
+// Example of a GRAB BAG style CYOA. Give someone a point of shooting, get some ammo instead, or gamble health.
+ 
+ // ammosearch1 gives ammo. See the bottom of chartstats.df for loot words.
+: card1-search ($ "text-block.16552449585012480694" i18n.id! Thegroup 0 i18n.arg! .. " finds a small amount of ammunition." 0 i18n.strlit! $) i18n.fmt $cyoa-ok-dialog ammosearch1 goodfx cyoaicon ;
+
+// One selected person shoots
+cyoa-choice: card1-picked
+	"cyoa-title.13554856550045160060" i18n.id! "Target Practice" 0 i18n.strlit! i18n.id@ cyoa-title!
+	
+	chumany? if
+		($ "text-block.8855496194640097958" i18n.id! cname 0 i18n.arg! .. " gets some time to practice shooting.
+		The targets were even zombie themed!" 0 i18n.strlit! $) i18n.fmt cyoa-text! +cr goodfx
+		shootingREV shooting++
+	else
+		($ "text-block.2221646913920595953" i18n.id! cname 0 i18n.arg! .. " gnaws on an old rusted gun for awhile.
+		It gets drooly." 0 i18n.strlit! $) i18n.fmt cyoa-text! morale2+ goodfx
+	then
+;
+
+cyoa-choice: card1-one 
+"cyoa-text.1442625770252669743" i18n.id! "Who should spend some time with shooting practice?" 0 i18n.strlit! i18n.id@ cyoa-text! 
+	' card1-picked cyoa-team-choice
+;
+// For entire group, individually rolls a 40% chance of gaining a point in shooting skill.
+: card1-spray 
+	40 %chance if 
+		dup humany? if 
+			.shooting++ 
+		else 
+			.morale-- 
+		then
+	else 
+		.ouch-- 
+	then 
+;
+
+cyoa-choice: card1-group "cyoa-text.15167996248487389595" i18n.id! "Everyone decides to all blast the targets at once, in the dark gun range. No thought is given as to whether or not this is a good idea. WHATEVER." 0 i18n.strlit! i18n.id@ cyoa-text! badfx
+	' card1-spray foreach-team-char 
+	// Note syntax: ' <single word, make shortcut if more> foreach-team-char
+	someone .ouch--
+;
+
+cyoa: card1-cyoa
+	"cyoa-title.11495644211715499312" i18n.id! "Abandoned Gun Range" 0 i18n.strlit! i18n.id@ cyoa-title!
+	0 to cyoaicon cyoaicon // picks a CYOA image, displays it using "cyoaicon"
+	($ "text-block.2233490864622438612" i18n.id! Thegroup 0 i18n.arg! .. " finds a gun range. It's empty and mostly picked clean of supplies. However, " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " find" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " some shooting targets and a working pistol." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_PISTOL trunk.weapon+
+	choice( "choice-block.18050039257227564124" i18n.id! "Search for Ammo" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: card1-search
+	// SOLO CHOICE, cancels group choices after it if solo
+	solo if
+		soloer charchoice( "choice-block.1495594536793891685" i18n.id! " trains shooting" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: card1-picked
+	then;
+	choice( "choice-block.15715802532490417648" i18n.id! "Train Group Haphazardly" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: card1-group
+	choice( "choice-block.5393498096716757649" i18n.id! "Carefully Train One Person" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: card1-one
+;
+
+// END Abandoned Gun Range
+
+// Muscle Fan
+// Example of an INSTANT RESULT CYOA with no choices.
+
+: card2-charm
+	cpet? if
+		cdog? if
+			($ "text-block.12861756574571902613" i18n.id! cname 0 i18n.arg! .. " makes puppy eyes at the woman." 0 i18n.strlit! $) i18n.fmt
+		else
+			($ "text-block.2390992197099950111" i18n.id! cname 0 i18n.arg! .. " rolls over and acts all cute." 0 i18n.strlit! $) i18n.fmt
+		then +crtext ($ "text-block.139080019096474170" i18n.id! "She gives " 0 i18n.strlit! .. cname 0 i18n.arg! .. " a bunch of food!" 1 i18n.strlit! $) i18n.fmt +crtext	7 10 rnd trunk-food+
+	else
+		($ "text-block.11749042788406131509" i18n.id! cname 0 i18n.arg! .. " convinces the woman to give more details. She instead provides some great exercise tips." 0 i18n.strlit! $) i18n.fmt +crtext
+		witsREV attitudeREV morale++ strength++ strengthREV
+	then
+;
+: card2-jerk 
+	cpet? if
+		($ "text-block.16711324331723735187" i18n.id! cname 0 i18n.arg! .. " frantically " 0 i18n.strlit! .. cbarkmeow 1 i18n.arg! .. "s at the woman." 1 i18n.strlit! $) i18n.fmt +crtext	
+	else
+		($ "text-block.13702422764245251210" i18n.id! cname 0 i18n.arg! .. " cruelly calls the woman a MUSCLE NERD." 0 i18n.strlit! $) i18n.fmt +crtext
+	then
+	aholeREV morale2+
+;
+: card2-pumped ($ "text-block.6593193803209759566" i18n.id! cname 0 i18n.arg! .. " feels PUMPED UP about this story and benches a nearby log." 0 i18n.strlit! $) i18n.fmt +text cyoa-text-cr
+	strengthREV	strength++ morale++
+;
+cyoa: card2-cyoa ($ "text-block.18443709928438992530" i18n.id! someone .colourname 0 i18n.arg! .. " meets another survivor who rants about seeing an oiled up bodybuilder that was 'too swole to control', ripping zombies in half after bench-pressing them." 0 i18n.strlit! $) i18n.fmt cyoa-text! +cr 1 cyoa-image-icon! 4 500 tone 
+
+	strongest-pass
+	if strongest choosechar card2-pumped then;
+
+	most-charming
+	if choosechar card2-charm then;
+	
+	most-ahole
+	if choosechar card2-jerk then;
+
+	solo if ($ "text-block.6443214756420114615" i18n.id! soloer .colourname 0 i18n.arg! .. " wonders what that was all about." 0 i18n.strlit! $) i18n.fmt +text then;
+
+	"cyoa-text-append.5335802059395982052" i18n.id! "Everyone in your group looks at each other nervously." 0 i18n.strlit! i18n.id@ +text
+;
+
+// END Muscle Fan
+
+// Quiet Town
+// Rest up if you have food, find some ammo for no penalty, or get more supplies in exchange for health if you don't have a paranoid character.
+
+: card3-3rest 60 %chance if .morale2+ else .morale3+ then ;
+cyoa-choice: card3-3day ($ "text-block.4890103172878641471" i18n.id! Thegroup 0 i18n.arg! .. " picks one of the houses for barricading, then rests there for a few days. It's a welcome break, though it was getting boring near the end." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone 
+	sleep chow_calc_anytime -3 * trunk-food+ 3 calendar-day+
+	' card3-3rest foreach-team-char heal-event
+;
+cyoa-choice: card3-1day ($ "text-block.1143709043181222380" i18n.id! Thegroup 0 i18n.arg! .. " barricades one of the houses and gets some much needed rest." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone 
+	sleep trade_chow 1 calendar-day+
+	' .morale++ foreach-team-char heal-event
+;
+cyoa-choice: card3-qloot ($ "text-block.13720536528080418290" i18n.id! Thegroup 0 i18n.arg! .. " does a quick search of the most obvious places to stash supplies. Some ammunition is found." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone ammosearch1 ;
+
+: card3-zomb 
+	most-paranoid
+	if choosechar
+		($ "text-block.529056352379566019" i18n.id! cname 0 i18n.arg! .. ", always paranoid, is not surprised by the zombie and easily avoids it." 0 i18n.strlit! $) i18n.fmt +text 50 %chance if witsREV else attitudeREV then goodfx
+	else
+		someone choosechar ($ "text-block.12323422532803270990" i18n.id! "Unfortunately the zombie found " 0 i18n.strlit! .. cname 0 i18n.arg! .. " first." 1 i18n.strlit! $) i18n.fmt
+		+text ouch2- bitefx
+	then
+	cicon // forces the icon to be the chosen character
+;
+cyoa-choice: card3-search ($ "text-block.2216338526440392904" i18n.id! Thegroup 0 i18n.arg! .. " combs the town for supplies left behind, but gets ambushed by a single zombie. " 0 i18n.strlit! $) i18n.fmt cyoa-text! card3-zomb ammosearch1 homesearch1 ;
+
+cyoa: card3-cyoa
+	"cyoa-title.8149397810141414299" i18n.id! "Quiet Town" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.12699988037874460419" i18n.id! "It's so quiet here. There's no signs of life or unlife. It seems like everyone took what they could and evacuated this town immediately." 0 i18n.strlit! i18n.id@ cyoa-text! 0 to cyoaicon cyoaicon basic-tone
+		choice( "choice-block.1851970612143999772" i18n.id! "Scavenge town thoroughly" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: card3-search
+		choice( "choice-block.3762413842105084508" i18n.id! "Loot quickly and run" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: card3-qloot
+		trunk-food chow_calc_anytime > if 
+			choice( "choice-block.5459530127090327216" i18n.id! "Rest for a day" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: card3-1day
+		then
+		trunk-food chow_calc_anytime 3 * > if 
+			choice( "choice-block.1372455469142904454" i18n.id! "Rest for three days" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: card3-3day 
+		then
+;
+
+// END Quiet Town
+
+// Lost Stronghold
+// Ultra simple DO A TOUGH CITY EVENT OR DON'T choice.
+
+cyoa: card4-cyoa
+	"cyoa-title.15090201470938984810" i18n.id! "Lost Stronghold" 0 i18n.strlit! i18n.id@ cyoa-title!
+
+	"cyoa-text.10271754975558494672" i18n.id! "This apartment building was turned into a barricaded fortress. It has been completely overrun by a horde of zombies. On the plus side, they seem fairly docile for now." 0 i18n.strlit! i18n.id@ cyoa-text!
+	1.3 1.7 frnd 9 15 frnd 0 1 rnd zforecast
+	"events/inner/region/hellhotel.df" $load-region
+		choice( "choice-block.18065482627153476728" i18n.id! "Attack the Fortress" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+// END Lost Stronghold
+
+// Traffic Jam
+// Examples of manual stat checks in this one. Mostly we should use the shortcuts like cwits+
+
+: card5-wacheck cchar .attitude 4 < cchar .wits 3 > and ;
+
+cyoa-choice: card5-walk good
+	($ "text-block.3916945808439351695" i18n.id! Thegroup 0 i18n.arg! .. " abandons the old car and starts walking through, searching cars for supplies on the way." 0 i18n.strlit! $) i18n.fmt cyoa-text! car-abandon ammosearch1
+;
+
+: card5-detadd
+	card5-wacheck if
+		good "The detour goes unexpectedly well!"
+	then;
+
+	""
+
+	cchar .attitude 3 > if 
+		bad "Taking this route was too optimistic, it lasted for days! " $cat
+	then 
+
+	cchar .wits 4 < if 
+		bad "The route ended up being TOTAL GARBAGE, and the car was damaged." $cat
+	then
+;
+
+: card5-detadd2
+	card5-wacheck if
+		morale++
+	then;
+
+	cchar .wits 4 < if 
+		 morale-- -2 car-chassis+
+	then
+
+	cchar .attitude 3 > if 
+		+cr fullcamp 
+		trunk-gas 69 > if
+			-55 -70 rnd car-mpg * car-gas+ 
+		else
+			car-mpg 0 > if bandit-gas then
+		then heal-event
+	then;
+
+;
+
+cyoa-choice: card5-detour
+
+	chumany? if 
+		($ "text-block.5644602910577828232" i18n.id! cname 0 i18n.arg! .. " decides to make a detour. " 0 i18n.strlit! .. card5-detadd 1 i18n.arg! $) i18n.fmt 
+	else
+		($ "text-block.10814408038635079927" i18n.id! cname 0 i18n.arg! .. " barks out the window at a hidden, overgrown path! " 0 i18n.strlit! .. card5-detadd 1 i18n.arg! $) i18n.fmt
+	then cyoa-text!
+
+	witsREV	attitudeREV	card5-detadd2
+;
+
+cyoa-choice: card5-bench
+	($ "text-block.11369021087269067584" i18n.id! cname 0 i18n.arg! .. " bench presses a ruined car. This accomplishes little for clearing the wreckage, and your car still has to be abandoned." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	car-abandon
+	morale++ strengthREV strength++ 
+;
+
+: card5-mudadd2 cwits+ if morale++ witsREV then;
+	morale-- ouch--all -3 car-chassis+ ;
+
+: card5-mudadd cwits+ if
+		good "With a combination of being pissed and perceptive, the car doesn't crash."
+	then;
+
+	bad "It's going fine until the car slams into a rock."
+;
+
+cyoa-choice: card5-mudding
+	($ "text-block.14474916908588094997" i18n.id! cname 0 i18n.arg! .. " plows through the shoulder near the road. " 0 i18n.strlit! $) i18n.fmt card5-mudadd $cat cyoa-text!
+	temperREV
+	card5-mudadd2
+;
+
+cyoa: card5-cyoa
+	"cyoa-title.759262218247850073" i18n.id! "Traffic Jam" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.14838468589029811772" i18n.id! "A sea of cars blocks the road ahead. The pileup is so bad that there is no obvious way through." 0 i18n.strlit! i18n.id@ cyoa-text!
+		vehicle.which@ 0 = if 
+			($ "text-block.17744702223206605174" i18n.id! "With no car, it's not a problem to squeeze through on foot! " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " checks the cars for supplies on the way." 1 i18n.strlit! $) i18n.fmt +crtext ammosearch1 goodfx
+		then;
+		angriest-pass if
+			angriest choosechar chumany? if cchar charchoice( "choice-block.7469133955901419313" i18n.id! ": Aggressive offroading!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: card5-mudding then
+		then
+
+		strongest-pass if
+			strongest charchoice( "choice-block.15487481831979229557" i18n.id! ": Bench press a car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: card5-bench
+		then
+
+		smartest charchoice( "choice-block.6392533755073971760" i18n.id! ": Find a new route" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: card5-detour
+
+		choice( "choice-block.4905087559271474389" i18n.id! "Abandon car and walk" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: card5-walk
+;
+
+// END Traffic Jam
+
+// Candy finding
+// Pretty similar GRAB BAG to Abandoned Gun Shop, but with interesting solo options.
+
+: candysharesolo soloer .morale-- soloer .strength++ soloer .temper-- soloer .attitude-- ;
+: candyshareroll args( @ )
+	<- @ .loyaltyREV 
+	<- @ .loyalty 4 < if
+		<- @ .morale--
+	else
+		<- @ .morale++
+	then
+;
+
+cyoa-choice: candyshare
+solo if 
+	bad ($ "text-block.8103229755061121573" i18n.id! soloname 0 i18n.arg! .. " is really annoyed that the candy has to be shared with friends, even though they are imaginary. " 0 i18n.strlit! .. soloer xHe 1 i18n.arg! .. " rages and stomps on the candy. Now no one can have it!" 1 i18n.strlit! $) i18n.fmt cyoa-text! candysharesolo
+else 
+	good ($ "text-block.10103250057543489847" i18n.id! "Everyone learns a valuable lesson about sharing by trying to split an already tiny candy bar. Maybe. Sort of." 0 i18n.strlit! $) i18n.fmt cyoa-text! ' candyshareroll foreach-team-char
+then
+;
+
+cyoa-choice: candyresult
+	"cyoa-title.2580205785560158399" i18n.id! "It Really Is Fun Sized" 0 i18n.strlit! i18n.id@ cyoa-title!
+	cdog? if
+		($ "text-block.16610712024989662506" i18n.id! "The candy bar was chocolate! Dogs aren't supposed to eat chocolate!
+		What have you done?" 0 i18n.strlit! $) i18n.fmt text!
+		bitefx ouch-- morale2+
+	then;
+	($ "text-block.5620015047494753187" i18n.id! cname 0 i18n.arg! .. " eats that candy, big time. The sugary sweetness makes " 0 i18n.strlit! .. chim 1 i18n.arg! .. " feel a little better about " 1 i18n.strlit! .. chis 2 i18n.arg! .. " current life in not-Canada." 2 i18n.strlit! $) i18n.fmt cyoa-text! cyoa-text-cr goodfx
+	solo if 
+		cyoa-text-cr ($ "text-block.16839911774340611087" i18n.id! cHe 0 i18n.arg! .. " feels pretty smug about not having to share." 0 i18n.strlit! $) i18n.fmt +text attitude++ attitudeREV
+	then
+	morale2+ cyoa-text-cr 
+;
+
+cyoa-bridge: candyresult-pick 
+	someicon
+	"cyoa-text.13374379176777928514" i18n.id! "Who should eat the tiny candy bar?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' candyresult cyoa-team-choice
+;
+
+cyoa: card6-cyoa
+	"cyoa-title.15134106168150623953" i18n.id! "Lucky Candy Bar" 0 i18n.strlit! i18n.id@ cyoa-title! 
+	0 to cyoaicon cyoaicon
+	($ "text-block.17648183562676179137" i18n.id! Thegroup 0 i18n.arg! .. " finds a candy bar on the side of the road! It's 'fun sized'.
+	Who gets to eat it?" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	team-count 3 > if
+		' candyresult 2 #cyoa-team-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: candyresult-pick 
+	else
+		' candyresult 3 #cyoa-team-choice
+	then
+	choice( "choice-block.175855760624721536" i18n.id! "Share with everyone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: candyshare 
+;
+
+// END Candy finding
+
+// Parkouuur - A Spotlight CYOA. Also has an extra TRUMP option if you have revealed stats.
+// Pretty standard layout for stat checks that we should reuse frequently. Result if over 4, result if under 2, if average do a stat roll which amounts to a weighted coin toss.
+
+: card7-pcheck 
+	cpet? if
+		($ "text-block.1999783529388433807" i18n.id! cname 0 i18n.arg! .. " does a sweet parkour move involving just kind of walking through the zombies' legs. Whatever!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx morale++
+	then;
+	
+	cfitness+ if
+		($ "text-block.13711932354041979664" i18n.id! cname 0 i18n.arg! .. " does a" 0 i18n.strlit! .. RED .. " SICK PARKOUR FLIP" 1 i18n.strlit! .. WHITE .. " off some garbage and over the fence. No big deal. It's all too trivial a move for " 2 i18n.strlit! .. cname 1 i18n.arg! .. "." 3 i18n.strlit! $) i18n.fmt cyoa-text! goodfx morale++ 
+	then;
+	
+	cfitness- if
+		($ "text-block.17469253693080770905" i18n.id! cname 0 i18n.arg! .. " awkwardly tries to scale the fence but is way too out of shape to do so. The zombies attack." 0 i18n.strlit! $) i18n.fmt cyoa-text! ouch-- bitefx
+	then;
+	
+	fitnessroll if
+		($ "text-block.16926298299328484214" i18n.id! cname 0 i18n.arg! .. " manages to climb up the fence in time, avoiding being ripped apart for now. God bless parkouring." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		fitness++ 
+	then;
+	
+		($ "text-block.12332945030919171281" i18n.id! cname 0 i18n.arg! .. " struggles to climb the fence. A zombie manages to get in a leg bite." 0 i18n.strlit! $) i18n.fmt cyoa-text! bitefx sting--
+;
+cyoa-choice: card7-parkour card7-pcheck fitnessREV ;
+
+// Doesn't check Strength for high/low, just does a roll no matter what. Advantage: Can use it to go from 5 to 6 str. Disadvantage: Pointless and dangerous at 6.
+: card7-scheck 
+	cpet? if
+		($ "text-block.12433583955354051889" i18n.id! cname 0 i18n.arg! .. " understands the concept of throwing things, but really isn't that good at it due to not having thumbs." 0 i18n.strlit! $) i18n.fmt cyoa-text! bitefx ouch--
+	then;
+	strengthroll if
+		($ "text-block.12953408199446925580" i18n.id! cname 0 i18n.arg! .. " bowls several zombies over by throwing garbage cans. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " escapes and gets a great workout at the same time." 1 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		strength++ morale++
+	then;
+		($ "text-block.6124255056763537874" i18n.id! cname 0 i18n.arg! .. " tries to fight the zombies off by throwing garbage cans at them, but doesn't manage to throw enough to stop their attack." 0 i18n.strlit! $) i18n.fmt cyoa-text! bitefx ouch--
+;
+cyoa-choice: card7-throw card7-scheck strengthREV ;
+
+cyoa-choice: card7-flip
+($ "text-block.7424783443689601516" i18n.id! cname 0 i18n.arg! .. " COMPLETELY flips out and starts flinging stuff at zombies followed by stomping on them. It's both effective and very therapeutic for " 0 i18n.strlit! .. cname 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt
+cyoa-text! goodfx
+	morale++ temper++ strength++ temperREV strengthREV
+;
+: card7-tryflip 
+	cchar angrystrong-revealed? not if then;
+	cchar angrystrong? if
+		choice( "choice-block.863757924718090032" i18n.id! "COMPLETELY FLIP OUT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: card7-flip
+	then
+;
+
+cyoa: card7-cyoa
+	"cyoa-title.3968798182447541914" i18n.id! "Fight or Flip" 0 i18n.strlit! i18n.id@ cyoa-title!
+	choosehuman cicon
+	($ "text-block.10463606779095007672" i18n.id! cname 0 i18n.arg! .. " makes mistakes while scouting a town, and gets cornered by a large group of zombies while unarmed.
+	" 0 i18n.strlit! .. cHe 1 i18n.arg! .. " is trapped in an alley. At the end of the alley is heavy garbage and a large fence." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		card7-tryflip
+		choice( "choice-block.10692654511041398965" i18n.id! "Use Parkour Abilities" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: card7-parkour
+		choice( "choice-block.14605231814910264541" i18n.id! "Throw Garbage" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: card7-throw
+;
+
+// END Parkouuur
+
+} }

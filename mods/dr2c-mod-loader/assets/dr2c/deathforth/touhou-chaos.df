@@ -1,0 +1,80 @@
+// 1st-char
+// 2nd-char
+// 3rd-char
+// 4th-char
+
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+cyoa{ road{
+
+cyoa: touhou-chaos-4
+	char-gen to recruitee
+	4 recruitee .morale! recruitee .touhouify
+		($ "The Touhou Character!" $) text!
+	team-count 3 > if
+		4th-char .kill
+	then
+	recruited
+;
+
+cyoa: touhou-chaos-3
+	char-gen to recruitee
+	4 recruitee .morale! recruitee .touhouify
+		($ "The Touhou Character!" $) text!
+	team-count 2 > if
+		3rd-char .kill
+	then
+	recruited
+	team-count 3 > if
+	choice( "OK" )choice: touhou-chaos-4
+	then
+	
+;
+
+cyoa: touhou-chaos-2
+	char-gen to recruitee
+	4 recruitee .morale! recruitee .touhouify
+		($ "The Touhou Character!" $) text!
+	team-count 1 > if
+		2nd-char .kill
+	then
+	recruited
+	team-count 2 > if
+	choice( "OK" )choice: touhou-chaos-3
+	then
+	
+;
+
+cyoa: touhou-chaos
+	char-gen to recruitee
+	4 recruitee .morale! recruitee .touhouify
+		($ "The Touhou Character!" $) text!
+	team-count 0 > if
+		1st-char .kill
+	then
+	recruited
+	team-count 1 > if
+	choice( "OK" )choice: touhou-chaos-2
+	then
+;
+
+cyoa: touhou-chaos-luck-2
+	char-gen to recruitee
+	4 recruitee .morale! recruitee .touhouify
+		($ "The Touhou Character!" $) text!
+	recruited
+	choice( "OK" )choice: touhou-chaos
+;
+
+cyoa: touhou-chaos-luck
+	char-gen to recruitee
+	4 recruitee .morale! recruitee .touhouify
+		($ "The Touhou Character!" $) text!
+	recruited
+	choice( "OK" )choice: touhou-chaos-luck-2
+;
+
+} }

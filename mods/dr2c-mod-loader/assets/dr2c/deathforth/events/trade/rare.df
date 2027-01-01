@@ -1,0 +1,943 @@
+cyoa{ regiondef{
+
+// Witch and Cauldron
+
+: black-cat
+
+	// Black cat
+	new-npc lt .character@ .catify
+	8 lt .character@ .bodytype!
+	lt .character@ .default-ai-setup
+;
+
+: .my-cat-thing .user.ival@ #thing ;
+
+: .get-black-cat args( chara )
+
+	black-cat
+
+	// Store the cat's THINGID for the witch
+	lt thing# <- chara .user.ival!
+
+	// Store the witch's THINGID for the cat
+//	<- chara .thing@ thing# lt <- chara .user.ival!
+;
+
+: witch-done
+	($ "text-block.1532145277979720920" i18n.id! "The witch cackles and then tells " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " to go away." 1 i18n.strlit! $) i18n.fmt +crtext clear-cyoa
+;
+
+: charm-witch
+	most-charming if
+		choosechar ($ "text-block.15923952491085663392" i18n.id! " The witch gives " 0 i18n.strlit! .. cname 0 i18n.arg! .. " a free Witch's Broom.
+		" 1 i18n.strlit! .. "MAYBE YOU CAN BE A WITCH SOMEDAY! *CACKLING*" 2 i18n.strlit! pbold $) i18n.fmt 
+		+cr +text 1 WEAPON_WITCH trunk.weapon+ cicon
+	then
+;
+
+cyoa-bridge: trade-witch-20
+	($ "text-block.5768218804014874130" i18n.id! Thegroup 0 i18n.arg! .. " bribes the witch into joining the team!
+	" 0 i18n.strlit! .. "CAN I BRING MY CAULDRON WITH ME?" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	-20 trunk-food+
+	clear-cyoa cchar to recruitee
+	team-full? if
+		($ "text-block.1818212212296079812" i18n.id! "The group is full.
+		Who would you like to replace to make room for the witch?" 0 i18n.strlit! $) i18n.fmt +crtext
+		' recruit-replace cyoa-team-choice
+	else
+		recruited
+	then
+
+	charm-witch
+;
+
+: trade-witch-roll 
+	dup .cwits+ if .morale-- else .morale3+ then 
+;
+
+: mew-recruit recruitee .thing@ statmod{ .mew } ;
+
+cyoa-bridge: trade-witch-10
+	($ "text-block.8290297988191347188" i18n.id! Thegroup 0 i18n.arg! .. " buys a BLACK CAT...
+	" 0 i18n.strlit! .. "WELL, I THINK YOU CAN HANDLE HAVING A PET!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+
+	interactee .character@ .my-cat-thing .character@ to recruitee
+
+	ricon
+
+	-13 trunk-food+ ricon
+	witch-done
+	team-full? if
+		($ "text-block.10955180614985927867" i18n.id! "The group is full.
+		Who would you like to replace to make room for the black cat?" 0 i18n.strlit! $) i18n.fmt +crtext
+		' recruit-replace cyoa-team-choice
+	else
+		recruited
+	then
+	charm-witch
+
+	1 ' mew-recruit timer_add
+;
+
+cyoa-choice: trade-witch-5
+	($ "text-block.15065414830503218564" i18n.id! Thegroup 0 i18n.arg! .. " buys a Witch's Broom!
+	" 0 i18n.strlit! .. "THIS BROOM HAS BEEN INFUSED WITH THE POWER OF BLACK MAGIC, SO IT SWEEPS TWICE AS GOOD AS A NORMAL BROOM!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_WITCH trunk.weapon+ -5 trunk-food+
+	witch-done
+;
+
+cyoa-choice: trade-witch-1
+	($ "text-block.11173062958833042964" i18n.id! pname 0 i18n.arg! .. " asks the witch about her cauldron.
+	" 0 i18n.strlit! .. "YOU CAN DRINK FROM IT IF YOU WANT! IT'S VERY POISONOUS." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	witch-done
+;
+
+cyoa-choice: trade-witch-coolit
+	cpet? if
+		($ "text-block.14543069311003686210" i18n.id! cname 0 i18n.arg! .. " emits a big fart against the witch's cauldron." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.14581755383167947058" i18n.id! cname 0 i18n.arg! .. " tells the witch trader to " 0 i18n.strlit! .. "COOL IT.
+	ALSO, NICE CAULDRON! NOT!" 1 i18n.strlit! pbold $) i18n.fmt then cyoa-text!
+	cool-it++
+		($ "text-block.1044182092152378949" i18n.id! "The witch seizes " 0 i18n.strlit! .. cname 0 i18n.arg! .. ".
+		" 1 i18n.strlit! .. "MAKE FUN OF THE WITCH'S BREW?
+			GET THROWN IN THE WITCH'S STEW!!" 2 i18n.strlit! rbold $) i18n.fmt badfx +crtext 
+		($ "text-block.1993186512703623580" i18n.id! "The witch throws " 0 i18n.strlit! .. chim 0 i18n.arg! .. " in the cauldron!" 1 i18n.strlit! $) i18n.fmt +crtext
+		cpet? if
+			($ "text-block.12261441339100892409" i18n.id! cname 0 i18n.arg! .. " is completely engulfed in poisonous stew! Yum!" 0 i18n.strlit! $) i18n.fmt +crtext
+			cchar .sting2-
+			cchar .morale2+
+			cchar .vitality++
+		else
+			($ "text-block.9568000448969945143" i18n.id! cname 0 i18n.arg! .. " - MAX HEALTH REDUCED TO 1" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+			cchar .skelbody
+			cchar .morale2-
+			cchar .dexterity++
+		then
+			attitudeREV witsREV trade-flee
+;
+
+cyoa: trade-rare-witch
+	"cyoa-title.14194963512755662163" i18n.id! "The Witch and the Cauldron" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cicon
+	($ "text-block.14958483451247712725" i18n.id! "You're disturbing this witch from doing witch activities.
+	" 0 i18n.strlit! .. "YOU CAN BOTHER ME ONCE AND ONLY ONCE, I'M BUSY WITH MY WITCH ACTIVITIES!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone foodamt
+	choice( "choice-block.5310746763986253073" i18n.id! "Keep quiet for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	most-grating if 
+		charchoice( "choice-block.14043331825815846092" i18n.id! " tells her to COOL IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: trade-witch-coolit
+	then
+	trunk-food 5 < if
+		choice( "choice-block.14336822497267130260" i18n.id! "Ask about Cauldron" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-witch-1
+	else
+		trunk-food 19 > if
+			choice( "choice-block.15652576816399624256" i18n.id! "Recruit Witch for 20 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-witch-20
+		then
+		trunk-food 12 > if
+			choice( "choice-block.10691359058099358176" i18n.id! "Black Cat for 13 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-witch-10
+		then
+		trunk-food 4 > if
+			choice( "choice-block.9960392575225181245" i18n.id! "Witch's Broom for 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-witch-5
+		then
+	then
+;
+
+0 value kip-lab-zap
+
+: kip-lab-foodcheck kip-lab-zap 1 < if 5 else 20 then ;
+
+cyoa-choice: trade-rare-lab-go
+	"cyoa-title.12002886621261644299" i18n.id! "Genetic Upgrade" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.4156641726339094375" i18n.id! cname 0 i18n.arg! .. " enters the machine and gets blasted by " 0 i18n.strlit! .. "COSMIC RAYS" 1 i18n.strlit! fbold .. ". " 2 i18n.strlit! .. cHe 1 i18n.arg! .. " feels energized!" 3 i18n.strlit! $) i18n.fmt text!
+	strength++ fitness++ cchar .fullheal
+	lab-effect depths 0= if LAB-EFFECT shuffles to lab-effect then
+	drawcard 
+	kip-lab-foodcheck -1 * trunk-food+
+	' kip-lab-zap ++
+
+	// FX
+	sfx{ growl 5000 ramp_start! 10000 ramp_end! 2 scale! 1000 d! 0.95 s! 1000 r! }
+	-3 fade_to 0 1 0 fade_clr 60 fade_count!
+	10 0.95 rumble-gui
+;
+
+cyoa-bridge: trade-rare-lab-pick
+	solo if
+		someone choosechar trade-rare-lab-go
+	then;
+		"cyoa-title.2403315347477046823" i18n.id! "COSMIC RAAAAAAAAYS" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.1326135422744493323" i18n.id! "Who should get blasted by " 0 i18n.strlit! .. "COSMIC RAYS?" 1 i18n.strlit! fbold $) i18n.fmt text!
+		' trade-rare-lab-go cyoa-team-choice
+;
+
+cyoa: trade-rare-lab
+	"cyoa-title.2183218594557738735" i18n.id! "Kip's Science Machine" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cicon
+	($ "text-block.12906910205442140932" i18n.id! "It's some sorta lizard alien. No one seems to mind.
+	" 0 i18n.strlit! .. "For a small fee I can permanently mess up your genetic code! " 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	kip-lab-zap 1 < if
+		($ "text-block.4831555627852029838" i18n.id! "75% discount for the first zap! That's a deal!" 0 i18n.strlit! pbold $) i18n.fmt
+	else
+		($ "text-block.4455916209632177193" i18n.id! "BIG TIME!" 0 i18n.strlit! fbold $) i18n.fmt
+	then +text
+	+cr foodamt
+	choice( "choice-block.12521628191652735874" i18n.id! "Decline generous offer" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food kip-lab-foodcheck < if
+		"cyoa-text.2309695878433501901" i18n.id! "Sadly, you can't afford this sweet deal." 0 i18n.strlit! i18n.id@ +crtext
+	else
+		choice( "choice-block.16411590609558402688" i18n.id! "Sounds good! - " 0 i18n.strlit! .. kip-lab-foodcheck 0 i18n.arg! .. " food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rare-lab-pick
+	then
+;
+
+// Head Swap Doctor
+
+0 var 3-dochead-stack
+
+: headicon 7 * special_chars_base_id + 5 + cyoa-choice-iconid! ;
+
+: cyoa-3-docheads
+	3-dochead-stack sizes for 3-dochead-stack drawcard
+	next drop
+;
+
+defer trade-rare-doc-repick
+
+: dochead-cancel
+	text!
+	"cyoa-text.11826757519981672948" i18n.id! "Who should get this head?" 0 i18n.strlit! i18n.id@ +crtext
+	choice( "choice-block.16497709454655858541" i18n.id! "Pick a different head" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rare-doc-repick
+;
+: dochead-done text! goodfx clear-cyoa -5 trunk-food+ ;
+
+// The Heads
+
+cyoa-choice: doc-chicken-go
+	($ "text-block.1501899283261117315" i18n.id! cname 0 i18n.arg! .. " gets a brand new chicken head! It's infused with all the powers and abilities of a chicken." 0 i18n.strlit! $) i18n.fmt dochead-done
+		($ "text-block.6060138317487162299" i18n.id! cname 0 i18n.arg! .. " now has a TINY BRAIN!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		86 cchar .specialhead!
+		0 cchar .wits! witsREV
+		-1 STAT_VITALITY cchar .stat+ sting--
+		dexterity++
+;
+cyoa-bridge: doc-chicken-go4
+	"cyoa-text.9481676029781715562" i18n.id! "Who should get the chicken's head?" 0 i18n.strlit! i18n.id@ text!
+	' doc-chicken-go cyoa-human-choice
+
+;
+cyoa-bridge: doc-chicken "A chicken isn't known for its toughness or intelligence, but then again, they can flap around pretty fast." dochead-cancel
+	numhums 3 > if
+		' doc-chicken-go 2 #cyoa-human-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: doc-chicken-go4
+	else
+		' doc-chicken-go cyoa-human-choice
+	then
+;
+
+cyoa-choice: doc-hero-go
+	($ "text-block.6258490155647147445" i18n.id! cname 0 i18n.arg! .. " gets the head of a hero!" 0 i18n.strlit! $) i18n.fmt dochead-done
+		($ "text-block.8207189726197569780" i18n.id! cname 0 i18n.arg! .. " gets a more heroic attitude!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		18 cchar .specialhead! -4 cchar .headoff.y!
+		6 cchar .loyalty! loyaltyREV 6 cchar .attitude! attitudeREV
+;
+cyoa-bridge: doc-hero-go4
+	"cyoa-text.5079244088096009181" i18n.id! "Who should get the hero's head?" 0 i18n.strlit! i18n.id@ text!
+	' doc-hero-go cyoa-human-choice
+
+;
+cyoa-bridge: doc-hero "Even floating around in a jar, this square jawed head looks like one of those loyal and positive heroic types." dochead-cancel
+	numhums 3 > if
+		' doc-hero-go 2 #cyoa-human-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: doc-hero-go4
+	else
+		' doc-hero-go cyoa-human-choice
+	then
+;
+
+cyoa-choice: doc-dog-go
+	($ "text-block.1330626402181288917" i18n.id! cname 0 i18n.arg! .. " gets a dog's head!" 0 i18n.strlit! $) i18n.fmt dochead-done
+		($ "text-block.16603552358435549834" i18n.id! cname 0 i18n.arg! .. " now has a TINY BUT LOYAL BRAIN!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		22 cchar .specialhead! -4 cchar .headoff.y!
+		0 cchar .wits! witsREV 6 cchar .loyalty! loyaltyREV
+;
+cyoa-bridge: doc-dog-go4
+	"cyoa-text.6645898511487574764" i18n.id! "Who should get the dog's head?" 0 i18n.strlit! i18n.id@ text!
+	' doc-dog-go cyoa-human-choice
+
+;
+cyoa-bridge: doc-dog "Dogs are man's best friend! A dog's head would likely be a big improvement over your treacherous non-dog head. As a bonus, the head is smoking a little pipe." dochead-cancel
+	numhums 3 > if
+		' doc-dog-go 2 #cyoa-human-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: doc-dog-go4
+	else
+		' doc-dog-go cyoa-human-choice
+	then
+;
+
+cyoa-choice: doc-clown-go
+	($ "text-block.15237620903045397983" i18n.id! cname 0 i18n.arg! .. " now has a clown's head. Nothing good could possibly come of this." 0 i18n.strlit! $) i18n.fmt dochead-done
+		29 cchar .specialhead! -2 cchar .headoff.y!
+		0 cchar .loyalty!
+		// Change specialtype to clown without changing body?
+		cchar morale--all-except
+;
+cyoa-bridge: doc-clown-go4
+	"cyoa-text.12939070494780701431" i18n.id! "Who should get the clown's head?" 0 i18n.strlit! i18n.id@ text!
+	' doc-clown-go cyoa-human-choice
+
+;
+cyoa-bridge: doc-clown "The doctor shows you a clown's head floating in a jar. It's terrifying. This SEEMS like a bad idea." dochead-cancel
+	numhums 3 > if
+		' doc-clown-go 2 #cyoa-human-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: doc-clown-go4
+	else
+		' doc-clown-go cyoa-human-choice
+	then
+;
+
+cyoa-choice: doc-gnome-go
+	($ "text-block.11117475419904407162" i18n.id! cname 0 i18n.arg! .. " is now feeling a little gnomey." 0 i18n.strlit! $) i18n.fmt dochead-done
+		25 %chance if
+			33
+		else
+			75 
+		then cchar .specialhead! -1 cchar .headoff.x!
+		WEAPON_POKIN cchar .weapon_default!		
+;
+cyoa-bridge: doc-gnome-go4
+	"cyoa-text.13473346898285243684" i18n.id! "Who should get the gnome's head?" 0 i18n.strlit! i18n.id@ text!
+	' doc-gnome-go cyoa-human-choice
+
+;
+cyoa-bridge: doc-gnome "The doctor offers to replace your head with a gnome. Yes, the fantasy woodland creature." dochead-cancel
+	numhums 3 > if
+		' doc-gnome-go 2 #cyoa-human-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: doc-gnome-go4
+	else
+		' doc-gnome-go cyoa-human-choice
+	then
+;
+
+cyoa-choice: doc-robot-go
+	($ "text-block.1871473394576712646" i18n.id! cname 0 i18n.arg! .. " is some kind of cyborg. Hopefully " 0 i18n.strlit! .. che 1 i18n.arg! .. " can now talk to the car the next time it breaks down." 1 i18n.strlit! $) i18n.fmt dochead-done
+		($ "text-block.4615603234339966562" i18n.id! cname 0 i18n.arg! .. "'s MAXIMUM MECHANICAL INCREASED!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		50 %chance if
+			39
+		else
+			40 
+		then cchar .specialhead! -1 cchar .headoff.y!
+		1 STAT_MECHANICAL cchar .bonus+ mechanicREV
+;
+cyoa-bridge: doc-robot-go4
+	"cyoa-text.10893890624902487236" i18n.id! "Who should get the robot's head?" 0 i18n.strlit! i18n.id@ text!
+	' doc-robot-go cyoa-human-choice
+
+;
+cyoa-bridge: doc-robot "The doctor shows off a stylish robot head. Become one with machines!" dochead-cancel
+	numhums 3 > if
+		' doc-robot-go 2 #cyoa-human-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: doc-robot-go4
+	else
+		' doc-robot-go cyoa-human-choice
+	then
+;
+
+cyoa-choice: doc-alien-go
+	($ "text-block.8104753567482316470" i18n.id! cname 0 i18n.arg! .. " is now infused with ALIEN INTELLIGENCE! Though, in hindsight it's likely that the alien wasn't the smartest of its species." 0 i18n.strlit! $) i18n.fmt dochead-done
+		51 cchar .specialhead! -1 cchar .headoff.y!
+		6 cchar .wits! witsREV
+;
+cyoa-bridge: doc-alien-go4
+	"cyoa-text.4969753382960527243" i18n.id! "Who should get the alien's head?" 0 i18n.strlit! i18n.id@ text!
+	' doc-alien-go cyoa-human-choice
+
+;
+cyoa-bridge: doc-alien "The doctor presents an alien head in a jar. THE TRUTH IS OUT THERE. The alien looks like a more evolved and intelligent life form, though not so evolved that it could avoid getting preserved in a little jar." dochead-cancel
+	numhums 3 > if
+		' doc-alien-go 2 #cyoa-human-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: doc-alien-go4
+	else
+		' doc-alien-go cyoa-human-choice
+	then
+;
+
+cyoa-choice: doc-beaver-go
+	($ "text-block.11487136487224101567" i18n.id! cname 0 i18n.arg! .. " is now half beaver! This glorious symbol of Canada improves morale." 0 i18n.strlit! $) i18n.fmt dochead-done
+		77 cchar .specialhead! 5 cchar .headoff.y! 3 cchar .headoff.x!
+		fitness++ fitnessREV
+		morale2+all
+;
+cyoa-bridge: doc-beaver-go4
+	"cyoa-text.7913283061129495692" i18n.id! "Who should get the beaver's head?" 0 i18n.strlit! i18n.id@ text!
+	' doc-beaver-go cyoa-human-choice
+
+;
+cyoa-bridge: doc-beaver "Beavers are known for their capacity for aerobic exercise. They're always prancing around and doing jumping jacks. I think that's what I heard in nature documentaries." dochead-cancel
+	numhums 3 > if
+		' doc-beaver-go 2 #cyoa-human-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: doc-beaver-go4
+	else
+		' doc-beaver-go cyoa-human-choice
+	then
+;
+
+cyoa-choice: doc-skele-go
+	($ "text-block.12357346768577852992" i18n.id! cname 0 i18n.arg! .. " now has a skull instead of a head. This is " 0 i18n.strlit! .. "SO cool." 1 i18n.strlit! fbold $) i18n.fmt dochead-done
+		($ "text-block.10416546962789426192" i18n.id! cname 0 i18n.arg! .. "'s MAXIMUM STRENGTH, FITNESS, AND SHOOTING INCREASED!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		78 cchar .specialhead! -1 cchar .headoff.y!
+		-1 STAT_VITALITY cchar .stat+ sting--
+		1 STAT_STRENGTH cchar .bonus+ 
+		1 STAT_FITNESS cchar .bonus+
+		1 STAT_SHOOTING cchar .bonus+		
+;
+cyoa-bridge: doc-skele-go4
+	"cyoa-text.9590649864708608081" i18n.id! "Who should get the skeleton's head?" 0 i18n.strlit! i18n.id@ text!
+	' doc-skele-go cyoa-human-choice
+
+;
+cyoa-bridge: doc-skele "The doctor says he's going to bring out his BEST transplant head, and it turns out to be a skull. Intriguing." dochead-cancel
+	numhums 3 > if
+		' doc-skele-go 2 #cyoa-human-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: doc-skele-go4
+	else
+		' doc-skele-go cyoa-human-choice
+	then
+;
+
+cyoa-choice: doc-swole-go
+	($ "text-block.1181244535365923473" i18n.id! cname 0 i18n.arg! .. " now has the potential of becoming too swole to control!" 0 i18n.strlit! $) i18n.fmt dochead-done
+		($ "text-block.3107499347164767340" i18n.id! cname 0 i18n.arg! .. "'s MAXIMUM STRENGTH INCREASED!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		25 cchar .specialhead! -4 cchar .headoff.y!
+		1 STAT_STRENGTH cchar .bonus+ strengthREV	
+;
+cyoa-bridge: doc-swole-go4
+	"cyoa-text.8958173088411349071" i18n.id! "Who should get the bodybuilder's head?" 0 i18n.strlit! i18n.id@ text!
+	' doc-swole-go cyoa-human-choice
+
+;
+cyoa-bridge: doc-swole "A lot of a bodybuilder's strength is from mental conditioning. So having a bodybuilder's head should let you reach new heights of strength!" dochead-cancel
+	numhums 3 > if
+		' doc-swole-go 2 #cyoa-human-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: doc-swole-go4
+	else
+		' doc-swole-go cyoa-human-choice
+	then
+;
+
+cyoa-choice: doc-mallcop-go
+	($ "text-block.4998676624012724052" i18n.id! cname 0 i18n.arg! .. " now has all the resilience and firearms accuracy of a mall cop!" 0 i18n.strlit! $) i18n.fmt dochead-done
+		($ "text-block.16594217776413319378" i18n.id! cname 0 i18n.arg! .. "'s MAXIMUM SHOOTING DECREASED!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		50 %chance if 69 else 70 then
+		cchar .specialhead! 0 cchar .headoff.y!
+		-2 STAT_SHOOTING cchar .bonus+ shootingREV
+		vitality++ cchar .fullheal
+;
+cyoa-bridge: doc-mallcop-go4
+	"cyoa-text.16348549170589359224" i18n.id! "Who should get the mall cop's head?" 0 i18n.strlit! i18n.id@ text!
+	' doc-mallcop-go cyoa-human-choice
+;
+cyoa-bridge: doc-mallcop "When the zomborpocalypse happens, mall cops will inherit the ruins of the earth.
+	-- Ancient Book of Mall Cop Prophecy" rbold dochead-cancel
+	numhums 3 > if
+		' doc-mallcop-go 2 #cyoa-human-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: doc-mallcop-go4
+	else
+		' doc-mallcop-go cyoa-human-choice
+	then
+;
+
+cyoa-choice: doc-doc-go
+	($ "text-block.770895944040881698" i18n.id! cname 0 i18n.arg! .. " kind of feels like a real doctor. There are some doubts because " 0 i18n.strlit! .. che 1 i18n.arg! .. " didn't get the doctor outfit as part of the transplant." 1 i18n.strlit! $) i18n.fmt dochead-done
+		($ "text-block.12076509385319443829" i18n.id! cname 0 i18n.arg! .. "'s MAXIMUM MEDICAL INCREASED!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		24 cchar .specialhead! -1 cchar .headoff.y!
+		0 cchar .loyalty!
+		1 STAT_MEDICAL cchar .bonus+ medicalREV
+		78 victim .specialhead! -1 victim .headoff.y!
+;
+cyoa-bridge: doc-doc-go4
+	"cyoa-text.8618496375597308206" i18n.id! "Who should get the mad doctor's head?" 0 i18n.strlit! i18n.id@ text!
+	' doc-doc-go cyoa-human-choice
+;
+cyoa-bridge: doc-doc "The doctor points at his head. He claims it's the second best one he has in stock." dochead-cancel
+	numhums 3 > if
+		' doc-doc-go 2 #cyoa-human-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: doc-doc-go4
+	else
+		' doc-doc-go cyoa-human-choice
+	then
+;
+
+// End Heads
+
+deck-new
+	"choice.13704030774773694483" i18n.id! "Chicken" 0 i18n.strlit! i18n.id@ choice-card: doc-chicken
+	"choice.8626085204754865729" i18n.id! "Hero's Head" 0 i18n.strlit! i18n.id@ choice-card: doc-hero
+	"choice.1009325909912168673" i18n.id! "Dog's Head" 0 i18n.strlit! i18n.id@ choice-card: doc-dog
+	"choice.14838844050867638149" i18n.id! "Clown" 0 i18n.strlit! i18n.id@ choice-card: doc-clown
+	"choice.10515362479871834870" i18n.id! "Gnome Zone" 0 i18n.strlit! i18n.id@ choice-card: doc-gnome
+	"choice.1066908112146438726" i18n.id! "Robot Head" 0 i18n.strlit! i18n.id@ choice-card: doc-robot
+	"choice.12297322933334446347" i18n.id! "Alien" 0 i18n.strlit! i18n.id@ choice-card: doc-alien
+	"choice.10835319407263108275" i18n.id! "Tiny Beaver Head" 0 i18n.strlit! i18n.id@ choice-card: doc-beaver
+	"choice.9732773799144308453" i18n.id! "A Skull" 0 i18n.strlit! i18n.id@ choice-card: doc-skele
+	"choice.5543161025080870024" i18n.id! "Bodybuilder" 0 i18n.strlit! i18n.id@ choice-card: doc-swole
+	"choice.17508624800750033211" i18n.id! "Mall Cop" 0 i18n.strlit! i18n.id@ choice-card: doc-mallcop
+	"choice.6105978987025365596" i18n.id! "Mad Doctor" 0 i18n.strlit! i18n.id@ choice-card: doc-doc
+shuffles value dochead-pick-stack-base // Shuffle before-hand, and just pick the top 3
+
+: draw-3-dochead 3 stack sizes for
+		dochead-pick-stack-base i picks nip shove
+	next
+	to 3-dochead-stack
+;
+
+: pick-3-docheads
+	choice( "choice-block.9639227829444996214" i18n.id! "Keep old head" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	draw-3-dochead
+	cyoa-3-docheads
+;
+
+cyoa-bridge: trade-rare-doc-pick
+	($ "text-block.4197634318609484616" i18n.id! "Great! Here's what I have ready to go.
+	Let me know which head you're interested in! I only have time for one transplant. I'm going " 0 i18n.strlit! pbold .. "GOLFING" 1 i18n.strlit! rbold .. " after this because I'm a " 2 i18n.strlit! pbold .. "DOCTOR." 3 i18n.strlit! rbold $) i18n.fmt text!
+		"cyoa-title.12246153523896509828" i18n.id! "A Brand New Head" 0 i18n.strlit! i18n.id@ cyoa-title!
+		
+		pick-3-docheads
+;
+
+' trade-rare-doc-pick to trade-rare-doc-repick
+
+cyoa: trade-rare-doc
+	"cyoa-title.3886980051712812899" i18n.id! "Reputable Doctor" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cicon
+	cchar to victim
+	($ "text-block.2551483407415447364" i18n.id! "It's a doctor. A " 0 i18n.strlit! .. "REAL" 1 i18n.strlit! rbold .. " doctor, he's wearing a doctor outfit and everything!
+	" 2 i18n.strlit! .. "Let's cut right to the chase... I can replace your head with a better head. " 3 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+		numhums 1 < if
+			($ "text-block.1286456970969265743" i18n.id! "Wait a second... get out of here! I'm not a vet!" 0 i18n.strlit! rbold $) i18n.fmt +text
+		else
+			($ "text-block.2366193445609523319" i18n.id! "I'm NOT mad! But I am going mad, so there's a pretty big discount. Only 5 food!" 0 i18n.strlit! rbold $) i18n.fmt +text +cr foodamt
+		then
+	
+	trunk-food 5 < numhums 1 < or if
+		"cyoa-text.15011225387255574311" i18n.id! "Looks like you're stuck with your old head." 0 i18n.strlit! i18n.id@ +crtext
+		choice( "choice-block.12527080384040764853" i18n.id! "Leave in great shame" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	else
+		choice( "choice-block.6756860997211101109" i18n.id! "No way, Jose" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.10760039791743770773" i18n.id! "Show me what you got!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rare-doc-pick
+	then
+;
+
+// Barkley 2 Wizard
+
+0 value wiz-dailyfortune
+
+: diewiz pbold .. " die a terrible death!" fbold ;
+
+0 stack
+	"shove.7375346413050174640" i18n.id! "You will encounter a mysterious clown, and then you will" 0 i18n.strlit! i18n.id@ shove
+	"shove.12882375598233749953" i18n.id! "I see you finding a huge supply of food in the near future, after which you will make a mistake and" 0 i18n.strlit! i18n.id@ shove
+	"shove.654531063862202248" i18n.id! "You will find true love on the Death Road! Shortly after that you will" 0 i18n.strlit! i18n.id@ shove
+	"shove.13402991140060941431" i18n.id! "You won't make it to Canada, instead you will" 0 i18n.strlit! i18n.id@ shove
+	"shove.12153007348803847965" i18n.id! "You will refuse helping someone in need, and the fates will punish you by making you" 0 i18n.strlit! i18n.id@ shove
+	"shove.1526310775519666760" i18n.id! "You will reach Canada! I see it! Then you will" 0 i18n.strlit! i18n.id@ shove
+	"shove.3940868878071929170" i18n.id! "You will be succeeded by an army of super-intelligent dogs that make a new civilization. They will replace mankind. You won't see this because you will" 0 i18n.strlit! i18n.id@ shove
+	"shove.16663277858527566715" i18n.id! "The zombies get bored and quit. This happens long after you" 0 i18n.strlit! i18n.id@ shove
+	"Saying COOL IT gets your team in trouble, and you" rbold shove
+	"shove.9597645613154126487" i18n.id! "Your lucky numbers are 4 and 22! Also, you will" 0 i18n.strlit! i18n.id@ shove
+	"shove.9671222080603962746" i18n.id! "A mysterious stranger will cross your path and you both" 0 i18n.strlit! i18n.id@ shove
+	"shove.17311910752138434123" i18n.id! "The zombies all get replaced by werewolves and you" 0 i18n.strlit! i18n.id@ shove
+	"shove.1426864411301532077" i18n.id! "The Well of Wishes hides in the Crypt of Decay! You won't find it though, you'll" 0 i18n.strlit! i18n.id@ shove
+	"shove.17678237945604997832" i18n.id! "It will rain tomorrow. Or it won't. One of those two. You will" 0 i18n.strlit! i18n.id@ shove
+	"shove.16759585083111632778" i18n.id! "Mostly just seeing death in your future, sorry. You'll most likely" 0 i18n.strlit! i18n.id@ shove
+	"shove.18084041728020947131" i18n.id! "The prophesies speak of you! They state you will" 0 i18n.strlit! i18n.id@ shove
+	"shove.13058755613024150141" i18n.id! "You shall make it to Canada! It is foreseen! Just kidding, you'll" 0 i18n.strlit! i18n.id@ shove
+value wizard-fortune-base
+wizard-fortune-base shuffles var wizard-fortune
+
+cyoa-choice: trade-rare-wiz-fortune
+	"cyoa-title.16932133159774965831" i18n.id! "YOUR FORTUNE" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ wizard-fortune pops nip diewiz $) text!
+	-1 trunk-food+
+	' wiz-dailyfortune ++
+	morale--all
+	someone choosechar
+	($ "text-block.937530881335584679" i18n.id! cname 0 i18n.arg! .. " resolves to defy fate!" 0 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.13827798528547559240" i18n.id! cname 0 i18n.arg! .. " - MAX HEALTH AND LUCK INCREASED!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		vitality++
+		777777777 cchar .seed!
+;
+
+cyoa-choice: trade-rare-wiz-tarot-go
+	($ "text-block.11334543868751876055" i18n.id! "The tarot reading reveals amazing personal truths about " 0 i18n.strlit! .. cname 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt text!
+	-5 trunk-food+
+	cchar .showitall
+;
+
+cyoa-bridge: trade-rare-wiz-tarot
+	solo if
+		someone choosechar trade-rare-wiz-tarot-go
+	then;
+	"cyoa-text.17648377455363662660" i18n.id! "Who should get the tarot reading? It will reveal a lot about them." 0 i18n.strlit! i18n.id@ text!
+	' trade-rare-wiz-tarot-go cyoa-team-choice
+;
+
+cyoa-bridge: trade-rare-wiz-recruit
+	($ "text-block.2254711766163140674" i18n.id! Thegroup 0 i18n.arg! .. " hires the wizard!
+	" 0 i18n.strlit! .. "The prophecies still say that you will" 1 i18n.strlit! diewiz $) i18n.fmt cyoa-text! basic-tone
+	-20 trunk-food+
+	clear-cyoa cchar to recruitee witsREV
+	team-full? if
+		($ "text-block.3079325179173873883" i18n.id! "The group is full.
+		Who would you like to replace to make room for the wizard?" 0 i18n.strlit! $) i18n.fmt +crtext
+		' recruit-replace cyoa-team-choice
+	else
+		recruited
+	then	
+
+;
+
+cyoa: trade-rare-wiz
+	"cyoa-title.11967343882521571367" i18n.id! "The Wizard" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cicon
+	($ "text-block.3495416161367607906" i18n.id! "This guy looks like he might be a wizard.
+	" 0 i18n.strlit! .. "I'm a wizard! I can foresee your future, or reveal hidden truths with the power of the tarot!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	+text +cr foodamt
+	trunk-food 1 < if
+		($ "text-block.5948736495764003680" i18n.id! "Free fortune: You're going to starve! Then you'll" 0 i18n.strlit! diewiz $) i18n.fmt +crtext
+		choice( "choice-block.15935430218079448806" i18n.id! "Cool, a free fortune!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	else
+		choice( "choice-block.4336423355259590423" i18n.id! "Give nothing to this FRAUD" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		wiz-dailyfortune 1 < if
+			choice( "choice-block.5042091056275781830" i18n.id! "Get fortune - 1 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rare-wiz-fortune
+		then
+	then
+	trunk-food 4 > if
+		choice( "choice-block.14510585351831354218" i18n.id! "Get a tarot reading - 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rare-wiz-tarot
+	then
+	trunk-food 19 > if
+		choice( "choice-block.13613659671427273913" i18n.id! "Recruit wizard - 20 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rare-wiz-recruit
+	then
+;
+
+// Book seller
+
+0 value rarebook-cheap
+0 value rarebook-dog
+0 value rarebook-map
+
+: trade-rare-book-cheap
+	' rarebook-cheap ++
+	cyoa{ bookmag-get2 }
+	-5 trunk-food+
+;
+
+cyoa-choice: trade-rare-book-dog
+	' rarebook-dog ++
+	($ "text-block.12390851477558126105" i18n.id! Thegroup 0 i18n.arg! .. " reads " 0 i18n.strlit! .. "THE ULTIMATE GUIDE TO DOGS" 1 i18n.strlit! pbold .. ". This massive book has every page filled with dog knowledge." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	($ "text-block.15412024931816216446" i18n.id! gHe 0 i18n.arg! .. " gains the perk: " 0 i18n.strlit! .. "FRIEND OF DOG!" 1 i18n.strlit! fbold $) i18n.fmt +crtext
+	statmod{ ' .dogpal foreach-human-char }
+	-15 trunk-food+
+;
+
+cyoa-choice: trade-rare-book-map
+	' rarebook-map ++
+	($ "text-block.8011134795391648939" i18n.id! Thegroup 0 i18n.arg! .. " buys " 0 i18n.strlit! .. "P.L. PLARKEN'S MAP ATLAS" 1 i18n.strlit! pbold .. ". It contains maps of every street from here to Canada. This will be extremely valuable." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	($ "text-block.12909514364835804411" i18n.id! gHe 0 i18n.arg! .. " gains the perk: " 0 i18n.strlit! .. "EXPLORER!" 1 i18n.strlit! fbold $) i18n.fmt +crtext
+	statmod{ ' .explorer foreach-human-char }
+	-15 trunk-food+
+;
+
+: trade-rare-book-draw
+	choice( "choice-block.3673772156238829809" i18n.id! bookmagtitle 0 i18n.arg! .. " - 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rare-book-cheap
+;
+
+cyoa: trade-rare-book
+	"cyoa-title.7587754121052149289" i18n.id! "Rare Books" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cicon
+	($ "text-block.7102965737348689361" i18n.id! "This bookish trader talks about how she's selling valuable rare books.
+	" 0 i18n.strlit! .. "Please don't mess with the display books! They're fake, I put them down to confuse book thieves." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	+text +cr foodamt
+	trunk-food 5 < if
+		($ "text-block.12515675260160399152" i18n.id! "You don't have enough food to buy any of the good books!" 0 i18n.strlit! $) i18n.fmt +crtext
+		choice( "choice-block.11343702165132094376" i18n.id! "I wanted those books" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	else
+		choice( "choice-block.688374083225497089" i18n.id! "Books are for nerds" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		trunk-food 4 > rarebook-cheap 1 < and if
+			trade-rare-book-draw
+		then
+		trunk-food 14 > if
+			rarebook-dog 1 < if
+				choice( "choice-block.16409663537951899982" i18n.id! "THE ULTIMATE GUIDE TO DOGS" 0 i18n.strlit! pbold .. " - 15 food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rare-book-dog
+			then
+			rarebook-map 1 < if
+				choice( "choice-block.13264016402788827310" i18n.id! "P.L. PLARKEN'S MAP ATLAS" 0 i18n.strlit! pbold .. " - 15 food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rare-book-map
+			then
+		then
+	then
+;
+
+// COLD STEEL
+
+cyoa-choice: trade-rare-coldsteel-buy
+	($ "text-block.6626744597978342146" i18n.id! Thegroup 0 i18n.arg! .. " buys the giant sword.
+	" 0 i18n.strlit! .. "You will not regret the purchase of a Cold Steel sword!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_ZWEI trunk.weapon+ -45 trunk-food+
+	clear-cyoa goodfx
+;
+
+cyoa-bridge: trade-rare-coldsteel-demo
+	clear-cyoa cchar to recruitee goodfx 
+	($ "text-block.6104812957730923778" i18n.id! "He thought you'd never ask.
+	" 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " temporarily recruits " 1 i18n.strlit! .. rname 1 i18n.arg! .. " so that he can provide a live demonstration.
+	" 2 i18n.strlit! .. "You'll be amazed by the power of the Cold Steel Greatsword!" 3 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	team-full? if
+		($ "text-block.2783595968221301022" i18n.id! "The group is full.
+		Who would you like to replace to make room?" 0 i18n.strlit! $) i18n.fmt +crtext
+		recruit-replace?
+	else
+		recruited
+	then	
+
+;
+
+cyoa-bridge: trade-rare-coldsteel-demo-fullgroup
+	($ "text-block.4809333183523106904" i18n.id! "Your group is full. If you ask for the demo, " 0 i18n.strlit! .. "you will have to choose a team member to boot from the group!
+	You will then gain a temporary recruit for the next location." 1 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+	choice( "choice-block.1438916509675943910" i18n.id! "Cancel the demo" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.16749718527529649569" i18n.id! "Ditch someone for demo" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rare-coldsteel-demo
+;
+
+cyoa: trade-rare-coldsteel
+	"cyoa-title.5143095510235623324" i18n.id! "Cold Steel Knives" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cicon
+	($ "text-block.12292102996817672596" i18n.id! "I'm selling the finest weapon you'll ever see, before or after the zombie apocalypse.
+		It's the Cold Steel Greatsword from Cold Steel Knives! Only 45 food!" 0 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	+text +cr foodamt
+	choice( "choice-block.14376944344915033091" i18n.id! "I'm not good enough for this sword " 0 i18n.strlit! .. DX 0 i18n.arg! $) i18n.fmt ($ swap )choice
+	trunk-food 44 > if
+		choice( "choice-block.1860228675803825060" i18n.id! "Buy the Greatsword - 45 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rare-coldsteel-buy
+	then
+	team-full? if
+		choice( "choice-block.15718062812631228908" i18n.id! "Ask for a demo" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rare-coldsteel-demo-fullgroup
+	else
+		choice( "choice-block.15718062812631228908" i18n.id! "Ask for a demo" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rare-coldsteel-demo
+	then
+
+;
+
+// SKELETAL KNIGHT
+
+0 value skelknight-bomb
+0 value skelknight-hammer
+0 value skelknight-gladius
+
+cyoa-bridge: trade-skelknight-25
+	($ "text-block.8994730462413144408" i18n.id! Thegroup 0 i18n.arg! .. " buys the " 0 i18n.strlit! .. "SKULL HAMMER.
+	" 1 i18n.strlit! fbold .. "Beholdeth the incredible destructive power of my spare SKULL HAMMER." 2 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_SKULLMACE trunk.weapon+ -25 trunk-food+ ' skelknight-hammer ++ goodfx
+;
+
+cyoa-bridge: trade-skelknight-15
+	($ "text-block.17497961717279732378" i18n.id! Thegroup 0 i18n.arg! .. " buys the skeleton's shortsword!
+	" 0 i18n.strlit! .. "This gladius is a great sword, yet I never liked it becauseth it's not skull themed." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_GLADIUS trunk.weapon+ -15 trunk-food+ ' skelknight-gladius ++
+;
+
+cyoa-choice: trade-skelknight-5
+	($ "text-block.5289719295437634410" i18n.id! Thegroup 0 i18n.arg! .. " buys five Bomb Skulls!
+	" 0 i18n.strlit! .. "These skulls art enchanted with devastating SKULL POWER!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	5 WEAPON_BOMBSKULL trunk.weapon+ -5 trunk-food+ ' skelknight-bomb ++
+;
+
+cyoa-choice: trade-skelknight-1
+	($ "text-block.16957343638583636170" i18n.id! pname 0 i18n.arg! .. " asks the skeleton why it needs food.
+	" 0 i18n.strlit! .. "Because I eat it, you dinguseth!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	pchar .morale-- badfx
+;
+
+cyoa-choice: trade-skelknight-coolit
+	cpet? if
+		($ "text-block.18172340589375027571" i18n.id! cname 0 i18n.arg! .. " farts on the skeleton knight's bone pile." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.17394713118384300813" i18n.id! cname 0 i18n.arg! .. " tells the skeletal knight to " 0 i18n.strlit! .. "COOL IT." 1 i18n.strlit! pbold $) i18n.fmt
+	then cyoa-text!
+	cool-it-7 if
+		($ "text-block.9491503338643471468" i18n.id! "His skull makes rapid creaking noises. Laughter?
+		" 0 i18n.strlit! .. "I haven't heard a jape like that in ten centuries!" 1 i18n.strlit! pbold $) i18n.fmt goodfx +crtext
+			WEAPON_GLADIUS recruitee .weaponb!
+			1 recruitee .weapon_nodropb!
+			WEAPON_BOMBSKULL recruitee .weaponc!
+			3 recruitee .stackedc!
+		cooled-it 
+		team-full? if
+			($ "text-block.16735787459697206859" i18n.id! "He insists on joining. Who would you like to replace to make room for " 0 i18n.strlit! .. rname 0 i18n.arg! .. "?" 1 i18n.strlit! $) i18n.fmt +crtext
+			' recruit-replace cyoa-team-choice
+		else
+			recruited
+		then clear-cyoa recruitee .strengthREV recruitee .fitnessREV
+	else cool-it++
+		($ "text-block.14665975678239090653" i18n.id! "YOU COOLETH IT! YOU COOLETH IT!!" 0 i18n.strlit! pbold .. "
+		The heavily armed knight threatens to send " 1 i18n.strlit! .. thegroup 0 i18n.arg! .. " to the " 2 i18n.strlit! .. "BONE ZONE" 3 i18n.strlit! fbold $) i18n.fmt +crtext badfx trade-flee
+	then attitudeREV witsREV
+
+;
+
+cyoa: trade-rare-skelknight
+	"cyoa-title.7939835096496974411" i18n.id! "Skeleton Knight" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.3754582486901884234" i18n.id! "It's an animated skeleton, wearing plate armor.
+	" 0 i18n.strlit! .. "I also hate zombies. They're coated in skin and flesh. It's disgusting!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	skelknight-bomb 1 < skelknight-hammer 1 < skelknight-gladius 1 < or or if 
+		"I'll sell you some of my spare weapons, if it pleaseth you."
+	else
+		"That's all I can spareth! Have fun with your crusade."
+	then pbold +crtext
+	basic-tone foodamt
+	choice( "choice-block.5659732269136609593" i18n.id! "No thanks" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	most-grating if 
+		charchoice( "choice-block.14360044878693312697" i18n.id! " tells him to COOL IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: trade-skelknight-coolit
+	then
+	trunk-food 5 < if
+		choice( "choice-block.12663816226164864502" i18n.id! "Ask why he needs food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-skelknight-1
+	else
+		trunk-food 24 > skelknight-hammer 1 < and if
+			choice( "choice-block.8738284925075977332" i18n.id! "Skull Hammer for 25 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-skelknight-25
+		then
+		trunk-food 14 > skelknight-gladius 1 < and if
+			choice( "choice-block.6563170690971847969" i18n.id! "Gladius for 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-skelknight-15
+		then
+		trunk-food 4 > skelknight-bomb 1 < and if
+			choice( "choice-block.12897224898304151509" i18n.id! "5 Bomb Skulls for 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-skelknight-5
+		then
+	then
+;
+
+// Sleepy Trader
+
+0 value sleepy-ate
+
+: sleepy-ate-food sleepy-ate 1 < if	1 else sleepy-ate 2 < if 2 else 4 then then ;
+
+cyoa-choice: trade-rare-sleep-feed
+	($ "text-block.7442068079296572991" i18n.id! pname 0 i18n.arg! .. " jams food into the sleeping person's face." 0 i18n.strlit! $) i18n.fmt text!
+	sleepy-ate-food -1 * trunk-food+
+	' sleepy-ate ++
+	sleepy-ate 2 > if
+		($ "text-block.11448528412833970833" i18n.id! pname 0 i18n.arg! .. " starts to understand " 0 i18n.strlit! .. vhis 1 i18n.arg! .. " perfect zen tranquility, and learns the " 1 i18n.strlit! .. "SOUND SLEEPER" 2 i18n.strlit! rbold .. " ability!" 3 i18n.strlit! $) i18n.fmt +crtext 
+		statmod{ pchar .soundsleep }
+		($ "text-block.12486009503585532842" i18n.id! "Someone notices that " 0 i18n.strlit! .. pname 0 i18n.arg! .. " has been jamming large amounts of food into a sleeping person's mouth." 1 i18n.strlit! $) i18n.fmt +crtext
+		"cyoa-text.7816367481252877156" i18n.id! "HEY! YOU GET OUT OF THIS CAMP RIGHT NOW!" 0 i18n.strlit! i18n.id@ rbold +crtext
+		($ "text-block.11012481507140716796" i18n.id! Thegroup 0 i18n.arg! .. " runs away, fleeing from the trader camp!" 0 i18n.strlit! $) i18n.fmt +crtext
+		badfx quitmission		
+	else
+		($ "text-block.7513975656734079291" i18n.id! vHe 0 i18n.arg! .. " talks nonsense in " 0 i18n.strlit! .. vhis 1 i18n.arg! .. " sleep.
+		Or at least it sounds like nonsense, at first. " 1 i18n.strlit! .. pname 2 i18n.arg! .. " thinks about it and realizes it's valuable knowledge." 2 i18n.strlit! $) i18n.fmt +crtext goodfx
+		pchar rewardevent-random
+	then
+;
+
+cyoa: trade-rare-sleep
+	"cyoa-title.15096030333980795751" i18n.id! "Sleeping Trader" 0 i18n.strlit! i18n.id@ cyoa-title! iicon
+	interactee .character@ to victim
+	"cyoa-text.731463010526956153" i18n.id! "This person is asleep. How could they sleep so soundly in the middle of the zombocalypse? Right on the ground, no less." 0 i18n.strlit! i18n.id@ text!
+	($ "text-block.8709319524419305169" i18n.id! vHe 0 i18n.arg! .. " must have it all figured out." 0 i18n.strlit! $) i18n.fmt +crtext
+	sleepy-ate 1 > if
+		($ "text-block.5643138105106020436" i18n.id! RED .. "WARNING: Jamming 4 more food in " 0 i18n.strlit! .. vhis 0 i18n.arg! .. " mouth will get you in trouble, but will also give " 1 i18n.strlit! .. pname 1 i18n.arg! .. " a new ability!" 2 i18n.strlit! rbold $) i18n.fmt +crtext
+	else
+		
+	then
+		choice( "choice-block.15728960014178825033" i18n.id! "Leave " 0 i18n.strlit! .. vhim 0 i18n.arg! .. " alone" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+		trunk-food sleepy-ate-food 1 - > if
+			pchar charchoice( "choice-block.10979483718049065715" i18n.id! ": Feed " 0 i18n.strlit! .. vhim 0 i18n.arg! .. " " 1 i18n.strlit! .. sleepy-ate-food 1 i18n.arg! .. " food" 2 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rare-sleep-feed
+		then
+;
+
+// Chicken
+
+0 value chicken-egg
+
+cyoa-choice: trade-chicken-6
+	($ "text-block.10953051210859823696" i18n.id! pname 0 i18n.arg! .. " buys up a half dozen eggs. Zombies beware!
+	" 0 i18n.strlit! .. "BAKKAAAAAAAAAAAAW!" 1 i18n.strlit! fbold $) i18n.fmt cyoa-text!
+	goodfx 6 weapondef{ WEAPON_EGG } trunk.weapon+ -6 trunk-food+ 6 ' chicken-egg +!
+;
+
+cyoa-choice: trade-chicken-3
+	($ "text-block.5766127255203072240" i18n.id! pname 0 i18n.arg! .. " buys a few eggs, adding to the egg arsenal.
+	" 0 i18n.strlit! .. "BAKAAAAW!" 1 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+	goodfx 3 weapondef{ WEAPON_EGG } trunk.weapon+ -3 trunk-food+ 3 ' chicken-egg +!
+;
+
+cyoa-choice: trade-chicken-1
+	($ "text-block.11966003999413961383" i18n.id! pname 0 i18n.arg! .. " buys up a single precious egg.
+	" 0 i18n.strlit! .. "BAWK!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	goodfx 1 weapondef{ WEAPON_EGG } trunk.weapon+ -1 trunk-food+ 1 ' chicken-egg +!
+;
+
+cyoa: trade-rare-chicken
+	"cyoa-title.14206084687245334492" i18n.id! "Free Range Chicken" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.12127747224291621705" i18n.id! "This chicken has opened up a business for itself!
+	" 0 i18n.strlit! .. "BAKAW!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	chicken-egg 11 > if
+		"cyoa-text.10286331518296196435" i18n.id! "The chicken has run out of eggs!" 0 i18n.strlit! i18n.id@ +crtext clear-cyoa
+	then;
+	basic-tone +cr foodamt
+	trunk-food 1 < if
+		"cyoa-text.7190927420329217167" i18n.id! "The chicken takes pity on you and gives you a free egg." 0 i18n.strlit! i18n.id@ +crtext
+		goodfx 1 weapondef{ WEAPON_EGG }  trunk.weapon+ clear-cyoa
+	else
+		"cyoa-text.16339739577248282591" i18n.id! "It is selling very fresh eggs! 1 egg per 1 food." 0 i18n.strlit! i18n.id@ +crtext
+		choice( "choice-block.5659732269136609593" i18n.id! "No thanks" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		trunk-food 5 > chicken-egg 7 < and if
+			choice( "choice-block.7915885064277346910" i18n.id! "Buy 6 Eggs" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-chicken-6
+		then
+		trunk-food 2 > chicken-egg 10 < and if
+			choice( "choice-block.9332908282036919766" i18n.id! "Buy 3 Eggs" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-chicken-3
+		then
+		chicken-egg 12 < if
+			choice( "choice-block.14353420571789937426" i18n.id! "Buy 1 Egg" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-chicken-1
+		then
+	then
+;
+
+// Nerd
+
+0 value nerd-green
+0 value nerd-red
+
+cyoa-choice: trade-nerd-red
+	($ "text-block.16160049261171754611" i18n.id! pname 0 i18n.arg! .. " buys a red turret. The ultimate turret. Throw it and then see zombies get mowed down.
+	" 0 i18n.strlit! .. "No more zombie problems!
+	Until the turret runs out of ammo..." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	goodfx 1 WEAPON_TURRETRED trunk.weapon+ -12 trunk-food+ ' nerd-red ++
+;
+
+cyoa-choice: trade-nerd-green
+	($ "text-block.15064029138833608633" i18n.id! pname 0 i18n.arg! .. " buys a green turret. Throw it on the ground and watch it go.
+	" 0 i18n.strlit! .. "These can help a lot in a fight!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	goodfx 1 WEAPON_TURRETGREEN trunk.weapon+ -6 trunk-food+ ' nerd-green ++
+;
+
+cyoa: trade-rare-nerd
+	"cyoa-title.15059526383134960549" i18n.id! "What a Nerd" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.2799678253405446039" i18n.id! "This nerd is surrounded by beeping nerd doodads.
+	" 0 i18n.strlit! .. "I'm not a nerd! I have lots of interests! I go to sports bars!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	nerd-green 1 > nerd-red 0 > and if
+		"cyoa-text.8675264317954864535" i18n.id! "The nerd has run out stock!" 0 i18n.strlit! i18n.id@ +crtext clear-cyoa
+	then;
+	basic-tone +cr foodamt
+	trunk-food 6 < if
+		"cyoa-text.239244701369557443" i18n.id! "You can't afford anything. The nerd gives you a pukeyball as a consolation prize." 0 i18n.strlit! i18n.id@ +crtext
+		goodfx 1 WEAPON_PUKEYBALL trunk.weapon+ clear-cyoa
+	else
+		choice( "choice-block.5659732269136609593" i18n.id! "No thanks" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		trunk-food 5 > nerd-green 2 < and if
+			choice( "choice-block.14810956346782614474" i18n.id! "Buy Green Turret - 6 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-nerd-green
+		then
+		trunk-food 11 > nerd-red 1 < and if
+			choice( "choice-block.11366065190167008419" i18n.id! "Buy Red Turret - 12 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-nerd-red
+		then
+	then
+;
+
+} } 

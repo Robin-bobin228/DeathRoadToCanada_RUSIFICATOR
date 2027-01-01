@@ -1,0 +1,132 @@
+
+cyoa{
+cyoa-bridge: johnny-recruit
+	cchar to recruitee
+	"cyoa-title.16973378426134631698" i18n.id! "Fighting Again" 0 i18n.strlit! i18n.id@ cyoa-title! ricon goodfx
+	"Sure, I like hanging out with JERKS. Let's see how far we can go!" pbold cyoa-text! clear-cyoa
+	0.25 cchar .ai.wander_chance! 0 nearest .unseen!
+	2 cchar .morale!
+	team-full? if
+		"cyoa-text.16008610391868470121" i18n.id! "Kick someone from the group:" 0 i18n.strlit! i18n.id@ +crtext recruit-replace? // ' recruit-replace? cyoa-team-choice
+	else
+		recruited
+	then
+;
+
+cyoa: johnny-talk
+	interactee .character@ choosechar cicon
+	"cyoa-title.4067811449035937758" i18n.id! "Army Dude" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"... What are YOU lookin' at, huh?" pbold cyoa-text!
+	choice( "choice-block.5154489922496554348" i18n.id! "Leave him alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.12957798144482679411" i18n.id! "Try to recruit" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: johnny-recruit
+;
+}
+
+"
+:map 1
+:tags johnnystart
+:size 7 9 
+:off 10 3 
+:tiles 
+2222222
+2333332
+2111112
+2112112
+2112662
+2112662
+2112112
+2222222
+3333333
+
+:map 2
+:tags johnnystairs
+:size 7 18 
+:off 18 7 
+:tiles 
+2222222
+2333332
+2111112
+2111112
+2111112
+2211122
+3211123
+0266620
+0266620
+0266620
+0266620
+0266620
+0266620
+0266620
+0266620
+0211120
+0222220
+0333330
+
+:map 3
+:tags johnnyend
+:scriptA spawn-johnny
+:scriptB johnny-furniture
+:scriptC johnny-table
+:size 10 9
+:off 12 12 
+:tiles 
+2222222222
+2333333332
+2111111112
+2111111112
+21B11A11C2
+2111111112
+2111111112
+2222222222
+3333333333
+" $parse-rooms
+
+map{ roomgen{
+
+: spawn-johnny
+	new-npc@ 0 over .ai.wander_chance! .johnnyfy
+	cyoa{ ' johnny-talk cyoa! }
+;
+
+: johnny-furniture
+	bed 50 movey
+	officedesk -1 movey
+	officechair
+;
+: johnny-table
+	chair -1 movex 1.5 movey
+	table 1.5 movey
+	toilet -2 movey 0 lt .flies!
+;
+: johnnystart-script s edge-inc s random-edge-door "johnnystairs" only-with-door ;
+: johnnystairs-script s edge-inc s random-edge-door "johnnyend" only-with-door ;
+
+locdef{
+location: johnny-house
+	max-rooms: 3
+	entry-tags: johnnystart
+	script: set-theme-bunker 
+	pre-script: set-theme-bunker
+	post-script: nad
+	
+	room-choice: johnnystart
+		room-weight: 300
+		room-count: 1
+		room-script:
+		room-post-script: johnnystart-script
+		filter-only
+	
+	room-choice: johnnystairs
+		room-weight: 300
+		room-count: 1
+		room-script: gcloset-theme
+		room-post-script: johnnystairs-script
+		filter-only
+	
+	room-choice: johnnyend
+		room-weight: 300
+		room-count: 1
+		room-script: gcloset-theme
+		room-post-script:
+		filter-only
+} } }

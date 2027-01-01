@@ -1,0 +1,509 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+0 value wyk-checker
+0 value wyk-name
+0 value wyk-key1
+0 value wyk-key2
+0 value wyk-key3
+0 value wyk-key4
+0 value wyk-win1
+0 value wyk-win2
+0 value wyk-win3
+
+load? wyk/wyk.df
+
+: puppymode ;
+: kittenmode ;
+
+load? puppy.df
+load? kitten.df
+
+: wyk? wyk-checker 0 > ;
+
+cyoa{ road{
+
+	0 stack
+		"shove.8191454193259570338" i18n.id! "Run whenever you can! Fight when you're forced to. These zombies do not drop zombie loot." 0 i18n.strlit! i18n.id@ shove
+		"shove.12647727388863879040" i18n.id! "Scavenge for all the ammo you can. Build up the skills of your team. You'll need to become stronger!" 0 i18n.strlit! i18n.id@ shove
+		"shove.11413395133074429595" i18n.id! "Swinging melee weapons around is exhausting until you increase your strength and fitness!" 0 i18n.strlit! i18n.id@ shove
+		"shove.1707052203631168083" i18n.id! "When exhausted, you start to sweat. Stop swinging for awhile or you'll do much less damage." 0 i18n.strlit! i18n.id@ shove
+		"shove.12242187684689506516" i18n.id! "You can keep your car going way longer if you have a great mechanic in the team." 0 i18n.strlit! i18n.id@ shove
+		"shove.2683097223455267998" i18n.id! "If you don't like your Always Be Looting choices, try driving around for new locations." 0 i18n.strlit! i18n.id@ shove
+		"shove.10964058673456057481" i18n.id! "More people means more fighters! It also means more food consumption." 0 i18n.strlit! i18n.id@ shove
+		"shove.9650119988275117228" i18n.id! "Someone with maxed Medical skill needs less medical supplies for healing, or sometimes none." 0 i18n.strlit! i18n.id@ shove
+		"shove.113859022401152001" i18n.id! "Higher Shooting skill means better firearms handling, with each shot piercing more zombies!" 0 i18n.strlit! i18n.id@ shove
+		"shove.13078744449496736009" i18n.id! "Strength lets you pick up and throw heavier furniture. Thrown furniture is the best weapon." 0 i18n.strlit! i18n.id@ shove
+		"shove.16169022999951442247" i18n.id! "A combination of Strength and Fitness determines weapon swing speed and energy use." 0 i18n.strlit! i18n.id@ shove
+		"shove.12882678091474396984" i18n.id! "Make sure you create some custom characters! They can show up at random in the game." 0 i18n.strlit! i18n.id@ shove
+		"shove.18418895555993160040" i18n.id! "For the final stage of the trip, you will need a good group or great weapons." 0 i18n.strlit! i18n.id@ shove
+		"shove.7664310630992423629" i18n.id! "Fitness reduces melee weapon cooldown. You get a significant bonus to stamina regen at 6 fitness!" 0 i18n.strlit! i18n.id@ shove
+		"shove.5860039165707973567" i18n.id! "TIRED gives big stat penalties! Clear it by sleeping in the next camp or resting before a mission." 0 i18n.strlit! i18n.id@ shove
+		"shove.6189038075342378994" i18n.id! "If team member morale gets too low, they will start arguing, despairing, and backstabbing." 0 i18n.strlit! i18n.id@ shove
+		"shove.3961173507308842547" i18n.id! "Throw furniture by picking it up then pressing attack. Throwing can be powerful and efficient." 0 i18n.strlit! i18n.id@ shove
+		"shove.3831585182228382012" i18n.id! "Characters can have personality traits that give them more options in events!" 0 i18n.strlit! i18n.id@ shove
+		"shove.27618766277162428" i18n.id! "Paranoid characters can reduce the severity of bandit attacks, or reveal the stats of new recruits." 0 i18n.strlit! i18n.id@ shove
+		"shove.4195808600155395892" i18n.id! "Oblivious characters can safely run out of morale. A couple times." 0 i18n.strlit! i18n.id@ shove
+		"shove.8322647887836308202" i18n.id! "Charming characters get all sorts of bonuses, particularly in Trader Camps." 0 i18n.strlit! i18n.id@ shove
+		"shove.13089301869046645062" i18n.id! "Irritating characters always know the worst thing to say. They have a SECRET ADVANTAGE." 0 i18n.strlit! i18n.id@ shove
+		"shove.299039468641193484" i18n.id! "Bandit characters can rob many traders and other people. This can backfire depending on who is robbed." 0 i18n.strlit! i18n.id@ shove
+		"shove.16423605018992019299" i18n.id! "Slow, heavy weapons can be powerful with high Strength and Fitness. Otherwise they can be awful." 0 i18n.strlit! i18n.id@ shove
+		"shove.7947967833596331448" i18n.id! "Some melee weapons break and some don't! Many common breakable weapons compensate by being light." 0 i18n.strlit! i18n.id@ shove
+		"shove.7213151111791923598" i18n.id! "Zombies have to grab onto you for a short time before they can damage you. Run away to break free!" 0 i18n.strlit! i18n.id@ shove
+		"shove.3881702541831400329" i18n.id! "Losing your car opens you up to nearly constant negative events and bandit attacks." 0 i18n.strlit! i18n.id@ shove
+		"shove.299922893358605321" i18n.id! "Many traders offer you different things depending on how much food you have." 0 i18n.strlit! i18n.id@ shove
+		"shove.8823912951972829752" i18n.id! "If you have little or no food, some traders will pity you and give free stuff!" 0 i18n.strlit! i18n.id@ shove
+		"shove.541683051143084728" i18n.id! "Dogs are very fast. For fun, try having a dog solo loot a city as everyone rests!" 0 i18n.strlit! i18n.id@ shove
+		"shove.227423045568646661" i18n.id! "Dog barking, horns, gunshots, and other noises draw zombie attention." 0 i18n.strlit! i18n.id@ shove
+		"shove.12941241431439277471" i18n.id! "Zombies can chase you for a long time, depending on how aggressive and irritated they get." 0 i18n.strlit! i18n.id@ shove
+		"shove.3684291794316669489" i18n.id! "Some places are death traps! Read the zombie forecast before exploring an area." 0 i18n.strlit! i18n.id@ shove
+		"shove.15523890174086877963" i18n.id! "Fire and explosives can damage your own characters, so watch out. Fire is especially dangerous." 0 i18n.strlit! i18n.id@ shove
+		"shove.7120363332407272145" i18n.id! "Fire can clear out an army of zombies if you're lucky. It's very dangerous to use indoors." 0 i18n.strlit! i18n.id@ shove
+		"shove.2691961022511361377" i18n.id! "Punching a zombie with no weapon barely does anything, besides making one let you go for a moment." 0 i18n.strlit! i18n.id@ shove
+		"shove.2762425124521370503" i18n.id! "You can switch what character you are controlling in the pause menu, for finer control." 0 i18n.strlit! i18n.id@ shove
+		"shove.12854353632867169834" i18n.id! "Characters that are close by can throw weapons to each other in the pause menu." 0 i18n.strlit! i18n.id@ shove
+		"shove.8437509944437594958" i18n.id! "Try sacrificing someone you don't like by getting them eaten on purpose. This will distract zombies." 0 i18n.strlit! i18n.id@ shove
+		"shove.3507564593966457" i18n.id! "Character stats are initially hidden. Characters you recruit may be lying about their abilities!" 0 i18n.strlit! i18n.id@ shove
+		"shove.18366987990657338629" i18n.id! "Many bandits can be bought off with food. Some bandits can be beaten by a specific personality type." 0 i18n.strlit! i18n.id@ shove
+		"shove.10824723637947270552" i18n.id! "If your characters all have full health, fighting off bandits will usually not kill any of them." 0 i18n.strlit! i18n.id@ shove
+		"shove.2623497220062385127" i18n.id! "All stats go from 0 to 6. A stat of 0-1 will usually automatically fail. 5-6 will usually succeed." 0 i18n.strlit! i18n.id@ shove
+		"shove.3361735264157484267" i18n.id! "Closing doors will hold off zombies for awhile, as they all forgot how to open doors." 0 i18n.strlit! i18n.id@ shove
+		"shove.10933444488099653145" i18n.id! "Zombies attack furniture that gets in the way. You can drop or throw objects to make obstacles." 0 i18n.strlit! i18n.id@ shove
+		"shove.5260842609641381780" i18n.id! "Some cars types are easier to repair than others, requiring a smaller Mechanical skill." 0 i18n.strlit! i18n.id@ shove
+		"shove.12109900199006812899" i18n.id! "A very high Mechanical skill will let you repair a car right away. Further repairs become harder." 0 i18n.strlit! i18n.id@ shove
+		"shove.11401693299590066269" i18n.id! "Slow-shooting firearms are very ammo efficient. Sometimes you'll want to spray ammo with an automatic." 0 i18n.strlit! i18n.id@ shove
+		"shove.14481537264672285075" i18n.id! "Some melee weapons cleave, hitting multiple zombies in one swing. Some cleaves are based on chance." 0 i18n.strlit! i18n.id@ shove
+		"shove.11837022451968199600" i18n.id! "Zombies get more aggressive and numerous at night. Zombies smell you better if you're bleeding." 0 i18n.strlit! i18n.id@ shove
+		"shove.10514988385437914761" i18n.id! "Zombies get hit for extra damage if they are knocked down, first. Some weapons have high knockdown." 0 i18n.strlit! i18n.id@ shove
+		"shove.18083059715101102532" i18n.id! "Some great melee weapons for high stat people: Knight's Sword. Sturdy Machete. Fire Axe. Sledgehammer." 0 i18n.strlit! i18n.id@ shove
+		"shove.14605413525986107892" i18n.id! "Some great melee weapons for low Strength/Fitness: Aluminum Bat. Nightstick. Xtreme Hockey Stick." 0 i18n.strlit! i18n.id@ shove
+		"shove.2029634277659907673" i18n.id! "Shotguns are still very effective for people with low Shooting skill. High damage and knockdown." 0 i18n.strlit! i18n.id@ shove
+		"shove.17848818871739072854" i18n.id! "The pistols and the Uzi have the advantage of bullets being the most common ammo type." 0 i18n.strlit! i18n.id@ shove
+		"shove.731098376272547169" i18n.id! "Automatic weapons are very hard to control if you have low Shooting skill." 0 i18n.strlit! i18n.id@ shove
+		"shove.14169150939733506534" i18n.id! "Rifles have high damage and high piercing. One shot could splat an entire line of zombies." 0 i18n.strlit! i18n.id@ shove
+		"shove.13015072992275712170" i18n.id! "You can often have teammates rest in the car. Useful if someone's hurt or you want a smaller group." 0 i18n.strlit! i18n.id@ shove
+		"shove.1395758944622509164" i18n.id! "There's no real penalty for getting a teammate eaten by zombies. Just throwing that fact out there." 0 i18n.strlit! i18n.id@ shove
+		
+		\ new hints for STOMACH 
+		"shove.17419083429794496715" i18n.id! "Rifles' penetration depends on your shooting. Higher tiers of rifles have a higher penetration count ceiling." 0 i18n.strlit! i18n.id@ shove 
+		"shove.5741573157428082772" i18n.id! "Automatic weapons are good for clearing a way through a horde in a pinch." 0 i18n.strlit! i18n.id@ shove 
+		"shove.3690269750562868692" i18n.id! "Tougher gamemodes almost certainly require a well designed, thought-out party composition." 0 i18n.strlit! i18n.id@ shove 
+		"shove.18276156564447447180" i18n.id! "DRTC is in constant development! Join us on our discord and tell us what you think of the new changes!" 0 i18n.strlit! i18n.id@ shove
+		"shove.16644693905462106181" i18n.id! "Craftsman is a trait that can make some trash weapons useable and powerful. For example: the oar." 0 i18n.strlit! i18n.id@ shove 
+		"shove.15375965168015680794" i18n.id! "The basic starting car takes 4 mechanical to repair. Choose your perks and traits wisely if you want to keep it!" 0 i18n.strlit! i18n.id@ shove 
+		"shove.3855047972637299678" i18n.id! "When comparing all rifles, the cowboy rifle has the slowest penetration scaling, gaining 1 pierce per 3 shooting stat." 0 i18n.strlit! i18n.id@ shove 
+		"shove.11245926966849052126" i18n.id! "When comparing all rifles, the M.O.A.R has the highest possible pierce count, capping out at 11 targets per shot." 0 i18n.strlit! i18n.id@ shove 
+		"shove.2832298610501625028" i18n.id! "Some good stat combos to have are: high wits with low attitude, high attitude with low wits, low composure and low loyalty." 0 i18n.strlit! i18n.id@ shove 
+		"shove.16008141984842594118" i18n.id! "If your party members aren't doing what you want, consider changing your TACTIC in the pause menu." 0 i18n.strlit! i18n.id@ shove 
+		"shove.11972169103192954704" i18n.id! "Setting the TACTIC to RUNNIN' is often a good way to get NPCs inside of the car." 0 i18n.strlit! i18n.id@ shove 
+		"shove.16744108367498585253" i18n.id! "Many breakable weapons make up for their fragility by being decent early-game weapons." 0 i18n.strlit! i18n.id@ shove 
+		"shove.14488827146527077105" i18n.id! "Use whips on low-stats characters to help your other party members keep the kill count up." 0 i18n.strlit! i18n.id@ shove 
+		"shove.6197852501776090860" i18n.id! "Zombies may swarm a location if you stay after 9PM. Make sure you leave on time, or prepare for a fight!" 0 i18n.strlit! i18n.id@ shove 
+		"shove.2795015939812006897" i18n.id! "Talk to Professor Sycamore in the INFO HUT. I hear she's pretty cool or something." 0 i18n.strlit! i18n.id@ shove 
+		"shove.12768820982387605347" i18n.id! "Food and gas are often the most valuable resources in a run. Do your best to preserve them!" 0 i18n.strlit! i18n.id@ shove 
+		"shove.1920312794243406095" i18n.id! "Movement speed is powerful! Look for opportunities to increase it whilst on the road!" 0 i18n.strlit! i18n.id@ shove 
+		"shove.5751371779538042622" i18n.id! "Struggling? Some good early fighting combos are: Fighter + Warrior, Megabuff + Hyperfixated, Gun Collector + Calm Under Fire." 0 i18n.strlit! i18n.id@ shove 
+		"shove.17478658955688369906" i18n.id! "Struggling? Some good early support combos are: Car Nut + Inventive, Surgeon + Civilized, Mechanic + Craftsman." 0 i18n.strlit! i18n.id@ shove 
+		"shove.11546227242447538382" i18n.id! "Some automatic weapons can be useful even at low shooting if you just tap or burst fire." 0 i18n.strlit! i18n.id@ shove 
+		"shove.2078178684166814810" i18n.id! "The minigun offers immense power for immense ammo consumption. Beware!" 0 i18n.strlit! i18n.id@ shove 
+		"shove.2245864278159555868" i18n.id! "Paranoid, angry-strong, and calm-shooting characters are good options to have to prevent bandits." 0 i18n.strlit! i18n.id@ shove 
+		"shove.4778521841358902587" i18n.id! "If you have enough healing sprays and your dead character isn't too far gone, you can revive them!" 0 i18n.strlit! i18n.id@ shove 
+		"shove.4029514851705045240" i18n.id! "Hate a certain perk or trait? Think it's underpowered? Talk about it in the discord! It may get reworked." 0 i18n.strlit! i18n.id@ shove 
+		"shove.4462701388329688690" i18n.id! "Whips have a stun effect, denoted by an 'X' on hit. This stun keeps downed zombies on the floor for longer." 0 i18n.strlit! i18n.id@ shove 
+		"shove.1377580335229525488" i18n.id! "The legendary Giant Animal is an extremely resilient car, but guzzles gas at an astronomic rate." 0 i18n.strlit! i18n.id@ shove 
+		"shove.16828915701629497981" i18n.id! "Weapons are tiered! Rare locations often contain better weapons, and AI characters will pick them up." 0 i18n.strlit! i18n.id@ shove
+		"shove.11912684713322878685" i18n.id! "Rifles have the following pierce ranges: Cowboy 0-2, Hunting 1-6, Sniper 1-5, Slug 2-8." 0 i18n.strlit! i18n.id@ shove 
+		"shove.11104019435408088721" i18n.id! "Although Ranger promises a 30% ranged cooldown reduction (CDR), for some weapons the CDR is actually larger." 0 i18n.strlit! i18n.id@ shove 
+		"shove.209919512783971200" i18n.id! "Damage is rolled as a random value between 1 and 5, which is then scaled by the weapon's power stat." 0 i18n.strlit! i18n.id@ shove 
+		"shove.11983340739141771307" i18n.id! "Zombies always have 5 hitpoints. Considering damage rolls, a weapon with 2.5 will one-shot 80% of the time." 0 i18n.strlit! i18n.id@ shove 
+		"shove.14263842757086978528" i18n.id! "With each pierce, rifles lose 18% power and knockback. This is a multiplicative penalty, applied for each pierce." 0 i18n.strlit! i18n.id@ shove 
+		"shove.7188017726005499833" i18n.id! "Sufficiently powered rifles with high enough shooting can shoot through shelves!" 0 i18n.strlit! i18n.id@ shove 
+		"shove.16515069968902804749" i18n.id! "Sufficiently powered rifles can shoot through objects, even car wrecks! Use cover to your advantage!" 0 i18n.strlit! i18n.id@ shove 
+		"shove.14672668908794030349" i18n.id! "There is functionally no difference in damage between the Zweihander and Dragonslayer." 0 i18n.strlit! i18n.id@ shove 
+		"shove.1130122221583767671" i18n.id! "Generally speaking, multi-hit only comes from heavier melee weapons." 0 i18n.strlit! i18n.id@ shove 
+		"shove.8015688882224601374" i18n.id! "Whips have high cleave, low damage and stun. Axes have high cleave and damage, but take ages to swing." 0 i18n.strlit! i18n.id@ shove 
+		"shove.5632198823698619768" i18n.id! "There are good reasons to skip a rare location; many have much higher than usual zombie counts." 0 i18n.strlit! i18n.id@ shove 
+		"shove.7791191351970783938" i18n.id! "Strength does not boost damage! Strength does however decrease weapon cooldown and stamina cost per swing." 0 i18n.strlit! i18n.id@ shove 
+		
+	constant HINT-LIST
+	HINT-LIST var hint-list HINT-LIST shuffles to hint-list
+		
+: hintlist
+	hint-list depths 0= if "- Figure out your favorite traits and perks, then make a bunch of custom characters with them.
+	- If you have spare gas, you can skip many locations. Each skip makes good ones more likely!
+	- For endgame, you want high stats and either great melee weapons or an automatic + ammo.
+	We've run out of hints! Good luck!" else shuffles pops nip then pbold
+;
+
+: warptocanada "events/exterior/region/canada-crossing-region.df" $load-region premission
+	300 trunk-rifle-shell+
+	2 WEAPON_AK47 trunk.weapon+
+;
+
+cyoa: special-losthope
+	1.3 to diff-scalar 1.2 to road-difficulty 15 to road-trip-days
+	"cyoa-text.9450389374575813174" i18n.id! "TESTING CITY OF LOST HOPE IN DEADLIER ROAD MODE!" 0 i18n.strlit! i18n.id@ text!
+	2.3 12 14 rnd 4 siegecast "events/finale/deathcity.df" $load-region 
+	choice( "choice-block.2003956737687037389" i18n.id! "ALL OR NOTHING!" 0 i18n.strlit! rbold $) i18n.fmt ($ swap )choice: premission
+	150 trunk-rifle-shell+ 1 WEAPON_AK47 trunk.weapon+
+;
+
+cyoa: test-newcity
+	"cyoa-title.1850905387927555527" i18n.id! "New City Tester" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.723739476549540143" i18n.id! "Test this and post a comment if there are:
+	1. Missing buildings: There should be 4 lootable
+	2. Buildings where the door is off the map" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 7 15 frnd 2 zforecast
+	0.4 1 frnd weather! -1 1 frnd wind_force!
+	// citylayoutdeck 
+	// "events/city/region/burb-vary-3x4.df" $load-region
+	"events/city/region/test/region-downtown-custom.df" $load-region
+	// "events/city/region/test/region-downtown-test2.df" $load-region
+	
+		lot-draw
+;
+
+cyoa: crashtest
+	($ "text-block.1363744965559167231" i18n.id! "This option will take you straight to Canada, the final mission on the final day!
+	The purpose of this is to help people with the crash bug.
+	" 0 i18n.strlit! .. "SPOILERS AHEAD" 1 i18n.strlit! fbold $) i18n.fmt text!
+		choice( "choice-block.6160097049319051635" i18n.id! "Woops no play normally" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.1399983189651191104" i18n.id! "Warp straight to Canada!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: warptocanada
+;
+
+cyoa: special-testing
+	($ "text-block.3952085080685048433" i18n.id! "Get ready... for a superior JoJo experience." 0 i18n.strlit! rbold $) i18n.fmt text!
+		char-gen to recruitee
+		recruitee .charbroify
+		(* WEAPON_MOODYSAW recruitee .weaponb!
+		WEAPON_MOODYROCKET recruitee .weaponc!
+		50 recruitee .stackedb!
+		10 recruitee .stackedc! *)
+		recruitee choosechar cicon
+		recruit-yesno
+;
+
+cyoa: location-testing
+	($ "text-block.3399860323286696999" i18n.id! "Get ready... for a Mechnical shopping experience." 0 i18n.strlit! rbold $) i18n.fmt text!
+	80 trunk-food+ "events/trade/trader-camp-region-special8.df" $load-region to-mission
+;
+
+cyoa: location-testing2
+	($ "text-block.985142933795808804" i18n.id! "Get ready... for a relaxing park experience." 0 i18n.strlit! rbold $) i18n.fmt text!
+	"events/exterior/park.df" $load-region to-mission
+;
+
+(* cyoa: location-testing
+	($ "text-block.12237682578026879029" i18n.id! "Get ready... for a spooky graveyard experience." 0 i18n.strlit! rbold $) i18n.fmt text!
+	"events/exterior/region/graveyardcar.df" $load-region to-mission
+; *)
+
+: weapon-testing
+	goblin-laugh
+	
+	100 trunk-bullet+
+	100 trunk-shotgun-shell+
+	100 trunk-rifle-shell+
+	// 200 trunk-gas+
+	// 200 WEAPON_NAPALM trunk.weapon+
+	// 160 WEAPON_EJHAMMER trunk.weapon+
+	// 1 WEAPON_JACKHAMMER trunk.weapon+
+	// 1 WEAPON_CHAINSAW trunk.weapon+
+	// 20 WEAPON_FIRECRACKERS trunk.weapon+
+	// WEAPON_EBLOWER trunk.weapon+
+	// WEAPON_EWHACKER trunk.weapon+
+	// WEAPON_LANDMINE trunk.weapon+
+	// 24 WEAPON_GLAUNCH trunk.weapon+
+	// 12 WEAPON_BAZOOKA trunk.weapon+
+	// 1 WEAPON_CAVALRY trunk.weapon+
+	
+	\ 1 WEAPON_SLAMFIRE trunk.weapon+
+	\ 1 WEAPON_SIXSHOOTER trunk.weapon+
+	\ 1 WEAPON_FLIPARI trunk.weapon+	
+;
+
+: weapon-testing-2 ;
+
+cyoa: wykreset
+	"cyoa-text.16814629267948427569" i18n.id! "WYK codes reset!" 0 i18n.strlit! i18n.id@ text! goodfx gstats{ 0 to wyk-highscore }
+;
+
+: arq-testing 30 trunk-food+ "events/arqregion.df" $load-region to-mission ;
+
+cyoa-choice: update-testing
+	\ 30 trunk-food+ 
+	"cyoa-title.9179587798324644447" i18n.id! "UPDATE TESTING" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.16074594819987702365" i18n.id! "Notes for the " 0 i18n.strlit! .. "STOMACH" 1 i18n.strlit! rainbold .. " Update:" 2 i18n.strlit! $) i18n.fmt text!
+	($ "text-block.11855698081752166713" i18n.id! "BTTW compatibility has been improved with other perks. There are many more new trademark weapon combinations!
+	Axes were reworked! They now have an AoE around the point of impact. There's also a citadel, train and rail yard to find!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+	($ "text-block.3183810330912880671" i18n.id! "Also, most major firearms have been animated!" 0 i18n.strlit! $) i18n.fmt +crtext
+	($ "text-block.102843090221133471" i18n.id! "REMEMBER: ART IS SUBJECT TO CHANGE." 0 i18n.strlit! $) i18n.fmt +crtext
+	weapon-testing "events/testregion.df" $load-region
+		choice( "choice-block.13484176284735831298" i18n.id! "Test Things Out" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+defer hintrepeat
+
+: startchoices
+	\ Q addition - RPG mode 
+	gamedef{ ' thelongsiege gamemode? } if to_the_fare then
+	gamedef{ ' sceptermode gamemode? } if to_the_range then 
+	choice( "choice-block.16890742893098803625" i18n.id! "HIT THE ROAD" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+//	choice( "choice-block.15053948333196051876" i18n.id! "WARP TO CANADA [crashdebug]" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: crashtest
+	DEBUG_BUILD TEST_BRANCH or if 
+		(*
+		// choice( "choice-block.9625221493356975778" i18n.id! "START WITH JOJO REFERENCE" 0 i18n.strlit! fbold $) i18n.fmt ($ swap )choice: special-testing
+		choice( "choice-block.11361793664164630275" i18n.id! "START IN MECHANICAL FORTRESS" 0 i18n.strlit! fbold $) i18n.fmt ($ swap )choice: location-testing
+		choice( "choice-block.8414637367400017974" i18n.id! "START IN PARK" 0 i18n.strlit! fbold $) i18n.fmt ($ swap )choice: location-testing2
+		// choice( "choice-block.18308797131231940925" i18n.id! "START WITH NEW WEAPONS" 0 i18n.strlit! fbold $) i18n.fmt ($ swap )choice: weapon-testing
+		*)
+		choice( "choice-block.3101817061582014787" i18n.id! "PREVIEW NEW STUFF" 0 i18n.strlit! fbold $) i18n.fmt ($ swap )choice: update-testing
+	then
+//	choice( "choice-block.6151972395312859548" i18n.id! "Try New City" 0 i18n.strlit! fbold $) i18n.fmt ($ swap )choice: test-newcity
+	puppymode kittenmode
+	wyk? if choice( "choice-block.9231979468730910722" i18n.id! "RESET WYK CODES" 0 i18n.strlit! rbold $) i18n.fmt ($ swap )choice: wykreset then;
+	hint-list depths 0= not if choice( "choice-block.4083354526326627324" i18n.id! "Read another Hint" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: hintrepeat then
+;
+
+: 4morale-team args( char )
+	STAT_MORALE <- char .bonus@ -3 < if  
+		6 <- char .morale!
+	else 
+		4 <- char .morale!
+	then	
+;
+\ starting in despair is poopy ... relevant to D.I.N.K 
+
+: startcheck
+	8 trunk-food+
+	2 WEAPON_FLASHLIGHT trunk.weapon+
+	
+	// 4 pchar .morale!
+	// notsolo if 4 1 #teamchar .morale! then
+	
+	' 4morale-team foreach-team-char
+;
+
+cyoa: starthintme
+	startchoices
+	hintlist text!
+;
+
+' starthintme to hintrepeat
+
+cyoa: knoobstartP
+	wyk? if 
+		($ "text-block.4910337318631017312" i18n.id! "WYK RACE: " 0 i18n.strlit! .. wyk-name 0 i18n.arg! .. " Edition" 1 i18n.strlit! $) i18n.fmt cyoa-title!
+	else
+		"cyoa-title.18296307768656749784" i18n.id! "Death Road to Canada" 0 i18n.strlit! i18n.id@ cyoa-title!
+	then
+	// choice( "choice-block.16890742893098803625" i18n.id! "HIT THE ROAD" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		soloer choosechar cicon
+		
+		time.month 6 = time.month.day 1 = and if 
+			' beaver-scget stack-road-action
+		then
+		
+		time.month 6 = time.month.day 4 = and if 
+			' july4-scget stack-road-action
+		then
+	
+		time.month 11 = time.month.day 25 = and if 
+			' santa-test stack-road-action
+		then
+		
+		time.month 11 = time.month.day 24 = and if 
+			' santa-test stack-road-action
+		then
+		
+		time.month 10 = time.week.day 4 = and if 
+			time.month.day 21 > time.month.day 29 < and if
+				' turkey-test stack-road-action
+			then
+		then
+
+		halloween? if 
+			' halloween-event stack-road-action
+		then
+		
+		time.month 1 = time.month.day 14 = and if 
+			' feb14-scget stack-road-action
+		then
+				
+		// Placeholder.. accidental LNK DAY that one time
+		// time.month 2 = time.month.day 29 = and if 
+		//	' lnk-test stack-road-action
+		// then
+
+	cheevo{ post-all }
+
+	' startcheck stack-road-action
+	
+	gamedef{ ' OPPmode gamemode? } if 
+		"events/OPPmode.df" $load-region to-mission
+		someperkchecks
+	then;
+	
+	gamedef{ ' 4jerksmode gamemode? ' 4jerksmodeEX gamemode? } or if 
+		"events/4jerksmode.df" $load-region to-mission
+		someperkchecks
+	then;
+	
+	// Arq new word for perk supply checks
+	' someperkchecks stack-road-action
+
+	($ "text-block.8993855114749143391" i18n.id! cname 0 i18n.arg! .. " hears rumors that Canada is a safe place, free of the threat of zombies.
+	With nothing to gain from waiting around Florida, " 0 i18n.strlit! .. che 1 i18n.arg! .. " decides to brave the Death Road and travel north." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	
+	hintlist +crtext
+			
+	wyk? if "cyoa-text.2501048074746640385" i18n.id! "WYK RACE: " 0 i18n.strlit! i18n.id@ +crtext 
+		gstats{ wyk-highscore } case
+			0 of "7 Steam keys are hidden on the Death Road!" fbold endof
+			1 of "6 Steam keys remaining!" rbold endof
+			2 of "5 Steam keys to go!" rbold endof
+			3 of "4 Steam keys still hidden!" rbold endof
+			4 of "Win the game to get a final 3 Steam keys!" fbold endof
+			5 of "All keys were found! Congrats!" pbold endof
+		endcase +text
+	then
+		
+		startchoices
+				
+;
+
+// *********** OLD STUFF BELOW *************
+
+// BEGIN temporary beta start message
+
+cyoa: knoobstartB
+	"cyoa-title.2148385614659199893" i18n.id! "The Death Road to Canada 8/26 Alpha" 0 i18n.strlit! i18n.id@ cyoa-title!
+	choice( "choice-block.16890742893098803625" i18n.id! "HIT THE ROAD" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		soloer choosechar cicon
+
+	($ "text-block.2908792401644945991" i18n.id! "Welcome to the Death Road to Canada Alpha!
+	Currently Testing: Special Characters
+	You can find a full list of recent changes and instructions to help us test the game by clicking the NEWS link on the Death Road to Canada Steam page.
+	Send us feedback via Kickstarter messages!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		8 LOOT_FOOD trunk.loot+ 1 WEAPON_BASEBALL trunk.weapon+ 30 WEAPON_GRENADE trunk.weapon+ 30 WEAPON_PIPEBOMB trunk.weapon+ 1 WEAPON_FLAMETHROWER trunk.weapon+ 500 LOOT_GAS trunk.loot+
+;
+
+// END temporary beta start message
+
+cyoa-choice: kn1recruit 
+	recruitee character# cyoa-char-icon!
+	WEAPON_WRENCH recruitee .weapona!
+	($ "text-block.16551350060738302380" i18n.id! rname 0 i18n.arg! .. " is now part of the team!
+	" 0 i18n.strlit! .. cname 1 i18n.arg! .. " quietly groans a little bit about this.
+	Onward to Canada!" 1 i18n.strlit! $) i18n.fmt cyoa-text! 2 300 tone
+	morale-- recruitee .recruit
+;
+cyoa-choice: kn1nope 
+	($ "text-block.727831532826547636" i18n.id! cname 0 i18n.arg! .. " peels out of there.
+	" 0 i18n.strlit! .. "SEE YOU LATER SUCKER." 1 i18n.strlit! pbold .. "
+	It seems like a good start." 2 i18n.strlit! $) i18n.fmt cyoa-text! morale2+ goodfx
+;
+
+cyoa: knoobevent1
+	"cyoa-title.4544036067311635712" i18n.id! "Powerful Allies" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	recruitee character# cyoa-char-icon!
+	soloer choosechar
+	choice( "choice-block.14493637500681211153" i18n.id! "Recruit " 0 i18n.strlit! .. rname 0 i18n.arg! $) i18n.fmt ($ swap )choice: kn1recruit
+	cchar charchoice( "choice-block.8581766924038546658" i18n.id! " PEELS OUT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: kn1nope
+
+	($ "text-block.11625349968071917378" i18n.id! "As " 0 i18n.strlit! .. cname 0 i18n.arg! .. " starts the journey to Canada, they meet their neighbor, " 1 i18n.strlit! .. rname 1 i18n.arg! .. ".
+	" 2 i18n.strlit! .. cname 2 i18n.arg! .. " has always hated this person, but could use the help and/or decoy." 3 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+;
+
+: 4food2med 4 LOOT_FOOD trunk.loot+ 2 LOOT_MEDICAL trunk.loot+ ;
+cyoa-choice: kn2-shotty
+	($ "text-block.4778786231748327116" i18n.id! soloname 0 i18n.arg! .. " named this shotgun BIG DAWG. It is capable of exploding zombies, both near and far. For a novice, it's possibly the best choice of firearm.
+	" 0 i18n.strlit! .. Thegroup 1 i18n.arg! .. " acquires " 1 i18n.strlit! .. RED .. "BIG DAWG" 2 i18n.strlit! .. WHITE .. "." 3 i18n.strlit! $) i18n.fmt
+	cyoa-text! goodfx 1 WEAPON_SHOTGUN trunk.weapon+ 8 LOOT_SHOTGUN_SHELL trunk.loot+ 4food2med
+;
+cyoa-choice: kn2-rifle
+	($ "text-block.5681981633434189960" i18n.id! "Rifles are capable of puncturing through multiple zombie heads, in the hands of a great shooter! " 0 i18n.strlit! .. soloname 0 i18n.arg! .. " isn't necessarily a great shot, but practice makes perfect.
+	" 1 i18n.strlit! .. Thegroup 1 i18n.arg! .. " acquires the rifle!" 2 i18n.strlit! $) i18n.fmt
+	cyoa-text! goodfx 1 WEAPON_RIFLE trunk.weapon+ 12 LOOT_RIFLE_SHELL trunk.loot+ 4food2med
+;
+cyoa-choice: kn2-pistol
+	($ "text-block.12019125923965273880" i18n.id! "The humble pistol may not have the power of bigger firearms, but it gets the job done. That, and pistol bullets are still rather plentiful. Open any drawer and some will likely spill out!
+	" 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " acquires the pistol!" 1 i18n.strlit! $) i18n.fmt
+	cyoa-text! goodfx 1 WEAPON_PISTOL trunk.weapon+ 20 LOOT_BULLET trunk.loot+ 4food2med
+;
+cyoa-choice: kn2-gas
+	"cyoa-text.1129809087932243584" i18n.id! "Weapons: who needs them? The car is a weapon. The further that huge chunk of metal can be driven before it runs out of gas, the safer the journey is.
+	Also, maybe you'll run into a chainsaw." 0 i18n.strlit! i18n.id@ cyoa-text! goodfx 150 LOOT_GAS trunk.loot+ 4food2med
+;
+cyoa: knoobevent2
+	"cyoa-title.149766045375924182" i18n.id! "Locking and Loading" 0 i18n.strlit! i18n.id@ cyoa-title! 0 to cyoaicon cyoaicon
+	soloer choosechar
+	($ "text-block.11361399538119061565" i18n.id! Thegroup 0 i18n.arg! .. " takes a small detour to a stash of supplies that " 0 i18n.strlit! .. cname-he 1 i18n.arg! .. " left there before.
+ Besides a dinky bit of food and medicine, the stash had: " 1 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+
+		choice( "choice-block.3567034813591196125" i18n.id! "Shotgun and 8 shells" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: kn2-shotty
+		choice( "choice-block.17588617378740769150" i18n.id! "Rifle and 12 ammo" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: kn2-rifle
+		choice( "choice-block.8281064974122962031" i18n.id! "Pistol and 20 bullets" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: kn2-pistol
+		choice( "choice-block.13269362976700552933" i18n.id! "150 extra Gas" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: kn2-gas
+;
+
+cyoa-choice: kn3recruit 
+	recruitee character# cyoa-char-icon!
+	($ "text-block.14355261732408537117" i18n.id! rname 0 i18n.arg! .. " is now part of the team!
+	" 0 i18n.strlit! .. cname 1 i18n.arg! .. " winces as the new recruit scarfs down the two long-hoarded food cans.
+	Onward to Canada!" 1 i18n.strlit! $) i18n.fmt cyoa-text! 2 300 tone
+	-2 LOOT_FOOD trunk.loot+ recruitee .recruit
+;
+cyoa-choice: kn3nope 
+	($ "text-block.11019380259861359894" i18n.id! cname 0 i18n.arg! .. " peels out of there.
+	" 0 i18n.strlit! .. "NO ONE TOUCHES MY CANS OF FOOD." 1 i18n.strlit! pbold .. "
+	It was probably the right choice." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx morale++
+;
+
+cyoa: knoobevent3
+	"cyoa-title.17181196641440163742" i18n.id! "Ne'er-do-well Recruitment" 0 i18n.strlit! i18n.id@ cyoa-title!
+	soloer choosechar
+	char-gen to recruitee
+	WEAPON_SLEDGE recruitee .weapona!
+	recruitee character# cyoa-char-icon!
+	($ "text-block.11732404963271870803" i18n.id! "A short drive away from " 0 i18n.strlit! .. cname 0 i18n.arg! .. "'s hideout, " 1 i18n.strlit! .. thegroup 1 i18n.arg! .. " runs into someone just wandering the road, sledgehammer over shoulder.
+	" 2 i18n.strlit! .. rname 2 i18n.arg! .. " introduces " 3 i18n.strlit! .. recruitee xhim 3 i18n.arg! .. "self, and offers to join the mission to Canada in exchange for some food to chow down on." 4 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.13966424201247330614" i18n.id! "Recruit " 0 i18n.strlit! .. rname 0 i18n.arg! .. " for 2 Food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: kn3recruit
+		cchar charchoice( "choice-block.11849687885474289217" i18n.id! ": IT'S MY FOOD" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: kn3nope
+;
+
+: knoob4text ($ "text-block.6034937166677722879" i18n.id! "Such incredible wisdom.
+" 0 i18n.strlit! .. cname 0 i18n.arg! .. " is enriched with this knowledge. " 1 i18n.strlit! .. cHe 1 i18n.arg! .. " will never forget those words." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx morale++
+;
+cyoa-choice: kn4-eyes knoob4text wits++ ;
+cyoa-choice: kn4-hitit knoob4text mechanic++ ;
+cyoa-choice: kn4-sick knoob4text medical++ ;
+cyoa-choice: kn4-sayit knoob4text attitude++ loyalty++ cool-it++ ;
+cyoa: knoobevent4
+	"cyoa-title.12324650797268352611" i18n.id! "Wise Mentor" 0 i18n.strlit! i18n.id@ cyoa-title! 0 to cyoaicon cyoaicon
+	soloer choosechar
+	($ "text-block.13873550198150757125" i18n.id! cname 0 i18n.arg! .. " decides to visit their grizzled mentor one last time before heading north.
+	" 0 i18n.strlit! .. cname 1 i18n.arg! .. "'s mentor reminisces with " 1 i18n.strlit! .. chim 2 i18n.arg! .. " and offers some final advice before the journey starts:" 2 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+
+	choice( "choice-block.2719319642783501753" i18n.id! "NEVER TRUST ANYONE OR ANYTHING" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: kn4-eyes
+	choice( "choice-block.11998682549956220236" i18n.id! "IF SOMETHIN BREAKS JUST HIT IT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: kn4-hitit
+	choice( "choice-block.17111999841335679606" i18n.id! "SICK PEOPLE ARE FAKIN IT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: kn4-sick
+	choice( "choice-block.5433297192053080963" i18n.id! "SAY IT DON'T SPRAY IT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: kn4-sayit
+;
+
+cyoa: knoobstart1
+	"cyoa-title.3129616779182356682" i18n.id! "The Death Road to Canada 5/27 Alpha" 0 i18n.strlit! i18n.id@ cyoa-title!
+	choice( "choice-block.16890742893098803625" i18n.id! "HIT THE ROAD" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		soloer choosechar cicon
+
+	($ "text-block.6850586927175428089" i18n.id! cname 0 i18n.arg! .. " hears rumors that Canada is a safe place, free of the threat of zombies.
+	With nothing to gain from waiting around Florida, " 0 i18n.strlit! .. che 1 i18n.arg! .. " decides to gather up some hoarded supplies and head north.
+	" 1 i18n.strlit! .. cname 2 i18n.arg! .. " brings along a trusty baseball bat!" 2 i18n.strlit! $) i18n.fmt cyoa-text!
+		100 LOOT_GAS trunk.loot+ 2 LOOT_MEDICAL trunk.loot+ 8 LOOT_FOOD trunk.loot+ 1 WEAPON_BASEBALL trunk.weapon+
+;
+
+} }

@@ -1,0 +1,422 @@
+uses paul/region-layout.df
+uses paul/region-road-layout.df
+
+
+
+uses paul/region-layout.df
+
+
+cyoa{
+
+0 value 4j-recruit-count
+
+: 4j-recruit-left 2 4j-recruit-count - rbold ;
+
+
+: .chara-link args( chara thing )
+
+	<- chara character# <- thing .charid!
+	<- thing thing# <- chara .cur_thingid!
+;
+
+: .4j-setup-familiar .thing@ 0 args( thing newchara )
+
+	// No familiars? Just go with the rando char
+	draw-familiar dup 0= if drop then;
+
+	// Save the familiar that we drew
+	-> newchara
+
+	// Free the old rando chara from the NPC
+	<- thing .character@ char-free
+
+	// Link the familiar character to the NPC
+	
+	
+	<- newchara <- thing .chara-link
+	<- newchara .ai_defaults
+;
+
+cyoa-bridge: 4j-campyes-familiar
+	($ "text-block.12178784062014281693" i18n.id! rname 0 i18n.arg! .. " is raring to go!" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	clear-cyoa
+	team-full? if
+		($ "text-block.16969063960431809675" i18n.id! "The group is full.
+		Who would you like to replace to make room for " 0 i18n.strlit! .. rname 0 i18n.arg! .. "?" 1 i18n.strlit! $) i18n.fmt +crtext
+		road{ ' recruit-familiarreplace cyoa-team-choice }
+	else
+		recruited goodfx
+		road{ familiar-recruit-check }
+		' 4j-recruit-count ++
+		0.9 interactee .friction! 
+		\ 0 interactee .stun! 
+	then
+;
+
+cyoa: 4j-rec-familiar
+	"cyoa-title.9014443566487914313" i18n.id! "Pick Your Jerks" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar
+	cchar to recruitee ricon
+		
+	($ "text-block.7216485015865718213" i18n.id! rname 0 i18n.arg! .. " is ready for a road trip!" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	
+	4j-recruit-count 1 > if ($ "text-block.714722270280135050" i18n.id! "You've recruited enough jerks! The car is full!" 0 i18n.strlit! bbold $) i18n.fmt +crtext then;
+	
+	recruitee .trait@ $len 0= if
+		($ "text-block.3689822953124183321" i18n.id! rHe 0 i18n.arg! .. " claims to know you, but you swear you've never seen this person before..." 0 i18n.strlit! $) i18n.fmt +crtext
+	else
+		($ "text-block.12567668144411659022" i18n.id! "TRAIT: " 0 i18n.strlit! pbold .. recruitee .trait@ 0 i18n.arg! $) i18n.fmt +crtext 
+		($ "text-block.17166590709433488901" i18n.id! "  PERK: " 0 i18n.strlit! pbold .. recruitee .perk@ 0 i18n.arg! $) i18n.fmt +text 
+	then
+
+	($ "text-block.1783280242578028774" i18n.id! "You can recruit " 0 i18n.strlit! bbold .. 4j-recruit-left 0 i18n.arg! .. " more jerks!" 1 i18n.strlit! bbold $) i18n.fmt +crtext
+	
+	choice( "choice-block.6870929600947265929" i18n.id! "Leave " 0 i18n.strlit! .. rname 0 i18n.arg! .. " for now" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+
+		choice( "choice-block.12216649936982822544" i18n.id! "Recruit " 0 i18n.strlit! .. rname 0 i18n.arg! .. "!" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: 4j-campyes-familiar
+;
+
+deck-new
+	card-pair: 	4j-rec-familiar			.4j-setup-familiar
+constant 4J-LIST-FAMILIAR
+4J-LIST-FAMILIAR var 4j-list-familiar
+
+: 4j-drawpair-familiar 
+	// pick pulls pops 4j-rec-familiar 	pick 1- pulls pops .4j-setup-familiar
+	4J-LIST-FAMILIAR drawpair
+;
+
+: 4j-familiar-last lt .character@ args( ch )
+	regiondef{ \ ' trader-event lt .events!
+	1 lt .timer!
+
+	4j-drawpair-familiar }
+	lt .cyoa! <- ch swap execute
+
+;
+
+}
+
+: 4j-camper
+	regiondef{ new-camp-npc } lt .character@ args( ch )
+	185 rnd5050 + lt .aim_angle!
+
+	0 <- ch .ai.wander_chance!
+	0 <- ch .ai.safety_leash!
+	
+	
+	
+;
+
+// : 4jrecruit-in	still-npc cyoa{ ' 4j-recruit cyoa! }  NOT USED ' trader-event lt .events! 1 lt .timer! ;
+
+: tradermallsetup random-door map{ block-last-door } ;
+
+map{ regiondef{
+
+: 4j-familiar familiar-stack depths 0 = if drop then;
+	4j-camper cyoa{ 4j-familiar-last }
+	// regiondef{ new-familiar-recruit }
+	
+	
+	0 lt .friction! 
+	\ 60 3600 * lt .stun! 
+	
+;
+	
+
+: rangewall tile@ args( spriteid t ) <- t LAYER_WALLSIDE <- spriteid .lspriteid! TILE_BLOCK_FLOOR <- t .id! ;
+
+: fencerange	args( x y s )
+
+	building_misc_tiles_base_id 14 7 * + 7 + <- s + -> s
+
+	2 for
+		<- s i 1- 14 * + <- x <- y rangewall
+		<- x <- y tile@ TILE_BLOCK_FLOOR 0 0 .tile_layer.off!
+		<- x <- y tile@ TILE_BLOCK_FLOOR rnd5050 .tile_layer.flipx!
+		<- y 1- -> y
+	next
+;
+
+
+	
+cyoa{ 
+
+cyoa-choice: chosenmoralechar
+	($ "text-block.13030349746275163101" i18n.id! cname 0 i18n.arg! .. " senses a strange surge of happiness. Maybe things really will be okay; this single thought gives them strength to carry on." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	($ "text-block.18379425061358741575" i18n.id! RAINBOW "Bonus Morale!!!" 0 i18n.strlit! .. $) i18n.fmt +crtext goodfx
+	1 STAT_MORALE cchar .bonus+
+	;
+
+	cyoa: pickmoralecharnew
+	pchar choosechar
+	picon!
+
+	"cyoa-title.1798107585091204592" i18n.id! "After all, why shouldn't I?" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.9290687493344581584" i18n.id! "Watching the pure joy on that little face was enough to permanently change the feelings of a team member. Who feels inspired by this small act?" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	;
+
+	: randstatpick 1 5 rnd case	
+		1 of STAT_STRENGTH endof
+		2 of STAT_FITNESS endof
+		3 of STAT_SHOOTING endof 
+		4 of STAT_MEDICAL endof
+		5 of STAT_MECHANICAL endof
+	endcase
+	;
+	
+	\ crafty is 268435456
+	: normiescepter case
+		1 of "Unlocked: A variety of special traits!" 234881152 268435456 + cchar .mod_flags! endof
+		2 of "Unlocked: Max out a random stat!" 6 randstatpick cchar .bonus+ endof
+		3 of "Unlocked: Endless happiness! This character will never enter despair again!" 1 STAT_MORALE cchar .bonus+ endof 
+		4 of "Unlocked: Bodypumped! Your strength stat bonus has increased by 10!" 10 STAT_STRENGTH cchar .bonus+ endof 
+		5 of "Unlocked: Elite! A sniper rifle has materialised in your trunk, and your max shooting stat has increased by 3!" 1 WEAPON_HUNTING trunk.weapon+ 3 STAT_SHOOTING cchar .bonus+ endof 
+		6 of "Unlocked: Steel Skin! Your vitality has substantially increased, up to a maximum of 6!" cchar .vitality@ 2 + 1 6 clamp dup cchar .vitality! cchar .health! endof   
+		endcase
+	; \ For pyros, bows, grapplers, kensai, ranger...since they have events 
+	
+	
+	: normiescepter_desc case 
+		1 of "VERY SPECIAL TRAIT COCKTAIL" endof 
+		2 of "RANDOM STAT MASSIVE BONUS" endof 
+		3 of "NO MORE DESPAIR" endof 
+		4 of "GIGA-BUFF" endof 
+		5 of "ELITE SNIPER" endof 
+		6 of "SUPER STEEL SKIN" endof 
+		endcase
+	; 
+	
+	: specialscepter_desc case 
+		1 of "CRYSTAL SHIELD" endof 
+		2 of "RIGHTEOUS SMITE" endof 
+		3 of "HIGH CALIBRE ROUNDS" endof 
+		4 of "MELEE MINIGUN" endof 
+		5 of "ECHO STRIKE" endof 
+		6 of "SUPERCRITTER" endof 
+		endcase
+	; 
+	
+	: specialscepter case 
+	
+		1 of RED "Unlocked: Crystal Shield! The shield protects against zombie grapples. Charge it by hitting stuff. Takes effect next mission." .. ' erosetta-main-events cchar .main_events! endof 
+		2 of BLUE "Unlocked: Righteous Smite! When at high morale, sometimes smite zombies on-hit for bonus damage! Damage scales with weapon and STR." .. ' izzy-main-events cchar .main_events! endof 
+		3 of GREEN "Unlocked: High Calibre Rounds! When firing single-shot firearms, your bullets hit much harder!" .. ' falcore-main-events cchar .main_events! endof 
+		4 of PURPLE "Unlocked: Melee Minigun! HIT, HIT, HIT! Every hit reduces the cooldown of the next." .. ' lienne-main-events cchar .main_events! endof 
+		5 of YELLOW "Unlocked: Echo Strike! Melee swings send forth a short-lived projection, which attacks again 0.5s later!" .. ' chronomancer-main-events cchar .main_events! endof 
+		6 of LIME "Unlocked: Supercrits! Supercrits activate 35% of the time whilst attacking in melee." .. ' echosenior-main-events cchar .main_events! endof 
+		endcase 
+	;
+	
+	: normiedialogue 1 10 rnd case
+		1 of "''WOAOOAAHHHH? HNGGG??''" endof
+		2 of "''WOWCHA''" endof
+		3 of "''Oh hey this actually kinda cool.''" endof
+		4 of "''GIVE ME BUR- oh okay I'll take this.''" endof
+		5 of "''YOU CAN'T HAVE THIS SCEPTER COZ YOU'RE A DINKKK!!!''" endof
+		6 of "''Now I can finally be like my favourite anime character!!!''" endof
+		7 of "''Was I meant to swallow it whole?''" endof
+		8 of "''TAKEEEEE ONNNNNN MEEEEEEEE.''" endof
+		9 of "''HNNNNGGGGGGGGGGG?''" endof 
+		10 of "''TRY THIS ONE FOR SIZE!''" endof 
+		endcase
+	;
+
+
+	: scepterpowermatch
+		normiescepter
+	;
+	
+	: scepterpowermatchnormal 
+		specialscepter
+	; 
+	
+	: checksceptertype
+		cchar .mod_flags2@ 2 = if RED "Make sure you pay attention next time! Scepter stacking is disabled." .. then;
+		normiedialogue
+	;
+
+	cyoa-choice: scepter-pick
+		($ "text-block.15169006880981469804" i18n.id! cname 0 i18n.arg! .. " touches the scepter's crystal, causing it to radiate a gentle blue light before disappearing. They feel more powerful already." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		cchar .mod_flags2@ 2 = not if
+			($ "text-block.13023284277157883429" i18n.id! RAINBOW "Sycamore Scepter Powerup Unlocked!!!" 0 i18n.strlit! .. $) i18n.fmt +crtext goodfx
+		else
+			($ "text-block.12106119335571237528" i18n.id! RED "Sycamore Scepter already unlocked!" 0 i18n.strlit! .. $) i18n.fmt +crtext goodfx
+		then 
+		
+		($ "text-block.14461100620919202244" i18n.id! "" 0 i18n.strlit! .. checksceptertype 0 i18n.arg! $) i18n.fmt +crtext
+		
+		cchar .mod_flags2@ 2 = not if
+			cchar .main_events@ 0 = if 
+				($ "text-block.13863308730182620844" i18n.id! "" 0 i18n.strlit! .. interactee .weapon_state.val@ scepterpowermatchnormal 0 i18n.arg! $) i18n.fmt +crtext
+			else
+				($ "text-block.1176952889269167327" i18n.id! "" 0 i18n.strlit! .. interactee .weapon_state.val@ scepterpowermatch 0 i18n.arg! $) i18n.fmt +crtext
+			then 
+		then 
+		
+		2 cchar .mod_flags2!
+		// this will be my identifier across saves for whether or not scepter is unlocked.
+	;
+
+	
+	cyoa-choice: scepter-pickerer 
+	"cyoa-title.7029303831024547655" i18n.id! "OH GREAT, NOW WHAT SYCAMORE?" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.6659273628969954424" i18n.id! "Against their better judgement, somebody touches the crystal. But who?" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	($ "text-block.10583528229093359866" i18n.id! "FROM THIS SCEPTER YOU WILL RECIEVE..." 0 i18n.strlit! rainbold $) i18n.fmt +crtext 
+	($ "text-block.7465644956342954947" i18n.id! interactee .weapon_state.val@ normiescepter_desc rbold " OR " 0 i18n.strlit! .. interactee .weapon_state.val@ specialscepter_desc bbold 0 i18n.arg! .. "!" 1 i18n.strlit! .. 1 i18n.arg! $) i18n.fmt +crtext
+	
+	($ "text-block.16578413763099284196" i18n.id! "Characters with complex perks/traits - like KENSAI or CHAIRMASTER - receive " 0 i18n.strlit! "RED" 1 i18n.strlit! rbold .. " pool upgrades." 2 i18n.strlit! .. $) i18n.fmt +crtext
+	($ "text-block.13836004143136137051" i18n.id! "Characters with simpler perks/traits - like MEGABUFF or ATHLETE - receive " 0 i18n.strlit! "BLUE" 1 i18n.strlit! bbold .. " pool upgrades." 2 i18n.strlit! .. $) i18n.fmt +crtext
+	($ "text-block.9449648163523824927" i18n.id! "Characters highlighted in " 0 i18n.strlit! "PURPLE" 1 i18n.strlit! pbold .. " already possess a scepter upgrade and will not benefit from another." 2 i18n.strlit! .. $) i18n.fmt +crtext
+		interactee silentkillit
+		
+		\ absolutely evil charchoice hacky thing 
+		
+		team-count for 
+			i 1 - #teamcharid #character .mod_flags2@ 0 = if 
+				i 1 - #teamcharid #character .main_events@ 0 = if 
+					i 1 - #teamcharid #character choice( "choice-block.15815770868472776300" i18n.id! over character# cyoa-choice-charid! swap .name@ bbold 0 i18n.arg! .. "" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: scepter-pick
+				else
+					i 1 - #teamcharid #character choice( "choice-block.14602436793952304041" i18n.id! over character# cyoa-choice-charid! swap .name@ rbold 0 i18n.arg! .. "" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: scepter-pick
+				then 
+			else 
+				i 1 - #teamcharid #character choice( "choice-block.16537279736197785754" i18n.id! over character# cyoa-choice-charid! swap .name@ pbold 0 i18n.arg! .. "" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: scepter-pick
+			then 
+		next 
+	
+	;
+	
+		
+	cyoa: somecodestuff
+	cyoa-start
+	pchar choosechar
+	picon!
+
+	"cyoa-title.1798107585091204592" i18n.id! "After all, why shouldn't I?" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.17804663857544757075" i18n.id! "These magical scepters appear to have manifested out of nowhere. Already, from the glow alone, it's clear that these are powerful objects. Perhaps somebody should touch them." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	($ "text-block.10583528229093359866" i18n.id! "FROM THIS SCEPTER YOU WILL RECIEVE..." 0 i18n.strlit! rainbold $) i18n.fmt +crtext 
+	($ "text-block.7465644956342954947" i18n.id! interactee .weapon_state.val@ normiescepter_desc rbold " OR " 0 i18n.strlit! .. interactee .weapon_state.val@ specialscepter_desc bbold 0 i18n.arg! .. "!" 1 i18n.strlit! .. 1 i18n.arg! $) i18n.fmt +crtext
+	\ ' scepter-pick cyoa-team-choice
+		goodfx
+		
+		choice( "choice-block.9814965399879507308" i18n.id! "Pick somebody to touch" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: scepter-pickerer 
+		choice( "choice-block.1494288074487808911" i18n.id! "Leave it be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice 
+		
+	;
+
+
+	cyoa: disappear
+	cyoa-start
+	
+	($ "text-block.9913233434432251674" i18n.id! "There's a strange scepter laying on the floor. It gets tossed in with the other loot, for inspection afterwards." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	
+		goodfx
+		interactee silentkillit
+		road{ ' somecodestuff to post-mission-cyoa }
+	;
+	
+
+}
+
+: the_scepter 
+	spawn weapons_base_id 319 + lt .spriteid! immovable 1 lt .unseen! 1 lt .nocollide! 1 lt .layer! 10000 lt .hitpoints! 0 360 frnd lt .angle! cyoa{ ' somecodestuff lt .cyoa! } 
+	1 6 rnd lt .weapon_state.val! \ "What scepter shall I be?" 
+	\ 0.5 1 frnd lt .clr.r!
+	\ 0.5 1 frnd lt .clr.g!
+	\ 0.5 1 frnd lt .clr.b! 
+; 
+
+
+\ todo
+\ divine smites
+\ melee minigun 
+\ better bullets 
+\ +1 max morale 
+\ sudden tavern brawler 
+
+	
+} 
+	
+	
+} }
+
+
+map{ regiondef{
+
+trade-camp-reset
+
+	
+0 value gbx
+0 value gby
+0 value gbx2
+0 value gby2
+
+' plotpave >defer ft
+
+: pt
+	xyp.xy ft // Plot the current floor by default
+	xyp.i char ( = if xyp.xy to gby2 to gbx2 then;
+	xyp.i char ) = if gbx2 1- gby2 xyp.xy swap 1+ swap gravellot then;
+
+	xyp.i char 1 = if xyp.xy xyp.x 1 & if 2 else rnd5050 then fencerange then;
+	xyp.i char 2 = if xyp.xy 3 fencerange then;
+	xyp.i char 3 = if xyp.xy 4 fencerange then;
+	xyp.i char C = if the_scepter lt-here then;
+
+
+	xyp.i char G = if 4j-familiar lt-here then;
+	
+;
+
+
+
+
+"
+P(................................
+..................................
+...........C.C.C.C................
+..................................
+...........C.C.C.C................
+..................................
+11112..3111111111111111112..311111
+.......GGGGGGGGGGGGGGGG...........
+.......GGGGGGGGGGGGGGGG...........
+.......GGGGGGGGGGGGGGGG...........
+.......GGGGGGGGGGGGGGGG...........
+.......GGGGGGGGGGGGGGGG...........
+.......GGGGGGGGGGGGGGGG...........
+..................................)"
+constant maplayout
+
+: plotmap
+	0 -1 maplayout xyplot: pt
+;
+
+: site-setup
+	11 o'clock // maybe random in future
+	1 no_time!
+
+	' plotdirt to ft
+
+	mission{ no-edge-spawns }
+	
+	\ 2.5 weather!
+	plotmap
+	0 1 "Make sure you pick your powerups before leaving." popup_dis 1 popup_mode!
+
+	
+	// Put char and chars in middle of map
+	\ 10 %mv-up 10 %chars-up
+	map{ street-junk }
+	
+	
+;
+
+region: specialcamp-3
+	w: maplayout layoutw
+	h: maplayout layouth
+	on-foot no-rest
+	post-script: site-setup 
+
+} }

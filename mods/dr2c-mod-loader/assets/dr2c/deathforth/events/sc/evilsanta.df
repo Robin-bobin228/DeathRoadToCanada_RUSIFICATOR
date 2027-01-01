@@ -1,0 +1,22 @@
+
+cyoa{ road{
+
+: santafy 3 swap .specialtype! ;
+
+cyoa: evilsanta-despair
+	bully choosechar cicon
+	
+	($ "text-block.2580828356900202443" i18n.id! cname 0 i18n.arg! .. " emits an ear-piercing scream that shakes the earth. He then spontaneously explodes into a flurry of snowflakes and what appears to be some sort of glitter." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		cchar .kill
+	team-count 0 > if
+		"cyoa-title.12393975762065737831" i18n.id! "CHRISTMAS 2: THE CURSE CONTINUES" 0 i18n.strlit! i18n.id@ cyoa-title!
+		+cr ($ "text-block.50978189770802908" i18n.id! Thegroup 0 i18n.arg! .. " is horrified to breathe in these Santa spores." 0 i18n.strlit! $) i18n.fmt +text
+		cchar ' santafy foreach-team-char-except
+	then;
+	"cyoa-title.13143146197094193811" i18n.id! "FINAL CHRISTMAS: THE CHRISTMASING" 0 i18n.strlit! i18n.id@ cyoa-title!	
+	+cr "cyoa-text-append.13367045818027457342" i18n.id! "That's it. Christmas is over, everyone." 0 i18n.strlit! i18n.id@ +text
+;
+
+} }
+
+

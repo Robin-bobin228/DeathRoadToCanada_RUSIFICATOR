@@ -1,0 +1,104 @@
+
+cyoa{
+
+// Unused
+: npc-panda-go 
+	($ "text-block.3431958411332220831" i18n.id! cname 0 i18n.arg! .. " starts following " 0 i18n.strlit! .. pname 1 i18n.arg! .. " for awhile!" 1 i18n.strlit! $) i18n.fmt +crtext ccharget
+;
+
+: npc-panda-recruit
+	cchar to recruitee goodfx clear-cyoa
+	($ "text-block.9033754756762598971" i18n.id! "The panda seems to want to follow " 0 i18n.strlit! .. pname 0 i18n.arg! .. "!" 1 i18n.strlit! $) i18n.fmt +crtext
+	pchar .morale3+ pchar .loyaltyREV pchar .attitudeREV
+	recruitee .strengthREV recruitee .fitnessREV
+	0.25 cchar .ai.wander_chance! 0 nearest .unseen!
+	recruit-yesno
+;
+
+: npc-panda-attack
+	($ "text-block.16381231600293411890" i18n.id! "The panda " 0 i18n.strlit! .. "lashes out!" 1 i18n.strlit! rbold $) i18n.fmt +crtext pchar .ouch-- bitefx
+;
+
+cyoa-bridge: npc-panda-food
+	($ "text-block.7869541438228985042" i18n.id! pname 0 i18n.arg! .. " offers the panda some food." 0 i18n.strlit! $) i18n.fmt text!
+	50 %chance if 
+		npc-panda-recruit
+	else
+		($ "text-block.1785435676303602368" i18n.id! "The panda chomps on the food and then spits it out. Pandas are picky eaters, but you can keep trying with more food." 0 i18n.strlit! $) i18n.fmt +crtext badfx
+	then	
+	-1 add-food
+;
+
+cyoa-bridge: npc-panda-pull
+	($ "text-block.8138863391816530391" i18n.id! pname 0 i18n.arg! .. " pulls the panda towards " 0 i18n.strlit! .. phim 1 i18n.arg! .. " in hopes that the animal follows. It seems like it's worth a shot." 1 i18n.strlit! $) i18n.fmt text!
+	50 %chance if 
+		npc-panda-recruit
+	else
+		npc-panda-attack
+	then	
+	
+;
+
+cyoa-bridge: npc-panda-charm
+	pchar isdogpal? if
+		($ "text-block.16114155032988150347" i18n.id! pname 0 i18n.arg! .. " uses " 0 i18n.strlit! .. phis 1 i18n.arg! .. " DOG PSYCHOLOGY on the panda, which is a type of dog." 1 i18n.strlit! $) i18n.fmt text!
+		npc-panda-recruit
+	else
+		pchar charming? if 
+			($ "text-block.10187489015358551351" i18n.id! pname 0 i18n.arg! .. " uses " 0 i18n.strlit! .. phis 1 i18n.arg! .. " natural charm to coax the panda to follow." 1 i18n.strlit! $) i18n.fmt text!
+			npc-panda-recruit
+		else
+			($ "text-block.15438878546088591418" i18n.id! "The panda just seems irritated by " 0 i18n.strlit! .. pname 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt text!
+			npc-panda-attack
+		then
+	then
+;
+
+// pchar .nonfatal if then
+
+cyoa: npc-panda
+	"cyoa-title.2494697995468848294" i18n.id! "Panda Panic" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cicon
+	($ "text-block.15121378036261558107" i18n.id! "It's a panda, standing around the trashed building. It stares at " 0 i18n.strlit! .. pname 0 i18n.arg! .. " with a blank expression. It may be possible to get it to follow you..." 1 i18n.strlit! $) i18n.fmt text!
+	"cyoa-text.973042631915316459" i18n.id! "WARNING: Will probably kill you unless you're offering it food. Is a dingus with 50% chance to waste your food." 0 i18n.strlit! i18n.id@ rbold +crtext
+		choice( "choice-block.12315263286175444109" i18n.id! "Leave it alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.17005149087691798546" i18n.id! "Pull the panda along" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: npc-panda-pull
+		LOOT_FOOD pchar .lootamt@ 0 > if
+			choice( "choice-block.16042725795525049518" i18n.id! "Lure it with food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: npc-panda-food
+		then
+		choice( "choice-block.16872734959884824390" i18n.id! "Coax it with charm" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: npc-panda-charm	
+;
+
+}
+
+: .panda args( char )
+	35 <- char .specialtype!
+	"Panda" <- char .name!
+	WEAPON_FIERCE <- char .weapon_default!
+	2 STAT_STRENGTH <- char .bonus!
+	6 <- char .strength!
+	6 <- char .fitness!
+	1 <- char .female!
+	1 <- char .carrying.slot_count!
+	"is a panda. Real cute unless angered." <- char .job!
+	<- char cyoa{ ' npc-panda cyoa! }
+	drop
+;
+
+locdef{
+		
+location
+		tags: panda
+		max-rooms: 2
+		entry-tags: trashed
+		script: set-theme-house
+		pre-script: set-theme-house
+		
+		room-choice: trashed
+			room-weight: 10
+			room-count: 2
+			room-script: nad
+			room-post-script: still-npc .panda
+			filter-only
+			
+}

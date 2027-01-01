@@ -1,0 +1,130 @@
+
+"../deathforth/rooms/cabin.txt" $load-rooms
+"../deathforth/rooms/city.txt" $add-rooms
+
+cyoa{
+
+cyoa-choice: cabin1-hermitchat-wisdom
+	ricon
+	($ "text-block.1125829594550013482" i18n.id! "The hermit teaches " 0 i18n.strlit! .. pname 0 i18n.arg! .. " some sweet shooting tips, and also gives up the secrets of " 1 i18n.strlit! .. "GRIZZLED HERMIT TOUGHNESS!" 2 i18n.strlit! rbold .. "
+	NOW GET OUT AND NEVER RETURN!" 3 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+		pchar .vitality++ pchar .shooting++
+;
+
+cyoa-choice: cabin1-hermitchat-recruit
+	ricon
+	pchar charming? if
+		($ "text-block.8973155693429298346" i18n.id! "The hermit is swayed by " 0 i18n.strlit! .. pname 0 i18n.arg! .. "'s charms!
+		" 1 i18n.strlit! .. "Well, I'm a hermit, but you know what? You're alright!" 2 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+		recruit-yesno
+	else
+		($ "text-block.7355410910247044607" i18n.id! "Of course I'm not going to join you! I was doing fine before you brought the horde with you!" 0 i18n.strlit! pbold .. "
+		The hermit isn't swayed by " 1 i18n.strlit! .. pname 0 i18n.arg! .. "'s charms." 2 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	then
+;
+
+cyoa-bridge: cabin1-hermitchat-coolit
+	ricon
+	cool-it-7 if
+		($ "text-block.14410820969510304420" i18n.id! "The hermit cools it immediately! He shares his stash of shotgun shells with you, along with his hermit knowledge. He also offers to join the team!
+		" 0 i18n.strlit! .. pname 0 i18n.arg! .. " was surprised that this worked!" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		pchar .morale2+ goodfx cooled-it 40 add-shell pchar .shooting++ pchar .vitality++
+		recruit-yesno
+	else cool-it++
+		($ "text-block.14207497227059678606" i18n.id! "The hermit does not cool it. Instead, he lets loose a tirade of swears.
+		" 0 i18n.strlit! .. pname 0 i18n.arg! .. "'s sensibilities are offended!" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		pchar .morale2- badfx
+	then
+;
+
+cyoa: cabin1-hermitchat
+	ricon 1 nearest .character@ .party!
+	image-angry-hermit
+	"cyoa-title.73256467003221123" i18n.id! "The Angriest Hermit" 0 i18n.strlit! i18n.id@ cyoa-title!
+	region.zombie_basespawn@ 0 > if
+		($ "text-block.16799428513382149762" i18n.id! "The hermit is already infuriated." 0 i18n.strlit! .. "
+		YOU BROUGHT ALL THESE ZOMBIES, DIDN'T YOU?
+		GET OUT OF MY HOUSE!" 1 i18n.strlit! pbold .. "
+		Maybe try again when there's less zombies." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	else
+		0 nearest .character@ .party!
+		($ "text-block.3605248626333342652" i18n.id! "The hermit is slightly less infuriated now, but not by much." 0 i18n.strlit! .. "
+		Well? What is it?
+		I've got a lot of important hermit stuff to do!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+		choice( "choice-block.12455534349806019113" i18n.id! "Ask for hermit wisdom" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: cabin1-hermitchat-wisdom
+		choice( "choice-block.17898593900900182417" i18n.id! "Ask him to join you" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: cabin1-hermitchat-recruit
+		choice( "choice-block.10773589941378941458" i18n.id! "Tell Hermit to 'Cool it'" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: cabin1-hermitchat-coolit
+		clear-cyoa 
+	then
+;
+
+}
+
+: .hermitify
+	2 over .specialtype!
+	5 over .shooting!
+	4 over .strength!
+	4 over .fitness!
+	4 over .vitality!
+	4 over .health!
+	"Hermit" over .name!
+	0 over .female!
+	0 over .attitude!
+	0 over .composure!
+	0.88 over .ai.threat_threshold!
+	"was surprised that he even joined the team, being a hermit and all." over .job!
+	WEAPON_SHOTGUN over .weapona!
+	WEAPON_FIRE over .weaponb!
+	40 LOOT_SHOTGUN_SHELL 2 pick .lootamt!
+	0.1 over .ai.wander_chance!
+	dup to recruitee
+	dup cyoa{ ' cabin1-hermitchat cyoa! } drop drop
+;
+
+: hermit
+	new-npc 0 lt .leaveok! lt .character@ .hermitify
+;
+
+: cabinloot 
+	looseloot
+	30 %chance if 30 60 rnd sgas chainsaw .scatter then
+;
+
+location
+		tags: cabin-hermit
+		max-rooms: 1
+		entry-tags: randcabin
+		script: set-theme-cabin 
+		pre-script: set-theme-cabin
+		post-script: 0 %zombs
+		
+		room-choice: randcabin
+			room-weight: 80
+			room-count: 1
+			room-script: nad
+			room-post-script: hermit cabinloot
+
+regiondef{
+
+	 region: forest cabin
+		w: 20 // 35
+		h: 15 // 35
+		script: timeofday o'clock
+
+		no-prefab // Don't build that default city
+		on-foot
+		
+		: make-a-cabin map{
+			"cabin-hermit" $picklocid // Pick a cabin location definition if it exists ( tags -- locdefid )
+			addloc // Add a location using the resulting location definition  ( locdefid -- locid )
+			prefab{ 10 cabin } // Create a cabin of 5 width using the new location ( locid w -- <build cabin centered in upper part of map> )
+			}
+		;
+
+		: setup-cabin-forest
+			map{ grass make-a-cabin 5 pines }
+			mission{ siege-start-dig 100 left-spawn 100 bottom-spawn 0 top-spawn 0 right-spawn }
+		;
+
+		post-script: setup-cabin-forest 5sdiff %zombs
+}

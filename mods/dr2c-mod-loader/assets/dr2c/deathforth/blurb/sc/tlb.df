@@ -1,0 +1,65 @@
+
+: tlb-pumped
+	blurbslot 0= if // Conversation starter, then everyone in party responds
+		"blurbsay.119078591330173416" i18n.id! "GET PUMPED! GET PUMPED!!" 0 i18n.strlit! fbold i18n.id@ blurbsay
+	else
+		blurbslot 2 < if 
+			($ "text-block.8547867759977279293" i18n.id! "AUUUUUURRRRRGH!" 0 i18n.strlit! $) i18n.fmt blurbsay
+			me .strength++ 
+			me .morale2+
+		then
+	then
+;
+
+// Trying to make his text flash like the YOU ARE KILLED messages
+
+	: TLB-oneline1 "colon-def.11760787058411175674" i18n.id! "TOO SWOLE TO CONTROL?! I'M WAY PAST SWOLE!!" 0 i18n.strlit! ;
+	: TLB-oneline2 "colon-def.14980300338038034363" i18n.id! "GOTTA GET HUGE! GOTTA STAY HUGE!!" 0 i18n.strlit! ;
+	: TLB-oneline3 "colon-def.16023002056973109680" i18n.id! "I NEED TO LIFT SOMETHING OR I'M GOING TO LOSE GAINS!!" 0 i18n.strlit! ;
+	: TLB-oneline4 "colon-def.12050405845234741248" i18n.id! "ZOMBIES CAN'T BITE THROUGH THIS! ***FLEXES*** YEAH! YEAH!!!" 0 i18n.strlit! ;
+	: TLB-oneline5 "colon-def.12830489325912613098" i18n.id! "DON'T NEED WEAPONS WHEN I GOT THESE GUNS! WOOOOO!" 0 i18n.strlit! ;
+	: TLB-oneline6 "colon-def.11951768372077409170" i18n.id! "***GRUNTS WHILE FURIOUSLY PUMPING A HUGE DUMBBELL IN THE CAR***" 0 i18n.strlit! ;
+	: TLB-oneline7 "colon-def.18100330734251734783" i18n.id! "ALL THESE ZOMBIES DIED AND TOTALLY LOST ALL THEIR MUSCLE MASS!" 0 i18n.strlit! ;
+	: TLB-oneline8 "colon-def.17631382435767784206" i18n.id! "GOTTA GET HUGE! GOTTA STAY HUGE! GOTTA GET HUGE! GOTTA STAY HUGE!" 0 i18n.strlit! ;
+	: TLB-oneline9 "colon-def.5387768666746970808" i18n.id! "YEEEEAAAAAAAAAAHHHHHHHHHHH!!!! *FLEXES*" 0 i18n.strlit! ;
+	: TLB-oneline10 "colon-def.3615689594107343207" i18n.id! "NEXT CHANCE WE GET I GOTTA GET SOME PROTEIN POWDER!!" 0 i18n.strlit! ;
+	: TLB-oneline11 "colon-def.3953738094719597533" i18n.id! "PEOPLE DON'T REALIZE THAT A GOOD TAN CAN GIVE YOU THE EDGE IN COMPETITION!" 0 i18n.strlit! ;
+	: TLB-oneline12 "colon-def.15783905916456774505" i18n.id! "AIN'T NO ZOMBIE APOCOLYPSE GONNA KILL THESE GAINS!" 0 i18n.strlit! ;
+	: TLB-oneline13 "colon-def.7092544435925176197" i18n.id! "I DO CURLS INSIDE THE TANNING BEDS TO SAVE TIME!" 0 i18n.strlit! ;
+	: TLB-oneline14 "colon-def.11853470254898230457" i18n.id! "GUNS? I GOT MY GUNS RIGHT HERE! *FLEX*" 0 i18n.strlit! ;
+	: TLB-oneline15 "colon-def.13199652301158435267" i18n.id! "DO YOU KNOW HOW TO SEW? CUZ' I'M RIPPED! *FLEX*" 0 i18n.strlit! ;
+
+	deck-new
+		card: TLB-oneline1
+		card: TLB-oneline2
+		card: TLB-oneline3
+		card: TLB-oneline4
+		card: TLB-oneline5
+		card: TLB-oneline6
+		card: TLB-oneline7
+		card: TLB-oneline8
+		card: TLB-oneline9
+		card: TLB-oneline10
+		card: TLB-oneline11
+		card: TLB-oneline12
+		card: TLB-oneline13
+		card: TLB-oneline14
+		card: TLB-oneline15
+	constant TLB-ONELINERS
+	TLB-ONELINERS var tlb-oneliners
+	TLB-ONELINERS shuffles to tlb-oneliners
+
+: tlb-oneliner
+	tlb-oneliners depths 0= if TLB-ONELINERS shuffles to tlb-oneliners then
+	blurbslot 0= if
+		drawcard fbold blurbsay
+	then
+;
+
+	deck-new
+		card: tlb-pumped
+	15 cards: tlb-oneliner
+
+	constant BLURB-TLB-DECK
+	BLURB-TLB-DECK var blurb-tlb-deck
+	BLURB-TLB-DECK shuffles to blurb-tlb-deck

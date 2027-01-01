@@ -1,0 +1,86 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+cyoa{ road{
+
+cyoa: solo-haze-no
+"cyoa-title.14626448985716107791" i18n.id! "Driving Off the Death Road" 0 i18n.strlit! i18n.id@ cyoa-title! soloer choosechar
+($ "text-block.2892164317679264147" i18n.id! cname 0 i18n.arg! .. " finally gives up. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " retreats to an unknown fate.
+The journey to Canada is at an end." 1 i18n.strlit! $) i18n.fmt cyoa-text! 0 cyoa-image-icon! 1 500 tone
+	clear-streak delete-the-game
+	choice( "choice-block.9985075256820161006" i18n.id! "DANG IT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: quit-to-title 
+;
+
+cyoa: solo-haze
+	"cyoa-title.3087055983589637837" i18n.id! "Haze of Despair" 0 i18n.strlit! i18n.id@ cyoa-title!
+	despair-start!
+	($ "text-block.14309777836983308024" i18n.id! cname 0 i18n.arg! .. ", in a haze of despair, stops paying attention while driving. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " ends up in the middle of a massive horde that " 1 i18n.strlit! .. che 2 i18n.arg! .. " could have avoided. A building is nearby, but it seems hopeless..." 2 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+		solo-haze-siege
+		choice( "choice-block.197629962157205992" i18n.id! "Give up on the journey to Canada" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: solo-haze-no
+;
+
+cyoa: solo-drive
+	"cyoa-title.2789001794176541172" i18n.id! "Road Despair" 0 i18n.strlit! i18n.id@ cyoa-title!
+	despair-start!
+	($ "text-block.17091910856274999044" i18n.id! "With " 0 i18n.strlit! .. chis 0 i18n.arg! .. " mind clouded by loneliness and low morale, " 1 i18n.strlit! .. cname 1 i18n.arg! .. " ends up crashing the car." 2 i18n.strlit! $) i18n.fmt cyoa-text! bitefx -2 -3 rnd car-chassis+ sting--
+	car-chassis 0 > if
+		($ "text-block.18319710215325415999" i18n.id! cname 0 i18n.arg! .. " is relieved when the car starts up again!" 0 i18n.strlit! $) i18n.fmt +crtext morale++
+	then
+;
+	
+cyoa: solo-strength
+	despair-start!
+	"cyoa-title.3311014234819107095" i18n.id! "Losing Strength" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.1566133559870899411" i18n.id! "The despair and isolation make " 0 i18n.strlit! .. cname 0 i18n.arg! .. " start to lose strength." 1 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+		strength--
+;
+
+cyoa: solo-wasting
+	despair-start!
+	"cyoa-title.16835458427755132390" i18n.id! "Wasting Away" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.9319033153611003593" i18n.id! cname 0 i18n.arg! .. "'s body is affected by the stress of this hopeless situation." 0 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+		strength-- fitness--
+;
+
+cyoa: solo-skill
+	despair-start!
+	"cyoa-title.5725019744917178550" i18n.id! "Shaky Hands" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13626132061550708667" i18n.id! cname 0 i18n.arg! .. ", under intense pressure, starts to get shaky hands from the stress." 0 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+		medical-- shooting-- mechanic--
+;
+
+cyoa: solo-leg
+	despair-start! image-male-zombie-1
+	"cyoa-title.715447118960422639" i18n.id! "Leg Bite" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.1488917260505992850" i18n.id! "Distracted and alone, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " is caught by a crawling zombie while wandering a ruined town.
+	" 1 i18n.strlit! .. cHe 1 i18n.arg! .. " gets away, but " 2 i18n.strlit! .. chis 2 i18n.arg! .. " leg is never quite the same." 3 i18n.strlit! $) i18n.fmt cyoa-text! bitefx
+		fitness-- sting--
+;
+
+cyoa: solo-bitter
+	despair-start!
+	"cyoa-title.3191458635378519038" i18n.id! "Bitterness" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.11986667258048704058" i18n.id! "Wandering alone, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " dwells on the past. " 1 i18n.strlit! .. cHe 1 i18n.arg! .. " becomes bitter in " 2 i18n.strlit! .. chis 2 i18n.arg! .. " isolation." 3 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+		loyalty-- attitude--
+;
+
+cyoa: solo-anger
+	despair-start!
+	"cyoa-title.5696926312585564037" i18n.id! "Unseen Tantrum" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.3446480745726437714" i18n.id! cname 0 i18n.arg! .. " accidentally slams " 0 i18n.strlit! .. chis 1 i18n.arg! .. " hand in the car door. In anger, " 1 i18n.strlit! .. che 2 i18n.arg! .. " gets out and kicks a tire, stubbing " 2 i18n.strlit! .. chis 3 i18n.arg! .. " toe. This makes " 3 i18n.strlit! .. chim 4 i18n.arg! .. " BLOW A GASKET." 4 i18n.strlit! rbold $) i18n.fmt cyoa-text! bitefx
+		temper-- sting-- -1 car-chassis+
+;
+
+cyoa: solo-mindrot
+	despair-start!
+	"cyoa-title.11157153009815387695" i18n.id! "Crushing Boredom" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.11612758061606653888" i18n.id! "With no one to interact with, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " becomes extremely bored. " 1 i18n.strlit! .. cHe 1 i18n.arg! .. " feels " 2 i18n.strlit! .. chis 2 i18n.arg! .. " energy and awareness slipping away." 3 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+		wits-- nosleep
+		($ "text-block.11293619664227289596" i18n.id! cname 0 i18n.arg! .. " becomes tired !" 0 i18n.strlit! pbold $) i18n.fmt +crtext
+;
+
+} }
+
+

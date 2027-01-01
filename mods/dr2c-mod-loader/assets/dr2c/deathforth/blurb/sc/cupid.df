@@ -1,0 +1,73 @@
+	: CUPID-oneline1 "colon-def.15190560514203555527" i18n.id! "BE MINETH" 0 i18n.strlit! ;
+	: CUPID-oneline2 "colon-def.10584925395544709045" i18n.id! "M'LADY" 0 i18n.strlit! ;
+	: CUPID-oneline3 "colon-def.11356641359315421865" i18n.id! "UR A NERD" 0 i18n.strlit! ;
+	: CUPID-oneline4 "colon-def.16008280617526642816" i18n.id! "HUNKY STUD" 0 i18n.strlit! ;
+	: CUPID-oneline5 "colon-def.6862588343338722927" i18n.id! "STINK DUDE" 0 i18n.strlit! ;
+	: CUPID-oneline6 "colon-def.10710209665058943061" i18n.id! "KING DINGUS" 0 i18n.strlit! ;
+	: CUPID-oneline7 "colon-def.18150442905530631344" i18n.id! "POWER BABE" 0 i18n.strlit! ;
+	: CUPID-oneline8 "colon-def.6068222131464941835" i18n.id! "DATE HAVER" 0 i18n.strlit! ;
+	: CUPID-oneline9 "colon-def.5784108496839572328" i18n.id! "COLD FISH" 0 i18n.strlit! ;
+	: CUPID-oneline10 "colon-def.1902847044627037983" i18n.id! "MEGA GUNZ" 0 i18n.strlit! ;
+	: CUPID-oneline11 "colon-def.12038674873667193846" i18n.id! "ULTRA WAIF" 0 i18n.strlit! ;
+	: CUPID-oneline12 "colon-def.9956552760803113997" i18n.id! "BEE MINE" 0 i18n.strlit! ;
+	: CUPID-oneline13 "colon-def.14914960926423835464" i18n.id! "BEEF MINE" 0 i18n.strlit! ;
+	: CUPID-oneline14 "colon-def.7530089159151637488" i18n.id! "ZING DINGUS" 0 i18n.strlit! ;
+	: CUPID-oneline15 "colon-def.3569511534042028335" i18n.id! "ZINC DINKUS" 0 i18n.strlit! ;
+	: CUPID-oneline16 "colon-def.17429309158634876292" i18n.id! "REAL MATURE" 0 i18n.strlit! ;
+	: CUPID-oneline17 "colon-def.6052680385385129632" i18n.id! "ZOMBIES SMELL" 0 i18n.strlit! ;
+	: CUPID-oneline18 "colon-def.6601588972608014698" i18n.id! "SMOOTH MOVE" 0 i18n.strlit! ;
+	: CUPID-oneline19 "colon-def.11737516180567293875" i18n.id! "ROAM ANTS" 0 i18n.strlit! ;
+	: CUPID-oneline20 "colon-def.548672998218146832" i18n.id! "LOVE CHAINSAW" 0 i18n.strlit! ;
+	: CUPID-oneline21 "colon-def.11394255670780296004" i18n.id! "I LOVE FOOD CANS" 0 i18n.strlit! ;
+	: CUPID-oneline22 "colon-def.6295029303740557796" i18n.id! "UR A BUTT" 0 i18n.strlit! ;
+	: CUPID-oneline23 "colon-def.13429471671403006022" i18n.id! "COOL IT" 0 i18n.strlit! ;
+	: CUPID-oneline24 "colon-def.8461809784495880835" i18n.id! "SAY IT NOT SPRAY IT" 0 i18n.strlit! ;
+	: CUPID-oneline25 "colon-def.14562887820406357617" i18n.id! "BARF" 0 i18n.strlit! ;
+	: CUPID-oneline26 "colon-def.11137283866076209171" i18n.id! "TOO SPICY" 0 i18n.strlit! ;
+	: CUPID-oneline27 "colon-def.12844483305738507352" i18n.id! "DING STINKUS" 0 i18n.strlit! ;
+
+	deck-new
+		card: CUPID-oneline1
+		card: CUPID-oneline2
+		card: CUPID-oneline3
+		card: CUPID-oneline4
+		card: CUPID-oneline5
+		card: CUPID-oneline6
+		card: CUPID-oneline7
+		card: CUPID-oneline8
+		card: CUPID-oneline9
+		card: CUPID-oneline10
+		card: CUPID-oneline11
+		card: CUPID-oneline12
+		card: CUPID-oneline13
+		card: CUPID-oneline14
+		card: CUPID-oneline15
+		card: CUPID-oneline16
+		card: CUPID-oneline17
+		card: CUPID-oneline18
+		card: CUPID-oneline19
+		card: CUPID-oneline20
+		card: CUPID-oneline21
+		card: CUPID-oneline22
+		card: CUPID-oneline23
+		card: CUPID-oneline24
+		card: CUPID-oneline25
+		card: CUPID-oneline26
+		card: CUPID-oneline27
+	constant CUPID-ONELINERS
+	CUPID-ONELINERS var cupid-oneliners
+	CUPID-ONELINERS shuffles to cupid-oneliners
+
+: cupid-oneliner
+	cupid-oneliners depths 0= if CUPID-ONELINERS shuffles to cupid-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	27 cards: cupid-oneliner
+
+	constant BLURB-CUPID-DECK
+	BLURB-CUPID-DECK var blurb-cupid-deck
+	BLURB-CUPID-DECK shuffles to blurb-cupid-deck

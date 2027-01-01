@@ -1,0 +1,86 @@
+
+cyoa{ regiondef{
+// I need food
+(*
+: sbullet LOOT_BULLET spawnscat ;
+: sshot LOOT_SHOTGUN_SHELL spawnscat ;
+: srifle LOOT_RIFLE_SHELL spawnscat ;
+: sgas LOOT_GAS spawnscat ; 
+: sfood for 1 LOOT_FOOD spawnscat next ;
+: smed for 1 LOOT_MEDICAL spawnscat next ;
+
+: dbullet LOOT_BULLET spawndrift ;
+: dshot LOOT_SHOTGUN_SHELL spawndrift ;
+: drifle LOOT_RIFLE_SHELL spawndrift ;
+: dgas LOOT_GAS spawndrift ; 
+*)
+
+
+
+: ineedfood-reward locals( gas bullet rifle shell )
+
+   20 50 rnd -> gas
+   10 23 rnd -> bullet
+   5 16 rnd -> rifle
+   8 18 rnd -> shell
+   
+   <- gas sgas 
+   onplayer -16 lt .pos.z! lt .pos.y@ 16 + lt .pos.y!
+   <- rifle drifle 
+   onplayer -16 lt .pos.z! lt .pos.y@ 16 + lt .pos.y!
+   <- shell dshot 
+   onplayer -16 lt .pos.z! lt .pos.y@ 16 + lt .pos.y!
+   <- bullet dbullet 
+   onplayer -16 lt .pos.z! lt .pos.y@ 16 + lt .pos.y!
+   
+   240
+   leader_charid@
+   ($ "Get " .. <- gas .. " gas. Get " .. <- rifle .. " rifle shells." $)
+   popup_dis
+   1 popup_mode!
+   
+   340
+   leader_charid@
+   ($ "Get " .. <- bullet .. " bullets. Get " .. <- shell .. " shotgun shells." $)
+   popup_dis
+   1 popup_mode!
+; 
+
+0 value food-need
+0 value task-check
+
+: ineedfood locals( diff )
+
+  160
+  leader_charid@
+  
+task-check 1 = if
+          trunk-food food-need > if
+    -1 food-need * trunk-food+
+    ($ "The task has been done! " .. -1 food-need * .. " food." $)
+    popup_dis
+    1 popup_mode!
+    66 to task-check
+    ineedfood-reward
+           else
+   ($ "Need " .. food-need .. " food in total." $)
+    popup_dis
+    1 popup_mode!
+           then
+then
+   
+    
+task-check 0 = if
+    3 8 rnd -> diff
+    <- diff ' food-need +!
+    ($ "Need Food: I need " .. <- diff .. " food." $)
+    1 to task-check
+    popup_dis
+    1 popup_mode!
+then
+    
+;
+
+
+
+} }

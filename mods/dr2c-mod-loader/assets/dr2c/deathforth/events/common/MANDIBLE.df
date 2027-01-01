@@ -1,0 +1,164 @@
+
+// Various MANDIBLE Events
+
+0 value parktype
+
+cyoa{ road{ 
+
+: mandible-garagestart ($ "text-block.15192527289952788335" i18n.id! Thegroup 0 i18n.arg! .. " pulls into the garage, and several expert mechanics start working their MAGIC.
+	You can tell these are experts because they are wearing " 0 i18n.strlit! .. "OVERALLS." 1 i18n.strlit! rainbold $) i18n.fmt text! goodfx car-fullhealth car-fulltune
+;
+
+cyoa: mandible-megagarage
+	"cyoa-title.6471520777581186910" i18n.id! "Full Service: The WORKS" 0 i18n.strlit! i18n.id@ cyoa-title! image-car-garage
+	mandible-garagestart
+	1 ' car-speed +! ($ "text-block.152311485130320903" i18n.id! "SPEED INCREASED! Fully repaired!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+	10 car-megatune+ ($ "text-block.13067531878985166" i18n.id! "ULTRA TUNE UP! The car is now much more gas efficient!" 0 i18n.strlit! fbold $) i18n.fmt +crtext
+	car-mpg 0.6 * to car-mpg
+	3 car-armor+ ($ "text-block.15536748662015365281" i18n.id! "SUPER ARMOR UP!" 0 i18n.strlit! fbold $) i18n.fmt +crtext
+		choice( "choice-block.14336214474987588427" i18n.id! "V NICE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: mandible-repairgarage
+	"cyoa-title.12268011627209548184" i18n.id! "Full Repairs" 0 i18n.strlit! i18n.id@ cyoa-title! image-car-garage 
+	mandible-garagestart
+	($ "text-block.17737811067335329502" i18n.id! "Car fully repaired!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		choice( "choice-block.2093413258296678207" i18n.id! "NICE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: mandible-graveyard
+	"cyoa-title.7602599035942363767" i18n.id! "Car Outside Graveyard" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13054167808461641043" i18n.id! Thegroup 0 i18n.arg! .. " drives near a graveyard. Out front, there's a car parked in good condition. Hopefully, there's not a lot of zombies in this zombie-infested burial ground." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.4 1.7 frnd 16 21 frnd 1 3 rnd zforecast
+	"events/exterior/region/graveyardcar.df" $load-region
+		choice( "choice-block.14636497363618727445" i18n.id! "Explore Graveyard" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+cyoa: mandible-park
+	"cyoa-title.15890849666648528182" i18n.id! "Public Park" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.16759416080751181210" i18n.id! Thegroup 0 i18n.arg! .. " finds a park. It could be fun to take a little walk. With the zombies. Who knows what you could find? Probably a bathroom." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.1 1.3 frnd 8 17 frnd 0 2 rnd zforecast
+	0 to parktype
+	"events/exterior/park.df" $load-region
+		choice( "choice-block.16319576064819488222" i18n.id! "Visit Park" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+cyoa: mandible-crowded
+	"cyoa-title.14476350239949942474" i18n.id! "Crowded Park" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.15517996495229553822" i18n.id! Thegroup 0 i18n.arg! .. " spots a park that is crowded with zombies. On the other side, a car speeds in. Someone runs out of the car, and even at this distance, it's obvious that they're making an awkward dash for a bathroom." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.4 1.7 frnd 8 17 frnd 2 3 rnd zforecast
+	1 to parktype
+	"events/exterior/park.df" $load-region
+		choice( "choice-block.9393426133235645726" i18n.id! "Bathroom Rescue" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+// Blank
+(*
+cyoa-choice: MANDIBLE--
+
+;
+
+cyoa: MANDIBLE-
+	"cyoa-title.7610740842974171016" i18n.id! " " 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.15801628374258362215" i18n.id! " " 0 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.210545438009727287" i18n.id! " " 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.210545438009727287" i18n.id! " " 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+*)
+
+
+} }
+
+cyoa{ regiondef{
+
+} }
+
+
+: punchbot-thing-init args( me )
+	0 <- me .flammability!
+	1 <- me .subtypeid! // No blood
+;
+
+
+: punchbot-main-events args( chara eventid )
+	<- chara .party@ 0= if then;
+
+	<- eventid MAIN_EVENT_DRIVING_START = if
+		<- chara WEAPON_CHARGEPUNCH <- chara .weaponb@ = if 
+			9 <- chara .stackedb!
+		then
+		<- chara WEAPON_SLAMPUNCH <- chara .weaponc@ = if 
+			5 <- chara .stackedc!
+		then
+	then;
+
+	<- eventid MAIN_EVENT_MISSION_START = if <- chara .thing@ punchbot-thing-init then
+;
+
+
+: .punchbotify args( chara )
+	120 <- chara .specialtype!
+	"#Punch Bot#" <- chara .name!
+	"is a robot, designed for punching." <- chara .job!
+	1 STAT_FITNESS <- chara .bonus!
+	5 <- chara .strength!
+	4 <- chara .fitness!
+	-1 <- chara .breathescale!
+	WEAPON_BOTPUNCH <- chara .weapona!
+	WEAPON_CHARGEPUNCH <- chara .weaponb! WEAPON_SLAMPUNCH <- chara .weaponc!
+	9 <- chara .stackedb! 5 <- chara .stackedc!
+	1 <- chara .weapon_nodropa! 1 <- chara .weapon_nodropb! 1 <- chara .weapon_nodropc!
+	' punchbot-main-events <- chara .main_events!
+
+	<- chara .thing@ punchbot-thing-init
+;
+
+120 is-specialchar: .pbot?
+
+: speedbot-main-events args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if
+		WEAPON_MULTNAIL <- chara .weapona@ = <- chara .stackeda@ 300 < and if 
+			<- chara .stackeda@ 250 > if 300 else <- chara .stackeda@ 50 + then <- chara .stackeda!
+		then
+		<- chara WEAPON_MULTMODE <- chara .weaponb@ = if 
+			7 <- chara .stackedb!
+		then
+	then;
+
+;
+
+: .speedbotify args( chara )
+	119 <- chara .specialtype!
+	"#Speed Bot#" <- chara .name!
+	"is a robot, designed for serious speed." <- chara .job!
+	2 <- chara .strength!
+	3 <- chara .fitness!
+	-1 <- chara .breathescale!
+	WEAPON_MULTNAIL <- chara .weapona!
+	WEAPON_MULTMODE <- chara .weaponb!
+	200 <- chara .stackeda! 7 <- chara .stackedb!
+	1 <- chara .weapon_nodropa! 1 <- chara .weapon_nodropb!
+	WEAPON_POKIN <- chara .weapon_default!
+	' speedbot-main-events <- chara .main_events!
+;
+
+119 is-specialchar: .sbot?
+
+// LIVER testing words
+// : livert 40 trunk-food+ "events/trade/trader-camp-region-special6.df" $load-region to-mission ;
+// : liver1 "events/rareloc/region/mdepot.df" $load-region to-mission ;
+// : liver2 "events/trade/trader-camp-region-special1.df" $load-region to-mission ;
+
+// MANDIBLE testing words
+
+// : mand1 "events/exterior/region/graveyardcar.df" $load-region to-mission ;
+// : mand2 "events/exterior/park.df" $load-region to-mission ;
+// : mand3 "events/trade/trader-camp-region-special3.df" $load-region to-mission ;
+// : mand4 "events/trade/trader-camp-region-special4.df" $load-region to-mission ;
+// : mand5 "events/trade/trader-camp-region-special5.df" $load-region to-mission ;
+// : mand6 "events/trade/trader-camp-region-special6.df" $load-region to-mission ;
+// : mand7 "events/trade/trader-camp-region-special7.df" $load-region to-mission ;
+// : mand8 "events/trade/trader-camp-region-special8.df" $load-region to-mission ;
+// : mand9 "events/trade/trader-camp-region14.df" $load-region to-mission ;
+// : mand10 "events/trade/trader-camp-region1.df" $load-region to-mission ;

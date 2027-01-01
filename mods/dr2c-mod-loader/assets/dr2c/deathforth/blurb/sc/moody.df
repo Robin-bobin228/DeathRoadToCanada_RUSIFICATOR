@@ -1,0 +1,51 @@
+	: MOODY-oneline1 "colon-def.5638191726806626881" i18n.id! "I miss the moon base, this place smells bad." 0 i18n.strlit! ;
+	: MOODY-oneline2 "colon-def.38520571385890137" i18n.id! "At least I'm fighting zombies and not demons." 0 i18n.strlit! ;
+	: MOODY-oneline3 "colon-def.137969034003255692" i18n.id! "I'm Moody." 0 i18n.strlit! ;
+	: MOODY-oneline4 "colon-def.5761996056800610417" i18n.id! "Nobody tells Moody what to do!" 0 i18n.strlit! ;
+	: MOODY-oneline5 "colon-def.11750532074081480875" i18n.id! "Rip and tear!" 0 i18n.strlit! ;
+	: MOODY-oneline6 "colon-def.3631078183898685846" i18n.id! "AAAUGH! No wait, false alarm I'm fine." 0 i18n.strlit! ;
+	: MOODY-oneline7 "colon-def.3287490671548769112" i18n.id! "Ooomp... no, no secret doors in this car." 0 i18n.strlit! ;
+	: MOODY-oneline8 "colon-def.15724423628547985128" i18n.id! "I feel like trying to open every wall for secret doors." 0 i18n.strlit! ;
+	: MOODY-oneline9 "colon-def.12459131858698808515" i18n.id! "Needs more radioactive barrels..." 0 i18n.strlit! ;
+	: MOODY-oneline10 "colon-def.2522156703141260189" i18n.id! "This three gun limit sucks." 0 i18n.strlit! ;
+	: MOODY-oneline11 "colon-def.13337130812669118577" i18n.id! "Back in the day I could carry nine guns at once!" 0 i18n.strlit! ;
+	: MOODY-oneline12 "colon-def.15238742602022321817" i18n.id! "I get more plasms ammo by cramming batteries and gum wrappers into my gun." 0 i18n.strlit! ;
+	: MOODY-oneline13 "colon-def.16133257358997216576" i18n.id! "I have a ton of these chainsaws, I throw one away after each use." 0 i18n.strlit! ;
+	: MOODY-oneline14 "colon-def.12051594448881994888" i18n.id! "I switched to disposable eco-friendly space chainsaws. No gas!" 0 i18n.strlit! ;
+	: MOODY-oneline15 "colon-def.12963365905697326091" i18n.id! "I'm going to apologize in advance for accidentally blowing myself up." 0 i18n.strlit! ;
+	: MOODY-oneline16 "colon-def.5997971510407177430" i18n.id! "I want all of the ammo!" 0 i18n.strlit! ;
+
+	deck-new
+		card: MOODY-oneline1
+		card: MOODY-oneline2
+		card: MOODY-oneline3
+		card: MOODY-oneline4
+		card: MOODY-oneline5
+		card: MOODY-oneline6
+		card: MOODY-oneline7
+		card: MOODY-oneline8
+		card: MOODY-oneline9
+		card: MOODY-oneline10
+		card: MOODY-oneline11
+		card: MOODY-oneline12
+		card: MOODY-oneline13
+		card: MOODY-oneline14
+		card: MOODY-oneline15
+		card: MOODY-oneline16
+	constant MOODY-ONELINERS
+	MOODY-ONELINERS var moody-oneliners
+	MOODY-ONELINERS shuffles to moody-oneliners
+
+: moody-oneliner
+	moody-oneliners depths 0= if MOODY-ONELINERS shuffles to moody-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	16 cards: moody-oneliner
+
+	constant BLURB-MOODY-DECK
+	BLURB-MOODY-DECK var blurb-moody-deck
+	BLURB-MOODY-DECK shuffles to blurb-moody-deck

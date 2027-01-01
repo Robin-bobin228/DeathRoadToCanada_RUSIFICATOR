@@ -1,0 +1,179 @@
+uses paul/region-layout.df
+uses things.df
+uses car-logic.df
+uses events/OPPmode.df
+
+: medic-loot
+	80 %chance if 1 LOOT_MEDICAL else 2 LOOT_MEDICAL then
+	loot! amount!
+;
+
+: food-loot
+	80 %chance if 2 LOOT_FOOD else 3 LOOT_FOOD then
+	loot! amount!
+;
+
+: medicloot lt .container ' container-loot-act action! medic-loot
+	mission{ ' break-container } lt .events!
+;
+
+: foodloot lt .container ' container-loot-act action! food-loot
+	mission{ ' break-container } lt .events!
+;
+
+
+"
+
+
+
+"
+    
+value BEACH
+BEACH $parse-rooms
+		
+map{ roomgen{
+
+: pbucket spawn special_objects32_base_id 200 + spriteid! walkover bbox as-metal 500 health! 999 mass! nohit
+;
+
+: ybucket spawn special_objects32_base_id 201 + spriteid! walkover bbox as-metal 500 health! 999 mass! nohit
+;
+
+: obucket spawn special_objects32_base_id 202 + spriteid! walkover bbox as-metal 500 health! 999 mass! nohit
+;
+
+: medicbox spawn special_objects32_base_id 203 + spriteid! bbox as-metal 5 health! 1 mass!
+	openable medicloot
+;
+
+: foodbox spawn special_objects32_base_id 205 + spriteid! bbox as-metal 3 health! 1 mass!
+	openable foodloot
+;
+
+: emedicbox medicbox container special_objects32_base_id 204 + spriteid! bbox 5 health! swolebolt ;
+
+: efoodbox foodbox container special_objects32_base_id 206 + spriteid! bbox 3 health! swolebolt ;
+
+: wave-push 0 args( me )
+        
+
+		depths for i picks
+			    i picks 10 swap .stun!
+			    i picks -1 swap .vel.z!
+				i picks -1 swap .vel.y!
+				i picks 1 swap .thing_liedown
+				
+				10 <- me .stun!
+				-1 <- me .vel.y!
+				-1 <- me .vel.z!
+				<- me .thing_liedown
+
+			pops drop
+		next
+		drop
+		
+;
+
+: wave-events args( me eventid )
+        <- eventid THING_EVENT_TIMER = if 
+        
+	<- me .pos particle{ new pos!
+	        particles32_base_id 60 + spriteid!
+			150 ticks!
+			300 fade_out!
+			100 fade_in!
+			-0.5 -0.6 frnd vel.y!
+			' wave-push lt .events!
+		}
+		400 <- me .timer!
+	then
+	
+	;
+
+
+	
+
+
+: wave
+	spawn particles32_base_id 60 + lt .spriteid!
+	600 health! nohit bbox invisible
+	' wave-events lt .events!
+	10 lt .timer!
+	
+;
+	
+} }
+
+map{ mission{ regiondef{
+
+: pt
+	
+	xyp.i char ( = if xyp.xy to gby to gbx then;
+	xyp.i char ) = if gbx 1- gby xyp.xy swap 1+ swap gravellot then;
+	xyp.i char S = if ' plotsand to ft xyp.xy ft then;
+	xyp.i char E = if ' plotsea to ft xyp.xy ft then;
+		
+	
+	xyp.i char { = if dirtstart then;
+	xyp.i char } = if dirtend then;
+	
+	xyp.i char 1 = if xyp.x to bfx then;
+	xyp.i char 2 = if bfx xyp.y xyp.x barbfence then;
+	
+	xyp.i char @ = if wave lt-here 1 movey ' plotsea to ft xyp.xy ft then;
+	
+	xyp.i char m = if medicbox lt-here 1 movey ' plotsand to ft xyp.xy ft then;
+	
+	xyp.i char f = if foodbox lt-here 1 movey ' plotsand to ft xyp.xy ft then;
+	
+	xyp.i char p = if pbucket lt-here 1 movey ' plotsand to ft xyp.xy ft then;
+	xyp.i char y = if ybucket lt-here 1 movey ' plotsand to ft xyp.xy ft then;
+	xyp.i char o = if obucket lt-here 1 movey ' plotsand to ft xyp.xy ft then;
+	
+
+	
+;
+
+"
+SSSSSSSSSSSSSSSSSSSSSSSSSSS
+SSSSSSSSSSSSSSSSSSSSSSSSSSS
+SSSSSSSSSmSpfSSSSfyfSmomSSS
+SSSSSSSSSSSSSSSSSSSSSSSSSSS
+SSSSSSSSSSSSSSSSSSSSSSSSSSS
+SSSSSSSSSSSSmySSSSSSSSSSSSS
+SSSSSSSSSSSSSSSSSSSSSSSSSSS
+EEEEEEEEEEEEEEEEEEEEEEEEEEE
+EEEEEEEEEEEEEEEEEEEEEEEEEEE
+EEEEEEEEEEEEEEEEEEEEEEEEEEE
+EEEEEEEEEEEEEEEEEEEEEEEEEEE
+@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+constant maplayout
+
+: plotmap
+	0 -1 maplayout xyplot: pt
+;
+
+: site-setup
+
+	9 12 rnd o'clock
+	timeofday o'clock
+	mission{ siege-start-beach }
+	
+	pavement
+	plotmap
+
+	30 %chance if 0 0.2 frnd weather! -1 2 frnd wind_force! else -1 1 frnd wind_force! then
+
+	
+;
+
+region: beach
+	w: maplayout layoutw
+	h: maplayout layouth
+	
+	no-prefab
+	on-foot
+
+	post-script: site-setup
+
+} } }

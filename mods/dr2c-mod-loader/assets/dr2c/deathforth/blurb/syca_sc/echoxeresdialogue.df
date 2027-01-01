@@ -1,0 +1,61 @@
+	: ECHOXERES-oneline1 "colon-def.8773987712147059448" i18n.id! "we are infinite." 0 i18n.strlit! ;
+	: ECHOXERES-oneline2 "colon-def.16745274167234964537" i18n.id! "s-s t atic" 0 i18n.strlit! ;
+	: ECHOXERES-oneline3 "colon-def.6666446199139662467" i18n.id! "tr e ad pl anes  o-of  exis-tence" 0 i18n.strlit! ;
+	: ECHOXERES-oneline4 "colon-def.3210391384028547761" i18n.id! "de-fectfectfect-ive" 0 i18n.strlit! ;
+	: ECHOXERES-oneline5 "colon-def.2578191493716921954" i18n.id! "We are many." 0 i18n.strlit! ;
+	: ECHOXERES-oneline6 "colon-def.2766544547215197553" i18n.id! "bR-0k..3n?..." 0 i18n.strlit! ;
+	: ECHOXERES-oneline7 "colon-def.1976226856616005949" i18n.id! "so ul...m1ss in g" 0 i18n.strlit! ;
+	: ECHOXERES-oneline8 "colon-def.16425737013099291564" i18n.id! "p a in" 0 i18n.strlit! ;
+	: ECHOXERES-oneline9 "colon-def.6339918705233841324" i18n.id! "w0rld... str-r an g e..." 0 i18n.strlit! ;
+	: ECHOXERES-oneline10 "colon-def.7172186121930156925" i18n.id! "we s33k rev#*!##*--" 0 i18n.strlit! ;
+	: ECHOXERES-oneline11 "colon-def.8688491880824740390" i18n.id! "count our heads" 0 i18n.strlit! ;
+	: ECHOXERES-oneline12 "colon-def.7203697653286037383" i18n.id! "eth3 r3a l" 0 i18n.strlit! ;
+	: ECHOXERES-oneline13 "colon-def.5690636648537095294" i18n.id! "we are restless" 0 i18n.strlit! ;
+	: ECHOXERES-oneline14 "colon-def.9696659411631177453" i18n.id! "we will not give up." 0 i18n.strlit! ;
+	: ECHOXERES-oneline15 "colon-def.5263257860189189368" i18n.id! "mu st  s33k  r ev eng-##*!#" 0 i18n.strlit! ;
+	: ECHOXERES-oneline16 "colon-def.7197396735206501828" i18n.id! "w h at  r3al?..." 0 i18n.strlit! ;
+	: ECHOXERES-oneline17 "colon-def.15682874948670726830" i18n.id! "when...e-nd?" 0 i18n.strlit! ;
+	: ECHOXERES-oneline18 "colon-def.3122029229629609933" i18n.id! "fragm3nt...ed..." 0 i18n.strlit! ;
+	: ECHOXERES-oneline19 "colon-def.3255824179197444735" i18n.id! "pieces o-f sou-l" 0 i18n.strlit! ;
+	: ECHOXERES-oneline20 "colon-def.6199423681899493282" i18n.id! "we remember." 0 i18n.strlit! ;
+	: ECHOXERES-oneline21 "colon-def.7872922270548652810" i18n.id! "save   us" 0 i18n.strlit! ;
+
+	deck-new
+		card: ECHOXERES-oneline1
+		card: ECHOXERES-oneline2
+		card: ECHOXERES-oneline3
+		card: ECHOXERES-oneline4
+		card: ECHOXERES-oneline5
+		card: ECHOXERES-oneline6
+		card: ECHOXERES-oneline7
+		card: ECHOXERES-oneline8
+		card: ECHOXERES-oneline9
+		card: ECHOXERES-oneline10
+		card: ECHOXERES-oneline11
+		card: ECHOXERES-oneline12
+		card: ECHOXERES-oneline13
+		card: ECHOXERES-oneline14
+		card: ECHOXERES-oneline15
+		card: ECHOXERES-oneline16
+		card: ECHOXERES-oneline17
+		card: ECHOXERES-oneline18
+		card: ECHOXERES-oneline19
+		card: ECHOXERES-oneline20
+		card: ECHOXERES-oneline21
+	constant ECHOXERES-ONELINERS
+	ECHOXERES-ONELINERS var ECHOXERES-oneliners
+	ECHOXERES-ONELINERS shuffles to ECHOXERES-oneliners
+
+: ECHOXERES-oneliner
+	ECHOXERES-oneliners depths 0= if ECHOXERES-ONELINERS shuffles to ECHOXERES-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	21 cards: ECHOXERES-oneliner
+
+	constant BLURB-ECHOXERES-DECK
+	BLURB-ECHOXERES-DECK var blurb-ECHOXERES-deck
+	BLURB-ECHOXERES-DECK shuffles to blurb-ECHOXERES-deck

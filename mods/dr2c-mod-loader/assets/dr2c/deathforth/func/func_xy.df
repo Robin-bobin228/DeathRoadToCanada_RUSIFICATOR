@@ -1,0 +1,28 @@
+// 此文件为功能性文件 用了探求游戏中的某些数值
+// 非必要时无需引用到游戏中
+
+
+: xy-check // 坐标探究
+
+0 value 放
+
+0 value 放1
+
+BLUE "X1: " .. 放1 >int .. " Y1: " ..  放1 >int .. 8 view_w 0.7 * 16 msgtickxy
+timer_retrigger
+
+BLUE "X: " .. 放 >int .. " Y: " ..  放 >int .. 8 view_w 0.7 * 26 msgtickxy
+timer_retrigger
+
+BLUE "X1-X: " .. 放1 放 - >int .. " Y1-Y: " ..  放1 放 - >int .. 8 view_w 0.7 * 46 msgtickxy
+BLUE "X-X1: " .. 放 放1 - >int .. " Y-Y1: " ..  放 放1 - >int .. 8 view_w 0.7 * 36 msgtickxy
+
+timer_retrigger
+;
+
+
+: xy-auto 1 ' xy-check timer_add test ;
+
+: xy-switch 1 xy-auto
+timer_retrigger 
+;

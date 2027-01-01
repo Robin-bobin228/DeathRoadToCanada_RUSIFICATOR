@@ -1,0 +1,33 @@
+cyoa{ mission{
+
+cyoa: garf-survived
+	"cyoa-title.17622831118301443729" i18n.id! "Tuesday" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13957176015613198688" i18n.id! Thegroup 0 i18n.arg! .. " wanders through the forest outside of this world for a short time.
+		In a blink, " 0 i18n.strlit! .. gtheyare 1 i18n.arg! .. " back to where " 1 i18n.strlit! .. gtheywere 2 i18n.arg! .. " before being transported to that place.
+		That was terrifying!" 2 i18n.strlit! $) i18n.fmt text! badfx
+		bully .alive? if ($ "text-block.16254907290211968054" i18n.id! bname 0 i18n.arg! .. " still hates Mondays." 0 i18n.strlit! rbold $) i18n.fmt +crtext 6 bully .morale! else
+		($ "text-block.2632067195533491988" i18n.id! "Garf" 0 i18n.strlit! pbold " is nowhere to be seen." 1 i18n.strlit! rbold .. $) i18n.fmt +crtext then
+;
+
+} }
+
+cyoa{ road{
+
+cyoa: garf-despair
+	bully choosechar cicon
+	solo if
+		"cyoa-title.5463800368141886880" i18n.id! "The Final Monday" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.14986373159207643177" i18n.id! cname 0 i18n.arg! .. " complains about Mondays to the empty car. Every day feels like a Monday.
+		It slowly becomes transparent, then disappears. Fading into the Mondays from which it came." 0 i18n.strlit! $) i18n.fmt cyoa-text! decruit-bad-silent sfx{ creepy }
+	else
+		"cyoa-title.16716082730330199827" i18n.id! "The Monday" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.16589962703705542137" i18n.id! cname 0 i18n.arg! .. " is unhappy. It slowly takes off its head in front of " 0 i18n.strlit! .. everyone 1 i18n.arg! .. ". Time skips and the group is now in a strange forest. " 1 i18n.strlit! .. "THIS IS THE DAY THAT I HATE" 2 i18n.strlit! rbold .. " screams " 3 i18n.strlit! .. cname 2 i18n.arg! .. ". " 4 i18n.strlit! .. "THIS IS MONDAY!" 5 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+		2.8 18 20 rnd 2 siegecast // untouched
+		"events/siege/region/garf.df" $load-region
+		choice( "choice-block.3926201856829858111" i18n.id! "What's going on?" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+	then badfx 
+;
+
+} }
+
+

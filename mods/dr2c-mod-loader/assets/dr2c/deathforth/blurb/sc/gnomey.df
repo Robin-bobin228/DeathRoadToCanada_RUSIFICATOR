@@ -1,0 +1,88 @@
+: gnomey-pqfree
+	blurbslot 0= if
+		"blurbsay.8960569237005236822" i18n.id! "*PAID ADVERTISEMENT*" 0 i18n.strlit! fbold i18n.id@ blurbsay
+		"blurbsay.9192910612141947391" i18n.id! "Download PUNCH QUEST on the app store for free, today!!!" 0 i18n.strlit! i18n.id@ blurbsay
+		"blurbsay.8960569237005236822" i18n.id! "*PAID ADVERTISEMENT*" 0 i18n.strlit! fbold i18n.id@ blurbsay
+	then
+;
+
+	: GNOMEY-oneline1 "colon-def.10719706056020346708" i18n.id! "Try HITTING zombies with a WEAPON." 0 i18n.strlit! ;
+	: GNOMEY-oneline2 "colon-def.8790001745799425309" i18n.id! "Hushed legends tell of ULTRA HATS, crafted by the gnome gods." 0 i18n.strlit! ;
+	: GNOMEY-oneline3 "colon-def.11524472602527014388" i18n.id! "All life descended from gnomes! Deal with it!" 0 i18n.strlit! ;
+	: GNOMEY-oneline4 "colon-def.12180558241112692242" i18n.id! "You should probably trade all your FOOD for fancy hats." 0 i18n.strlit! ;
+	: GNOMEY-oneline5 "colon-def.2091001472021386177" i18n.id! "Use the secret H.A.T.Z. system to enchant your hats with bonus stats!" 0 i18n.strlit! ;
+	: GNOMEY-oneline6 "colon-def.14990080252889479298" i18n.id! "I'm not SHRIEKING! This my my advice voice!" 0 i18n.strlit! ;
+	: GNOMEY-oneline7 "colon-def.16846417276269799425" i18n.id! "OOooOooOOoOOoOOoOOOo!" 0 i18n.strlit! ;
+	: GNOMEY-oneline8 "colon-def.3538001342279717485" i18n.id! "Gnomes wore hats before humans. Stop copying us!" 0 i18n.strlit! ;
+	: GNOMEY-oneline9 "colon-def.2267873679126774009" i18n.id! "Try THROWING a TOILET at zombies! It's a secret move called the MONK DUNK!" 0 i18n.strlit! ;
+	: GNOMEY-oneline10 "colon-def.13289152098091251003" i18n.id! "Listen to my advice! Perform STRATEGIC punching!" 0 i18n.strlit! ;
+	: GNOMEY-oneline11 "colon-def.8104800148369836661" i18n.id! "I saw a frog in the car! I want out! I want out!" 0 i18n.strlit! ;
+	: GNOMEY-oneline12 "colon-def.13507415642102707361" i18n.id! "The three secrets of life! Punching, Lunching, Hat Fashion." 0 i18n.strlit! ;
+	: GNOMEY-oneline13 "colon-def.4261741967354034240" i18n.id! "Why won't anyone help me with my arbitrary QUESTS?" 0 i18n.strlit! ;
+	: GNOMEY-oneline14 "colon-def.6875635894854406608" i18n.id! "GNOME MERCY!" 0 i18n.strlit! ;
+	: GNOMEY-oneline15 "colon-def.5201099742649160801" i18n.id! "Only you can increase my GNOME LEVEL by doing GNOME QUESTS." 0 i18n.strlit! ;
+	: GNOMEY-oneline16 "colon-def.13304809196404270757" i18n.id! "The Golden Egg was inside all our hearts the entire time!" 0 i18n.strlit! ;
+	: GNOMEY-oneline17 "colon-def.14320603706763993955" i18n.id! "I once had a huge hoard of treasure but the thing I'm riding ate it!" 0 i18n.strlit! ;
+	: GNOMEY-oneline18 "colon-def.6216546835763262474" i18n.id! "I saw a guy once run around with no shirt and punch an orc so hard it exploded!" 0 i18n.strlit! ;
+	: GNOMEY-oneline19 "colon-def.16821232749681923726" i18n.id! "I'm Gnomey, doncha know me???" 0 i18n.strlit! ;
+	: GNOMEY-oneline20 "colon-def.13143409636901847201" i18n.id! "Punching things depletes your Punch Energy [PE]. Deal with it!" 0 i18n.strlit! ;
+	: GNOMEY-oneline21 "colon-def.8524259712100067896" i18n.id! "Someone please help me increase my GNOME LEVEL by doing QUESTS." 0 i18n.strlit! ;
+	: GNOMEY-oneline22 "colon-def.7943295372888621028" i18n.id! "The three secrets of life! Punching, Lunching, Hat Fashion." 0 i18n.strlit! ;
+	: GNOMEY-oneline23 "colon-def.14705696370904914053" i18n.id! "Why won't anyone help me with my arbitrary QUESTS?" 0 i18n.strlit! ;
+	: GNOMEY-oneline24 "colon-def.14119226828303897112" i18n.id! "GNOME MERCY!" 0 i18n.strlit! ;
+	: GNOMEY-oneline25 "colon-def.13611575273591354824" i18n.id! "Only you can increase my GNOME LEVEL by doing GNOME QUESTS." 0 i18n.strlit! ;
+	: GNOMEY-oneline26 "colon-def.6376916839885901993" i18n.id! "Gnome-vision goggles let you experience life as a gnome!" 0 i18n.strlit! ;
+	: GNOMEY-oneline27 "colon-def.10843338956768016506" i18n.id! "I got a 'level up', but is it enough to defeat King Slug??" 0 i18n.strlit! ;
+	: GNOMEY-oneline28 "colon-def.2676741554096674306" i18n.id! "My butt hurts!" 0 i18n.strlit! ;
+	: GNOMEY-oneline29 "colon-def.12285644762130703275" i18n.id! "gNoMeZ rUle" 0 i18n.strlit! ;
+	: GNOMEY-oneline30 "colon-def.1544223778909305073" i18n.id! "Gnome advice is the best advice! Gnome wisdom!" 0 i18n.strlit! ;
+	: GNOMEY-oneline31 "colon-def.4885274295387343044" i18n.id! "THE WELL OF WISHES HIDES IN THE CRYPT OF DECAY" 0 i18n.strlit! ;
+	: GNOMEY-oneline32 "colon-def.9090327127313078767" i18n.id! "Can YOU find the secret 'Horse Mode'?" 0 i18n.strlit! ;
+	: GNOMEY-oneline33 "colon-def.7962294724451344652" i18n.id! "Gnomes invented punching, but WE used it only for good!" 0 i18n.strlit! ;
+	: GNOMEY-oneline34 "colon-def.9440368933664489870" i18n.id! "Dash Punch an uppercutted zombie to fling it before it explodes!" 0 i18n.strlit! ;
+	: GNOMEY-oneline35 "colon-def.4832840398812406487" i18n.id! "I can turn into a tree!" 0 i18n.strlit! ;
+	
+	deck-new
+		card: GNOMEY-oneline1
+		card: GNOMEY-oneline2
+		card: GNOMEY-oneline3
+		card: GNOMEY-oneline4
+		card: GNOMEY-oneline5
+		card: GNOMEY-oneline6
+		card: GNOMEY-oneline7
+		card: GNOMEY-oneline8
+		card: GNOMEY-oneline9
+		card: GNOMEY-oneline10
+		card: GNOMEY-oneline11
+		card: GNOMEY-oneline12
+		card: GNOMEY-oneline13
+		card: GNOMEY-oneline14
+		card: GNOMEY-oneline15
+		card: GNOMEY-oneline16
+		card: GNOMEY-oneline17
+		card: GNOMEY-oneline18
+		card: GNOMEY-oneline19
+		card: GNOMEY-oneline20
+		card: GNOMEY-oneline31
+		card: GNOMEY-oneline32
+		card: GNOMEY-oneline33
+		card: GNOMEY-oneline34
+		card: GNOMEY-oneline35
+	constant GNOMEY-ONELINERS
+	GNOMEY-ONELINERS var gnomey-oneliners
+	GNOMEY-ONELINERS shuffles to gnomey-oneliners
+
+: gnomey-oneliner
+	gnomey-oneliners depths 0= if GNOMEY-ONELINERS shuffles to gnomey-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	card: gnomey-pqfree
+	35 cards: gnomey-oneliner
+
+	constant BLURB-GNOMEY-DECK
+	BLURB-GNOMEY-DECK var blurb-gnomey-deck
+	BLURB-GNOMEY-DECK shuffles to blurb-gnomey-deck

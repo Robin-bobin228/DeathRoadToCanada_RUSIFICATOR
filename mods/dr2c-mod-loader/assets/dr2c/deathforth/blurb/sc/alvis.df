@@ -1,0 +1,82 @@
+(*
+: alvis-hohoho
+	blurbslot 0= if // Conversation starter, then everyone in party responds
+		"blurbsay.17396807903593963588" i18n.id! "HO HO HO! HO HO HO! HO HO HO!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		50 %chance if
+			blurbslot 2 < if ($ "text-block.1888111124108923882" i18n.id! "SHUT UP, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt blurbsay
+			STAT_MORALE me .stat--
+			then
+		else
+			STAT_MORALE me .stat++
+		then
+	then
+;
+
+: alvis-merrychristmas // Random first person, random single responder, stuff happens.
+	blurbslot 0= if
+		"blurbsay.14039704888250414327" i18n.id! "HO HO HO! MEEEEEERRY CHRISTMAS!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		50 %chance if
+			blurbslot 2 < if ($ "text-block.17315058198858220473" i18n.id! "CAN IT, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "!" 1 i18n.strlit! $) i18n.fmt blurbsay
+			then
+		else
+			STAT_MORALE me .stat++
+		then
+	then
+; *)
+
+	: ALVIS-oneline1 "colon-def.11151342426942522129" i18n.id! "yeah man lets waigioutahere" 0 i18n.strlit! ;
+	: ALVIS-oneline2 "colon-def.9966728829311201027" i18n.id! "uuh huh" 0 i18n.strlit! ;
+	: ALVIS-oneline3 "colon-def.10799019758700092971" i18n.id! "uhuhuh, whoauough" 0 i18n.strlit! ;
+	: ALVIS-oneline4 "colon-def.5290209380178309568" i18n.id! "thankyouverymuch" 0 i18n.strlit! ;
+	: ALVIS-oneline5 "colon-def.5205735997264638916" i18n.id! "hey man this zombiebloodgunagetoutofsuede" 0 i18n.strlit! ;
+	: ALVIS-oneline6 "colon-def.14741442441413307685" i18n.id! "uuuh huuuuh huuuuuuh" 0 i18n.strlit! ;
+	: ALVIS-oneline7 "colon-def.11577724932420007958" i18n.id! "this aint vegas man" 0 i18n.strlit! ;
+	: ALVIS-oneline8 "colon-def.17628157805132605361" i18n.id! "zuh-huh-zuh-huh-zuh-hombie lo-ove" 0 i18n.strlit! ;
+	: ALVIS-oneline9 "colon-def.13804446993376777950" i18n.id! "baby letsplithiscene" 0 i18n.strlit! ;
+	: ALVIS-oneline10 "colon-def.3908748663158631392" i18n.id! "uh-huh-huh" 0 i18n.strlit! ;
+	: ALVIS-oneline11 "colon-def.12981909784777075918" i18n.id! "sure could go for a peanut butter and banana sandwich right now" 0 i18n.strlit! ;
+	: ALVIS-oneline12 "colon-def.5236598653384412592" i18n.id! "a portait done on velvet, now that sounds like my style" 0 i18n.strlit! ;
+	: ALVIS-oneline13 "colon-def.14124486571230254002" i18n.id! "my dry cleaning bills are out of control" 0 i18n.strlit! ;
+	: ALVIS-oneline14 "colon-def.6028624942114235144" i18n.id! "it's lonely being at the top" 0 i18n.strlit! ;
+	: ALVIS-oneline15 "colon-def.15162409882837433173" i18n.id! "uhuhhuh, don't touch the hair" 0 i18n.strlit! ;
+	: ALVIS-oneline16 "colon-def.1761809649969262543" i18n.id! "...and they'll call it a velvet Alvis, uhhuh" 0 i18n.strlit! ;
+	: ALVIS-oneline17 "colon-def.8668294133119989260" i18n.id! "uhuh, this ain't Memphis" 0 i18n.strlit! ;
+
+	deck-new
+		card: ALVIS-oneline1
+		card: ALVIS-oneline2
+		card: ALVIS-oneline3
+		card: ALVIS-oneline4
+		card: ALVIS-oneline5
+		card: ALVIS-oneline6
+		card: ALVIS-oneline7
+		card: ALVIS-oneline8
+		card: ALVIS-oneline9
+		card: ALVIS-oneline10
+		card: ALVIS-oneline11
+		card: ALVIS-oneline12
+		card: ALVIS-oneline13
+		card: ALVIS-oneline14
+		card: ALVIS-oneline15
+		card: ALVIS-oneline16
+		card: ALVIS-oneline17
+	constant ALVIS-ONELINERS
+	ALVIS-ONELINERS var alvis-oneliners
+	ALVIS-ONELINERS shuffles to alvis-oneliners
+
+: alvis-oneliner
+	alvis-oneliners depths 0= if ALVIS-ONELINERS shuffles to alvis-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+
+	deck-new
+	17 cards: alvis-oneliner
+
+	constant BLURB-ALVIS-DECK
+	BLURB-ALVIS-DECK var blurb-alvis-deck
+	BLURB-ALVIS-DECK shuffles to blurb-alvis-deck

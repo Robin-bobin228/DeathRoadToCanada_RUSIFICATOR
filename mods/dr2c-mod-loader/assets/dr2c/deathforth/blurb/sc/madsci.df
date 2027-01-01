@@ -1,0 +1,58 @@
+	: MADSCI-oneline1 "colon-def.16391457991166356799" i18n.id! "To-do: Make some sort of chair that automatically throws itself." 0 i18n.strlit! ;
+	: MADSCI-oneline2 "colon-def.3247908132688562708" i18n.id! "To-do: Make invincible anti-zombie car that also finds any surviving hunks." 0 i18n.strlit! ;
+	: MADSCI-oneline3 "colon-def.494043399112426014" i18n.id! "Well, technically I'm not a real scientist but on the other hand shut up." 0 i18n.strlit! ;
+	: MADSCI-oneline4 "colon-def.13160279862916240329" i18n.id! "I don't mind this apocalypse that much. Less fools to destroy I guess." 0 i18n.strlit! ;
+	: MADSCI-oneline5 "colon-def.10378227739992982763" i18n.id! "Those so-called colleagues of mine! Fools! I'll show them all!" 0 i18n.strlit! ;
+	: MADSCI-oneline6 "colon-def.12758027158764106486" i18n.id! "Sometimes I worry about the health effects of teleportation but, 'whatever'." 0 i18n.strlit! ;
+	: MADSCI-oneline7 "colon-def.10691010052949979039" i18n.id! "None of this would have happened if Obama let me build my death rays in peace." 0 i18n.strlit! ;
+	: MADSCI-oneline8 "colon-def.7949733585923735041" i18n.id! "It's hard to get parts nowadays unless it's zombie parts." 0 i18n.strlit! ;
+	: MADSCI-oneline9 "colon-def.15745901938488749905" i18n.id! "Hey, don't blame me for all this zombie crap. Wasn't me!" 0 i18n.strlit! ;
+	: MADSCI-oneline10 "colon-def.6820449622777215924" i18n.id! "I'm wondering if I should have left my lab..." 0 i18n.strlit! ;
+	: MADSCI-oneline11 "colon-def.9650984238143770739" i18n.id! "If we don't make it, I hope I can at least get some furniture for my lab." 0 i18n.strlit! ;
+	: MADSCI-oneline12 "colon-def.17196821290628403161" i18n.id! "If I make it all the way to Canada, I'm starting another lab there." 0 i18n.strlit! ;
+	: MADSCI-oneline13 "colon-def.11702017009268975294" i18n.id! "Maybe I should have taken the robots with me..." 0 i18n.strlit! ;
+	: MADSCI-oneline14 "colon-def.6726396205546297986" i18n.id! "None of these zombies appreciate my GENIUS." 0 i18n.strlit! ;
+	: MADSCI-oneline15 "colon-def.15681513120544000295" i18n.id! "To-do: Chainsaw that kills zombies by itself? Writing this down." 0 i18n.strlit! ;
+	: MADSCI-oneline16 "colon-def.9517228859581812509" i18n.id! "In hindsight I probably should have just made a teleporter to Canada." 0 i18n.strlit! ;
+	: MADSCI-oneline17 "colon-def.4205416323265151967" i18n.id! "These zombies are a bunch of nerds." 0 i18n.strlit! ;
+	: MADSCI-oneline18 "colon-def.16297019308228329175" i18n.id! "Death rays are pretty cool." 0 i18n.strlit! ;
+	: MADSCI-oneline19 "colon-def.10088579353073582013" i18n.id! "My doctoral thesis was on Death Rays." 0 i18n.strlit! ;
+	: MADSCI-oneline20 "colon-def.711268282024081195" i18n.id! "I should repeat that I'm not a medical doctor. Don't bust an appendix." 0 i18n.strlit! ;
+
+	deck-new
+		card: MADSCI-oneline1
+		card: MADSCI-oneline2
+		card: MADSCI-oneline3
+		card: MADSCI-oneline4
+		card: MADSCI-oneline5
+		card: MADSCI-oneline6
+		card: MADSCI-oneline7
+		card: MADSCI-oneline8
+		card: MADSCI-oneline9
+		card: MADSCI-oneline10
+		card: MADSCI-oneline11
+		card: MADSCI-oneline12
+		card: MADSCI-oneline13
+		card: MADSCI-oneline14
+		card: MADSCI-oneline15
+		card: MADSCI-oneline16
+		card: MADSCI-oneline17
+		card: MADSCI-oneline18
+		card: MADSCI-oneline19
+		card: MADSCI-oneline20
+	constant MADSCI-ONELINERS
+	MADSCI-ONELINERS var madsci-oneliners
+	MADSCI-ONELINERS shuffles to madsci-oneliners
+
+: madsci-oneliner
+	madsci-oneliners depths 0= if MADSCI-ONELINERS shuffles to madsci-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	10 cards: madsci-oneliner
+
+	constant BLURB-MADSCI-DECK
+	BLURB-MADSCI-DECK var blurb-madsci-deck

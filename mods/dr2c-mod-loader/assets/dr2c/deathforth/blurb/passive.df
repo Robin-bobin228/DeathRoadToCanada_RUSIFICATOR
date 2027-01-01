@@ -1,0 +1,130 @@
+: ignore-town
+	2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.13485329041615925648" i18n.id! "Maybe we should just ignore the next city?" 0 i18n.strlit! i18n.id@ blurbsay
+		"blurbsay.11202140405215046854" i18n.id! "I think we have enough supplies already." 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			ctemper- cwits- or if
+				($ "text-block.97772759370594436" i18n.id! "NO, WE NEED MORE AMMO SO I CAN SHOOT MORE ZOMBIES!" 0 i18n.strlit! $) i18n.fmt blurbsay
+				"blurbsay.18342509322757182458" i18n.id! "CAN NEVER HAVE ENOUGH BULLETS, CAN NEVER SHOOT ENOUGH ZOMBIES!" 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE 1st-char .stat--
+		else
+			($ "text-block.9655630996660119184" i18n.id! "That might be for the best, we will see how we're doing on supplies by then." 0 i18n.strlit! $) i18n.fmt blurbsay
+			STAT_MORALE 1st-char .stat++
+			
+		then then
+	then
+;
+
+: leave-mein
+	2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.5922802473886648504" i18n.id! "Maybe I should wait in the car next time we stop in a town to uh, hold the fort?" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			ctemper-  if
+				($ "text-block.14411488685267950253" i18n.id! "What? You don't want to go smash some zombies?" 0 i18n.strlit! $) i18n.fmt blurbsay
+				"blurbsay.1551932992629052851" i18n.id! "WHAT'S WRONG WITH YOU? YOU SCARED OR SOMETHING?" 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE 1st-char .stat--
+		else
+			($ "text-block.2553923388703482788" i18n.id! "Yeah, sure. Whatever." 0 i18n.strlit! $) i18n.fmt blurbsay
+			
+		then then
+	then
+;
+
+: passive-turnback // Random first person, random single responder, stuff happens.
+	blurbslot 0= if
+		"blurbsay.1315555201332155723" i18n.id! "Maybe we should turn back..." 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			"blurbsay.2063811149342030560" i18n.id! "Maybe you should shut up!" 0 i18n.strlit! i18n.id@ blurbsay
+			STAT_MORALE me .stat++
+			STAT_MORALE 1st-char .stat--
+		then
+	then
+;
+
+: slow-down
+	2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.17800522367311002020" i18n.id! "Could we slow down a little?" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			ctemper+ not if
+				($ "text-block.17299798994681199662" i18n.id! "Could you shut up a little?" 0 i18n.strlit! $) i18n.fmt blurbsay
+				STAT_MORALE 1st-char .stat--
+		else
+			"blurbsay.11173169000360096305" i18n.id! "Sure, whatever." 0 i18n.strlit! i18n.id@ blurbsay
+			STAT_MORALE 1st-char .stat++
+		then then
+	then
+;		
+
+	: passive-oneline1 "colon-def.2672574512571716955" i18n.id! "Is this the right way?" 0 i18n.strlit! ;
+	: passive-oneline2 "colon-def.11507183297319362321" i18n.id! "Well, no use turning back now." 0 i18n.strlit! ;
+	: passive-oneline3 "colon-def.11984899685692445445" i18n.id! "Let's try to avoid any unnecessary risks..." 0 i18n.strlit! ;
+	: passive-oneline4 "colon-def.15343934666462847655" i18n.id! "Maybe if we just stay put this whole zombie thing will blow over." 0 i18n.strlit! ;
+	: passive-oneline5 "colon-def.2758409695263141445" i18n.id! "There's nothing wrong with taking detours if they're safer." 0 i18n.strlit! ;
+// VVVVVVVV JONZ BLURBZ VVVVVVVVV
+	: passive-oneline6 "colon-def.10298594804066893578" i18n.id! "Maybe we should just pass the next town." 0 i18n.strlit! ;
+	: passive-oneline7 "colon-def.11124296020223904884" i18n.id! "Maybe we shouldn't bring much attention to ourselves." 0 i18n.strlit! ;
+	: passive-oneline8 "colon-def.15689060179740769036" i18n.id! "Just sneak in, grab what we need, then get out of there." 0 i18n.strlit! ;
+	: passive-oneline9 "colon-def.14874809268390630284" i18n.id! "Maybe we should slow down a little." 0 i18n.strlit! ;
+	: passive-oneline10 "colon-def.17970718858463783822" i18n.id! "Does this seem like a good idea?" 0 i18n.strlit! ;
+	: passive-oneline11 "colon-def.9634907648989597673" i18n.id! "Couldn't we just go around the zombies?" 0 i18n.strlit! ;
+	: passive-oneline12 "colon-def.14800765762059281820" i18n.id! "Couldn't we all just get along?" 0 i18n.strlit! ;
+	: passive-oneline13 "colon-def.15543335107118624669" i18n.id! "Maybe if we leave the zombies alone they'll leave us alone." 0 i18n.strlit! ;
+	: passive-oneline14 "colon-def.11742408488860576081" i18n.id! "I'd rather not fight if we don't have to." 0 i18n.strlit! ;
+	: passive-oneline15 "colon-def.896417050317692539" i18n.id! "Maybe going and shooting everything isn't the best idea?" 0 i18n.strlit! ;
+	: passive-oneline16 "colon-def.9609785692327665866" i18n.id! "The important thing is getting supplies. We can avoid fights." 0 i18n.strlit! ;
+	: passive-oneline17 "colon-def.8623309199863929171" i18n.id! "Sometimes it's worth it to just pay off bandits." 0 i18n.strlit! ;
+	: passive-oneline18 "colon-def.10188579692893274660" i18n.id! "If the car gets too swarmed with zombies, we can abandon it." 0 i18n.strlit! ;
+	: passive-oneline19 "colon-def.1601293801142620307" i18n.id! "Molotovs are very dangerous! Let's not mess with those." 0 i18n.strlit! ;
+	: passive-oneline20 "colon-def.3961214093816404434" i18n.id! "Explosives are just as dangerous to us as they are to zombies." 0 i18n.strlit! ;
+// VVV 5/20 nothing yet
+
+	
+	
+	deck-new
+		card: passive-oneline1
+		card: passive-oneline2
+		card: passive-oneline3
+		card: passive-oneline4
+		card: passive-oneline5
+		card: passive-oneline6
+		card: passive-oneline7
+		card: passive-oneline8
+		card: passive-oneline9
+		card: passive-oneline10
+		card: passive-oneline11
+		card: passive-oneline12
+		card: passive-oneline13
+		card: passive-oneline14
+		card: passive-oneline15
+		card: passive-oneline16
+		card: passive-oneline17
+		card: passive-oneline18
+		card: passive-oneline19
+		card: passive-oneline20		
+		
+	constant PASSIVE-ONELINERS
+	PASSIVE-ONELINERS var passive-oneliners
+
+: passive-oneliner
+	passive-oneliners depths 0= if PASSIVE-ONELINERS shuffles to passive-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+		card: ignore-town
+		card: leave-mein
+		card: passive-turnback
+		card: slow-down
+		20 cards: passive-oneliner
+
+	constant BLURB-DECK-PASSIVE
+	BLURB-DECK-PASSIVE var blurb-deck-passive

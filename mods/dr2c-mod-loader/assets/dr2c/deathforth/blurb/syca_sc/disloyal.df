@@ -1,0 +1,150 @@
+: disloyal-anxiety
+	blurbslot 0= if
+		"我唯一需要的人就是我自己。" blurbsay
+	then
+;
+
+	: disloyal-oneline1 "俗话说，谁捡到归谁！" ;
+	: disloyal-oneline2 "你要是变成僵尸，我立马就跑。" ;
+	: disloyal-oneline3 "我当初就该自己一个人干。" ;
+	: disloyal-oneline4 "有次我偷了那个书呆子的午餐钱！" ;
+	: disloyal-oneline5 "别担心，我会保管好你——所有的补给。" ;
+	: disloyal-oneline6 "想象一下要是土匪现在袭击我们？你怎么办？" ;
+	: disloyal-oneline7 "对了，我吃了你的剩饭。" ;
+	: disloyal-oneline8 "有一次我捡到一个钱包，没上交……" ;
+	: disloyal-oneline9 "又——干掉一个僵尸！" ;
+	: disloyal-oneline21 "规矩很简单：我永远比你强！" ;
+	: disloyal-oneline10 "这儿也有叮叮，那儿也有。生活真是无情。" ;
+	: disloyal-oneline11 "我会一直陪着你……大概吧。" ;
+	: disloyal-oneline12 "我就直说了，土匪的路子是对的。" ;
+	: disloyal-oneline13 "踢过充气小狗吗？" ;
+	: disloyal-oneline14 "说真的，吓唬人有时候挺管用的。" ;
+	: disloyal-oneline15 "最后一卷卫生纸我拿走了。抱歉。" ;
+	: disloyal-oneline16 "我的车……呃，我的意思是，咱们的车，棒极了。" ;
+	: disloyal-oneline17 "我想组建一支僵尸大军，统治加拿大！" ;
+	: disloyal-oneline18 "适者生存……在奥巴马的美国。" ;
+	: disloyal-oneline19 "你刚才说啥？我没听。" ;
+	: disloyal-oneline20 "我不是坏人。坏人早就溜了。" ;
+	: disloyal-oneline22 "等我亮出第六层伪装你们就等着瞧吧！" ;
+
+	deck-new
+		card: disloyal-oneline1
+		card: disloyal-oneline2
+		card: disloyal-oneline3
+		card: disloyal-oneline4
+		card: disloyal-oneline5
+		card: disloyal-oneline6
+		card: disloyal-oneline7
+		card: disloyal-oneline8
+		card: disloyal-oneline9
+		card: disloyal-oneline10
+		card: disloyal-oneline11
+		card: disloyal-oneline12
+		card: disloyal-oneline13
+		card: disloyal-oneline14
+		card: disloyal-oneline15
+		card: disloyal-oneline16
+		card: disloyal-oneline17
+		card: disloyal-oneline18
+		card: disloyal-oneline19
+		card: disloyal-oneline20
+		card: disloyal-oneline21
+		card: disloyal-oneline22
+
+	constant DISLOYAL-ONELINERS
+	DISLOYAL-ONELINERS var disloyal-oneliners
+
+: disloyal-oneliner
+	disloyal-oneliners depths 0= if DISLOYAL-ONELINERS shuffles to disloyal-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+: disloyal-question
+	blurbslot 0= if
+		"仔细想想，美国还真有点烂。" blurbsay
+	else
+		blurbslot 2 < if
+			cwits- if
+				"没错！多谢你了奥巴马。" blurbsay
+				STAT_MORALE 1st-char .stat++
+			then;
+			cattitude+ if
+				"我觉得僵尸来了以后，情况反而好点儿了。" blurbsay
+				"再也没有堵车，火车也准点了！" blurbsay
+				STAT_MORALE 1st-char .stat--
+			else
+				"不管有没有僵尸？" blurbsay
+			then
+		then
+	then
+;
+
+: disloyal-stfu
+2nd-char choosechar
+	blurbslot 0= if
+		"在我老家，我可是出了名的独自把飞机降下来的。" blurbsay
+	else
+		blurbslot 2 < if
+			cwits- if
+				"哇！那你肯定是某种……太空呆瓜！" blurbsay
+				STAT_MORALE 1st-char .stat--
+			else
+				"你能不能哪怕讲一次真话？" blurbsay
+				STAT_MORALE me .stat++
+				STAT_MORALE 1st-char .stat--
+		then then
+	then
+;
+
+: thelastchip
+	2nd-char choosechar
+	blurbslot 0= if
+		"嘿。嘿。你猜。你猜怎么着？猜猜怎么着？" blurbsay
+	else
+		blurbslot 2 < if
+			ctemper- if
+				($ "什么，" .. 1st-char .name@ .. "？快说行不行！" $) blurbsay
+				STAT_MORALE me .stat--
+				STAT_MORALE 1st-char .stat++
+			else
+				"你刚说话了吗？" blurbsay
+				STAT_MORALE 1st-char .stat--
+			then
+		then
+	then
+;
+
+: disloyal-carstuff
+2nd-char choosechar
+	blurbslot 0= if
+		"我要是总统，这些僵尸根本就不会出现。" blurbsay
+	else
+		blurbslot 2 < if
+			cattitude+ or if
+				"太对了！干掉僵尸！" blurbsay
+				STAT_MORALE me .stat++
+				STAT_MORALE 1st-char .stat++
+			else
+				cwits- if
+					"那你税收政策呢，呆子？" blurbsay
+					STAT_MORALE 1st-char .stat--
+				else
+					($ "也许你说得对，" 1st-char .name@ .. "。" .. $) blurbsay
+				then
+			then
+		then
+	then
+;
+
+	deck-new
+		card: disloyal-carstuff
+		card: thelastchip
+		card: disloyal-question
+		card: disloyal-stfu
+		card: disloyal-anxiety
+		22 cards: disloyal-oneliner
+
+	constant BLURB-DECK-DISLOYAL
+	BLURB-DECK-DISLOYAL var blurb-deck-disloyal

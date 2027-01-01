@@ -1,0 +1,158 @@
+
+moment{
+
+: subjname subject .colourname ;
+
+: guilt
+
+	subject? if "cyoa-text.10315708427876755678" i18n.id! "There's just the slightest pang of guilt, but it passes." 0 i18n.strlit! i18n.id@ +crtext then;
+
+	($ "text-block.11177386674186205046" i18n.id! subjname 0 i18n.arg! .. " feels like " 0 i18n.strlit! .. subject xhe 1 i18n.arg! .. " is to blame for all of this." 1 i18n.strlit! $) i18n.fmt +crtext
+
+	subject .morale2-
+;
+
+: winner
+
+	subject? if "cyoa-text.9187350011558961969" i18n.id! "Hooray!" 0 i18n.strlit! i18n.id@ +crtext then;
+
+	alone? if
+		($ "text-block.8580840843652231993" i18n.id! "Victory! " 0 i18n.strlit! .. subjname 0 i18n.arg! .. " pats " 1 i18n.strlit! .. subject xhim 1 i18n.arg! .. "self on the back." 2 i18n.strlit! $) i18n.fmt +crtext
+	else
+		($ "text-block.18092373664174944266" i18n.id! "Victory! Everyone cheers and pats " 0 i18n.strlit! .. subjname 0 i18n.arg! .. " on the back." 1 i18n.strlit! $) i18n.fmt +crtext
+	then
+
+	morale++all
+	subject attitude++
+;
+
+
+: loser
+
+	subject? if "cyoa-text.17276314002089561241" i18n.id! "Nice one!" 0 i18n.strlit! i18n.id@ +crtext then;
+
+	// TODO: Add your own stats logic to determine if people respond at
+	// all, and/or if a specific person responds and acts up etc.
+
+	alone? if
+		($ "text-block.10412576390634479041" i18n.id! subjname 0 i18n.arg! .. " shakes " 0 i18n.strlit! .. subject xhis 1 i18n.arg! .. " head at " 1 i18n.strlit! .. subject xhim 2 i18n.arg! .. "self." 2 i18n.strlit! $) i18n.fmt +crtext
+	else
+		($ "text-block.5055064141087827177" i18n.id! Everyone 0 i18n.arg! .. " gives " 0 i18n.strlit! .. subjname 1 i18n.arg! .. " the stink eye." 1 i18n.strlit! $) i18n.fmt +crtext
+	then
+
+	morale--all
+	subject attitude--
+;
+
+
+: death
+	subject? if then; // Nobody died?!
+
+	team-count 1 < if
+		"cyoa-text.14433381851520626432" i18n.id! "There's no one around to carry on the dream of Canada." 0 i18n.strlit! i18n.id@ +crtext
+	then;
+	
+	($ "text-block.14107126403089305866" i18n.id! rando .colourname 0 i18n.arg! .. " is deeply affected by " 0 i18n.strlit! .. subject .colourname 1 i18n.arg! .. "'s death." 1 i18n.strlit! $) i18n.fmt +crtext
+
+	rando .morale--
+	rando .attitude--
+;
+
+
+// TODO: Possible moment types
+// - some abstract/generic, some more specific
+(*
+
+: ahole ;
+: inappropriate ;
+: frustrating ;
+: annoying ;
+: awkward ;
+: happy ;
+: sad ;
+: gain ;
+: loss ;
+: scary ;
+: creepy ;
+: fart ;
+: satisfaction ;
+: funny ;
+: revenge ;
+*)
+
+(*
+	SYNTAX:
+	social [blameless] [<character> instigated/subject!] <moment-word> moment
+
+		* stuff in [] is optional
+		* by default, the subject is set to the current CYOA
+		choicechar
+			* if the subject is 0=, then nobody in particular was to
+			blame for the event
+		* a randomly shuffled stack of affected team members is set in
+			the value "affected"
+		* you can use RANDO to get the top "affected" character and
+		have them respond, or handle them all using forech. Up to you
+		and the type of moment. The affected stack is pre-shuffled.
+
+	CALL EXAMPLES
+
+	social ahole moment 								// SUBJECT (usually CHOICECHAR) does something assholish or stupid
+	social blameless death moment						// Someone died
+	social death moment									// SUBJECT caused someone to die
+	social blameless creepy moment 						// Something general happens with zombies or a dead body
+	social funny moment									// SUBJECT is a comedian
+	social blameless funny moment						// Something generally funny happens
+
+Handy stuff to put in your hack.df file for testing the below:
+
+	: newguy char-gen to recruitee recruited beep ;
+	' mtest 1 hotkey!
+	' newguy 2 hotkey!
+	
+*)
+
+}
+
+cyoa{
+
+cyoa-choice: mresult5 
+	"cyoa-text.9265236773118470998" i18n.id! "There will be more hot dog eating contests in the future." 0 i18n.strlit! i18n.id@ cyoa-text! 
+	someicon
+	social blameless winner moment
+	social guilt moment
+;
+
+cyoa-choice: mresult4
+	"cyoa-text.10150215354131502852" i18n.id! "This could have been prevented!" 0 i18n.strlit! i18n.id@ cyoa-text! 
+	social blameless loser moment
+	team-count 0 > if 
+		choice( "choice-block.16491913935692625768" i18n.id! "Well, life goes on" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: mresult5
+	then
+;
+
+cyoa-choice: mresult3 
+	($ "text-block.5757234252648902282" i18n.id! cname 0 i18n.arg! .. " explodes in a pulpy mess!" 0 i18n.strlit! $) i18n.fmt cyoa-text! 
+	TEAM_STATUS_DIED cchar .decruit
+	social death moment	bitefx
+	choice( "choice-block.15728514949354629426" i18n.id! "Dang it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: mresult4
+;
+
+cyoa-choice: mresult2 
+	($ "text-block.3994099711395357360" i18n.id! cname 0 i18n.arg! .. " eats another 100 hot dogs!" 0 i18n.strlit! $) i18n.fmt cyoa-text! 
+	social winner moment 
+	charchoice( "choice-block.4758258930468869391" i18n.id! ": Wooooo!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: mresult3
+;
+
+cyoa-choice: mresult1 
+	($ "text-block.10940316701439978793" i18n.id! cname 0 i18n.arg! .. " gets to 99 hot dogs and then literally, not figuratively, chokes." 0 i18n.strlit! $) i18n.fmt cyoa-text! 
+	social loser moment 
+	charchoice( "choice-block.9327342485058630324" i18n.id! ": Wait I can do this!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: mresult2
+;
+
+cyoa: mtest
+	"cyoa-text.17702393971705842086" i18n.id! "There's a hotdog eating competition! Yee-haw!" 0 i18n.strlit! i18n.id@ cyoa-text!
+	soloer charchoice( "choice-block.10728354878278130222" i18n.id! " eats 100 hot dogs" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: mresult1
+;
+
+}

@@ -1,0 +1,51 @@
+	: SKELKNIGHT-oneline1 "colon-def.9320962555531662925" i18n.id! "These zombies are nothing. I lived through the Goblin Wars!" 0 i18n.strlit! ;
+	: SKELKNIGHT-oneline2 "colon-def.10989010771861053467" i18n.id! "I can't believe I'm doing mercenary work again." 0 i18n.strlit! ;
+	: SKELKNIGHT-oneline3 "colon-def.1328086118099076948" i18n.id! "Secret skeleton knight tip: I got my armor from a Renaissance Faire." 0 i18n.strlit! ;
+	: SKELKNIGHT-oneline4 "colon-def.18365636395384624061" i18n.id! "What do you mean how do I talk? How do YOU talk?" 0 i18n.strlit! ;
+	: SKELKNIGHT-oneline5 "colon-def.8217899560209462565" i18n.id! "If it was a skeleton apocalypse, we'd have destroyed Canada by now." 0 i18n.strlit! ;
+	: SKELKNIGHT-oneline6 "colon-def.12832775202244364324" i18n.id! "I wonder why skeletons lost to zombies in movie popularity." 0 i18n.strlit! ;
+	: SKELKNIGHT-oneline7 "colon-def.7551661509027552836" i18n.id! "You know what I never see anymore? Mummies." 0 i18n.strlit! ;
+	: SKELKNIGHT-oneline8 "colon-def.10405906980538019079" i18n.id! "How skeleton currency works is 3 bronze coins is a bone. 13 bones is a dollar." 0 i18n.strlit! ;
+	: SKELKNIGHT-oneline9 "colon-def.15341141142734068362" i18n.id! "Urg, my arthritis." 0 i18n.strlit! ;
+	: SKELKNIGHT-oneline10 "colon-def.11242043262914213331" i18n.id! "When are we going to loot a dungeon?" 0 i18n.strlit! ;
+	: SKELKNIGHT-oneline11 "colon-def.11858850020829154190" i18n.id! "When you've lived as long as me, you realize the importance of good socks." 0 i18n.strlit! ;
+	: SKELKNIGHT-oneline12 "colon-def.2849509526770531146" i18n.id! "We should get some horses." 0 i18n.strlit! ;
+	: SKELKNIGHT-oneline13 "colon-def.13769538408871779522" i18n.id! "I had a skeletal horse awhile back. Much better than a car." 0 i18n.strlit! ;
+	: SKELKNIGHT-oneline14 "colon-def.12405360633772034548" i18n.id! "I think we'll make it. I feel it in my bones." 0 i18n.strlit! ;
+	: SKELKNIGHT-oneline15 "colon-def.3571513462122616308" i18n.id! "*rattles*" 0 i18n.strlit! ;
+	: SKELKNIGHT-oneline16 "colon-def.12842517784117031791" i18n.id! "My future goal is that I see myself as a disembodied clacking skull." 0 i18n.strlit! ;
+
+	deck-new
+		card: SKELKNIGHT-oneline1
+		card: SKELKNIGHT-oneline2
+		card: SKELKNIGHT-oneline3
+		card: SKELKNIGHT-oneline4
+		card: SKELKNIGHT-oneline5
+		card: SKELKNIGHT-oneline6
+		card: SKELKNIGHT-oneline7
+		card: SKELKNIGHT-oneline8
+		card: SKELKNIGHT-oneline9
+		card: SKELKNIGHT-oneline10
+		card: SKELKNIGHT-oneline11
+		card: SKELKNIGHT-oneline12
+		card: SKELKNIGHT-oneline13
+		card: SKELKNIGHT-oneline14
+		card: SKELKNIGHT-oneline15
+		card: SKELKNIGHT-oneline16
+	constant SKELKNIGHT-ONELINERS
+	SKELKNIGHT-ONELINERS var skelknight-oneliners
+	SKELKNIGHT-ONELINERS shuffles to skelknight-oneliners
+
+: skelknight-oneliner
+	skelknight-oneliners depths 0= if SKELKNIGHT-ONELINERS shuffles to skelknight-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	16 cards: skelknight-oneliner
+
+	constant BLURB-SKELKNIGHT-DECK
+	BLURB-SKELKNIGHT-DECK var blurb-skelknight-deck
+	BLURB-SKELKNIGHT-DECK shuffles to blurb-skelknight-deck

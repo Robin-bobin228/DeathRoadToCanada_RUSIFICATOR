@@ -1,0 +1,49 @@
+	: TURKEY-oneline1 "colon-def.13130763223996431522" i18n.id! "*gobble*" 0 i18n.strlit! ;
+	: TURKEY-oneline2 "colon-def.1135629781037932274" i18n.id! "*gobble gobble*" 0 i18n.strlit! ;
+	: TURKEY-oneline3 "colon-def.14240541806737113491" i18n.id! "*gobblegobble*" 0 i18n.strlit! ;
+	: TURKEY-oneline4 "colon-def.13202962132541393932" i18n.id! "*gobble gobble gobble*" 0 i18n.strlit! ;
+
+	deck-new
+		card: TURKEY-oneline1
+		card: TURKEY-oneline2
+		card: TURKEY-oneline3
+		card: TURKEY-oneline4
+	constant TURKEY-ONELINERS
+	TURKEY-ONELINERS var turkey-oneliners
+	TURKEY-ONELINERS shuffles to turkey-oneliners
+
+	: TURKEY-emote1 "colon-def.8418153298721723685" i18n.id! " gobbles." 0 i18n.strlit! ;
+	: TURKEY-emote2 "colon-def.9209660402246171571" i18n.id! " gobbles a hell of a lot." 0 i18n.strlit! ;
+	: TURKEY-emote3 "colon-def.9658094616159005185" i18n.id! " makes turkey noises." 0 i18n.strlit! ;
+	: TURKEY-emote4 "colon-def.3883495238181508532" i18n.id! " turkeys it up." 0 i18n.strlit! ;
+
+	deck-new
+		card: TURKEY-emote1
+		card: TURKEY-emote2
+		card: TURKEY-emote3
+		card: TURKEY-emote4
+	constant TURKEY-EMOTES
+	TURKEY-EMOTES var turkey-emotes	
+	TURKEY-EMOTES shuffles to turkey-emotes
+	
+: turkey-oneliner
+	turkey-oneliners depths 0= if TURKEY-ONELINERS shuffles to turkey-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+: turkey-emote
+	turkey-emotes depths 0= if TURKEY-EMOTES shuffles to turkey-emotes then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. turkey-emotes drawcard $) txt
+	then
+;
+
+	deck-new
+	4 cards: turkey-emote
+	4 cards: turkey-oneliner
+
+	constant BLURB-TURKEY-DECK
+	BLURB-TURKEY-DECK var blurb-turkey-deck
+	BLURB-TURKEY-DECK shuffles to blurb-turkey-deck

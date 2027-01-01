@@ -1,0 +1,29 @@
+// Stubs for making a new perk seller if needed
+
+(*
+cyoa: perk1--buy
+	"cyoa-title.11455489921948680533" i18n.id! "WOO" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"" "perk-" gstats{ perk- } perk-buy! ;
+cyoa-blank: perk1-
+	"" _COST gstats{ perk- } ' perk1--buy ' perk1back perk-confirm! ;
+*)
+	
+cyoa: perk1-dingus gstats{
+	"cyoa-title.14260184622803346522" i18n.id! "Perks" 0 i18n.strlit! i18n.id@ cyoa-title!
+		
+	"cyoa-text.16039968112492540805" i18n.id! "AAAAAAAAAA." 0 i18n.strlit! i18n.id@ text!
+	
+	+cr zptally
+	
+	choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	
+	(*
+	perk- 3 < if 
+		"" _COST perk- * ' perk1- perk-view!
+	then	
+	*)
+	
+} ;
+
+' perk1-dingus to perk1back
+

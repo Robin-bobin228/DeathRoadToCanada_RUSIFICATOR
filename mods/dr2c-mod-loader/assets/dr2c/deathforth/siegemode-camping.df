@@ -1,0 +1,620 @@
+uses paul/region-layout.df
+uses paul/region-road-layout.df
+// uses events/industrial/indust.df
+// "../deathforth/rooms/TEMPROOM.txt" $load-rooms
+
+"
+:map 1
+:tags sport
+:size 23 12
+:off 1 1
+:tiles
+00222222222222222222200
+00233333333333333333200
+00211111111111111111200
+22211111111111111111222
+23311111111111111111332
+21111111111111111111112
+21111111111111111111112
+21111111111111111111112
+22221111111111111112222
+33321111111111111112333
+00022222222222222222000
+00033333333333333333000
+
+:map 2
+:tags weaponshop
+:scriptA tshopgas
+:scriptB tshopelec
+:scriptC cashcounter flipside
+:scriptD cashcounter
+:scriptE indshelf -1 movey
+:scriptF industsmall
+:size 15 13
+:off 6 0
+:tiles
+222222202222222
+233333202333332
+21E1E12021E1E12
+2F111F202F111F2
+222122222221222
+332133333331233
+00211C111D11200
+002A1111111B200
+002111111111200
+002111111111200
+002222111222200
+003332222233300
+000003333300000
+
+:map 4
+:tags recruit
+:scriptA schooltrader
+:scriptB industsmall
+:scriptC carwreck
+:scriptD indshelf -1 movey
+:scriptE 3indwalls
+:size 13 11
+:off 6 1
+:tiles
+2222222222222
+2333333333332
+2B1D1D111E112
+2B1111111C112
+211111A111112
+2111111111BB2
+2B111111111B2
+2BB111111B112
+2222211122222
+3333222223333
+0000333330000
+"
+value CAMP
+CAMP $parse-rooms
+
+cyoa{
+
+: cyoa-sale-car
+	carkey 0 > if cyoa-car then;
+
+	cyoa-start
+	"车辆出售" cyoa-title!
+		"这辆车看起来就是那种“拧钥匙就能开走”的货色。
+		你可以从附近那个油滑的车贩子手里买下它！" cyoa-text!
+		choice( "稍后再来" )choice
+
+
+;
+
+cyoa-choice: tcarsales-go
+	($ Thegroup .. " 买下了一辆崭新的车！
+	" .. "随便从车场里挑一辆你想要的开走吧！" pbold $) cyoa-text! goodfx
+		1 to carkey clear-cyoa -5 trunk-food+ 50 trunk-gas+ someicon
+;
+
+cyoa: tcarsales
+	"全场车辆清仓！" cyoa-title!
+	($ "我得把这些车赶紧卖掉！现在任何一辆车都只要 5 份食物，超低价！马上买！不支持分期！拧钥匙就能开走！
+	我还额外送你 50 点汽油！" pbold $) cyoa-text!
+	trunk-food 4 > if "这可真划算。" +crtext then
+	basic-tone foodamt
+	trunk-food 5 < if
+		($ Thegroup .. " 买不起这辆闪闪发亮、足以改变人生的新车。" $) +crtext
+	else
+		choice( "先离开" )choice back-esc
+		trunk-food 4 > if
+			choice( "买一辆新车 - 5 份食物" )choice: tcarsales-go
+		then
+	then
+;
+
+cyoa-choice: tgarage-1
+	($ Thegroup .. " 支付了完整的底盘和引擎维修费用！
+	" .. "你离开这里后，只要把车沿路再开一小段，我们就会替你修好！" pbold $) cyoa-text! goodfx
+		clear-cyoa -5 trunk-food+ image-car-garage road{ ' mandible-repairgarage stack-road-action }
+;
+
+cyoa-choice: tgarage-2
+	($ Thegroup .. " 支付了全套高级车辆改装，外加完整的底盘和引擎维修！
+	" .. "你离开这里后，只要顺着路开到车库去，你的车就能享受全套服务！" pbold $) cyoa-text! goodfx
+		clear-cyoa -35 trunk-food+ image-car-garage road{ ' mandible-megagarage stack-road-action }
+;
+
+cyoa: tgarage
+	"专家车库" cyoa-title!
+	($ "前面路边就是我们的专家车库，里面满是顶尖机械师，我们提供 " pbold .. "全套服务" fbold .. "。完整车辆改装包括：装甲镀层、提速、强化底盘、提高燃油效率的引擎大修。全部只要 35 份食物。
+	如果你不要这些额外改装，我们也能只花 5 份食物就把车彻底修好。" pbold $) cyoa-text!
+	trunk-food 34 > if "完美的车是有可能存在的。" +crtext else
+		trunk-food 4 > if "你仍然可以买全套维修。" +crtext then
+	then
+	basic-tone foodamt
+	trunk-food 5 < if
+		($ Thegroup .. " 负担不起这套全面而又讲究的车辆改装。" $) +crtext
+	else
+		choice( "先离开" )choice back-esc
+		trunk-food 34 > if
+			choice( "全套车辆改装 - 35 份食物" )choice: tgarage-2
+		then
+		trunk-food 4 > if
+			choice( "完整维修 - 5 份食物" )choice: tgarage-1
+		then
+	then
+;
+
+0 value mt1-1
+0 value mt1-2
+0 value mt1-3
+0 value mt1-4
+
+cyoa-choice: trade-m1-4
+	($ Thegroup .. " 买了一把燃油破拆锤！
+	" .. "横扫尸群时，行家的最佳选择！" pbold $) cyoa-text! goodfx
+	1 WEAPON_JACKHAMMER trunk.weapon+ -20 trunk-food+ someicon ' mt1-4 ++
+;
+
+cyoa-choice: trade-m1-3
+	($ Thegroup .. " 买了一把燃油链锯！经典之选！
+	" .. "谁都知道这就是对付丧尸的终极答案！只要你别把油烧光。" pbold $) cyoa-text! goodfx
+	1 WEAPON_CHAINSAW trunk.weapon+ -10 trunk-food+ someicon ' mt1-3 ++
+;
+
+cyoa-choice: trade-m1-2
+	($ Thegroup .. " 买了一台燃油吹叶机！
+	" .. "把丧尸像树叶一样吹飞吧！" pbold $) cyoa-text! goodfx
+	1 WEAPON_BLOWER trunk.weapon+ -5 trunk-food+ someicon ' mt1-2 ++
+;
+
+cyoa-choice: trade-m1-1
+	($ Thegroup .. " 买了一台燃油割草机！
+	" .. "修剪尸群的绝佳工具！顺手割草也还行。" pbold $) cyoa-text! goodfx
+	1 WEAPON_WHACKER trunk.weapon+ -5 trunk-food+ someicon ' mt1-1 ++
+;
+
+cyoa: tshopgas
+	"燃油工具" cyoa-title!
+	($ "别去找另一个家伙！燃油武器那种味道，电动工具可给不了。" pbold $) cyoa-text!
+	trunk-food 4 > if "该轰起来了。" +crtext then
+	basic-tone foodamt
+	trunk-food 5 < if
+		($ Thegroup .. " 已经在比喻意义上没油了。商人有点同情你，于是真的送了你一点汽油。" $) +crtext clear-cyoa +30 trunk-gas+ goodfx
+	else
+		choice( "先离开" )choice back-esc
+		trunk-food 19 > mt1-4 1 < and if
+			choice( "破拆锤 - 20 份食物" )choice: trade-m1-4
+		then
+		trunk-food 9 > mt1-3 3 < and if
+			choice( "链锯 - 10 份食物" )choice: trade-m1-3
+		then
+		trunk-food 4 > mt1-2 3 < and if
+			choice( "吹叶机 - 5 份食物" )choice: trade-m1-2
+		then
+		trunk-food 4 > mt1-1 3 < and if
+			choice( "割草机 - 5 份食物" )choice: trade-m1-1
+		then
+	then
+;
+
+0 value mt2-1
+0 value mt2-2
+0 value mt2-3
+0 value mt2-4
+
+: mt2-firstbuy
+	mt2-4 1 < mt2-3 1 < mt2-2 1 < mt2-1 1 < and and and
+;
+
+: mt2-firstbuy-done
+	($ "享受你的 " pbold .. "双倍电量！" fbold $) +crtext
+;
+
+cyoa-choice: trade-m2-4
+	($ Thegroup .. " 买了一把电动破拆锤！
+	" .. "就是这么环保！" pbold $) cyoa-text! goodfx
+	mt2-firstbuy if mt2-firstbuy-done 255 else 130 then WEAPON_EJHAMMER trunk.weapon+ -20 trunk-food+ someicon ' mt2-4 ++ ;
+
+cyoa-choice: trade-m2-3
+	($ Thegroup .. " 买了一把电动链锯！在后末日时代还能为环保出力，这让你莫名有点得意。
+	" .. "非常适合把丧尸做成堆肥！" pbold $) cyoa-text! goodfx
+	mt2-firstbuy if mt2-firstbuy-done 160 else 80 then WEAPON_ECHAINSAW trunk.weapon+ -10 trunk-food+ someicon ' mt2-3 ++ ;
+
+cyoa-choice: trade-m2-2
+	($ Thegroup .. " 买了一台电动吹叶机！
+	" .. "温柔地驱赶丧尸，算是把它们打烂之外的和平主义方案！" pbold $) cyoa-text! goodfx
+	mt2-firstbuy if mt2-firstbuy-done 100 else 50 then WEAPON_EBLOWER trunk.weapon+ -5 trunk-food+ picon ' mt2-2 ++ ;
+
+cyoa-choice: trade-m2-1
+	($ Thegroup .. " 买了一台电动割草机！
+	" .. "在丧尸农业法里有多种高效用途。" pbold $) cyoa-text! goodfx
+	mt2-firstbuy if mt2-firstbuy-done 100 else 50 then WEAPON_EWHACKER trunk.weapon+ -5 trunk-food+ picon ' mt2-1 ++ ;
+
+cyoa: tshopelec
+	"电动工具" cyoa-title!
+	($ "别去找另一个家伙！电动工具更环保，让你在收割丧尸时还能减少废气排放。" pbold $) cyoa-text!
+	basic-tone foodamt
+	trunk-food 5 < if
+		($ Thegroup .. " 的食物不够，什么也买不起！" $) +crtext
+		($ "商人同情 " .. thegroup .. "，于是送出一台 " .. "折扣吹叶机！" rbold $) +crtext goodfx 30 WEAPON_EBLOWER trunk.weapon+ clear-cyoa
+	else
+		mt2-firstbuy if
+			($ "作为特别优惠，商人会为你的第一次购买提供 " .. "双倍电量" rainbold .. "。它会拥有平时两倍的能量！" $) +crtext
+		then
+		choice( "先离开" )choice back-esc
+		trunk-food 19 > mt2-4 1 < and if
+			choice( "电动破拆锤 - 20 份食物" )choice: trade-m2-4
+		then
+		trunk-food 9 > mt2-3 2 < and if
+			choice( "电动链锯 - 10 份食物" )choice: trade-m2-3
+		then
+		trunk-food 4 > mt2-2 2 < and if
+			choice( "电动吹叶机 - 5 份食物" )choice: trade-m2-2
+		then
+		trunk-food 4 > mt2-1 2 < and if
+			choice( "电动割草机 - 5 份食物" )choice: trade-m2-1
+		then
+	then
+;
+
+0 value mechtrained+
+
+: mech-train-amt numhums 2 * mechtrained+ 1 + * 1 + ;
+: mech-train-pay? trunk-food mech-train-amt 1 - > notsolo notsolohuman and and ;
+: mech-train-pay mech-train-amt -1 * trunk-food+ ;
+
+: mech-solo-amt mechtrained+ 2 * 3 + ;
+: mech-solo-pay? trunk-food mech-solo-amt 1 - > ;
+: mech-solo-pay mech-solo-amt -1 * trunk-food+ ;
+
+cyoa-choice: mech-school-train
+	cchar .mechanical@ 6 < if
+		($ cname .. " 仔细看着机械教授拿扳手狠狠干敲那辆车。原来工程学就是这么回事！" $) goodfx
+	else
+		($ cname .. " 已经从这所声名显赫的学院拿到了完整工程学学位！
+		你最后这笔钱将被当作学校新校舍的捐款。" $) badfx
+	then cyoa-text!
+	mech-solo-pay mechanicREV mechanic++ ' mechtrained+ ++
+;
+
+cyoa-choice: mech-school-group
+	($ "全队都接受了机械训练！大家一起看着教授拿扳手敲车，收获良多。" $) cyoa-text! goodfx
+	mech-train-pay someicon
+	regiondef{ ' trade-mechanic-group! foreach-human-char } numhums ' mechtrained+ +!
+;
+
+cyoa: mech-school-give
+	solohuman if
+		choosehuman mech-school-train
+	then;
+	"谁该获得这份庞大的机械知识？" cyoa-text!
+	' mech-school-train cyoa-human-choice
+;
+
+cyoa: schooltrader
+	($ "工具学校" $) cyoa-title!
+	"机械工程是一门真正的科学。不像医学，那更像是一门艺术。更接近折纸，或者说现代舞。" pbold text!
+	"机械教授一边说着这些，一边不停用扳手敲打那辆废车的底盘，目光始终没有移开。" +crtext foodamt
+		mech-solo-pay? not if
+			"你已经付不起更多培训了。" +crtext
+		then;
+		choice( "先离开" )choice back-esc
+		mech-solo-pay? if
+			choice( "支付 " .. mech-solo-amt .. " 份食物进行单人培训" )choice: mech-school-give
+		then
+		mech-train-pay? if
+			choice( "支付 " .. mech-train-amt .. " 份食物进行全队培训" )choice: mech-school-group
+		then
+
+;
+
+cyoa-bridge: robopunch-go
+	ricon 4 recruitee .morale! clear-cyoa 0.25 recruitee .ai.wander_chance! 0 nearest .unseen!
+	10 recruit-yes-food
+	($ "会发放痛殴的机器人？科技还真酷。" $) +crtext
+	"#载入重拳协议中#
+	#准备开打#" pbold +crtext
+	recruitee .strengthREV recruitee .fitnessREV
+;
+
+cyoa: robopunch
+	"完美的机械重拳" cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	"#我是拳击机器人#" pbold cyoa-text! basic-tone
+	"这下总算像回事了！这台机器人只为一个目标而设计：出拳。" +crtext
+	trunk-food 9 > if
+		choice( "先不管它" )choice
+		choice( "购买拳击机器人 - 10 份食物" )choice: robopunch-go
+	else
+		"你需要 10 份食物才能买下这台拳击机器人。" +crtext
+		choice( "食物不够" )choice
+	then
+;
+
+cyoa-bridge: robospeed-go
+	ricon 4 recruitee .morale! clear-cyoa 0.25 recruitee .ai.wander_chance! 0 nearest .unseen!
+	15 recruit-yes-food
+	($ "机器人飞快地原地甩尾了一圈，快得离谱。" $) +crtext
+	"#载入速度协议中#
+	#必须快起来#" pbold +crtext
+	recruitee .strengthREV recruitee .fitnessREV
+;
+
+cyoa: robospeed
+	"飞快无比" cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	"#我是极速机器人#" pbold cyoa-text! basic-tone
+	"这台机器人线条流畅，还有小小的旋转轮毂，就算站着不动也在散发着“速度感”。
+	而且它刚才自己还把“速度”这个词说出来了。" +crtext
+	trunk-food 14 > if
+		choice( "先不管它" )choice
+		choice( "购买极速机器人 - 15 份食物" )choice: robospeed-go
+	else
+		"你需要 15 份食物才能买下这台极速机器人。" +crtext
+		choice( "食物不够" )choice
+	then
+;
+
+}
+
+roomgen{
+
+
+: .ct1 args( ch ) // Mech Teacher
+	WEAPON_WRENCH <- ch .weapona!
+;
+: .ct2 args( ch ) // Gas tools
+	26 <- ch .glassestype! // Gas Mask
+;
+: .ct3 args( ch ) // Elec tools
+	21 <- ch .glassestype! // Green Goggles
+;
+: .ct4 args( ch ) // Garage
+	1 <- ch .female!
+	25 <- ch .hattype!
+	6 <- ch .legstype!
+	3 <- ch .torsotype!
+	0 <- ch .glassestype!
+;
+: .ct5 args( ch )
+	7 <- ch .hattype! // Cowboy hat
+;
+: .ct6 args( ch )
+	<- ch .speedbotify
+;
+: .ct7 args( ch )
+	<- ch .punchbotify
+;
+
+: camptradercommon
+	still-npc regiondef{ ' trader-event lt .events! 1 lt .timer! }
+
+;
+
+: schooltrader
+	camptradercommon .ct1 cyoa{ ' schooltrader cyoa! }
+;
+
+: robopunch
+	camptradercommon .ct7 cyoa{ ' robopunch cyoa! }
+;
+
+: robospeed
+	camptradercommon .ct6 cyoa{ ' robospeed cyoa! }
+;
+
+: roboprof
+	// camptradercommon .ct8 cyoa{ ' roboprof cyoa! }
+;
+
+: tshopgas
+	camptradercommon .ct2 cyoa{ ' tshopgas cyoa! }
+;
+
+: tshopelec
+	camptradercommon .ct3 cyoa{ ' tshopelec cyoa! }
+;
+
+: tgarage
+	camptradercommon .ct4 cyoa{ ' tgarage cyoa! }
+;
+
+: tcarsales
+	camptradercommon .ct5 cyoa{ ' tcarsales cyoa! }
+;
+
+		0 stack
+			' camptradercommon shove
+			' camptradercommon shove
+			' camptradercommon shove
+			' camptradercommon shove
+		value preptrader-base
+		preptrader-base shuffles var preptrader-picker
+
+: preppertrader
+	preptrader-picker depths 0= if preptrader-base shuffles to preptrader-picker then pops nip execute ;
+
+
+}
+
+locdef{
+
+location: toolshop
+		max-rooms: 1
+		entry-tags: toolshop
+		script: set-theme-restaurant
+		pre-script: set-theme-restaurant
+		post-script: nad 0 %zombs
+
+		room-choice: toolshop
+			room-weight: 10
+			room-count: 1
+			room-post-script:
+			filter-only
+
+location: toolschool
+		max-rooms: 1
+		entry-tags: toolschool
+		script: set-theme-bookstore
+		pre-script: set-theme-bookstore
+		post-script: nad 0 %zombs
+
+		room-choice: toolschool
+			room-weight: 10
+			room-count: 1
+			room-post-script:
+			filter-only
+
+location: roboshack
+		max-rooms: 1
+		entry-tags: roboshack
+		script: factory-theme
+		pre-script: factory-theme
+		post-script: nad 0 %zombs
+
+		room-choice: roboshack
+			room-weight: 10
+			room-count: 1
+			room-post-script:
+			filter-only
+
+}
+
+root{
+
+: prepper-magchance
+	20 %chance if
+		magazine 0 4 rnd cyoa{ to bookmagtype ' bookmag-get cyoa! } 50 health! drift
+	then
+;
+
+: sale-car
+	1 22 rnd spawncar mission{ cyoa{ ' cyoa-sale-car cyoa! } }
+	0 lt .action_icon!
+;
+
+}
+
+map{ regiondef{
+
+trade-camp-reset
+
+0 value gbx
+0 value gby
+0 value gbx2
+0 value gby2
+0 value gbx3
+0 value gby3
+0 value bfx
+0 value bfy
+
+: bldg tanchor!
+	"roboshack" $picklocid addloc
+	"机器人小屋" sign-text! prefab{ 1 5 1 shop }
+;
+: bldg2 tanchor!
+	"toolshop" $picklocid addloc
+	"工具店" sign-text! prefab{ 2 5 1 shop }
+;
+: bldg3 tanchor!
+	"toolschool" $picklocid addloc
+	"工具学校" sign-text! prefab{ 3 6 1 shop }
+;
+
+
+' plotgrass >defer ft
+
+: pt
+	xyp.xy ft // Plot the current floor by default
+
+	xyp.i char { = if xyp.xy to gby2 to gbx2 then;
+	xyp.i char } = if gbx2 1- gby2 xyp.xy swap 1+ swap gravellot then;
+	xyp.i char ( = if xyp.xy to gby to gbx then;
+	xyp.i char ) = if gbx 1- gby xyp.xy swap 1+ swap gravellot then;
+	xyp.i char [ = if xyp.xy to gby3 to gbx3 then;
+	xyp.i char ] = if gbx3 1- gby3 xyp.xy swap 1+ swap gravellot then;
+
+	xyp.i char 1 = if xyp.x to bfx then;
+	xyp.i char 2 = if bfx xyp.y xyp.x barbfence then;
+
+	xyp.i char t = if sale-car lt-here then;
+	xyp.i char U = if tnomey-spawn then;
+	xyp.i char W = if trader-weapon-buyer then;
+	xyp.i char G = if trader-food-for-gas then;
+	xyp.i char S = if tgarage lt-here then;
+	xyp.i char M = if tcarsales lt-here then;
+
+	xyp.i char @ = if xyp.xy bldg then;
+	xyp.i char 3 = if xyp.xy bldg2 then;
+	xyp.i char 4 = if xyp.xy bldg3 then;
+
+	xyp.i char p = if ' plotpave to ft then;
+	xyp.i char $ = if xyp.xy grassedge then;
+;
+
+"
+...........................
+1.........................2
+...........................
+..................[....t...
+...........................
+...........................
+...........................
+.......L..........ML...t...
+..{........................
+.@....3....4...............
+...........................
+............(...}......t...
+..................S........
+...........................
+..........................]
+...........................
+1..........2....1.........2
+......G..U...........W....p
+$$$$$$$$$$$$....$$$$$$$$$$$
+...............)...........
+...........................
+...........................
+...........................
+...........................
+...........................
+...........................
+..........................."
+constant maplayout
+
+: specialcamp-6
+	' plotgrass to ft
+	0 -1 maplayout xyplot: pt
+;
+
+
+: site-setup
+
+	// Clear the map with grass
+	-1 -1 w h grassbox
+
+	pavement
+// Plot trader stuff
+	specialcamp-6
+
+	-1 -1 w 3 conclot // Top
+	-1 h 2 - w h conclot // Bottom
+
+	0 h 6 - w ' plotroadlines hline
+
+
+	1 no_time!
+	7 14 rnd o'clock
+	// 50 %chance if 1 2 frnd weather! -1 -2 frnd wind_force! else 1 2 frnd wind_force! then
+
+	mission{ no-edge-spawns }
+
+	20 %mv-up
+	25 %chars-up
+;
+
+	 region: specialcamp-6
+		w: maplayout layoutw
+		h: maplayout layouth
+
+		trade-mode
+
+		post-script: site-setup
+} }

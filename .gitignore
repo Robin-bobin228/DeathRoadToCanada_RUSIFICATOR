@@ -1,0 +1,9 @@
+# runtime artifacts
+mod.log
+*.log
+dist/
+node_modules/
+
+# never ship broken/regenerated states
+assets/dr2c.broken-regen/
+dr2c.broken-regen/

@@ -1,0 +1,51 @@
+	: FIREPROOF-oneline1 "colon-def.11742688331871520582" i18n.id! "Zombies sure are flammable." 0 i18n.strlit! ;
+	: FIREPROOF-oneline2 "colon-def.13068747653461748240" i18n.id! "Burn it all down!" 0 i18n.strlit! ;
+	: FIREPROOF-oneline3 "colon-def.4449234105170419974" i18n.id! "I burnt my pinky finger on a frying pan once so I wear this suit now." 0 i18n.strlit! ;
+	: FIREPROOF-oneline4 "colon-def.16622965852431563115" i18n.id! "When people get set on fire it's not really MY fault, it's theirs." 0 i18n.strlit! ;
+	: FIREPROOF-oneline5 "colon-def.12001008801630702980" i18n.id! "This suit protects me from fire and also super spicy hot sauce." 0 i18n.strlit! ;
+	: FIREPROOF-oneline6 "colon-def.15862340011537735563" i18n.id! "My favorite strategy is throwing a molotov and then standing in it." 0 i18n.strlit! ;
+	: FIREPROOF-oneline7 "colon-def.1028171396964269855" i18n.id! "You can get more mileage out of a blowtorch if you set furniture on fire." 0 i18n.strlit! ;
+	: FIREPROOF-oneline8 "colon-def.8526694882515121956" i18n.id! "I always liked burning things! Now it's just more socially acceptable." 0 i18n.strlit! ;
+	: FIREPROOF-oneline9 "colon-def.15336208340647222423" i18n.id! "If only had easy to purchase flamethrowers before the zombocalypse happened." 0 i18n.strlit! ;
+	: FIREPROOF-oneline10 "colon-def.8294560463081741123" i18n.id! "The flamethrower is the best weapon." 0 i18n.strlit! ;
+	: FIREPROOF-oneline11 "colon-def.15327684522621229177" i18n.id! "I like fire axes because they remind me of fire." 0 i18n.strlit! ;
+	: FIREPROOF-oneline12 "colon-def.12198288604738423057" i18n.id! "If I get enough molotovs, I could take care of the zombies. All of them." 0 i18n.strlit! ;
+	: FIREPROOF-oneline13 "colon-def.14575629418822825157" i18n.id! "Is it hot in here or is it just my bulky firesuit?" 0 i18n.strlit! ;
+	: FIREPROOF-oneline14 "colon-def.11599389129737248474" i18n.id! "I refuse to take off this suit, ever. A fire can happen at any time." 0 i18n.strlit! ;
+	: FIREPROOF-oneline15 "colon-def.13176809753907332355" i18n.id! "Gas is the most precious resource, because flamethrowers use gas." 0 i18n.strlit! ;
+	: FIREPROOF-oneline16 "colon-def.12003788763374141012" i18n.id! "I wonder how flammable Canada is." 0 i18n.strlit! ;
+
+	deck-new
+		card: FIREPROOF-oneline1
+		card: FIREPROOF-oneline2
+		card: FIREPROOF-oneline3
+		card: FIREPROOF-oneline4
+		card: FIREPROOF-oneline5
+		card: FIREPROOF-oneline6
+		card: FIREPROOF-oneline7
+		card: FIREPROOF-oneline8
+		card: FIREPROOF-oneline9
+		card: FIREPROOF-oneline10
+		card: FIREPROOF-oneline11
+		card: FIREPROOF-oneline12
+		card: FIREPROOF-oneline13
+		card: FIREPROOF-oneline14
+		card: FIREPROOF-oneline15
+		card: FIREPROOF-oneline16
+	constant FIREPROOF-ONELINERS
+	FIREPROOF-ONELINERS var fireproof-oneliners
+	FIREPROOF-ONELINERS shuffles to fireproof-oneliners
+
+: fireproof-oneliner
+	fireproof-oneliners depths 0= if FIREPROOF-ONELINERS shuffles to fireproof-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	16 cards: fireproof-oneliner
+
+	constant BLURB-FIREPROOF-DECK
+	BLURB-FIREPROOF-DECK var blurb-fireproof-deck
+	BLURB-FIREPROOF-DECK shuffles to blurb-fireproof-deck

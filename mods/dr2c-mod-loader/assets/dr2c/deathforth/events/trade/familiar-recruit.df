@@ -1,0 +1,116 @@
+0 stack var familiar-stack
+
+: .applyperk args( chara )
+	0 6 rnd <- chara .wits! 0 6 rnd <- chara .attitude!
+	0 6 rnd <- chara .composure! 0 6 rnd <- chara .loyalty!
+	<- chara .perk@ dup "APPLYING PERK: " type print perk-find dup if <- chara swap execute then
+;
+
+: .applytrait args( chara )
+	<- chara .trait@ dup "APPLYING TRAIT: " type print trait-find dup if <- chara swap execute then
+;
+
+: draw-familiar
+	familiar-stack depths for
+		pops #savechar-clone dup if
+			nip #character
+			dup .applyperk dup .applytrait
+		then;
+		drop
+	next
+	drop 0
+;
+
+cyoa{ road{
+
+: fam-text
+	0 stack
+		($ "text-block.2827060985164268307" i18n.id! rHe 0 i18n.arg! .. " hasn't seen " 0 i18n.strlit! .. thegroup 1 i18n.arg! .. " yet, and is real busy picking " 1 i18n.strlit! .. rhis 2 i18n.arg! .. " nose." 2 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.1171596330564850707" i18n.id! rHe 0 i18n.arg! .. " is sleeping on a picnic table, right out in the open." 0 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.17552404310025384038" i18n.id! rHe 0 i18n.arg! .. " was found trying to pull open a door that said PUSH on it." 0 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.8962024432890876178" i18n.id! rHe 0 i18n.arg! .. " is humming a little song, and hasn't noticed " 0 i18n.strlit! .. thegroup 1 i18n.arg! .. " yet." 1 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.8302518561993041008" i18n.id! rHe 0 i18n.arg! .. " is being thrown out by " 0 i18n.strlit! .. rhis 1 i18n.arg! .. " former group. They seem pretty angry. " 1 i18n.strlit! .. rname 2 i18n.arg! .. " shrugs." 2 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.16796387856764615537" i18n.id! rHe 0 i18n.arg! .. " was sleeping in an abandoned house. " 0 i18n.strlit! .. rHe 1 i18n.arg! .. " is slightly irritated to have been woken up." 1 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.10453344531080822156" i18n.id! rHe 0 i18n.arg! .. " is sitting in a park, reading a book." 0 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.5831430916645237839" i18n.id! rHe 0 i18n.arg! .. " was making tons of noise, playing a portable game console at full blast." 0 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.5839741679527397526" i18n.id! rHe 0 i18n.arg! .. " is eating a candy bar. Those things still haven't gone bad." 0 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.6036524933085717300" i18n.id! rHe 0 i18n.arg! .. " stretches. Then " 0 i18n.strlit! .. rhe 1 i18n.arg! .. " stretches some more. It's an elaborate stretching routine." 1 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.8231682624646805779" i18n.id! rHe 0 i18n.arg! .. " pokes the dirt with a stick. Maybe " 0 i18n.strlit! .. rhe 1 i18n.arg! .. " is drawing plans, maybe just poking the dirt with a stick." 1 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.45127779724050953" i18n.id! rHe 0 i18n.arg! .. " is staring at a map, with an expression of total confusion." 0 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.4920478770194959956" i18n.id! rHe 0 i18n.arg! .. " is yelling at some survivors, because they made fun of " 0 i18n.strlit! .. rhis 1 i18n.arg! .. " hair." 1 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.2474301332784232028" i18n.id! rHe 0 i18n.arg! .. " is kicking a car in frustration. The car is emitting plumes of smoke." 0 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.12250265923901715909" i18n.id! rHe 0 i18n.arg! .. " is fighting a single zombie, then suddenly trips and falls down in an awkward mistake. " 0 i18n.strlit! .. rHe 1 i18n.arg! .. " gets really embarassed when " 1 i18n.strlit! .. rhe 2 i18n.arg! .. " notices " 2 i18n.strlit! .. thegroup 3 i18n.arg! .. "." 3 i18n.strlit! $) i18n.fmt shove
+		// ($ "text-block.4707797952745973017" i18n.id! rHe 0 i18n.arg! .. " " 0 i18n.strlit! $) i18n.fmt shove
+	shuffles pops nip
+;
+
+: familiar-carnut-yes
+	perkdef{
+		carnut-picker to starting-car
+		starting-car get-car 
+	}
+;
+
+cyoa: familiar-carnut-event
+	"cyoa-title.14040439226180026121" i18n.id! "Sweet Ride" 0 i18n.strlit! i18n.id@ cyoa-title! ricon
+		($ "text-block.701224127897329289" i18n.id! rname 0 i18n.arg! .. " said that " 0 i18n.strlit! .. rhe 1 i18n.arg! .. " had " 1 i18n.strlit! .. rhis 2 i18n.arg! .. " own car stashed nearby, and that it's a " 2 i18n.strlit! .. "'pretty sweet ride'" 3 i18n.strlit! pbold .. "
+		Would you like to switch to " 4 i18n.strlit! .. rname 3 i18n.arg! .. "'s car?" 5 i18n.strlit! $) i18n.fmt cyoa-text!
+		choice( "choice-block.15454523969102726585" i18n.id! "Keep current car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.17472743521598585689" i18n.id! "Switch to new car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: familiar-carnut-yes
+		
+;
+
+: familiar-recruit-check
+	perkdef{
+		recruitee carnut? if
+			' familiar-carnut-event stack-road-action
+		then 
+	}
+	// Arq adding this for perk supplies checks
+	recruitee-perkcheck
+;
+
+cyoa-choice: recruit-familiarreplace
+	ricon
+	($ "text-block.6459430962482831324" i18n.id! cname 0 i18n.arg! .. " gets booted out of the group to make room for " 0 i18n.strlit! .. rname 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	decruit-bad-silent-takeweapons 0.5 600 tone
+	recruited
+	familiar-recruit-check
+;
+
+: recruit-familiarreplace?
+	' recruit-familiarreplace cyoa-team-choice
+	choice( "choice-block.13258562917499374677" i18n.id! "Leave " 0 i18n.strlit! .. rname 0 i18n.arg! .. " behind" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: recruit-familiaryes
+	team-full? if
+		($ "text-block.16969063960431809675" i18n.id! "The group is full.
+		Who would you like to replace to make room for " 0 i18n.strlit! .. rname 0 i18n.arg! .. "?" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+			recruit-familiarreplace?
+	then;
+	ricon
+	($ "text-block.12994273305340005605" i18n.id! Thegroup 0 i18n.arg! .. " accepts " 0 i18n.strlit! .. rname 1 i18n.arg! .. " to the team!" 1 i18n.strlit! $) i18n.fmt cyoa-text! 2 300 tone
+	recruited
+	familiar-recruit-check
+;
+
+defer use-recruit-deck
+
+cyoa: famevent
+	"cyoa-title.446968934718967801" i18n.id! "Familiar Faces" 0 i18n.strlit! i18n.id@ cyoa-title!
+
+	draw-familiar dup not if drop "cyoa-text.2283705307410011146" i18n.id! "NO MORE PEOPLE!" 0 i18n.strlit! i18n.id@ text! use-recruit-deck then;
+
+	to recruitee ricon
+
+	($ "text-block.667573359668057211" i18n.id! "Whoa, it's " 0 i18n.strlit! .. rname 0 i18n.arg! .. "! It's nice to see a familiar face! " 1 i18n.strlit! .. fam-text 1 i18n.arg! $) i18n.fmt text! 
+		($ "text-block.12567668144411659022" i18n.id! "TRAIT: " 0 i18n.strlit! pbold .. recruitee .trait@ 0 i18n.arg! $) i18n.fmt +crtext 
+		($ "text-block.17166590709433488901" i18n.id! "  PERK: " 0 i18n.strlit! pbold .. recruitee .perk@ 0 i18n.arg! $) i18n.fmt +text 
+			choice( "choice-block.8187430599833670072" i18n.id! "Recruit " 0 i18n.strlit! .. rname 0 i18n.arg! .. " to team" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit-familiaryes
+			choice( "choice-block.13258562917499374677" i18n.id! "Leave " 0 i18n.strlit! .. rname 0 i18n.arg! .. " behind" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+} }
+
+

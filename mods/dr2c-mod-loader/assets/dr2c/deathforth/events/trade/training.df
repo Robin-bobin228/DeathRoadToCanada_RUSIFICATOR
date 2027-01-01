@@ -1,0 +1,427 @@
+cyoa{ regiondef{
+
+// if you have to do two things in a foreach-team-char word, use dup between each
+// The above was wrong, I had to remove the second dup from everything
+: trade-shoot-group! dup .shootingREV .shooting++ ;
+: trade-strength-group! dup .strengthREV .strength++ ;
+: trade-fitness-group! dup .fitnessREV .fitness++ ;
+: trade-medical-group! dup .medicalREV .medical++ ;
+: trade-mechanic-group! dup .mechanicREV .mechanic++ ;
+
+: trade-train-amt numhums 3 * 3 + ; 
+: trade-train-pay? trunk-food trade-train-amt 1 - > notsolo notsolohuman and and ;
+: trade-train-pay trade-train-amt -1 * trunk-food+ ;
+
+0 value camp-charm
+
+// NOTE: Do innkeeper here too
+
+// Shooting
+
+cyoa-choice: trade-shoot-charm 
+	charmroll if
+		($ "text-block.6024704027971486214" i18n.id! cname 0 i18n.arg! .. " gets FREE training with firearms! " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " already feels like a steadier shot." 1 i18n.strlit! $) i18n.fmt cyoa-text! 
+		cchar .shooting@ 5 > if 
+			($ "text-block.7339004307800870296" i18n.id! "It didn't actually help " 0 i18n.strlit! .. chis 0 i18n.arg! .. " shooting, but it was FREE!" 1 i18n.strlit! $) i18n.fmt +crtext
+		then 
+		shootingREV shooting++ ' camp-charm ++ goodfx
+	else
+		($ "text-block.1283803654204739775" i18n.id! cname 0 i18n.arg! .. " accidentally just comes off as creepy.
+		" 0 i18n.strlit! .. gHe 1 i18n.arg! .. " is asked to leave." 1 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	then clear-cyoa
+;
+
+cyoa-choice: trade-shoot-train
+	cchar .shooting@ 6 < if
+		($ "text-block.7549820823571449675" i18n.id! cname 0 i18n.arg! .. " learns some new tricks with firearms! Zombies beware." 0 i18n.strlit! $) i18n.fmt goodfx
+	else
+		($ "text-block.4259772806688424216" i18n.id! cname 0 i18n.arg! .. " didn't really learn anything new. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " had already picked up these tricks on " 1 i18n.strlit! .. chis 2 i18n.arg! .. " own." 2 i18n.strlit! $) i18n.fmt badfx
+	then cyoa-text!
+	-6 trunk-food+
+	shootingREV shooting++
+	clear-cyoa
+;
+
+cyoa-choice: trade-shoot-group
+	($ "text-block.7571718356089774529" i18n.id! "The entire group gets firearms training!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	trade-train-pay someicon
+	' trade-shoot-group! foreach-human-char
+	clear-cyoa
+;
+
+cyoa: trade-shoot-give
+	solohuman if
+		choosehuman trade-shoot-train
+	then;
+	"cyoa-text.15481271096281468952" i18n.id! "Who should get the training in firearms handling?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' trade-shoot-train cyoa-human-choice
+;
+
+cyoa-choice: trade-shoot-coolit
+	cpet? if
+		($ "text-block.7991276332096533400" i18n.id! cname 0 i18n.arg! .. " farts really loudly at the firearms coach, and then rolls around." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.18312098371805269214" i18n.id! cname 0 i18n.arg! .. " quips " 0 i18n.strlit! .. "SAY IT DON'T SPRAY IT" 1 i18n.strlit! pbold .. " to the firearms coach." 2 i18n.strlit! $) i18n.fmt 
+	then cyoa-text!
+	cool-it-7 if
+		($ "text-block.15341302521560197623" i18n.id! "A miracle happens: she decides to not shoot!
+		" 0 i18n.strlit! .. "You seem like you need all the help you can get..." 1 i18n.strlit! pbold .. "
+		She teaches her secret gun tricks to " 2 i18n.strlit! .. cname 0 i18n.arg! .. "!" 3 i18n.strlit! $) i18n.fmt +crtext goodfx
+		3 for shooting++ next cooled-it clear-cyoa
+	else cool-it++
+		($ "text-block.10374101529406862009" i18n.id! "Her reaction is brief disgust." 0 i18n.strlit! .. "
+		Oh. Yeah, ok. You're one of those types, huh?" 1 i18n.strlit! pbold .. "
+		She alerts the rest of the camp that " 2 i18n.strlit! .. cname 0 i18n.arg! .. " is a huge dingus, and " 3 i18n.strlit! .. ghe 1 i18n.arg! .. " is forced to leave." 4 i18n.strlit! $) i18n.fmt +crtext badfx quitmission
+	then shootingREV
+;
+
+cyoa: trade-shoot
+	"cyoa-title.13929120827729516288" i18n.id! "Firearms Coach" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.4038548348231588033" i18n.id! "This rifle-wielding woman claims she used to train others in competitive shooting.
+	She is selling tips for keeping your aim steady and multiple target trick shots. " 0 i18n.strlit! .. "Zombies are slow moving targets. It's real easy!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone foodamt
+	choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food 6 < if  
+		($ "text-block.2673748929135932651" i18n.id! "This isn't enough food to buy training." 0 i18n.strlit! $) i18n.fmt +cr +text
+	else
+		choice( "choice-block.5612593904246143962" i18n.id! "Give 6 food for training" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-shoot-give
+		trade-train-pay? if
+			choice( "choice-block.11138833552316971258" i18n.id! "Give " 0 i18n.strlit! .. trade-train-amt 0 i18n.arg! .. " food for group training" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-shoot-group
+		then
+	then
+		most-charming camp-charm 1 < and if
+			charchoice( "choice-block.158620552553592379" i18n.id! " uses charm" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-shoot-charm
+		then
+		most-grating if 
+			charchoice( "choice-block.10547685975905097365" i18n.id! ": SAY IT DON'T SPRAY IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: trade-shoot-coolit
+		then
+;
+
+// Strength - Made this one a little different for Jon's request
+// Can adjust it to cut out different things if you have all options available, currently you lose the option to just "Drive Away" in that case.
+
+cyoa-choice: trade-strength-pose 
+	cchar .strength 6 > if
+		($ "text-block.15936181244018160910" i18n.id! cname 0 i18n.arg! .. " flexes once, using only half effort. But the contest is already decided.
+		" 0 i18n.strlit! .. "IMPOSSIBLE! THIS IS IMPOSSIBLE!" 1 i18n.strlit! fbold .. " shrieks the Strength Trainer, in a strangely high-pitched voice.
+		" 2 i18n.strlit! .. "ARE YOU 'THE SWOLE THAT WAS PROMISED'?" 3 i18n.strlit! fbold .. " and then he turns into stone and, moments later, shatters into a million fragments." 4 i18n.strlit! $) i18n.fmt cyoa-text! goodfx clear-cyoa deleteme
+		morale2+
+	then;
+	strengthroll if
+		($ "text-block.17498799389281637880" i18n.id! cname 0 i18n.arg! .. " wins the pose-off!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		cpet? if
+			"cyoa-text.6937926610100618778" i18n.id! "It was pretty hard to win a flexing competition as an animal!" 0 i18n.strlit! i18n.id@ +crtext
+		then
+		strengthREV strength++ morale++
+	else
+		($ "text-block.14796083992215219199" i18n.id! cname 0 i18n.arg! .. " loses the pose-off.
+		" 0 i18n.strlit! .. cHe 1 i18n.arg! .. " feels " 1 i18n.strlit! .. "GREAT SHAME." 2 i18n.strlit! rbold $) i18n.fmt cyoa-text! badfx
+		morale2-
+	then clear-cyoa
+;
+
+cyoa-choice: trade-strength-charm 
+	charmroll if
+		($ "text-block.11168735149747487383" i18n.id! cname 0 i18n.arg! .. " gets FREE strength training! " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " already clearly feels a 'pump', as the bodybuilders used to say before they were all wiped out." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		cchar .strength@ 5 > if 
+		($ "text-block.447556168756259405" i18n.id! "It didn't actually improve " 0 i18n.strlit! .. chis 0 i18n.arg! .. " strength, but it was FREE!" 1 i18n.strlit! $) i18n.fmt +crtext
+		then
+		strengthREV strength++ ' camp-charm ++ goodfx
+		
+	else
+		($ "text-block.1283803654204739775" i18n.id! cname 0 i18n.arg! .. " accidentally just comes off as creepy.
+		" 0 i18n.strlit! .. gHe 1 i18n.arg! .. " is asked to leave." 1 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	then clear-cyoa
+;
+
+cyoa-choice: trade-strength-train
+	cchar .strength@ 6 < if
+		($ "text-block.5224498960040316846" i18n.id! cname 0 i18n.arg! .. " gets all pumped up from the strength training regiment!" 0 i18n.strlit! $) i18n.fmt goodfx
+	else
+		($ "text-block.10148636167486290630" i18n.id! cname 0 i18n.arg! .. " was not impressed with that dinky little workout. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " needs to find a better routine!" 1 i18n.strlit! $) i18n.fmt badfx
+	then cyoa-text!
+	-6 trunk-food+
+	strengthREV strength++ clear-cyoa
+;
+
+cyoa-choice: trade-strength-group
+	($ "text-block.15867527455735946334" i18n.id! "The entire group gets strength training!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	trade-train-pay someicon
+	' trade-strength-group! foreach-human-char clear-cyoa
+;
+
+cyoa: trade-strength-give
+	solohuman if
+		choosehuman trade-strength-train
+	then;
+	"cyoa-text.1102300829218091044" i18n.id! "Who should get this INTENSE strength workout?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' trade-strength-train cyoa-human-choice
+;
+
+cyoa-choice: trade-strength-coolit
+	cpet? if
+		($ "text-block.16272105119686241266" i18n.id! cname 0 i18n.arg! .. " farts really loudly at the strength trainer." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.18160982237682985771" i18n.id! cname 0 i18n.arg! .. " quips " 0 i18n.strlit! .. "SAY IT DON'T SPRAY IT" 1 i18n.strlit! pbold .. " to the strength trainer." 2 i18n.strlit! $) i18n.fmt 
+	then cyoa-text!
+	cool-it-7 if
+		($ "text-block.7785765855161264925" i18n.id! "YEAH! THAT'S THE ATTITUDE YOU NEED TO MAKE IT AS A TOP BODYBUILDER! WE WILL REBUILD THE SPORT! YEAH!" 0 i18n.strlit! fbold .. "
+		He takes " 1 i18n.strlit! .. cname 0 i18n.arg! .. " on as his top student, to get HUGE at a mind destroying pace!" 2 i18n.strlit! $) i18n.fmt +crtext  goodfx 3 for strength++ next cooled-it clear-cyoa
+	else cool-it++
+		($ "text-block.8562476613653917477" i18n.id! "He doesn't take this well." 0 i18n.strlit! .. "
+		GET OUT OF HERE YOU DWEEBUS! YOU DON'T DESERVE TO GET HUGE!" 1 i18n.strlit! fbold .. "
+		He continues yelling until " 2 i18n.strlit! .. thegroup 0 i18n.arg! .. " leave the trading camp." 3 i18n.strlit! $) i18n.fmt +crtext badfx quitmission
+	then strengthREV
+;
+
+cyoa: trade-strength
+	"cyoa-title.17373174460024625035" i18n.id! "Strength Trainer" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.16836266434862226071" i18n.id! "It's an old but fit man in matching gray sweatpants and sweatshirt. He screams something about " 0 i18n.strlit! .. "BUILDING MASS AND BULK" 1 i18n.strlit! fbold .. " with an " 2 i18n.strlit! .. "INTENSE STRENGTH ROUTINE!" 3 i18n.strlit! fbold .. "
+	He flails towards some heavy objects lying around." 4 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone foodamt
+	choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food 6 < if
+		($ "text-block.15537820230177545449" i18n.id! "Sadly, this isn't enough food to get huge." 0 i18n.strlit! $) i18n.fmt +cr +text
+	else
+		choice( "choice-block.5612593904246143962" i18n.id! "Give 6 food for training" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-strength-give
+		trade-train-pay? if
+			choice( "choice-block.11138833552316971258" i18n.id! "Give " 0 i18n.strlit! .. trade-train-amt 0 i18n.arg! .. " food for group training" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-strength-group
+		then
+	then
+		most-charming camp-charm 1 < and if
+			charchoice( "choice-block.158620552553592379" i18n.id! " uses charm" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-strength-charm
+		then
+		most-grating if 
+			charchoice( "choice-block.10547685975905097365" i18n.id! ": SAY IT DON'T SPRAY IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: trade-strength-coolit
+		then
+		strongest .strength 3 > if
+			strongest charchoice( "choice-block.16078313998014714754" i18n.id! " declares a pose off!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-strength-pose
+		then
+;
+
+// Fitness
+
+cyoa-choice: trade-fitness-charm 
+	charmroll if
+		($ "text-block.7136697016681348125" i18n.id! cname 0 i18n.arg! .. " gets FREE fitness training! " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " sweats from the intense exercise!" 1 i18n.strlit! $) i18n.fmt cyoa-text! 
+		cchar .fitness@ 5 > if 
+			($ "text-block.11618907611803696378" i18n.id! "It didn't actually improve " 0 i18n.strlit! .. chis 0 i18n.arg! .. " fitness, but it was FREE!" 1 i18n.strlit! $) i18n.fmt +crtext
+		then
+		goodfx fitnessREV fitness++ ' camp-charm ++
+	else
+		($ "text-block.1283803654204739775" i18n.id! cname 0 i18n.arg! .. " accidentally just comes off as creepy.
+		" 0 i18n.strlit! .. gHe 1 i18n.arg! .. " is asked to leave." 1 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	then clear-cyoa
+;
+
+cyoa-choice: trade-fitness-train
+	cchar .fitness@ 6 < if
+		($ "text-block.2887160493652432627" i18n.id! cname 0 i18n.arg! .. " works up a huge sweat from the fitness routine!" 0 i18n.strlit! $) i18n.fmt goodfx
+	else
+		($ "text-block.1801608990397121560" i18n.id! cname 0 i18n.arg! .. " didn't even break a sweat! The Fitness Instructor is confused, even she got a little tired." 0 i18n.strlit! $) i18n.fmt badfx
+	then cyoa-text!
+	-6 trunk-food+
+	fitnessREV fitness++ clear-cyoa
+;
+
+cyoa-choice: trade-fitness-group
+	($ "text-block.3270985096135559188" i18n.id! "The entire group gets fitness training!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	trade-train-pay someicon
+	' trade-fitness-group! foreach-human-char clear-cyoa
+;
+
+cyoa: trade-fitness-give
+	solohuman if
+		choosehuman trade-fitness-train
+	then;
+	"cyoa-text.4899994720269174624" i18n.id! "Who wants strenuous exercise for the sake of fitness?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' trade-fitness-train cyoa-human-choice
+;
+
+cyoa-choice: trade-fitness-coolit
+	cpet? if
+		($ "text-block.9757540358443899510" i18n.id! cname 0 i18n.arg! .. " farts in a high pitch at the fitness instructor." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.2750852461839450441" i18n.id! cname 0 i18n.arg! .. " quips " 0 i18n.strlit! .. "SAY IT DON'T SPRAY IT" 1 i18n.strlit! pbold .. " to the fitness instructor." 2 i18n.strlit! $) i18n.fmt 
+	then cyoa-text!
+	cool-it-7 if
+		($ "text-block.17941455761066542125" i18n.id! "That's what I like to hear! You're ready for the MIRACLE FITNESS ROUTINE!" 0 i18n.strlit! pbold .. "
+		It's likely that she just heard " 1 i18n.strlit! .. cname 0 i18n.arg! .. " wrong. An incredible, cutting edge series of calisthenics follows." 2 i18n.strlit! $) i18n.fmt +crtext goodfx 3 for fitness++ next cooled-it clear-cyoa
+	else cool-it++
+		($ "text-block.8661264567654499299" i18n.id! "Her reaction is mostly disappointment." 0 i18n.strlit! .. "
+		Yeah, well, have fun getting eaten by zombies." 1 i18n.strlit! pbold .. "
+		She jogs backwards until she's out of sight. " 2 i18n.strlit! .. Thegroup 0 i18n.arg! .. " is so embarassed by this that " 3 i18n.strlit! .. gtheyare 1 i18n.arg! .. " forced to leave the camp." 4 i18n.strlit! $) i18n.fmt +crtext badfx quitmission
+	then fitnessREV
+;
+
+cyoa: trade-fitness
+	"cyoa-title.17207033728409980368" i18n.id! "Fitness Instructor" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.3875138022099598334" i18n.id! "This woman is decked out in sweat bands, limb warmers, and garish exercise clothes.
+	" 0 i18n.strlit! .. "Only the fittest will survive in this zombie filled world! I can help you get fit, fast!" 1 i18n.strlit! pbold .. "
+	She's been continuously running in place this whole time." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone foodamt
+	choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food 6 < if
+		($ "text-block.3461688722397259151" i18n.id! "Sadly, this isn't enough food for fitness." 0 i18n.strlit! $) i18n.fmt +cr +text
+	else
+		choice( "choice-block.5612593904246143962" i18n.id! "Give 6 food for training" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-fitness-give
+		trade-train-pay? if
+			choice( "choice-block.11138833552316971258" i18n.id! "Give " 0 i18n.strlit! .. trade-train-amt 0 i18n.arg! .. " food for group training" 1 i18n.strlit! $) i18n.fmt ($ swap )choice:  trade-fitness-group
+		then
+	then
+		most-charming camp-charm 1 < and if
+			charchoice( "choice-block.158620552553592379" i18n.id! " uses charm" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-fitness-charm
+		then
+		most-grating if 
+			charchoice( "choice-block.10547685975905097365" i18n.id! ": SAY IT DON'T SPRAY IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: trade-fitness-coolit
+		then
+;
+
+// Medical
+
+cyoa-choice: trade-medical-charm 
+	charmroll if
+		($ "text-block.6929771742561999712" i18n.id! cname 0 i18n.arg! .. " gets FREE medical training!" 0 i18n.strlit! $) i18n.fmt cyoa-text! 
+		cchar .medical@ 5 > if 
+			($ "text-block.11195212529252301927" i18n.id! "It didn't actually improve " 0 i18n.strlit! .. chis 0 i18n.arg! .. " medical knowledge, but it was FREE!" 1 i18n.strlit! $) i18n.fmt +crtext
+		then		
+		goodfx medicalREV medical++ ' camp-charm ++
+	else
+		($ "text-block.3597223100361633883" i18n.id! cname 0 i18n.arg! .. " accidentally just comes off as creepy, even by the standards of the EZ Medical College: Creepy Murder Van Campus.
+		" 0 i18n.strlit! .. gHe 1 i18n.arg! .. " is asked to leave." 1 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	then clear-cyoa
+;
+
+cyoa-choice: trade-medical-train
+	cchar .medical@ 6 < if
+		($ "text-block.12250126196057946734" i18n.id! cname 0 i18n.arg! .. " learns new things about emergency medical care from the knowledgeable filth-man." 0 i18n.strlit! $) i18n.fmt goodfx
+	else
+		($ "text-block.1878575101668067122" i18n.id! "Although the filthy professor was a great teacher, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " didn't learn anything new." 1 i18n.strlit! $) i18n.fmt badfx
+	then cyoa-text!
+	-6 trunk-food+
+	medicalREV medical++ clear-cyoa
+;
+
+cyoa-choice: trade-medical-group
+	($ "text-block.9895392858498838617" i18n.id! "The entire group gets medical training!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	trade-train-pay someicon
+	' trade-medical-group! foreach-human-char clear-cyoa
+;
+
+cyoa: trade-medical-give
+	solohuman if
+		choosehuman trade-medical-train
+	then;
+	"cyoa-text.3309758856411397964" i18n.id! "Who should get the medical training?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' trade-medical-train cyoa-human-choice
+;
+
+cyoa-choice: trade-medical-coolit
+	cpet? if
+		($ "text-block.7894876695194624723" i18n.id! cname 0 i18n.arg! .. " somehow manages to say something like SAY IT DON'T SPRAY IT in a weird animal voice." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.5959596540346441892" i18n.id! cname 0 i18n.arg! .. " quips " 0 i18n.strlit! .. "SAY IT DON'T SPRAY IT" 1 i18n.strlit! pbold .. " to the overalls man." 2 i18n.strlit! $) i18n.fmt 
+	then cyoa-text!
+	cool-it-7 if
+		($ "text-block.17580777072402334038" i18n.id! "He nods with sage wisdom. Maybe he misheard " 0 i18n.strlit! .. chim 0 i18n.arg! .. "? He proceeds to teach incredible zombie survival medical techniques the likes of which have never been seen." 1 i18n.strlit! $) i18n.fmt +crtext goodfx 3 for medical++ next cooled-it clear-cyoa
+	else cool-it++
+		($ "text-block.727910810529030223" i18n.id! "*YOU* DON'T SAY IT OR SPRAY IT! AAAAAAAARGH!" 0 i18n.strlit! rbold .. "
+		He is infuriated! " 1 i18n.strlit! .. thegroup 0 i18n.arg! .. " is forced to leave the camp." 2 i18n.strlit! $) i18n.fmt +crtext badfx quitmission
+	then medicalREV
+;
+
+cyoa: trade-medicalt
+	"cyoa-title.13987626206852308303" i18n.id! "EZ Medical College" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.4780387774775816238" i18n.id! Thegroup 0 i18n.arg! .. " discovers an unsettling and filthy van. It has a sign that says " 0 i18n.strlit! .. "EZ MEDICAL COLLEGE" 1 i18n.strlit! rbold .. " hanging crookedly on the back door.
+	Inside is an unsettling and filthy dude in overalls. " 2 i18n.strlit! .. "WELL? WHO WANTS TO LEARN ABOUT SURGERY?" 3 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone foodamt
+	choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food 6 < if
+		($ "text-block.5154373578723811868" i18n.id! "This isn't enough food to learn about surgery." 0 i18n.strlit! $) i18n.fmt +cr +text
+	else
+		choice( "choice-block.5612593904246143962" i18n.id! "Give 6 food for training" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-medical-give
+		trade-train-pay? if
+			choice( "choice-block.11138833552316971258" i18n.id! "Give " 0 i18n.strlit! .. trade-train-amt 0 i18n.arg! .. " food for group training" 1 i18n.strlit! $) i18n.fmt ($ swap )choice:  trade-medical-group
+		then
+	then
+		most-charming camp-charm 1 < and if
+			charchoice( "choice-block.158620552553592379" i18n.id! " uses charm" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-medical-charm
+		then
+		most-grating if 
+			charchoice( "choice-block.10547685975905097365" i18n.id! ": SAY IT DON'T SPRAY IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: trade-medical-coolit
+		then
+;
+
+// Mechanical
+
+cyoa-choice: trade-mechanic-charm 
+	charmroll if
+		($ "text-block.1742169075701550477" i18n.id! cname 0 i18n.arg! .. " gets FREE training in the art and science of anti-zombie engineering!" 0 i18n.strlit! $) i18n.fmt cyoa-text! 
+		cchar .mechanical@ 5 > if 
+			($ "text-block.15044459094360494416" i18n.id! "It didn't actually improve " 0 i18n.strlit! .. chis 0 i18n.arg! .. " mechanical skill, but it was FREE!" 1 i18n.strlit! $) i18n.fmt +crtext
+		then		
+		goodfx mechanicREV mechanic++ ' camp-charm ++
+	else
+		($ "text-block.1283803654204739775" i18n.id! cname 0 i18n.arg! .. " accidentally just comes off as creepy.
+		" 0 i18n.strlit! .. gHe 1 i18n.arg! .. " is asked to leave." 1 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	then clear-cyoa
+;
+
+cyoa-choice: trade-mechanic-train
+	cchar .mechanical@ 6 < if
+		($ "text-block.16137854701727857155" i18n.id! cname 0 i18n.arg! .. " gets a crash course in repair, effective barricades, and other anti-zombie engineering!" 0 i18n.strlit! $) i18n.fmt goodfx
+	else
+		($ "text-block.11146954228770529346" i18n.id! cname 0 i18n.arg! .. " didn't learn anything new. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " was already aware of all the stuff the mechanic could teach." 1 i18n.strlit! $) i18n.fmt badfx
+	then cyoa-text!
+	-6 trunk-food+
+	mechanicREV mechanic++ clear-cyoa
+;
+
+cyoa-choice: trade-mechanic-group
+	($ "text-block.13835880869254911971" i18n.id! "The entire group gets mechanic training!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	trade-train-pay someicon
+	' trade-mechanic-group! foreach-human-char clear-cyoa
+;
+
+cyoa-choice: trade-mechanic-coolit
+	cpet? if
+		($ "text-block.18210713091118749376" i18n.id! cname 0 i18n.arg! .. " farts really loudly at the mechanic, in a low pitch." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.13472365978839050005" i18n.id! cname 0 i18n.arg! .. " quips " 0 i18n.strlit! .. "SAY IT DON'T SPRAY IT" 1 i18n.strlit! pbold .. " to the mechanic." 2 i18n.strlit! $) i18n.fmt 
+	then cyoa-text!
+	cool-it-7 if
+		($ "text-block.10079918201556165132" i18n.id! "She finds this hilarious! Delighted, the mechanic pledges to give " 0 i18n.strlit! .. cname 0 i18n.arg! .. " an intense crash course in absolutely everything she knows." 1 i18n.strlit! $) i18n.fmt +crtext 3 for mechanic++ next cooled-it clear-cyoa goodfx
+	else cool-it++
+		($ "text-block.15781658175824602005" i18n.id! "She responds to this by digging into her pockets for a bolt, then throwing it at " 0 i18n.strlit! .. cname 0 i18n.arg! .. ". She continues doing this, not saying a word, until " 1 i18n.strlit! .. thegroup 1 i18n.arg! .. " is forced to leave the camp." 2 i18n.strlit! $) i18n.fmt +crtext badfx quitmission
+	then mechanicREV
+;
+
+cyoa: trade-mechanic-give
+	solohuman if
+		choosehuman trade-mechanic-train
+	then;
+	"cyoa-text.6706159641356813611" i18n.id! "Who should get the mechanic's training?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' trade-mechanic-train cyoa-human-choice
+;
+
+cyoa: trade-mechanic
+	"cyoa-title.2033841440126866863" i18n.id! "Mechanic Savant" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.14153526148334333077" i18n.id! Thegroup 0 i18n.arg! .. " meets a woman wearing oil stained coveralls.
+	" 0 i18n.strlit! .. "I can help you get better at repairing stuff. It's a real handy skill. Might save your life." 1 i18n.strlit! pbold .. "
+	A high mechanic skill lets you fix your car." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone foodamt
+	choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food 6 < if
+		($ "text-block.17019400584386983784" i18n.id! "This isn't enough food to afford training." 0 i18n.strlit! $) i18n.fmt +cr +text
+	else
+		choice( "choice-block.5612593904246143962" i18n.id! "Give 6 food for training" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-mechanic-give
+		trade-train-pay? if
+			choice( "choice-block.11138833552316971258" i18n.id! "Give " 0 i18n.strlit! .. trade-train-amt 0 i18n.arg! .. " food for group training" 1 i18n.strlit! $) i18n.fmt ($ swap )choice:  trade-mechanic-group
+		then
+	then
+		most-charming camp-charm 1 < and if
+			charchoice( "choice-block.158620552553592379" i18n.id! " uses charm" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-mechanic-charm
+		then
+		most-grating if 
+			charchoice( "choice-block.10547685975905097365" i18n.id! ": SAY IT DON'T SPRAY IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: trade-mechanic-coolit
+		then
+;
+
+} }
+
+

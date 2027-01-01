@@ -1,0 +1,34 @@
+cyoa{ road{ regiondef{
+
+// Free gas
+
+cyoa-blank: gas-give-go
+	"Gas increased by 75!" rainbold text!
+	goodfx 75 trunk-gas+
+;
+
+cyoa: gas-give
+	"Gas Giveaway!" cyoa-title! iicon
+	"FREE GAS" bbold text!
+	gstats{ trunk-gas } 99999 < if 
+		choice( "Give me those gas" )choice: gas-give-go
+	else
+		"COME BACK WHEN YOU HAVE LESS THAN 99999 gas!" bbold
+	then +crtext
+	choice( "Leave for now" )choice
+;
+
+} } }
+
+map{ regiondef{
+
+: gas-give
+	nomove-npc 
+	41 lt .character@ .specialtype!
+	
+	' trader-event lt .events!
+	1 lt .timer!
+	' gas-give lt .cyoa!
+;
+
+} }

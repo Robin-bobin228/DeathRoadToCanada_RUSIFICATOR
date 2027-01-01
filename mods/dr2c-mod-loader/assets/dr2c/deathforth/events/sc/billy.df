@@ -1,0 +1,23 @@
+
+cyoa{ road{
+
+cyoa: billy-despair
+	bully choosechar cicon
+	solo if
+		"cyoa-title.7458648175166352964" i18n.id! "Sensible Fishing" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.3678914217248245345" i18n.id! "With no one else around, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " realizes he was probably better off just staying in his fishing boat.
+		He abandons the idea of Canada and sets off to find another quiet lake he can obliterate.
+		" 1 i18n.strlit! .. "    ><> ><> ><> ><> ><> ><> ><>    " 2 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	else
+		"cyoa-title.5980370196699908741" i18n.id! "Woops" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.13803535642457802439" i18n.id! "While feeling pretty out of it, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " accidentally drops his freshly loaded shotgun.
+		As it hits the ground, his shotgun fires over and over and over, much more than a normal shotgun could.
+		As the earth " 1 i18n.strlit! .. "SHAKES ITSELF APART" 2 i18n.strlit! rbold .. ", " 3 i18n.strlit! .. cname 1 i18n.arg! .. " decides to cut his losses and run before " 4 i18n.strlit! .. theothers 2 i18n.arg! .. " of the team come" 5 i18n.strlit! .. g2s 3 i18n.arg! .. " after him." 6 i18n.strlit! $) i18n.fmt cyoa-text! 
+		2 for ' team-attacked foreach-team-char next
+	then
+	decruit-bad-silent badfx
+;
+
+} }
+
+

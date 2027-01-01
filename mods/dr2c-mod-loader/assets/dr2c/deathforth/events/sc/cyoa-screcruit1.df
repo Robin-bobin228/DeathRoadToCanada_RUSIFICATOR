@@ -1,0 +1,259 @@
+(* uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+uses charstatmods.df *)
+
+// Both Santas, Alvis, TLB, Wrestler, Fencer, Debutante, L*nk
+
+road{
+
+0 value lnk-countdown
+
+}
+
+cyoa{ road{
+
+: santajoins
+	+cr ($ "text-block.10682873888050258511" i18n.id! "HO HO HO! MERRY CHRISTMAS!" 0 i18n.strlit! pbold $) i18n.fmt +text
+	team-count 3 > if then;
+	4 recruitee .mechanical! 6 recruitee .attitude!
+	recruitee .attitudeREV
+	recruited
+;
+
+: evilsantajoins
+	team-count 3 > if then;
+	5 recruitee .strength! 0 recruitee .attitude!
+	recruitee .attitudeREV
+	recruited
+;
+
+cyoa-choice: santa-test-nice
+	ricon
+($ "text-block.12058488903613613954" i18n.id! "Santa gives " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " a present! It's a bunch of cans of corn, just what " 1 i18n.strlit! .. gthey 1 i18n.arg! .. " always wanted!" 2 i18n.strlit! $) i18n.fmt cyoa-text! 2 300 tone
+	5 LOOT_FOOD trunk.loot+
+	santajoins
+;
+cyoa-choice: santa-test-naughty 
+	ricon
+	($ "text-block.6212589239094771085" i18n.id! "You're still nicer than those awful zombies!
+	Santa gives " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " some coal. " 1 i18n.strlit! .. cname-He 1 i18n.arg! .. " crams it into the car's gas port." 2 i18n.strlit! $) i18n.fmt cyoa-text! 2 300 tone
+	50 LOOT_GAS trunk.loot+
+	santajoins
+;
+cyoa-choice: santa-test-pissoff
+	ricon
+	"Evil Santa" recruitee .name! 4 screcruit
+	($ "text-block.16680248253315030813" i18n.id! cname 0 i18n.arg! .. " snaps and verbally lays into Santa." 0 i18n.strlit! .. "
+	PISS OFF, SANTA. NICE ONE! YOU'RE A D**FUS. WAY TO GO! WAY TO SPREAD HOLIDAY CHEER! YOU D*NK!" 1 i18n.strlit! pbold .. "
+	Santa loses faith in humanity and and becomes " 2 i18n.strlit! .. rname 1 i18n.arg! .. "!" 3 i18n.strlit! $) i18n.fmt cyoa-text! goodfx morale2-
+	evilsantajoins	
+;
+
+cyoa: santa-test
+	"cyoa-title.4333043203988234369" i18n.id! "MERRY CHRISTMAS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someone choosechar
+	char-gen to recruitee
+	ricon
+	3 screcruit
+	"Santa" recruitee .name!
+	4 recruitee .shooting! 0 recruitee .female! 6 recruitee .morale!
+	($ "text-block.14729008629014253271" i18n.id! Thegroup 0 i18n.arg! .. " is searching through a house for supplies when something comes down the chimney. It's Santa!!!
+	" 0 i18n.strlit! .. "HO HO HO! HAVE YOU BEEN NAUGHTY OR NICE?" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.6475931979116365189" i18n.id! "Nice" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: santa-test-nice
+		choice( "choice-block.5537470044957035188" i18n.id! "Naughty" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: santa-test-naughty
+		goofus-pass if
+			goofus charchoice( "choice-block.3703001073749500580" i18n.id! ": PISS OFF" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: santa-test-pissoff
+		then
+;
+
+cyoa-bridge: TLB-recruit
+	team-count 3 > if
+		ricon
+		($ "text-block.17134223582343115414" i18n.id! "TOO MANY PEOPLE, HOW AM I SUPPOSED TO POSE OR OIL UP IN THE CAR?
+		" 0 i18n.strlit! fbold .. rname 0 i18n.arg! .. " has a point here. Get rid of someone to make room:" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		 recruit-replace?
+	then;
+	($ "text-block.230967069428088071" i18n.id! cname 0 i18n.arg! .. " convinces " 0 i18n.strlit! .. "THE LAST BODYBUILDER" 1 i18n.strlit! pbold .. " that there's no point being the best bodybuilder in the world if there's no one around to appreciate it.
+	" 2 i18n.strlit! .. "LET'S DO THIS! YEAH!!!" 3 i18n.strlit! fbold $) i18n.fmt cyoa-text! goodfx
+		recruitee .attitudeREV recruitee .strengthREV recruitee .temperREV
+		recruited
+;
+
+cyoa-bridge: TLB-flex
+	"cyoa-title.12097027585953316002" i18n.id! "Foolish!" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.4055434308685872356" i18n.id! cname 0 i18n.arg! .. " challenges " 0 i18n.strlit! .. "THE LAST BODYBUILDER" 1 i18n.strlit! pbold .. " to a flexing contest. What folly!" 2 i18n.strlit! $) i18n.fmt text!
+	($ "text-block.2383684267936208667" i18n.id! cname 0 i18n.arg! .. " IS OBLITERATED IN THE CONTEST AFTER ONE FLEX! THERE WAS NO CHANCE!" 0 i18n.strlit! fbold $) i18n.fmt +crtext
+	($ "text-block.1316076241877583859" i18n.id! "There's nothing left of " 0 i18n.strlit! .. chim 0 i18n.arg! .. ". " 1 i18n.strlit! .. "T*L*B" 2 i18n.strlit! pbold .. " has a single tear in his eye." 3 i18n.strlit! $) i18n.fmt +crtext
+	cchar .kill
+		team-count 0 > if
+			choice( "choice-block.13264607859340067159" i18n.id! "Try to recruit him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: TLB-recruit
+			choice( "choice-block.7421284493565187300" i18n.id! "Leave him be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		then
+;
+
+cyoa-choice: TLB-train
+	"cyoa-title.8891729465415121051" i18n.id! "Getting Pumped with T*L*B" 0 i18n.strlit! i18n.id@ cyoa-title!
+	ricon
+	($ "text-block.969745713544415911" i18n.id! "THE LAST BODYBUILDER " 0 i18n.strlit! pbold .. "gives " 1 i18n.strlit! .. thegroup 0 i18n.arg! .. " some excellent tips on getting swolled up during the post-apocalypse.
+	The advice is so good that a pump is felt immediately, no working out required." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	' .strength++ foreach-team-char
+;
+
+cyoa: TLB-test
+	"cyoa-title.1990876188444216936" i18n.id! "The Last Bodybuilder" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someone choosechar
+	char-gen to recruitee
+	ricon
+	"T*L*B" recruitee .name!
+	5 recruitee .morale! 6 recruitee .attitude!	1 recruitee .composure! recruitee .tlbify
+	STAT_STRENGTH recruitee .effstat print
+	($ "text-block.10471394509586413453" i18n.id! Thegroup 0 i18n.arg! .. " enters an abandoned gym. There, on a throne of old protein powder jars, sits a bronzed bodybuilder.
+	" 0 i18n.strlit! .. "I AM... " 1 i18n.strlit! pbold .. "THE LAST BODYBUILDER! YEAH!!!" 2 i18n.strlit! fbold .. "
+	He FLEXES and GRUNTS, in a mournful manner." 3 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.2686647108146813985" i18n.id! "Ask for strength tips" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: TLB-train
+		choice( "choice-block.13264607859340067159" i18n.id! "Try to recruit him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: TLB-recruit
+		cchar charchoice( "choice-block.17155371122210732221" i18n.id! " starts a flexing contest" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: TLB-flex
+		
+;
+
+cyoa-bridge: alvis-recruit
+	ricon
+	team-count 3 > if
+		($ "text-block.10691601602878240217" i18n.id! rname 0 i18n.arg! .. " mumbles something. The group is too full.
+		Get rid of someone to make room:" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		recruit-replace?
+	then;
+	($ "text-block.6554419708271259005" i18n.id! rname 0 i18n.arg! .. " somewhat clearly says " 0 i18n.strlit! .. "LET'S ROCK!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+		recruitee .fitnessREV recruitee .strengthREV recruitee .temperREV
+		recruited
+;
+
+cyoa: alvis-test
+	"cyoa-title.3696342827722204322" i18n.id! "The King of Sing" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someone choosechar
+	char-gen to recruitee
+	ricon
+	"Alvis" recruitee .name!
+	3 recruitee .strength! 4 recruitee .morale! 6 recruitee .fitness!
+	1 recruitee .composure! 4 recruitee .shooting! recruitee .alvify
+	($ "text-block.11761592820839892230" i18n.id! Thegroup 0 i18n.arg! .. " is looting a city when they run into a man in a gold suit, with an incredible pompadour. He is practicing karate moves.
+	He says something that you can't understand, due to a harmonious but unintelligible mumble." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.2969302983904933604" i18n.id! "Recruit him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: alvis-recruit
+		choice( "choice-block.7421284493565187300" i18n.id! "Leave him be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa-bridge: debutante-recruit
+	ricon
+	team-count 3 > if
+		($ "text-block.17012035473241319310" i18n.id! rname 0 i18n.arg! .. " agrees to join, but then sees how incredibly crowded your vehicle is, with both people and various filth. " 0 i18n.strlit! .. "WELL, I NEVER!" 1 i18n.strlit! pbold .. "
+		Get rid of someone to make room:" 2 i18n.strlit! $) i18n.fmt cyoa-text!
+		recruit-replace?
+	then;
+	($ "text-block.16180213151524441901" i18n.id! rname 0 i18n.arg! .. " spins her umbrella around her hand with lightning speed, and then snaps it in a resting pose against her shoulder. She must have practiced that a lot." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		recruitee .strengthREV recruitee .fitnessREV
+		recruited
+;
+
+cyoa: debutante-test
+	"cyoa-title.3863405420930992958" i18n.id! "High Society Fashion, Post-Society" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someone choosechar
+	char-gen to recruitee
+	ricon
+	4 recruitee .morale! recruitee .debutantify
+	($ "text-block.5353707090626480360" i18n.id! Thegroup 0 i18n.arg! .. " opens the door to a tea shop and finds a very fancy dressed woman inside, casually comparing two boxes of tea.
+	She puts the boxes down, turns half to you, and picks up her umbrella." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.6201518997926335781" i18n.id! "Recruit her" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: debutante-recruit
+		choice( "choice-block.2641923496213935614" i18n.id! "Leave her be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa-bridge: fencer-recruit
+	ricon
+	team-count 3 > if
+		($ "text-block.12725541889789213322" i18n.id! rname 0 i18n.arg! .. " is undaunted by your packed car and just barely squeezes in. She ends up ripping up the interior of the car really bad with her sword.
+		When asked if she can put her rapier in the trunk, she says " 0 i18n.strlit! .. "NO DEAL! REPLACE SOMEONE OR I QUIT!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! recruit-replace?
+	then;
+	($ "text-block.14637194410929640874" i18n.id! rname 0 i18n.arg! .. " points her sword to the sky and belts out " 0 i18n.strlit! .. "NO ONE CAN STOP MY BLADE! HO HO HO!" 1 i18n.strlit! pbold .. " It's briefly unsettling after she was talking so normally.
+	She then slashes the air in a grand fashion while laughing for about 4 straight minutes." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		recruitee .strengthREV recruitee .fitnessREV
+		recruited
+;
+
+cyoa: fencer-test
+	"cyoa-title.17395610246383778673" i18n.id! "Swashbuckler" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someone choosechar
+	char-gen to recruitee
+	ricon
+	4 recruitee .morale! recruitee .fencify
+	($ "text-block.14165230973182688943" i18n.id! Thegroup 0 i18n.arg! .. " stumbles across someone's camp hidden behind an empty town. There's a woman dressed in medieval clothing like she's at a Renaissance Faire. She's sparring the air with a fencing foil.
+	She stops slashing her sword eventually, but never puts her rapier down. When talking to her, she seems like a pretty normal person despite appearances." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.6201518997926335781" i18n.id! "Recruit her" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: fencer-recruit
+		choice( "choice-block.2641923496213935614" i18n.id! "Leave her be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa-bridge: wrestler-recruit
+	ricon
+	team-count 3 > if
+		($ "text-block.3274216872756088642" i18n.id! "I don't like disappointing fans, but you just have too many people." 0 i18n.strlit! pbold .. "
+		El Satan can't join unless someone leaves:" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		recruit-replace?
+	then;
+	($ "text-block.7036541065904046476" i18n.id! rname 0 i18n.arg! .. " strikes his patented dramatic pose and then says " 0 i18n.strlit! .. "Yeah, sure, I'll join you." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+		recruitee .strengthREV recruitee .fitnessREV
+		recruited
+;
+
+cyoa: wrestler-test
+	"cyoa-title.140223472891018912" i18n.id! "LET'S WRESTLE" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someone choosechar
+	char-gen to recruitee
+	ricon
+	"El Satan" recruitee .name!
+	5 recruitee .morale! recruitee .wrestify
+	($ "text-block.18169678252465218751" i18n.id! Thegroup 0 i18n.arg! .. " hears big crashing noises coming from a nearby house, and goes to investigate.
+	In the middle of a sea of destroyed furniture and zombie gore is the world famous wrestler, " 0 i18n.strlit! .. rname 1 i18n.arg! .. "!
+	He is currently pile driving a zombie while yelling " 1 i18n.strlit! .. "PILE DRIVER!" 2 i18n.strlit! pbold .. " at the top of his lungs." 3 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.2969302983904933604" i18n.id! "Recruit him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: wrestler-recruit
+		choice( "choice-block.7421284493565187300" i18n.id! "Leave him be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa-bridge: lnk-recruit
+	ricon
+	1 2 rnd to lnk-countdown
+	team-count 3 > if
+		($ "text-block.8250432519483655617" i18n.id! "KYYYYYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA!!!!" 0 i18n.strlit! pbold .. "
+		This means that " 1 i18n.strlit! .. rname 0 i18n.arg! .. " thinks the group is too full. Replace someone to make room:" 2 i18n.strlit! $) i18n.fmt cyoa-text!
+		recruit-replace?
+	then;
+	($ "text-block.6599753646206343194" i18n.id! rname 0 i18n.arg! .. " picks up a stick and then holds it towards the sky awkwardly. From nowhere, a little tune plays." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		recruitee .strengthREV recruitee .fitnessREV
+		recruited
+;
+
+: lnkname 1 6 rnd case
+	1 of "Lank" endof
+	2 of "Lenk" endof
+	3 of "Lonk" endof
+	4 of "Lunk" endof
+	5 of "Leyenk" endof
+	6 of "L*nk" endof
+endcase ;
+
+cyoa: lnk-test
+	"cyoa-title.16476242576746628516" i18n.id! "LNK" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someone choosechar
+	char-gen to recruitee
+	ricon
+	lnkname recruitee .name!
+	3 recruitee .morale! recruitee .lnkify
+	($ "text-block.11019440894831991520" i18n.id! Thegroup 0 i18n.arg! .. " investigates some loud crashing noises from a crafts store.
+	There is a man dressed in green, smashing pottery with a gigantic sword. The sword clangs against the ground as it slams through each pot, but doesn't bend.
+	After watching this go on for quite awhile, it's clear there is something deeply wrong with this person." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.2969302983904933604" i18n.id! "Recruit him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: lnk-recruit
+		choice( "choice-block.7421284493565187300" i18n.id! "Leave him be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+} }
+
+

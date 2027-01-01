@@ -1,0 +1,133 @@
+
+events{ road{
+
+: despair-start!
+	// saddest to bully
+	// Covered by road.df already, uncomment above for easy despair event testing
+	bully choosechar cicon
+;
+	
+: despair-start-victim!
+	despair-start!
+	notcchar to victim
+;
+	
+} }
+
+cyoa{ road{
+
+cyoa-choice: card-UGH
+	"cyoa-text.9928920572548022851" i18n.id! "COME ON" 0 i18n.strlit! i18n.id@ cyoa-text! ;
+
+cyoa-choice: bully-kick
+($ "text-block.11557965678929414689" i18n.id! cname 0 i18n.arg! .. " gets kicked out of the group instead of " 0 i18n.strlit! .. vname 1 i18n.arg! .. ".
+" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+decruit-bad-silent-takeweapons 0.5 600 tone
+40 %chance if
+		($ "text-block.13899693462373620192" i18n.id! vname 0 i18n.arg! .. " smiles a little." 0 i18n.strlit! $) i18n.fmt +text
+		victim .morale++
+else
+	30 %chance if
+		($ "text-block.1386270658949180605" i18n.id! vname 0 i18n.arg! .. " shrugs." 0 i18n.strlit! $) i18n.fmt +text
+	else
+		($ "text-block.9669087860022194431" i18n.id! Thegroup 0 i18n.arg! .. " feels relieved that " 0 i18n.strlit! .. bhe 1 i18n.arg! .. "'s gone." 1 i18n.strlit! $) i18n.fmt +text
+		bully ' .morale++ foreach-team-char-except
+	then
+then
+;
+
+cyoa-choice: bully-all-kick
+team-count 2 = if	
+	($ "text-block.1936448324830454875" i18n.id! notcname 0 i18n.arg! .. " recommends that " 0 i18n.strlit! .. cname 1 i18n.arg! .. " leave, instead.
+	" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+else
+	($ "text-block.3845513081475520884" i18n.id! Thegroup 0 i18n.arg! .. " kicks " 0 i18n.strlit! .. cname 1 i18n.arg! .. " out for being a dingus.
+	" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+then
+70 %chance if
+	($ "text-block.15334833960579067114" i18n.id! cname 0 i18n.arg! .. " storms off in a huff.
+	" 0 i18n.strlit! $) i18n.fmt +text 0.5 600 tone
+else
+	($ "text-block.12943689491570423657" i18n.id! cname 0 i18n.arg! .. " says something along the lines of 'COME ON I WAS JUST JOKING HA HA'.
+	" 0 i18n.strlit! .. cHe 1 i18n.arg! .. " still gets kicked out.
+	" 1 i18n.strlit! $) i18n.fmt +text 3 300 tone
+then
+decruit-bad-silent-takeweapons 
+40 %chance if
+		($ "text-block.14660717928156050102" i18n.id! notcname 0 i18n.arg! .. " smiles a little." 0 i18n.strlit! $) i18n.fmt +text
+		notcchar .morale++
+else
+	30 %chance if
+		($ "text-block.14950767859294281771" i18n.id! notcname 0 i18n.arg! .. " shrugs." 0 i18n.strlit! $) i18n.fmt +text
+	else
+		($ "text-block.9669087860022194431" i18n.id! Thegroup 0 i18n.arg! .. " feels relieved that " 0 i18n.strlit! .. bhe 1 i18n.arg! .. "'s gone." 1 i18n.strlit! $) i18n.fmt +text
+		bully ' .morale++ foreach-team-char-except
+	then
+then
+;
+
+cyoa-choice: victim-kick
+($ "text-block.4259948667782224318" i18n.id! cname 0 i18n.arg! .. " was kicked from the group due to " 0 i18n.strlit! .. bname 1 i18n.arg! .. ".
+" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+($ "text-block.8799259205704492344" i18n.id! bname 0 i18n.arg! .. " feels pretty smug about this." 0 i18n.strlit! $) i18n.fmt
++text bully .morale3+
+decruit-bad-silent-takeweapons 0.5 600 tone
+;
+
+cyoa-choice: bully-charm
+	($ "text-block.9809408309488234239" i18n.id! cname 0 i18n.arg! .. " tries to reason with " 0 i18n.strlit! .. bname 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	charmroll if
+		($ "text-block.7066200901345328747" i18n.id! cname 0 i18n.arg! .. " convinces " 0 i18n.strlit! .. bname 1 i18n.arg! .. " to calm down. They come to an understanding with each other, for now." 1 i18n.strlit! $) i18n.fmt cyoa-text! bully .morale++ morale++ goodfx
+	else
+		($ "text-block.7899808418855266696" i18n.id! bname 0 i18n.arg! .. " is infuriated by " 0 i18n.strlit! .. cname 1 i18n.arg! .. "'s attempt to manipulate " 1 i18n.strlit! .. bully xhim 2 i18n.arg! .. "! " 2 i18n.strlit! .. bully xHe 3 i18n.arg! .. " throws a punch at " 3 i18n.strlit! .. cname 4 i18n.arg! .. " and stomps off into the night." 4 i18n.strlit! $) i18n.fmt
+		+crtext sting-- bully .weapons-to-trunk TEAM_STATUS_BAD_LEFT bully .decruit bitefx
+	then
+;
+
+cyoa-choice: bully-sprayit
+	($ "text-block.14572461077897436544" i18n.id! cname 0 i18n.arg! .. " tells " 0 i18n.strlit! .. bname 1 i18n.arg! .. " to" 1 i18n.strlit! .. " SAY IT, DON'T SPRAY IT." 2 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	cool-it-7 if
+		($ "text-block.10811982994159752437" i18n.id! bname 0 i18n.arg! .. " takes this advice to heart. What if " 0 i18n.strlit! .. bully xhe 1 i18n.arg! .. " was always held back by " 1 i18n.strlit! .. bully xhis 2 i18n.arg! .. " habit of 'spraying it instead of saying it'? A tearful emotional breakthrough happens." 2 i18n.strlit! $) i18n.fmt
+		+crtext bully .morale4+ morale4+ cooled-it goodfx
+	else cool-it++
+		($ "text-block.17187213502968455466" i18n.id! bname 0 i18n.arg! .. " gets so angry about this that " 0 i18n.strlit! .. bully xhe 1 i18n.arg! .. " can't even talk." 1 i18n.strlit! $) i18n.fmt
+		+crtext bully .morale-- morale2+ badfx
+	then
+;
+
+: bully-charm?
+	victim charming? if
+		victim charchoice( "choice-block.3666139312893606147" i18n.id! " talks " 0 i18n.strlit! .. bname 0 i18n.arg! .. " down" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: bully-charm
+	then
+;
+
+: bully-sprayit?
+	victim grating? if
+		victim charchoice( "choice-block.10547685975905097365" i18n.id! ": SAY IT DON'T SPRAY IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: bully-sprayit
+	then
+;
+
+: haze-siege
+	9 16 rnd 2 siegecast
+	"events/siege/region/midopen1.df" $load-region
+	choice( "choice-block.10518512296736398772" i18n.id! "Fight Army of Zombies" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+cyoa: solo-haze-won
+	"cyoa-title.11934153451525664332" i18n.id! "Back on the Death Road!" 0 i18n.strlit! i18n.id@ cyoa-title! someicon
+	($ "text-block.7902114086896684940" i18n.id! "How in the world did you survive that?
+		" 0 i18n.strlit! .. cname 0 i18n.arg! .. " gets " 1 i18n.strlit! .. "COMPLETELY PUMPED UP" 2 i18n.strlit! fbold $) i18n.fmt cyoa-text!
+			morale4+ goodfx
+;
+
+cyoa: group-haze-won
+	"cyoa-title.11934153451525664332" i18n.id! "Back on the Death Road!" 0 i18n.strlit! i18n.id@ cyoa-title! someicon
+	($ "text-block.2072648007514547437" i18n.id! "Maybe this team isn't so bad after all!
+		" 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " gets " 1 i18n.strlit! .. "COMPLETELY PUMPED UP" 2 i18n.strlit! fbold $) i18n.fmt cyoa-text!
+			morale4+all goodfx
+;
+
+: solo-haze-siege mission{ ' solo-haze-won to post-mission-cyoa } 2 haze-siege ;
+: group-haze-siege mission{ ' group-haze-won to post-mission-cyoa } 2.8 haze-siege ;
+	
+} }

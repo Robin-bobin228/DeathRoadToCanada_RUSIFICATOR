@@ -1,0 +1,537 @@
+cyoa{ 
+
+: rewardevent-day road{ road-trip-days } ;
+
+: rewardevent-end
+
+	road{ road-trip-days nearcanada-day } = gamedef{ ' shortroad gamemode? } not and if 
+		road{ diff-scalar } 1.4 > if 4 else 3 then zombop!
+		// Can move this to 1.5 if I want Marathon to be worth one less point
+	then;
+
+	road{ road-trip-days } 3 = if	
+		zombop+
+		ZOMBOP_CAP 11 < if
+			($ "text-block.17262244626013465568" i18n.id! " Use " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold .. " to unlock traits, perks, and more on the title screen!" 2 i18n.strlit! $) i18n.fmt +text
+		else
+			rewardevent-zp
+		then
+	else
+		road{ road-trip-days } 10 > if
+			road{ diff-scalar } 1.5 > if 3 else 2 then zombop!
+		else
+			road{ diff-scalar } 1.2 > if 2 zombop! else zombop++ then
+		then
+	then 	
+;
+
+cyoa-choice: rewardevent-morale
+	"cyoa-text.6067122646453732994" i18n.id! "Every day is a great teacher, as long as you don't get eaten." 0 i18n.strlit! i18n.id@ cyoa-text!
+	morale++all ' rewardevent-random foreach-team-char goodfx
+	rewardevent-end
+;
+cyoa-choice: rewardevent-heal
+	"cyoa-text.17852004583703297017" i18n.id! "Time heals all wounds, especially zombie bites." 0 i18n.strlit! i18n.id@ cyoa-text!
+	morale++all ' .health++ foreach-team-char goodfx
+	rewardevent-end
+;
+cyoa-choice: rewardevent-strength
+	"cyoa-text.12197830126017329193" i18n.id! "Even in the post apocalypse, it's still possible to get swole." 0 i18n.strlit! i18n.id@ cyoa-text!
+	' .strengthREV foreach-team-char ' .strength++ foreach-team-char goodfx
+	rewardevent-end
+;
+cyoa-choice: rewardevent-fitness
+	"cyoa-text.3293780213540876995" i18n.id! "Running from zombies all day is a great form of exercise." 0 i18n.strlit! i18n.id@ cyoa-text!
+	' .fitnessREV foreach-team-char ' .fitness++ foreach-team-char goodfx
+	rewardevent-end
+;
+cyoa-choice: rewardevent-shooting
+	"cyoa-text.2737006815329005742" i18n.id! "Getting used to these zombies makes for steadier aiming." 0 i18n.strlit! i18n.id@ cyoa-text!
+	' .shootingREV foreach-team-char ' .shooting++ foreach-team-char goodfx
+	rewardevent-end
+;
+cyoa-choice: rewardevent-mechanical
+	"cyoa-text.9837607193165570196" i18n.id! "All these cars aren't getting any less broken." 0 i18n.strlit! i18n.id@ cyoa-text!
+	' .mechanicREV foreach-team-char ' .mechanic++ foreach-team-char goodfx
+	rewardevent-end
+;
+cyoa-choice: rewardevent-medical
+	"cyoa-text.10519865885505319665" i18n.id! "When it comes to zombie first aid, practice makes perfect." 0 i18n.strlit! i18n.id@ cyoa-text!
+	' .medicalREV foreach-team-char ' .medical++ foreach-team-char goodfx
+	rewardevent-end
+;
+
+: hazreward1 choice( "choice-block.12287393512308994548" i18n.id! "Strength" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rewardevent-strength ;
+: hazreward2 choice( "choice-block.571472217270670075" i18n.id! "Fitness" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rewardevent-fitness ;
+: hazreward3 choice( "choice-block.2485980206447866525" i18n.id! "Shooting" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rewardevent-shooting ;
+: hazreward4 choice( "choice-block.14090824722818066373" i18n.id! "Mechanical" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rewardevent-mechanical ;
+: hazreward5 choice( "choice-block.6090578383698124512" i18n.id! "Medical" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rewardevent-medical ;
+: hazreward6 choice( "choice-block.8032213153185209779" i18n.id! "Morale and one health healed" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rewardevent-heal ;
+
+0 var hazard-reward-deck
+	deck-new
+	card: hazreward1
+	card: hazreward2
+	card: hazreward3
+	card: hazreward4
+	card: hazreward5
+	card: hazreward6
+constant HAZARD-REWARD
+HAZARD-REWARD shuffles to hazard-reward-deck
+
+: hazard-reward-draw hazard-reward-deck drawcard ;
+: hazard-reward-shuffle
+	hazard-reward-deck depths 0= if HAZARD-REWARD shuffles to hazard-reward-deck then
+	drawcard
+;
+
+// Special rewards
+
+cyoa-choice: rewardevent-haz1
+	($ "text-block.11483295257318660207" i18n.id! cname 0 i18n.arg! .. " feels a huge surge in strength!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	strengthREV strength++ strength++ morale++ goodfx rewardevent-end
+;
+cyoa-choice: rewardevent-haz2
+	($ "text-block.2283515864219431222" i18n.id! cname 0 i18n.arg! .. " is getting used to all this exercise!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	fitnessREV fitness++ fitness++ morale++ goodfx rewardevent-end
+;
+cyoa-choice: rewardevent-haz3
+	($ "text-block.16037227493899187422" i18n.id! cname 0 i18n.arg! .. " feels like a gunslinger!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	shootingREV shooting++ shooting++ morale++ goodfx rewardevent-end
+;
+cyoa-choice: rewardevent-haz4
+	($ "text-block.9492065265248666505" i18n.id! cname 0 i18n.arg! .. " is becoming a zombie master!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	// strengthREV shootingREV fitnessREV mechanicREV medicalREV
+	strength++ fitness++ shooting++ mechanic++ medical++ morale++ goodfx rewardevent-end
+;
+cyoa-choice: rewardevent-haz5
+	($ "text-block.3663573743447489049" i18n.id! cname 0 i18n.arg! .. " is getting toughened up!
+	" 0 i18n.strlit! .. cname 1 i18n.arg! .. " gains an extra point of maximum health!" 1 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+	vitality++ health++ morale++ goodfx rewardevent-end
+;
+cyoa-choice: rewardevent-haz6
+	($ "text-block.3496479294316884233" i18n.id! cname 0 i18n.arg! .. " gets really good at running!
+	" 0 i18n.strlit! .. cname 1 i18n.arg! .. " now permanently runs faster!" 1 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+	dexterity++ morale++ goodfx rewardevent-end
+;
+cyoa-choice: rewardevent-haz7
+	($ "text-block.13373929985122281223" i18n.id! cname 0 i18n.arg! .. " gets in tune with the car spirits!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	mechanicREV mechanic++ mechanic++ morale++ goodfx rewardevent-end
+;
+cyoa-choice: rewardevent-haz8
+	($ "text-block.15737036816936884721" i18n.id! cname 0 i18n.arg! .. " invents a breakthrough in zombie health care!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	medicalREV medical++ medical++ morale++ goodfx rewardevent-end
+;
+cyoa-choice: rewardevent-haz9
+	($ "text-block.5200265733995724192" i18n.id! cname 0 i18n.arg! .. " feels completely revitalized!
+	" 0 i18n.strlit! .. cname 1 i18n.arg! .. "'s health is full!" 1 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+		cchar .fullheal morale3+ morale3+ cchar statmod{ .untired } goodfx rewardevent-end
+;
+
+: hazspecial1 cchar charchoice( "choice-block.1637992596271200085" i18n.id! ": +2 Strength" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rewardevent-haz1 ;
+: hazspecial2 cchar charchoice( "choice-block.295293802860878542" i18n.id! ": +2 Fitness" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rewardevent-haz2 ;
+: hazspecial3 cchar charchoice( "choice-block.2995211322746627946" i18n.id! ": +2 Shooting" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rewardevent-haz3 ;
+: hazspecial4 cchar charchoice( "choice-block.398826984211086385" i18n.id! ": +1 All Skills" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rewardevent-haz4 ;
+: hazspecial5 cchar charchoice( "choice-block.10324749587596873560" i18n.id! ": +1 to Max Health" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rewardevent-haz5 ;
+: hazspecial6 cchar charchoice( "choice-block.1752769995413945644" i18n.id! ": Faster Run Speed" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rewardevent-haz6 ;
+: hazspecial7 cchar charchoice( "choice-block.5606709863823314337" i18n.id! ": +2 Mechanical" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rewardevent-haz7 ;
+: hazspecial8 cchar charchoice( "choice-block.4138835913203199487" i18n.id! ": +2 Medical" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rewardevent-haz8 ;
+: hazspecial9 cchar charchoice( "choice-block.7594339507373316833" i18n.id! ": Full Heal" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rewardevent-haz9 ;
+
+0 var hazard-special-deck
+	deck-new
+	card: hazspecial9
+	card: hazspecial1
+	card: hazspecial2
+	card: hazspecial3
+	card: hazspecial4
+	card: hazspecial5
+	card: hazspecial6
+	card: hazspecial7
+	card: hazspecial8
+constant HAZARD-SPECIAL
+HAZARD-SPECIAL shuffles to hazard-special-deck
+
+: hazard-special-draw hazard-special-deck drawcard ;
+: hazard-specialreward
+	hazard-special-deck depths 0= if HAZARD-SPECIAL shuffles to hazard-special-deck then
+	drawcard
+;
+
+0 value wyk-reward
+
+: wyk-newrecord
+	($ "text-block.18238952310259682517" i18n.id! wyk-name 0 i18n.arg! .. " got further on the Death Road than he ever did before!
+	" 0 i18n.strlit! .. "Here's a code to celebrate: " 1 i18n.strlit! rainbold $) i18n.fmt +crtext
+	gstats{ ' wyk-highscore ++ }
+;
+
+cyoa: rewardevent
+	"cyoa-title.17478723317387352136" i18n.id! "Glimmer of Hope on the Death Road" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.1419648878225668684" i18n.id! Thegroup 0 i18n.arg! .. " feels inspired after managing to survive that situation!
+	" 0 i18n.strlit! .. gThey 1 i18n.arg! .. " feel" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " like " 2 i18n.strlit! .. gtheyare 3 i18n.arg! .. " getting the hang of this..." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+	
+	// STREAM RACE wyk stuff
+	wyk? if
+		' wyk-reward ++
+		wyk-reward 1 = if
+			gstats{ wyk-highscore } 1 < if wyk-newrecord wyk-key1 +text then
+		then
+		wyk-reward 2 = if
+			gstats{ wyk-highscore } 2 < if wyk-newrecord wyk-key2 +text then
+		then
+		wyk-reward 3 = if
+			gstats{ wyk-highscore } 3 < if wyk-newrecord wyk-key3 +text then
+		then
+		wyk-reward 4 = if
+			gstats{ wyk-highscore } 4 < if wyk-newrecord wyk-key4 +text then
+		then
+	then
+	
+	someicon goodfx
+	solo if
+		"Choose a reward for the survivor:"
+	else
+		"Choose a reward for the group:"
+	then +crtext
+		choice( "choice-block.4867250129732196889" i18n.id! "Morale and random skill gain" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rewardevent-morale
+		hazard-reward-shuffle
+		hazard-reward-draw
+		team-count 3 < if
+			hazard-reward-draw // Maybe get rid of this later, change to over 2 people = extra card
+		else
+			hazard-specialreward
+			// hazard-special-draw
+		then
+;
+
+}
+
+events{
+road{
+
+: rewardevent 
+	cyoa{ rewardevent }
+;
+
+// Location events that can happen more rarely
+	
+	deck-new
+		card: sewer-test
+		card: siege1-dirtroadeasy
+		card: siege1-openhouseeasy
+		card: siege1-cabineasy
+	constant EASYHAZARDRAID-DECK
+	EASYHAZARDRAID-DECK var easyhazardraid-deck	
+	
+	EASYHAZARDRAID-DECK shuffles to easyhazardraid-deck	
+	
+: easyhazardevent
+	easyhazardraid-deck depths 0= if EASYHAZARDRAID-DECK shuffles to easyhazardraid-deck then
+	drawcard ;	
+	
+: siege1-cabinorhouse
+	50 %chance if siege1-openhouse else siege1-cabin then
+;
+	
+	deck-new
+		card: sewer-test2
+		card: indust-test
+		// card: siege1-openhouse
+		// card: siege1-cabin
+		card: siege1-cabinorhouse
+		card: siege2-mall
+		card: siege2-yall
+		card: siege2-tunnel
+		card: siege2-road
+		card: siege2-block
+		card: siege2-houses
+		card: siege2-viaduct
+		// card: easyhazardevent // Keeping this in here as lucky single card as more are added
+	constant HAZARDRAID-DECK
+	HAZARDRAID-DECK var hazardraid-deck	
+	
+	HAZARDRAID-DECK shuffles to hazardraid-deck	
+	
+	deck-new
+		card: siege1-openhouse
+		card: siege1-cabin
+	constant CANADAHAZARD-DECK
+	CANADAHAZARD-DECK var canadahazard-deck	
+	CANADAHAZARD-DECK shuffles to canadahazard-deck	
+	
+	deck-new
+		card: easycity1
+		card: easycity2
+		card: easycity3
+		card: easycity4
+		card: easycity5
+	constant EASYCITYRAID-DECK
+	EASYCITYRAID-DECK var easycityraid-deck	
+	
+: easycityevent 
+	easycityraid-deck depths 0= if EASYCITYRAID-DECK shuffles to easycityraid-deck then
+	drawcard ;	
+	
+	deck-new
+		card: normcity1
+		card: normcity2
+		card: normcity3
+		card: normcity4
+		card: normcity5
+		card: normcity6
+		card: normcity7
+		card: normcity8
+		card: normcity9
+	constant CITYRAID-DECK
+	CITYRAID-DECK var cityraid-deck	
+
+	deck-new
+		card: inner3-cyoa 
+		card: inner5-cyoa	
+		card: rest-easy
+		card: yallmart-easy
+		card: indust-easy
+	constant EASYINNERRAID-DECK
+	EASYINNERRAID-DECK var easyinnerraid-deck
+	
+	deck-new
+		card: grocery-death
+		card: cabin1-huntlodge		
+		card: rare1-hazmat
+		card: rare1-rangers
+		card: rare1-bruce
+		card: rare1-ufo
+		card: rare1-hermit
+		card: rare1-hotdog
+		card: rare1-altar
+		card: rare1-factory
+		card: rare1-museum
+		card: rare1-fish
+		card: rare1-junk
+		card: rare1-bunker
+		card: rare1-lab
+		card: rare1-busdepot 
+		card: rare1-warehouse
+		card: rare1-marshland
+	constant RAREINNERRAID-DECK
+	RAREINNERRAID-DECK var rareinnerraid-deck	
+	
+: rareinnerevent 
+	rareinnerraid-deck depths 0= if RAREINNERRAID-DECK shuffles to rareinnerraid-deck then
+	drawcard ;	
+	
+	deck-new
+		card: inner7-cyoa
+		card: inner8-cyoa
+		card: cabin1-stash
+		card: cabin1-night
+		card: inner4-cyoa	
+		card: inner6-cyoa
+		card: card4-cyoa
+		card: siege1-gas
+		card: policeHQ-cyoa
+		card: hospital-cyoa
+		card: doubleoffice-cyoa
+		card: safeoffice-cyoa
+		card: safeinhouse-cyoa
+		card: maginhouse-cyoa
+		card: maginapt-cyoa
+		card: gymapt-cyoa
+		card: bigarcade-cyoa
+		card: r-bank
+		card: grocery1
+		card: grocery2
+		card: grocery3
+		card: hardware
+		card: yallmart-mid
+		card: yallmart-hard
+		card: bookstore
+		card: sporting
+		card: indust-safe
+		// 2 cards: easyinnerevent
+		// card: roadloot-gravel
+		// card: roadloot-city
+		// card: roadloot-country
+		// card: roadloot-dirt
+		// card: roadloot-tunnel
+		// graveyard siege
+		card: 4commercial-cyoa
+		card: 4suburb-cyoa
+		card: 4apartment-cyoa
+		card: rescueapt-cyoa
+		card: rescuehouse-cyoa
+		card: rescuegrocery
+		card: rescueindust
+		card: rescuesewer
+		card: siege1-rescuerest
+		card: siege1-rescuecabin
+		card: siege1-rescuegas
+		card: rescuemall
+		card: malltest
+		card: swarmgym-cyoa
+		card: swarmarcade-cyoa
+		card: rest-stop
+		card: rest-death
+		card: rest-car
+		card: junk-car
+		card: junk-loot
+		card: junk-safe
+		card: cabin1-car
+		card: houserow-car
+		3 cards: rareinnerevent
+
+	constant INNERRAID-DECK
+	INNERRAID-DECK var innerraid-deck	
+	
+// Use commondeck for just drawing common cards, normdaily for having a chance to draw bandit among the common
+: normdaily 
+	fate-deck depths 0= if FATE-DECK shuffles to fate-deck then
+	drawcard ;
+	
+uses locplan.df	
+
+: easyinnerevent 
+	easylocpick
+	// easyinnerraid-deck depths 0= if EASYINNERRAID-DECK shuffles to easyinnerraid-deck then drawcard 
+;
+	
+: innerevent 
+	locpick
+	// innerraid-deck depths 0= if INNERRAID-DECK shuffles to innerraid-deck then drawcard 
+;
+		
+: cityevent 
+	cityraid-deck depths 0= if CITYRAID-DECK shuffles to cityraid-deck then
+	drawcard ;
+	
+: hazardevent 
+	hazardraid-deck depths 0= if HAZARDRAID-DECK shuffles to hazardraid-deck then
+	drawcard ;
+	
+// POSSIBLY DELETE THIS and also delete it in game-save-state, as it's unused right now
+// May use it later to track what buildings are used in Canada, to add variety there
+: canadahazardevent 
+	canadahazard-deck depths 0= if CANADAHAZARD-DECK shuffles to canadahazard-deck then
+	drawcard ;
+				
+: campevent
+	camp-deck depths 0= if CAMP-DECK shuffles to camp-deck then
+	drawcard
+;
+		
+// Daily event decks, temporary sorting decks used to figure out the possibilities for that day. It always starts with the below first day "tutorial deck", in unshuffled order. Due to newbie-day at top of dayplan.df, it only does the first 3 events, starting from bottom.
+
+	deck-new
+		// card: noobevent
+		// card: commondeck
+		card: campevent
+		card: easyinnerevent
+		card: noobstart
+	constant NOOB-DECK
+	NOOB-DECK var daily-deck
+
+	// Standard content decks
+
+	deck-new
+		2 cards: normdaily
+		card: innerevent
+	constant 3CYOA-DECK
+	// 3CYOA-DECK var daily-deck - Commented out because it's shuffled to daily-deck every day in dayplan.df, anyway
+	
+	deck-new
+		2 cards: normdaily
+		card: innerevent
+		card: famevent
+	constant 3CYOA-FAM-DECK	
+
+	deck-new
+		card: normdaily
+		// card: innerevent
+		card: cityevent
+	constant CITYDAY-DECK
+	
+	deck-new
+		card: normdaily
+		card: innerevent
+	constant INNERDAY-DECK
+	
+	deck-new
+		card: normdaily
+		card: innerevent
+		card: famevent
+	constant INNERDAY-FAM-DECK
+	
+	deck-new
+		card: innerevent
+		card: normdaily
+		card: tradeevent
+	constant TRADEDAY-DECK
+		
+	deck-new
+		card: normdaily
+		card: innerevent
+		card: recruitevent
+	constant RECRUITDAY-DECK
+	
+	// Easy and short days for the earlier game
+	
+	deck-new
+		card: commondeck
+		// card: easyinnerevent
+		card: easycityevent
+	constant EASYCITYDAY-DECK
+	
+	// Deprecated due to being rolled in with newbday
+	deck-new
+		card: commondeck
+		card: easyinnerevent
+	constant EASYINNERDAY-DECK
+		
+	// Hazard days
+
+	deck-new
+		card: rewardevent
+		card: easyhazardevent
+		card: recruitevent // Probably make this a chance between this and friendevent
+		card: tradeevent
+		card: normdaily // maybe change to commondeck later
+	constant EASYHAZARDDAY-DECK	
+	
+	deck-new
+		card: rewardevent
+		card: hazardevent
+		card: tradeevent
+		card: normdaily
+		// card: innerevent
+	constant HAZARDDAY-DECK	
+				
+	deck-new
+		card: rewardevent
+		card: precanada-siege
+		card: tradeevent
+		card: commondeck
+	constant PRECANADA-DECK	
+// Below is debug, the tutorial is edited out right now	
+//	PRECANADA-DECK var daily-deck
+			
+	deck-new
+		// card: canada-siege2
+		// card: canada-city
+		// card: canada-siege1
+		card: canada-deathcity
+	constant CANADADAY-DECK		
+
+	deck-new
+		card: normdaily
+	constant DAILY-DECK
+	// DAILY-DECK isn't actually used, just here as a failsafe
+	// 	DAY-PICK-DECK var day-pick-deck - Not needed because of the START DAY deck
+	
+
+	
+	
+	
+} }
+	
+

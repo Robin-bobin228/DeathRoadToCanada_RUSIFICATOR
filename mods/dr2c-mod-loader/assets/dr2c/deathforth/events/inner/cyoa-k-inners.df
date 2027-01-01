@@ -1,0 +1,296 @@
+(* uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df *)
+
+cyoa{ road{
+
+cyoa: inner8-cyoa
+	"cyoa-title.2023617550532846265" i18n.id! "Swarmed Apartment" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.15414728142128838426" i18n.id! Thegroup 0 i18n.arg! .. " finds a town that's eerily quiet. At the edge of the smaller buildings, there's an apartment building that looks like it hasn't been looted yet." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.3 1.5 frnd 9 15 frnd 0 1 rnd zforecast
+	"events/inner/region/hellhotel.df" $load-region
+		choice( "choice-block.14529223395533161534" i18n.id! "Visit Apartment Building" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw		
+;
+
+cyoa: inner7-cyoa
+	
+	"cyoa-title.5772814844819960260" i18n.id! "Big House on the Hill" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.16291859844934042822" i18n.id! Thegroup 0 i18n.arg! .. " drives to a town that's been burnt to the ground. There is a large house looming on a nearby hill. Even from far away, it looks completely swarmed with zombies." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.3 1.5 frnd 9 15 frnd 0 1 rnd zforecast
+	"events/inner/region/hardopen1.df" $load-region
+		choice( "choice-block.14990927135111758053" i18n.id! "Visit House" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw		
+;
+
+cyoa: inner6-cyoa
+	
+	"cyoa-title.15704423005854440309" i18n.id! "Bullet-Ridden House" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.3518815828258167409" i18n.id! Thegroup 0 i18n.arg! .. " sees a house from a distance. On getting closer, it looks like a large gunfight happened here between humans. From the house, many groans of the undead can be heard. " 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.9 1.2 frnd 9 15 frnd 0 1 rnd zforecast
+	"events/inner/region/midopen1.df" $load-region
+		choice( "choice-block.11713815280248747181" i18n.id! "Explore the House" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: inner5-cyoa
+	
+	"cyoa-title.7705103669603461264" i18n.id! "House on the Road" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.10001800040135116048" i18n.id! Thegroup 0 i18n.arg! .. " spots a house on the road. It looks fairly quiet from the outside, but looking through the windows reveals shapes lurching around in the dark." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.4 1 frnd 9 15 frnd 0 1 rnd zforecast
+	"events/inner/region/easyopen1.df" $load-region
+		choice( "choice-block.17116119999493055517" i18n.id! "Enter House" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: inner4-cyoa
+	"cyoa-title.7900289718290498758" i18n.id! "Busy Hotel" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.12822577215455721411" i18n.id! Thegroup 0 i18n.arg! .. " spots a hotel while travelling through a ransacked town. It looks like a group of people tried to barricade it, but were interrupted. All that's left are the undead." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.9 1.2 frnd 9 15 frnd 0 1 rnd zforecast
+	"events/inner/region/midhotel.df" $load-region
+		choice( "choice-block.7580428098920130966" i18n.id! "Enter Hotel" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: inner3-cyoa
+	"cyoa-title.10224431677657473818" i18n.id! "Hotel in Quiet Town" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.4754594202289067853" i18n.id! Thegroup 0 i18n.arg! .. " goes through an empty town, with no supplies to be found and little zombie activity. One small hotel seems to have more undead roaming through it than the rest." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.4 1 frnd 9 15 frnd 0 1 rnd zforecast
+	"events/inner/region/easyhotel.df" $load-region
+		choice( "choice-block.18348132550459955376" i18n.id! "Explore Hotel" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: policeHQ-cyoa
+	
+	"cyoa-title.5428233294524904788" i18n.id! "Police Headquarters" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.5736854437320582138" i18n.id! Thegroup 0 i18n.arg! .. " spots a local police department headquarters. The undead around it already seem pretty riled up, but there may be some good things in there." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.1 1.3 frnd 9 15 frnd 2 4 rnd zforecast
+	"events/inner/region/policeHQ.df" $load-region
+		choice( "choice-block.4727014757513262291" i18n.id! "Explore Police HQ" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: hospital-cyoa
+	
+	"cyoa-title.3037637414395242792" i18n.id! "Hospital Raid" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.14312188797263536450" i18n.id! Thegroup 0 i18n.arg! .. " sees a hospital. Medical supplies can often still be found in places like this, due to the large amount of undead still wandering around." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.1 1.3 frnd 9 15 frnd 0 2 rnd zforecast
+	"events/inner/region/hospital.df" $load-region
+		choice( "choice-block.3704347787312572439" i18n.id! "Explore Hospital" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: doubleoffice-cyoa
+	
+	"cyoa-title.7548448355654606518" i18n.id! "Big Office Complex" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.4736787968159735898" i18n.id! Thegroup 0 i18n.arg! .. " sees a large office building. The amount of zombies in it hints that people were still going to work like normal, even after the outbreak." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.2 frnd 8 17 frnd 0 2 rnd zforecast
+	"events/inner/region/doubleoffice.df" $load-region
+		choice( "choice-block.8857480595399573353" i18n.id! "Explore Office" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: safeoffice-cyoa
+	
+	"cyoa-title.12746781801996397975" i18n.id! "Fancy Office" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.14408961356206139707" i18n.id! Thegroup 0 i18n.arg! .. " sees an office building that looks expensive from the outside. There must be something in there worth taking." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.4 frnd 8 15 frnd 1 3 rnd zforecast
+	"events/inner/region/safeoffice.df" $load-region
+		choice( "choice-block.8857480595399573353" i18n.id! "Explore Office" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: safeinhouse-cyoa
+	
+	"cyoa-title.12477884777367269064" i18n.id! "Fancy House" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.9398833633047116528" i18n.id! Thegroup 0 i18n.arg! .. " spies a house that looks expensive from the outside. There must be something in there worth checking out." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 7 18 frnd 1 3 rnd zforecast
+	"events/inner/region/safeinhouse.df" $load-region
+		choice( "choice-block.1699956535160595250" i18n.id! "Explore House" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: maginhouse-cyoa
+	
+	"cyoa-title.13851194984145782736" i18n.id! "Riled Up House" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.1639143411071599025" i18n.id! Thegroup 0 i18n.arg! .. " drives up to a house and sees that the zombies were angry before " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " got there. There are no signs of life, except unlife." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 7 18 frnd 80 %chance if 2 3 rnd else 4 then zforecast
+	"events/inner/region/maginhouse.df" $load-region
+		choice( "choice-block.1699956535160595250" i18n.id! "Explore House" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: maginapt-cyoa
+	
+	"cyoa-title.2343072348503117355" i18n.id! "Riled Up Apartment" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.1722739554494900409" i18n.id! Thegroup 0 i18n.arg! .. " spots an apartment with agitated zombies shambling nearby. They may be angry for no reason, as there's no signs of anyone else there." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 7 18 frnd 80 %chance if 2 3 rnd else 4 then zforecast
+	"events/inner/region/maginapt.df" $load-region
+		choice( "choice-block.9202849584903469828" i18n.id! "Explore Apartments" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: rescuehouse-cyoa
+	
+	"cyoa-title.8254340427098678120" i18n.id! "House Rescue" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.7183409623642189591" i18n.id! Thegroup 0 i18n.arg! .. " sees an agitated horde of zombies chasing someone. They flee into a nearby house." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.2 1.4 frnd 7 18 frnd 2 4 rnd zforecast
+	"events/inner/region/rescuehouse.df" $load-region
+		choice( "choice-block.3450071285610489636" i18n.id! "Rescue them!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: rescueapt-cyoa
+	
+	"cyoa-title.18367069062733331822" i18n.id! "Apartment Rescue" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.3880717170843131855" i18n.id! "From a distance, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " spots someone fleeing from an angry horde. They disappear into an apartment building." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.2 1.4 frnd 7 18 frnd 2 4 rnd zforecast
+	"events/inner/region/rescueapt.df" $load-region
+		choice( "choice-block.3450071285610489636" i18n.id! "Rescue them!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: gymapt-cyoa
+	
+	"cyoa-title.6281170834902232005" i18n.id! "Big Apartment" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.9972699611552628301" i18n.id! Thegroup 0 i18n.arg! .. " drives near a rather large apartment building. It may take awhile to explore this, but they might have an indoor pool!" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.9 1.1 frnd 7 18 frnd 0 2 rnd zforecast
+	"events/inner/region/gymapt.df" $load-region
+		choice( "choice-block.9202849584903469828" i18n.id! "Explore Apartments" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: bigarcade-cyoa
+	
+	"cyoa-title.7297790817164717443" i18n.id! "Dead Arcade" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.16384356148702623435" i18n.id! Thegroup 0 i18n.arg! .. " finds a pretty big arcade, full of now silent video games. Maybe if you check, one of them will be gas or battery powered. That could happen." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.9 1.1 frnd 7 18 frnd 0 2 rnd zforecast
+	"events/inner/region/bigarcade.df" $load-region
+		choice( "choice-block.9382059471101585121" i18n.id! "Explore Arcade" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: 4suburb-cyoa
+	
+	"cyoa-title.9724025774878438956" i18n.id! "Small Suburb" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.8649786725801075953" i18n.id! Thegroup 0 i18n.arg! .. " drives through a ruined suburb. There's a few buildings that look like they haven't been completely trashed." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.8 1.1 frnd 7 20 frnd 0 2 rnd zforecast
+	"events/block/region/4suburb.df" $load-region
+		choice( "choice-block.18293962418190851414" i18n.id! "Explore Suburb" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: 4apartment-cyoa
+	
+	"cyoa-title.11850214383675710721" i18n.id! "Abandoned Apartments" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.401058383968381596" i18n.id! Thegroup 0 i18n.arg! .. " drives through a city. A few apartment buildings stand out as being slightly less ruined than the surroundings." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.9 1.2 frnd 7 20 frnd 0 2 rnd zforecast
+	"events/block/region/4apartment.df" $load-region
+		choice( "choice-block.9202849584903469828" i18n.id! "Explore Apartments" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: 4commercial-cyoa
+	
+	"cyoa-title.16841301562558632491" i18n.id! "Commercial Row" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.14109599955316042867" i18n.id! Thegroup 0 i18n.arg! .. " drives near a city's commercial district. A short distance away, some shops are visible that seem worth checking out." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 7 20 frnd 0 2 rnd zforecast
+	"events/block/region/4commercial.df" $load-region
+		choice( "choice-block.3569793159493175193" i18n.id! "Explore Shops" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: houserow-car
+	
+	"cyoa-title.16449643670184332733" i18n.id! "Free Car!" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.9169131776038490719" i18n.id! Thegroup 0 i18n.arg! .. " drives through a city. A car is parked on the streets, and it looks almost pristine. It's just waiting to be taken!" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.3 7 20 frnd 1 3 rnd zforecast
+	"events/block/region/houserow-car.df" $load-region
+		choice( "choice-block.2695655392756238728" i18n.id! "Check out car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: swarmarcade-cyoa
+	"cyoa-title.2803963776694302279" i18n.id! "Popular Arcade" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13349215880198250862" i18n.id! Thegroup 0 i18n.arg! .. " spots an arcade. The dead completely swarm the inside of it. It's probably a bad idea to go in there. Or is it? At least bring someone to watch your back." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	2.0 2.4 frnd 9 20 rnd 0 1 rnd zforecast
+	"events/inner/region/swarmarcade.df" $load-region
+		choice( "choice-block.752248759840056952" i18n.id! "Video games!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: swarmgym-cyoa
+	"cyoa-title.10559410030870350322" i18n.id! "Gym Obsession" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.2308194895763149048" i18n.id! Thegroup 0 i18n.arg! .. " sees a gym with a massive amount of undead in it. It's a bad idea to go in here, but then again you don't want to mess up your workout schedule. You'll need a spotter for this." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	2.3 2.7 frnd 9 20 rnd 0 1 rnd zforecast
+	"events/inner/region/swarmgym.df" $load-region
+		choice( "choice-block.17006726954231361014" i18n.id! "Work out!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: malltest
+	"cyoa-title.12076608346659307364" i18n.id! "Shopping Mall" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.16495257338139930075" i18n.id! Thegroup 0 i18n.arg! .. " sees a mall. These places are death traps, but there's at least couple of stores inside that haven't been ransacked." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.3 1.5 frnd 9 20 rnd 0 1 rnd zforecast
+	"events/inner/region/mall.df" $load-region
+		choice( "choice-block.7370963862294057346" i18n.id! "Shop till you drop" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: rescuemall
+	"cyoa-title.8848765604691661550" i18n.id! "Shopping Emergency" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.15769824540897007176" i18n.id! Thegroup 0 i18n.arg! .. " sees another survivor flee from a big horde. They run right into a shopping mall. This is a terrible idea. Trying to save them would be a terrible idea." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.3 1.5 frnd 9 20 rnd 2 4 rnd zforecast
+	"events/inner/region/rescuemall.df" $load-region
+		choice( "choice-block.8761584852235849300" i18n.id! "Try to save them!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: burnhouse
+	"cyoa-title.5574276478528616011" i18n.id! "House in Flames!" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.10092509504196297315" i18n.id! Thegroup 0 i18n.arg! .. " is surprised as a house down the road mysteriously catches on fire. Curiousity overwhelms " 0 i18n.strlit! .. ghis 1 i18n.arg! .. " basic survival instincts.
+	" 1 i18n.strlit! .. "WARNING:" 2 i18n.strlit! rainbold .. " CONTENTS MAY BE HOT!" 3 i18n.strlit! rbold $) i18n.fmt cyoa-text! basic-tone
+	1.2 1.4 frnd 18 19 rnd 1 3 rnd zforecast
+	"events/inner/region/burninghouse.df" $load-region
+		choice( "choice-block.2069498574281246292" i18n.id! "Investigate fire" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: darkmansion
+	"cyoa-title.16068374945972462814" i18n.id! "Dark Mansion" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.12009623422514994472" i18n.id! Thegroup 0 i18n.arg! .. " runs into an enormous mansion. There can be a lot of loot in here, and a lot of zombiefied looters wandering around in the dark.
+	" 0 i18n.strlit! .. "WARNING:" 1 i18n.strlit! rainbold .. " FLASHLIGHT RECOMMENDED!" 2 i18n.strlit! rbold $) i18n.fmt cyoa-text! basic-tone
+	1.3 1.5 frnd 24 0 2 rnd zforecast
+	0 to mansiontype
+	"events/inner/mansion.df" $load-region
+		choice( "choice-block.11456465939000313304" i18n.id! "Explore Mansion" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+} }
+
+
+

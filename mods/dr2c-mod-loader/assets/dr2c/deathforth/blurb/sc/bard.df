@@ -1,0 +1,51 @@
+	: BARD-oneline1 "colon-def.11984784340665122098" i18n.id! "I call this next one: 'A Song of Zombos'" 0 i18n.strlit! ;
+	: BARD-oneline2 "colon-def.924038410891467155" i18n.id! "Before I was a bard I was a rogue. Before that I threw paper lightning bolts around." 0 i18n.strlit! ;
+	: BARD-oneline3 "colon-def.2640642086851056524" i18n.id! "Live Action Role Play 4 Lyfe" 0 i18n.strlit! ;
+	: BARD-oneline4 "colon-def.13968077841838674878" i18n.id! "Two finest things in life: my super lute, and super loot." 0 i18n.strlit! ;
+	: BARD-oneline5 "colon-def.4917565584647817858" i18n.id! "Do you think Canada has ren faires?" 0 i18n.strlit! ;
+	: BARD-oneline6 "colon-def.2716284434276853492" i18n.id! "I hope Canada has knights and castles. It's British, right?" 0 i18n.strlit! ;
+	: BARD-oneline7 "colon-def.6742382266065045272" i18n.id! "I'm feeling a little churlish." 0 i18n.strlit! ;
+	: BARD-oneline8 "colon-def.15633589377349472058" i18n.id! "I requireth a turkey leg to eat." 0 i18n.strlit! ;
+	: BARD-oneline9 "colon-def.2200857059200028865" i18n.id! "Canned food is anachronistic! I want something else to eat!" 0 i18n.strlit! ;
+	: BARD-oneline10 "colon-def.16758045327934273539" i18n.id! "I shall write a song about these adventures." 0 i18n.strlit! ;
+	: BARD-oneline11 "colon-def.15117654925796645554" i18n.id! "This song is called: The Ballad of Toilet Loot" 0 i18n.strlit! ;
+	: BARD-oneline12 "colon-def.11587547702725662413" i18n.id! "This next song is a tragic ballad about a man that was too swole to control." 0 i18n.strlit! ;
+	: BARD-oneline13 "colon-def.11826798102273123651" i18n.id! "I want to find a fancy cape I can loot." 0 i18n.strlit! ;
+	: BARD-oneline14 "colon-def.13468829630071171324" i18n.id! "I hear Canada is like one enormous Renaissance Faire. All day every day." 0 i18n.strlit! ;
+	: BARD-oneline15 "colon-def.7116994332988689946" i18n.id! "That last song was called 'Battle of Swole Mountain'." 0 i18n.strlit! ;
+	: BARD-oneline16 "colon-def.11325821610934031511" i18n.id! "I hear the King of Canada lives in a real castle." 0 i18n.strlit! ;
+
+	deck-new
+		card: BARD-oneline1
+		card: BARD-oneline2
+		card: BARD-oneline3
+		card: BARD-oneline4
+		card: BARD-oneline5
+		card: BARD-oneline6
+		card: BARD-oneline7
+		card: BARD-oneline8
+		card: BARD-oneline9
+		card: BARD-oneline10
+		card: BARD-oneline11
+		card: BARD-oneline12
+		card: BARD-oneline13
+		card: BARD-oneline14
+		card: BARD-oneline15
+		card: BARD-oneline16
+	constant BARD-ONELINERS
+	BARD-ONELINERS var bard-oneliners
+	BARD-ONELINERS shuffles to bard-oneliners
+
+: bard-oneliner
+	bard-oneliners depths 0= if BARD-ONELINERS shuffles to bard-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	16 cards: bard-oneliner
+
+	constant BLURB-BARD-DECK
+	BLURB-BARD-DECK var blurb-bard-deck
+	BLURB-BARD-DECK shuffles to blurb-bard-deck

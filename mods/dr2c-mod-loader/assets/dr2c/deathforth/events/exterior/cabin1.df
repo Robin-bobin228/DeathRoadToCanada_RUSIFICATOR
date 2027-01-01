@@ -1,0 +1,119 @@
+
+cyoa{ road{
+
+cyoa: cabin1-night
+	"cyoa-title.15310390336175217129" i18n.id! "Stash in the Woods" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.15219377969573849185" i18n.id! cname 0 i18n.arg! .. " is driving through the forest at night. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " takes a wrong turn and hits the end of the road. Nearby to the north, " 1 i18n.strlit! .. che 2 i18n.arg! .. " can barely see the shape of a cabin." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.8 1.1 frnd 20 22 frnd 1 2 rnd zforecast
+	"events/exterior/region/cabin1-night.df" $load-region
+		choice( "choice-block.18308908871974394006" i18n.id! "Investigate cabin" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: cabin1-stash
+	//  NEED IMAGE
+	"cyoa-title.13288211286702383732" i18n.id! "Prepper Cabin" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.14545971552824467661" i18n.id! cname 0 i18n.arg! .. " knew some people that became crazy preppers long before the zombies happened.
+	Their cabin is located nearby, and it's still fairly early in the day." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.8 1.1 frnd 7 9 frnd 2 3 rnd zforecast
+	"events/exterior/region/cabin1-r.df" $load-region
+		choice( "choice-block.1184849120066232022" i18n.id! "Visit the cabin" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: cabin1-huntlodge
+	image-old-house
+	"cyoa-title.2124915927392186832" i18n.id! "Hunting Lodge" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.5748696959624896670" i18n.id! Thegroup 0 i18n.arg! .. " spots a sign pointing the way to a nearby hunting lodge. In the same direction, some stragglers of a wandering horde are visible. Beware!" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.1 1.3 frnd 10 15 frnd 3 4 rnd zforecast
+	"events/exterior/region/cabin1-bear.df" $load-region
+		choice( "choice-block.2433370777686920133" i18n.id! "Drive to lodge" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: rest-easy
+	"cyoa-title.14901829678901533029" i18n.id! "Rest Stop" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.7872113371158701356" i18n.id! Thegroup 0 i18n.arg! .. " finds a rest stop along the road. It looks very quiet from the outside." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 8 15 frnd 0 1 rnd zforecast
+	"events/exterior/region/restsmall.df" $load-region
+		choice( "choice-block.8228592034056959750" i18n.id! "Visit Rest Stop" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: rest-stop
+	"cyoa-title.14901829678901533029" i18n.id! "Rest Stop" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.14613669021420247058" i18n.id! Thegroup 0 i18n.arg! .. " finds a rest stop along the road. Some zombies mill around outside, as if guarding something within." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.3 8 18 frnd 0 2 rnd zforecast
+	"events/exterior/region/restsmall.df" $load-region
+		choice( "choice-block.8228592034056959750" i18n.id! "Visit Rest Stop" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: junk-loot
+	"cyoa-title.2092149515679793805" i18n.id! "Junkyard" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.11117423251739061081" i18n.id! Thegroup 0 i18n.arg! .. " spots a junkyard full of garbage and old wrecks. Zombies roam around the trash for reasons you can't spot from here." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 8 18 frnd 0 2 rnd zforecast
+	"events/exterior/region/junk-loot.df" $load-region
+		choice( "choice-block.6758908573078602355" i18n.id! "Explore Junkyard" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: junk-safe
+	"cyoa-title.2285454133479934965" i18n.id! "Secure Junkyard" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.10223786609939928587" i18n.id! Thegroup 0 i18n.arg! .. " spots a landfill on the side of the road. A building outside of it has security signs and bars across the windows. Seems like a lot of protection for a junkyard's office." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.1 1.3 frnd 8 18 frnd 0 2 rnd zforecast
+	"events/exterior/region/junk-safe.df" $load-region
+		choice( "choice-block.6758908573078602355" i18n.id! "Explore Junkyard" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: junk-car
+	"cyoa-title.3461220131974678603" i18n.id! "Junkyard Car Parking" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.6215649526559892064" i18n.id! Thegroup 0 i18n.arg! .. " spots a junkyard with a car pulled up to the front of it. The car looks like it's in great shape, but where's the owner?" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.1 1.4 frnd 8 18 frnd 0 2 rnd zforecast
+	"events/exterior/region/junk-car.df" $load-region
+		choice( "choice-block.6758908573078602355" i18n.id! "Explore Junkyard" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: rest-death
+	"cyoa-title.5934204128606505341" i18n.id! "Roadside Nightmare" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.8850519853925765141" i18n.id! Thegroup 0 i18n.arg! .. " finds a rest stop along the road, completely overwhelmed with angry undead. What could have happened here?" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	2 7 22 frnd 2 3 rnd zforecast
+	"events/exterior/region/resthard.df" $load-region
+		choice( "choice-block.8056351855402998669" i18n.id! "Attempt to explore" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: rest-car
+	"cyoa-title.6658403684031268683" i18n.id! "Roadside Car Stop" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.17422836368416045784" i18n.id! Thegroup 0 i18n.arg! .. " finds a rest stop along the road. Right in front of it is a car that looks like it's been recently driven. The car is in great shape, but the owner is nowhere in sight." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.3 7 22 frnd 1 3 rnd zforecast
+	"events/exterior/region/restcar.df" $load-region
+		choice( "choice-block.7763505012245848842" i18n.id! "Check out that car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: cabin1-car
+	"cyoa-title.6301495152927960442" i18n.id! "Car Rental Cabin" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.7548518420650484109" i18n.id! Thegroup 0 i18n.arg! .. " finds a car sitting alongside a country road. It's in great shape and seems like it's been recently driven. A cabin is visible a little to the north." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.3 7 22 frnd 2 3 rnd zforecast
+	"events/exterior/region/cabin1-car.df" $load-region
+		choice( "choice-block.7763505012245848842" i18n.id! "Check out that car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: canada-crossing
+	"cyoa-title.9089887076212363622" i18n.id! "The End of the Death Road" 0 i18n.strlit! i18n.id@ cyoa-title! image-road-end
+	($ "text-block.8324526176452767969" i18n.id! "The border to Canada is just north of here! " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " must cross the bridge and then reach the fort that serves as a checkpoint right outside of Canada. This is the final challenge! Good luck!" 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	2.3 7 22 frnd 4 zforecast-short
+	"events/exterior/region/canada-crossing-region.df" $load-region
+		choice( "choice-block.8432845604191501034" i18n.id! "YOU CAN MAKE IT!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+} }
+
+
+

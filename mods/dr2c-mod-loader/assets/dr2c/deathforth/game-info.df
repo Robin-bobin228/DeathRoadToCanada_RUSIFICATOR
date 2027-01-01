@@ -1,0 +1,198 @@
+
+: branchinfo "Death Road " BRANCHNAME ..
+	TEST_BRANCH if " (test branch)" .. then;
+	DEBUG_BUILD if " (debug build)" .. then;
+;
+
+: specialthanks3
+	cyoa-start
+	"cyoa-title.10827574285053253109" i18n.id! "Special Thanks" 0 i18n.strlit! i18n.id@ cyoa-title!
+	$( "Special Thanks: " .. "Jetro K, Kelvin M, Britt S, Mikael B, Lorissa B, Marius W, Hinterland, Per Kristian B, Cybolt, Chankit P, Thomas S, Noel, Matthew C, Dalton H, Sean, Gary M, Richie B, Seth, Brando, Nick E, Fraser W, Mcmotu, Yousif A, Emerson G, Ben S, Dashiell S, Kerri C, Conatus Creative, Adrian A, Nick K, Richie191, Alex V, Luca F, Nerve Software, Ronald G, Ian M" bbold $) text!
+	choice( "choice-block.14438705345884963840" i18n.id! "THANKS EVERYONE!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+: specialthanks2
+	cyoa-start
+	"cyoa-title.10827574285053253109" i18n.id! "Special Thanks" 0 i18n.strlit! i18n.id@ cyoa-title!
+	$( "Special Thanks: " .. "Smoochie Walrus, Thadeus 'ilikain' Dietzen, Keith Shepherd, LuiB, Cansin Akcasoy, Chris Lundin, Sir Baldhasir, Joshua Skelton, Matt Rix, AbdulAziz Al-Kaboor, James McEneely, Jeff Sulz, Hellblazer1138, Matt 'Zebe' Lee, Gustav Wedholm, Trace, James H, Kirbogon, Dustin Mierau" bbold $) text!
+	choice( "choice-block.5388831353526880656" i18n.id! "MORE... " 0 i18n.strlit! $) i18n.fmt ($ swap )choice: specialthanks3
+;
+	
+: specialthanks
+	cyoa-start
+	"cyoa-title.10827574285053253109" i18n.id! "Special Thanks" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.14494322176975420741" i18n.id! "Death Road to Canada wouldn't have happened without all of our Kickstarter backers!
+	Special Thanks: " 0 i18n.strlit! .. "MagicalTux" 1 i18n.strlit! fbold .. " and " 2 i18n.strlit! bbold .. "Kevin Clark" 3 i18n.strlit! fbold .. "
+	Lena Cardell, Jonas Winje, Ahmed Al Mutawa
+	Sean R Parker, Asten Yeo, Black Pants Studio, Christopher Gauss, Arlin 'FeXd' Schaffel, Greg Matyola, Chris 'Rosuav' Angelico, Mr S Zegar, Christopher Wilson" 4 i18n.strlit! bbold $) i18n.fmt text!
+	choice( "choice-block.5388831353526880656" i18n.id! "MORE... " 0 i18n.strlit! $) i18n.fmt ($ swap )choice: specialthanks2
+;
+
+: infocredits
+
+	cyoa-start
+	"cyoa-title.4189040462773824700" i18n.id! "Credits!" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13048961478418832490" i18n.id! "Developer: " 0 i18n.strlit! .. "Paul Pridham (Madgarden)" 1 i18n.strlit! bbold .. "
+	Design: " 2 i18n.strlit! .. "Kepa Auwae (Rocketcat Games)" 3 i18n.strlit! bbold .. "
+	Artists: " 4 i18n.strlit! .. "G.P. Lackey and 'Conzeit' Camilo Arturo" 5 i18n.strlit! bbold .. "
+	Additional Art: " 6 i18n.strlit! .. "Sven 'ptoing' Ruthner, Madgarden, and Lyndsay Riches" 7 i18n.strlit! bbold .. "
+	Musician: " 8 i18n.strlit! .. "Joey Grady" 9 i18n.strlit! bbold .. "
+	Additional Support: " 10 i18n.strlit! .. "P1XL Games, Don Thacker, Jon Auwae" 11 i18n.strlit! bbold $) i18n.fmt text!
+	
+	
+	choice( "choice-block.1523536457396626702" i18n.id! "Special Thanks" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: specialthanks
+;
+
+defer statsback
+
+: winstotal
+	gstats{ 
+		wins-normal wins-long wins-special wins-family wins-specialEX 
+		wins-familyEX wins-kepa wins-short wins-marathon wins-deadlier
+		wins-endless wins-opp wins-quickdeath wins-4jerks wins-4jerksEX
+		wins-sceptermode wins-weathermode wins-rpgmode wins-infectionmode wins-mutationmode wins-mutationmodeEX wins-infectionmodeEX wins-horrormode 
+	} + + + + + + + + + + + + + + + + + + + + + + 
+;
+
+: backtostats
+	choice( "choice-block.10335699275911193696" i18n.id! "BACK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: statsback
+;
+
+: streakstats
+	cyoa-start
+	"cyoa-title.17579526164446529846" i18n.id! "*** WIN STREAK STATS ***" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.433927496018883638" i18n.id! "Win Streaks Total: " 0 i18n.strlit! bbold .. gstats{ wins-streak } 0 i18n.arg! $) i18n.fmt text!
+		// ($ "text-block.25927648909456972" i18n.id! "*** Win Streak Stats ***" 0 i18n.strlit! bbold $) i18n.fmt +crtext
+		($ "text-block.16011658966347135276" i18n.id! "Normal Mode: " 0 i18n.strlit! bbold .. gstats{ wins-normal-streak } 0 i18n.arg! $) i18n.fmt +crtext
+		($ "text-block.18363591724385757048" i18n.id! "   Deadlier Road: " 0 i18n.strlit! rbold .. gstats{ wins-deadlier-streak } 0 i18n.arg! $) i18n.fmt +text
+				
+		($ "text-block.3346586173076682099" i18n.id! "Rare Chars: " 0 i18n.strlit! bbold .. gstats{ wins-special-streak } 0 i18n.arg! $) i18n.fmt +crtext
+		($ "text-block.16595775446641497128" i18n.id! "   Rare Chars EX: " 0 i18n.strlit! rbold .. gstats{ wins-specialEX-streak } 0 i18n.arg! $) i18n.fmt +text
+		
+		($ "text-block.3870622295885011160" i18n.id! "Familiar Chars: " 0 i18n.strlit! bbold .. gstats{ wins-family-streak } 0 i18n.arg! $) i18n.fmt +crtext
+		($ "text-block.7617331806562723495" i18n.id! "   Familiar EX: " 0 i18n.strlit! rbold .. gstats{ wins-familyEX-streak } 0 i18n.arg! $) i18n.fmt +text
+		
+		($ "text-block.2202464345897221014" i18n.id! "Long Winding: " 0 i18n.strlit! bbold .. gstats{ wins-long-streak } 0 i18n.arg! $) i18n.fmt +crtext
+		($ "text-block.11403642726374404575" i18n.id! "   Marathon Mode: " 0 i18n.strlit! rainbold .. gstats{ wins-marathon-streak } 0 i18n.arg! $) i18n.fmt +text
+		
+		($ "text-block.6684758672009320717" i18n.id! "Short Trip: " 0 i18n.strlit! bbold .. gstats{ wins-short-streak } 0 i18n.arg! $) i18n.fmt +crtext
+		($ "text-block.14025572445723002116" i18n.id! "   K*E*P*A Mode: " 0 i18n.strlit! fbold .. gstats{ wins-kepa-streak } 0 i18n.arg! $) i18n.fmt +text
+		
+		($ "text-block.579226269725306653" i18n.id! "Quick Death: " 0 i18n.strlit! rainbold .. gstats{ wins-quickdeath-streak } 0 i18n.arg! $) i18n.fmt +crtext
+		($ "text-block.8845477546363914856" i18n.id! "   OverPowered: " 0 i18n.strlit! rainbold .. gstats{ wins-opp-streak } 0 i18n.arg! $) i18n.fmt +text
+		
+		($ "text-block.16119224248387507484" i18n.id! "Four Jerks: " 0 i18n.strlit! rainbold .. gstats{ wins-4jerks-streak } 0 i18n.arg! $) i18n.fmt +crtext
+		($ "text-block.596887749608389803" i18n.id! "   Four Jerks EX: " 0 i18n.strlit! rainbold .. gstats{ wins-4jerksEX-streak } 0 i18n.arg! $) i18n.fmt +text
+		
+		($ "text-block.4495993360051195589" i18n.id! "RPG: " 0 i18n.strlit! rainbold .. gstats{ wins-rpgmode-streak } 0 i18n.arg! $) i18n.fmt +crtext
+		($ "text-block.11730602082188773554" i18n.id! "   Weather: " 0 i18n.strlit! rainbold .. gstats{ wins-weathermode-streak } 0 i18n.arg! $) i18n.fmt +text
+		
+		($ "text-block.17813726402303007528" i18n.id! "Infection: " 0 i18n.strlit! rainbold .. gstats{ wins-infectionmode-streak } 0 i18n.arg! $) i18n.fmt +crtext
+		($ "text-block.7410909557460847348" i18n.id! "   Scepter: " 0 i18n.strlit! rainbold .. gstats{ wins-sceptermode-streak } 0 i18n.arg! $) i18n.fmt +text
+				
+		gstats{ wins-endless-streak } 0 > if ($ "text-block.7437156855610436439" i18n.id! "Endless? Yeah Right: " 0 i18n.strlit! fbold .. gstats{ wins-endless-streak } 0 i18n.arg! $) i18n.fmt +crtext then
+		// ($ "text-block.5369886426002856307" i18n.id! "   Quick Death: " 0 i18n.strlit! fbold .. gstats{ wins-quickdeath-streak } 0 i18n.arg! $) i18n.fmt +text
+	backtostats
+;
+
+defer infoback
+
+: infostats
+
+	cyoa-start
+	"cyoa-title.2387484687986544055" i18n.id! "DEATH ROAD STATS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.9862828192585409326" i18n.id! "Toilets opened: " 0 i18n.strlit! bbold .. gstats{ toilets-opened } 0 i18n.arg! $) i18n.fmt text!
+	($ "text-block.5487932967292189579" i18n.id! "   Zombies splatted: " 0 i18n.strlit! bbold .. gstats{ total-kills } 0 i18n.arg! $) i18n.fmt +text
+	
+	($ "text-block.10453013870513932105" i18n.id! "Strength trained: " 0 i18n.strlit! bbold .. gstats{ total-str+ } 0 i18n.arg! $) i18n.fmt +crtext
+	($ "text-block.10203200875218202125" i18n.id! "   Fitness trained: " 0 i18n.strlit! bbold .. gstats{ total-fit+ } 0 i18n.arg! $) i18n.fmt +text
+	
+	($ "text-block.4600246466862813780" i18n.id! "Shooting trained: " 0 i18n.strlit! bbold .. gstats{ total-shoot+ } 0 i18n.arg! $) i18n.fmt +crtext
+	($ "text-block.6791721727398298018" i18n.id! "   Mechanical trained: " 0 i18n.strlit! bbold .. gstats{ total-mech+ } 0 i18n.arg! $) i18n.fmt +text
+		
+		($ "text-block.17607928901803897111" i18n.id! "Medical trained: " 0 i18n.strlit! bbold .. gstats{ total-med+ } 0 i18n.arg! $) i18n.fmt +crtext
+	($ "text-block.9194385853912736213" i18n.id! "   Teammates healed: " 0 i18n.strlit! bbold .. gstats{ total-heal } 0 i18n.arg! $) i18n.fmt +text
+	
+	($ "text-block.10483126266617026710" i18n.id! "Ally deaths: " 0 i18n.strlit! bbold .. gstats{ total-dead } 0 i18n.arg! $) i18n.fmt +crtext
+	
+	
+	($ "text-block.16898080712395771433" i18n.id! "Total Wins: " 0 i18n.strlit! bbold .. winstotal 0 i18n.arg! $) i18n.fmt +crtext
+	($ "text-block.7851840014718839592" i18n.id! "   Total Losses: " 0 i18n.strlit! bbold .. gstats{ total-losses } 0 i18n.arg! $) i18n.fmt +text
+	($ "text-block.17942071908203826121" i18n.id! "Consecutive Wins: " 0 i18n.strlit! bbold .. gstats{ wins-streak } 0 i18n.arg! $) i18n.fmt +crtext
+	
+	choice( "choice-block.11421031966273966699" i18n.id! "OK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	// choice( "choice-block.10335699275911193696" i18n.id! "BACK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: infoback
+	// : main-event-do-info - Old, now this would reset the ZOMBO TOWN level
+	gstats{ wins-streak } 1 > if 
+		choice( "choice-block.11427733007938811088" i18n.id! "STREAK STATS" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: streakstats
+	then
+	
+;
+
+
+// FIXME: This is unused
+: zombotown-end
+	quit-to-title
+	gstats{ save }
+;
+
+' infostats to statsback
+
+: ztownhelp
+
+cyoa-start
+"cyoa-title.7887091920998588927" i18n.id! "Zombo Town Directions" 0 i18n.strlit! i18n.id@ cyoa-title!
+"cyoa-text.10124604884093668008" i18n.id! "Things to do in Zombo Town:" 0 i18n.strlit! i18n.id@ bbold text!
+"cyoa-text.6822679956768587237" i18n.id! "The building to the right lets you view your stats and other information.
+The center building lets you upgrade and unlock Perks and Traits. You can then use these to make powerful Starting or Custom Characters!" 0 i18n.strlit! i18n.id@ +crtext 
+"cyoa-text.8092146813469986234" i18n.id! "Beware the Unlock Gnome!" 0 i18n.strlit! i18n.id@ fbold +crtext
+
+choice( "choice-block.7371116003843051647" i18n.id! "EXIT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+choice( "choice-block.10335699275911193696" i18n.id! "BACK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: infoback
+// choice( "choice-block.3729353307543073232" i18n.id! "STATS" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: infostats
+// choice( "choice-block.2550473265988194992" i18n.id! "ZOMBO TOWN" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: zombotown
+
+;
+
+: gameinfo 
+
+cyoa-start
+"cyoa-title.11006925044519063433" i18n.id! "Death Road Information" 0 i18n.strlit! i18n.id@ cyoa-title!
+"cyoa-text.18259882881202690066" i18n.id! "Welcome to the Death Road to Canada!" 0 i18n.strlit! i18n.id@ text! BLUE 
+touch_controls@ 1 < if 
+	"For discussion check out the Steam Announcement page: http://steamcommunity.com/app/252610
+	Constant news: www.twitter.com/rocketcatgames/" 
+else
+	"http://www.deathroadtocanada.com
+	Leave an App Store review if you enjoy this game!
+	Constant news: www.twitter.com/rocketcatgames/"
+then .. +crtext 
+
+PURPLE branchinfo .. " " .. pbold RED .. buildstamp .. +crtext
+
+choice( "choice-block.11421031966273966699" i18n.id! "OK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+choice( "choice-block.972051082903055483" i18n.id! "TOWN DIRECTIONS" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: ztownhelp
+choice( "choice-block.17355405205427958319" i18n.id! "CREDITS" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: infocredits
+// choice( "choice-block.3729353307543073232" i18n.id! "STATS" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: infostats
+// choice( "choice-block.2550473265988194992" i18n.id! "ZOMBO TOWN" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: zombotown
+
+;
+
+' gameinfo to infoback
+// last to main-event-do-info
+
+: zombotown 
+	
+	gstats{ load }
+	gamedef{ modedefs }
+	
+	mission{ 1 to ZOMBOTOWN }
+	1 no_time!
+
+	' noop to delete-the-game
+
+	0 saveslot! MAIN_EVENT_NEW main-post-event "events/unlock/zombotown.df" $load-region to-mission 
+
+;
+
+last to main-event-do-info

@@ -1,0 +1,114 @@
+	
+: good-weather
+	2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.7778598763800263951" i18n.id! "It actually turned out to be a nice day today!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			cattitude- if
+				($ "text-block.16251573759878045505" i18n.id! "PFFT, WHAT'S SO NICE ABOUT IT?" 0 i18n.strlit! $) i18n.fmt blurbsay
+				"blurbsay.9066500875429147513" i18n.id! "Ain't nothin' nice about zombies!" 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE 1st-char .stat--
+		else
+			"blurbsay.533386247691350209" i18n.id! "You're right! What a nice day for a road trip." 0 i18n.strlit! i18n.id@ blurbsay
+			STAT_MORALE me .stat++
+			STAT_MORALE 1st-char .stat++
+		then then
+	then
+;	
+
+: taste-like
+	2nd-char choosechar
+	blurbslot 0= if 
+		"blurbsay.17415487155057218988" i18n.id! "If you close your eyes this cat food almost tastes like tuna!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			cattitude+ not if
+				($ "text-block.15099295878571984734" i18n.id! "If you close your eyes it almost tastes like crap!" 0 i18n.strlit! $) i18n.fmt blurbsay
+				STAT_MORALE 1st-char .stat--
+			else
+				STAT_MORALE me .stat++
+		then then
+	then
+;
+	
+: canada-weather
+	2nd-char choosechar
+	blurbslot 0= if 
+		"blurbsay.14762088641916983242" i18n.id! "It may be cold in Canada but I'm looking forward to some cool weather myself!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			cattitude- if
+				($ "text-block.13350670556891478266" i18n.id! "Its not like we have a choice! I hate cold weather!" 0 i18n.strlit! $) i18n.fmt blurbsay
+				STAT_MORALE 1st-char .stat--
+			else
+				"blurbsay.16333047885667212961" i18n.id! "I agree, Florida can be unbearable at times without air conditioning." 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE me .stat++
+		then then
+	then
+;
+	
+	: optimist-oneline1 "colon-def.897165337128590707" i18n.id! "I feel pretty good about this. I mean, overall." 0 i18n.strlit! ;
+	: optimist-oneline2 "colon-def.4910772391251633473" i18n.id! "I still feel like the odds are good, here." 0 i18n.strlit! ;
+	: optimist-oneline3 "colon-def.10675548771321660942" i18n.id! "Luck is on my side!" 0 i18n.strlit! ;
+	: optimist-oneline4 "colon-def.14541501117774114511" i18n.id! "The world really isn't so bad. Sure, it could use some improvements..." 0 i18n.strlit! ;
+	: optimist-oneline5 "colon-def.10094161552010290737" i18n.id! "I can feel it, we're going to run into something good!" 0 i18n.strlit! ;
+// VVVVVVVV JONZ BLURBZ VVVVVVVVV
+	: optimist-oneline6 "colon-def.2678864113802410687" i18n.id! "This cat food doesn't taste that bad!" 0 i18n.strlit! ;
+	: optimist-oneline7 "colon-def.17557370683436145285" i18n.id! "I don't think I could ever get tired of canned meat." 0 i18n.strlit! ;
+	: optimist-oneline8 "colon-def.13251742924993945413" i18n.id! "If you ignore the zombies it is just like a regular road trip!" 0 i18n.strlit! ;
+	: optimist-oneline9 "colon-def.10977164828225717833" i18n.id! "This car should have no problems getting to Canada." 0 i18n.strlit! ;
+	: optimist-oneline10 "colon-def.18243539596192010564" i18n.id! "I can't wait to meet other survivors on the way to Canada." 0 i18n.strlit! ;
+	: optimist-oneline11 "colon-def.15414272851432829148" i18n.id! "We should have no problems getting to Canada." 0 i18n.strlit! ;
+	: optimist-oneline12 "colon-def.2997863685375846672" i18n.id! "It is just smooth sailing from now on!" 0 i18n.strlit! ;
+	: optimist-oneline13 "colon-def.11608549202573631459" i18n.id! "It couldn't hurt to team up with more survivors." 0 i18n.strlit! ;
+	: optimist-oneline14 "colon-def.14927134746335897407" i18n.id! "It's nice having the whole road to yourself." 0 i18n.strlit! ;
+	: optimist-oneline15 "colon-def.14249437488561204812" i18n.id! "I was planning on moving to Canada anyway!" 0 i18n.strlit! ;
+	: optimist-oneline16 "colon-def.9884851620895330672" i18n.id! "I'm looking forward to the cold Canadian weather." 0 i18n.strlit! ;
+	: optimist-oneline17 "colon-def.5312929801070770229" i18n.id! "I can see myself getting into hockey!" 0 i18n.strlit! ;
+	: optimist-oneline18 "colon-def.8738539244025876161" i18n.id! "No food? At least I'll lose some weight by the time I get to Canada!" 0 i18n.strlit! ;
+	: optimist-oneline19 "colon-def.2176063940335859429" i18n.id! "I never liked all the mosquitoes in Florida anyway." 0 i18n.strlit! ;
+	: optimist-oneline20 "colon-def.2776011719130113556" i18n.id! "I never leave home without my trusty can opener!" 0 i18n.strlit! ;
+	
+	
+	
+	deck-new
+		card: optimist-oneline1
+		card: optimist-oneline2
+		card: optimist-oneline3
+		card: optimist-oneline4
+		card: optimist-oneline5
+		card: optimist-oneline6
+		card: optimist-oneline7
+		card: optimist-oneline8
+		card: optimist-oneline9
+		card: optimist-oneline10
+		card: optimist-oneline11
+		card: optimist-oneline12
+		card: optimist-oneline13
+		card: optimist-oneline14
+		card: optimist-oneline15
+		card: optimist-oneline16
+		card: optimist-oneline17
+		card: optimist-oneline18
+		card: optimist-oneline19
+		card: optimist-oneline20
+		
+	constant OPTIMIST-ONELINERS
+	OPTIMIST-ONELINERS var optimist-oneliners
+
+: optimist-oneliner
+	optimist-oneliners depths 0= if OPTIMIST-ONELINERS shuffles to optimist-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+		card: good-weather
+		card: taste-like
+		card: canada-weather
+		20 cards: optimist-oneliner
+
+	constant BLURB-DECK-OPTIMIST
+	BLURB-DECK-OPTIMIST var blurb-deck-optimist

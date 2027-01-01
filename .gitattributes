@@ -1,0 +1,9 @@
+# Preserve exact bytes — DeathForth files and JSON must not get CRLF-mangled
+*.df text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.png binary
+*.mp3 binary

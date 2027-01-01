@@ -1,0 +1,201 @@
+road{ 
+	
+}
+
+cyoa{ regiondef{
+
+0 value tnome-bought
+0 value tnome-seen
+0 value the-tnome
+
+0 stack
+	"shove.9908826150262596314" i18n.id! "Nice purchase, NERD!" 0 i18n.strlit! i18n.id@ shove
+	"shove.10947762588271970403" i18n.id! "OOOooooooo!" 0 i18n.strlit! i18n.id@ shove
+	"Keep on looting toilets! " ;) .. shove
+	"shove.1804896220318080919" i18n.id! "Ooo! Oooooooo!" 0 i18n.strlit! i18n.id@ shove
+	"Good luck with Canada! " trollface .. shove
+	"shove.10061286547333377550" i18n.id! "Smell ya later!" 0 i18n.strlit! i18n.id@ shove
+	"shove.7581654069967536734" i18n.id! "Whenever you need help... look to the staaaaars!" 0 i18n.strlit! i18n.id@ shove
+	"shove.4629866925969582594" i18n.id! "I'm ascending!" 0 i18n.strlit! i18n.id@ shove
+	"shove.2622316980091690578" i18n.id! "I'M INTERFAAAAACED!" 0 i18n.strlit! i18n.id@ shove
+	"shove.8217536698855076265" i18n.id! "This... this is goodbye!" 0 i18n.strlit! i18n.id@ shove
+	"shove.12956554994040876584" i18n.id! "I'm outta heeeeere!" 0 i18n.strlit! i18n.id@ shove
+	"shove.7795533459137382849" i18n.id! "Believe in the Uncks!" 0 i18n.strlit! i18n.id@ shove
+	"shove.13813539956791669178" i18n.id! "May the Zombo Points protect you!" 0 i18n.strlit! i18n.id@ shove
+	"shove.7324521273054914521" i18n.id! "Uh, something's pulling me upwards." 0 i18n.strlit! i18n.id@ shove
+	"shove.4510072389160749164" i18n.id! "The real power was FRIENDSHIP!" 0 i18n.strlit! i18n.id@ shove
+	"shove.1745248996750542042" i18n.id! "I'll always be with you, inside your heart!" 0 i18n.strlit! i18n.id@ shove
+	"shove.10299671768978298144" i18n.id! "Thank you, please shop at TNOME-CO again!" 0 i18n.strlit! i18n.id@ shove
+	"shove.8842031188239666553" i18n.id! "Thanks for the ZP!" 0 i18n.strlit! i18n.id@ shove
+value tnome-sayings-base
+tnome-sayings-base shuffles var tnome-sayings
+
+: tnome-zoop3 the-tnome silentkillit ;
+: tnome-zoop2 
+	-10 the-tnome .vel.z!
+	20 ' tnome-zoop3 timer_add
+;
+: tnome-zoop1 tnome-sayings pops nip fbold the-tnome .yellmsg 100 ' tnome-zoop2 timer_add ;
+
+: tnome-end	args( cost )
+	gstats{ <- cost -1 * ' zombo-point +! }
+	// filesave{ save-global-stats }
+	' tnome-bought ++
+	pchar .loot-to-trunk
+	clear-cyoa
+	45 ' tnome-zoop1 timer_add
+;
+
+// The rewards
+
+cyoa: tnome-rodent
+	"cyoa-title.3092100928487077589" i18n.id! "Rodent of Unusual Size" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.11511691013677543749" i18n.id! "WELCOME TO A NEW WORLD
+	A WORLD OF RODENT" 0 i18n.strlit! i18n.id@ pbold text!
+	"cyoa-text.13898465416331796682" i18n.id! "These words from Tnomey echo in your mind." 0 i18n.strlit! i18n.id@ +crtext
+	char-gen to recruitee ricon
+	recruitee .gerbilfy
+	// WEAPON_FIERCE recruitee .weapon_default!
+	4 recruitee .strength! // 3 4 rnd recruitee .morale!
+	"Shield of Hope" recruitee .perk!
+	team-full? if
+		($ "text-block.2399078652841215171" i18n.id! "The group is too full for a rodent this big.
+		Who would you like to replace to make rodent room?" 0 i18n.strlit! $) i18n.fmt +crtext
+		recruit-replace?
+	else
+		recruited
+	then
+;
+
+: tnome-weaponbuy args( weapon cost )
+	1 <- weapon trunk.weapon+ <- cost tnome-end goodfx
+;
+
+defer d1-base
+defer d2-base
+defer d3-base
+
+0 stack var tnome-reward-1-deck
+0 stack var tnome-reward-2-deck
+0 stack var tnome-reward-3-deck
+
+: d1-up tnome-reward-1-deck pops drop depths 0= if d1-base shuffles to tnome-reward-1-deck then drop ;
+: d2-up tnome-reward-2-deck pops drop depths 0= if d2-base shuffles to tnome-reward-2-deck then drop ;
+: d3-up tnome-reward-3-deck pops drop depths 0= if d3-base shuffles to tnome-reward-3-deck then drop ;
+
+// TODO: Add appropriate d*-up to end of each deck card choice handler
+
+: tnome-food-1 4 add-food 10 tnome-end d1-up ;
+: tnome-med-1 3 add-medical 10 tnome-end d1-up ;
+: tnome-gas-1 3 10 * add-gas 10 tnome-end d1-up ;
+: tnome-bullet-1 3 8 * add-bullet 10 tnome-end d1-up ;
+: tnome-shell-1 3 5 * add-shell 10 tnome-end d1-up ;
+: tnome-rifle-1 3 6 * add-rifle 10 tnome-end d1-up ;
+: tnome-recruit-1 road{ ' normalcevent stack-road-action } 10 tnome-end goodfx d1-up ;
+// : tnome-recruit-2 ' recruit-dog stack-road-action 10 tnome-end d2-up ;
+// : tnome-pipebomb-1 WEAPON_PIPEBOMB 10 tnome-weaponbuy d1-up ;
+// : tnome-ballpeen-1 WEAPON_BALLPEEN 10 tnome-weaponbuy d1-up ;
+
+: tnome-food-2 6 add-food 20 tnome-end d2-up ;
+: tnome-med-2 4 add-medical 15 tnome-end d2-up ;
+: tnome-gas-2 4.5 10 * add-gas 20 tnome-end d2-up ;
+: tnome-bullet-2 4.5 8 * add-bullet 20 tnome-end d2-up ;
+: tnome-shell-2 4.5 5 * >int add-shell 20 tnome-end d2-up ;
+: tnome-rifle-2 4.5 6 * add-rifle 20 tnome-end d2-up ;
+: tnome-rodent-2 ' tnome-rodent stack-road-action 20 tnome-end goodfx d2-up ;
+
+: tnome-rifle-2 WEAPON_RIFLE 20 tnome-weaponbuy d2-up ;
+: tnome-dolt-2 WEAPON_DOLT 20 tnome-weaponbuy d2-up ;
+: tnome-shotgun-2 WEAPON_SHOTGUN 20 tnome-weaponbuy d2-up ;
+: tnome-grenade-2 WEAPON_GRENADE 20 tnome-weaponbuy d2-up ;
+
+: tnome-food-3 8 add-food 30 tnome-end d3-up ;
+: tnome-med-3 6 add-medical 30 tnome-end d3-up ;
+: tnome-gas-3 6 10 * add-gas 30 tnome-end d3-up ;
+: tnome-bullet-3 6 8 * add-bullet 30 tnome-end d3-up ;
+: tnome-shell-3 6 5 * add-shell 30 tnome-end d3-up ;
+: tnome-rifle-3 6 6 * add-rifle 30 tnome-end d3-up ;
+: tnome-recruit-3 road{ ' scgoodevent stack-road-action } 30 tnome-end goodfx d3-up ;
+
+: tnome-sledge-3 WEAPON_SLEDGE 30 tnome-weaponbuy d3-up ;
+: tnome-fire-3 WEAPON_FIRE 30 tnome-weaponbuy d3-up ;
+
+deck-new
+	($ "text-block.6277280581709135812" i18n.id! "4 food - 10 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-food-1
+	($ "text-block.428455296419338886" i18n.id! "3 medical - 10 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-med-1
+	($ "text-block.8209557311904788958" i18n.id! "30 gas - 10 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-gas-1
+	($ "text-block.5693757054370902684" i18n.id! "24 bullets - 10 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-bullet-1
+	($ "text-block.10905159472493205667" i18n.id! "15 shotgun ammo - 10 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-shell-1
+	($ "text-block.10621556458580537886" i18n.id! "18 rifle ammo - 10 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-rifle-1
+	($ "text-block.14698007571003668808" i18n.id! "Random Common Recruit! - 10 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-recruit-1
+constant tnome-reward-1-base last to d1-base
+tnome-reward-1-base shuffles to tnome-reward-1-deck
+
+deck-new
+	($ "text-block.15747463791308924539" i18n.id! "6 food - 20 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-food-2
+	($ "text-block.5524266062343661727" i18n.id! "4 medical - 15 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-med-2
+	($ "text-block.15134123142010523950" i18n.id! "45 gas - 20 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-gas-2
+	($ "text-block.1644002790407801229" i18n.id! "36 bullets - 20 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-bullet-2
+	($ "text-block.2978437300486736346" i18n.id! "22 shotgun ammo - 20 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-shell-2
+	($ "text-block.10243540436599156729" i18n.id! "27 rifle ammo - 20 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-rifle-2
+	($ "text-block.15262994220676586662" i18n.id! "Battle Rodent - 20 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-rodent-2
+	($ "text-block.11869700089703753124" i18n.id! "Cowboy Rifle - 20 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-rifle-2
+	($ "text-block.14289787053186504740" i18n.id! "Dolt Revolver - 20 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-dolt-2
+	($ "text-block.5594177467055096801" i18n.id! "Shotgun - 20 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-shotgun-2
+	($ "text-block.8428116062930631881" i18n.id! "Grenade - 20 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-grenade-2
+constant tnome-reward-2-base last to d2-base
+tnome-reward-2-base shuffles to tnome-reward-2-deck
+
+deck-new
+	($ "text-block.15508653067164994237" i18n.id! "8 food - 30 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-food-3
+	($ "text-block.10217560958725320438" i18n.id! "6 medical - 30 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-med-3
+	($ "text-block.965109393771013194" i18n.id! "60 gas - 30 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-gas-3
+	($ "text-block.3570362497073350730" i18n.id! "48 bullets - 30 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-bullet-3
+	($ "text-block.2826178089840658269" i18n.id! "30 shotgun ammo - 30 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-shell-3
+	($ "text-block.3227977412228007968" i18n.id! "36 rifle ammo - 30 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-rifle-3
+	($ "text-block.10163769095430871832" i18n.id! "Random Rare Recruit! - 30 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-recruit-3
+	($ "text-block.11732529283313313970" i18n.id! "Sledgehammer - 30 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-sledge-3
+	($ "text-block.3008275897523271613" i18n.id! "Fire Axe - 30 " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold $) i18n.fmt choice-card: tnome-fire-3	
+constant tnome-reward-3-base last to d3-base
+tnome-reward-3-base shuffles to tnome-reward-3-deck
+
+// Non-destructive selection of top item
+: top-card-choice -1 picks execute ;
+
+: tnome-reward-1-choice tnome-reward-1-deck top-card-choice ;
+: tnome-reward-2-choice tnome-reward-2-deck top-card-choice ;
+: tnome-reward-3-choice tnome-reward-3-deck top-card-choice ;
+
+cyoa: tnomey-start
+	"cyoa-title.10522336343898197914" i18n.id! "TNOMEY THE TRADER GNOME" 0 i18n.strlit! i18n.id@ cyoa-title!
+	
+	1 to tnome-seen
+	
+	"cyoa-text.6351751572246004965" i18n.id! "HI I'M TNOMEY
+	DON'T YOU KNOW ME?
+	WAIT THAT JOKE DOESN'T WORK AS WELL" 0 i18n.strlit! i18n.id@ pbold text!
+	+cr cyoa{ zptally }
+
+	choice( "choice-block.3168020375925585310" i18n.id! "Save up " 0 i18n.strlit! .. "ZP" 1 i18n.strlit! pbold .. " for now!" 2 i18n.strlit! $) i18n.fmt ($ swap )choice
+	gstats{ zombo-point 9 > } if tnome-reward-1-choice then
+	gstats{ ugnome-trader 1 > zombo-point 19 > } and if tnome-reward-2-choice then
+	gstats{ ugnome-trader 2 > zombo-point 29 > } and if tnome-reward-3-choice then
+;
+
+} } 
+
+map{ regiondef{
+
+(*
+: tgnome-trader
+	new-camper
+	lt .character@ args( ch )
+	' trader-event lt .events!
+	1 lt .timer!
+
+	lt-here
+
+	' camp-recruit-final lt .cyoa!
+; *)
+
+} }

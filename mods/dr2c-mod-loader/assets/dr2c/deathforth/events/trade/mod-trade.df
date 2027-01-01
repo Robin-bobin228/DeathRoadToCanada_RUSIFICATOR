@@ -1,0 +1,106 @@
+
+
+cyoa{ regiondef{
+
+0 value firearms-mdr5
+0 value firearms-mdr7
+0 value firearms-fal
+0 value firearms-m16a4
+0 value firearms-launchergun
+
+cyoa-choice: trade-firearms-m16a4
+	($ Thegroup .. " buys a M16a4! It uses the ammo like normal rifle and it can shoot three times in one go." $) cyoa-text! basic-tone goodfx
+	1 WEAPON_M16A4 trunk.weapon+
+	-20 trunk-food+
+	' firearms-m16a4 ++
+;
+
+cyoa-choice: trade-firearms-mdr7
+	($ Thegroup .. " buys a DT MDR! It uses the ammo like snipe rifle and it can kill zombies easily. Whoever uses this needs a lot of shooting skill to handle it right!" $) cyoa-text! basic-tone goodfx
+	1 WEAPON_MDR7 trunk.weapon+
+	-30 trunk-food+
+	' firearms-mdr7 ++
+;
+
+cyoa-choice: trade-firearms-mdr5
+	($ Thegroup .. " buys a DT MDR! It uses the ammo like normal rifle and it can shoot in high rate." $) cyoa-text! basic-tone goodfx
+	1 WEAPON_MDR5 trunk.weapon+
+	-25 trunk-food+
+	' firearms-mdr5 ++
+;
+
+cyoa-choice: trade-firearms-fal
+	($ Thegroup .. " buys an FN Fal. NOW we're talking! Whoever uses this needs a lot of shooting skill to handle it right!" $) cyoa-text! basic-tone goodfx
+	1 WEAPON_FAL trunk.weapon+ 
+	-35 trunk-food+
+	' firearms-fal ++
+;
+
+cyoa-choice: trade-firearms-launcher
+	($ Thegroup .. " buys a rifle with grenade launcher. It can launch a grenede. Whoever uses this needs a lot of shooting skill to handle it right!" $) cyoa-text! basic-tone goodfx
+	1 WEAPON_MACHINEGUN trunk.weapon+
+	-50 trunk-food+
+	' firearms-launchergun ++
+	
+;
+
+cyoa: trade-firearms-mod
+	"AUTO RIFLE GUNS" cyoa-title! picon
+	($ Thegroup .. " finds a man selling a bunch of firearms. He's holding a FN-Fal that has a scope, a laser sight, and a flashlight attached to it." $) cyoa-text! basic-tone foodamt
+	choice( "Leave for now" )choice back-esc
+	trunk-food 19 < if
+	
+trunk-food 1 < if
+
+
+		($ Thegroup .. " has no food, so the trader gives a free FN57 to " .. thegroup .. ", just to protect " .. xthemselves .. "." $) +crtext 
+		goodfx 1 WEAPON_FN57 trunk.weapon+ clear-cyoa
+else
+		($ "This isn't enough food for this person!" $) +crtext badfx // clear-cyoa
+then
+
+
+	else
+	
+		trunk-food 49 > firearms-launchergun 1 < and if
+			choice( "Rifle with grenades launcher - 50 food" )choice: trade-firearms-launcher
+		then
+		
+		trunk-food 34 > firearms-fal 1 < and if
+			choice( "FN Fal - 35 food" )choice: trade-firearms-fal
+		then
+		
+		trunk-food 29 > firearms-mdr7 1 < and if
+			choice( "DT MDR-7.62 - 30 food" )choice: trade-firearms-mdr7
+		then
+		
+		trunk-food 24 > firearms-mdr5 1 < and if
+			choice( "DT MDR-5.56 - 25 food" )choice: trade-firearms-mdr5
+		then
+		
+		trunk-food 19 > firearms-m16a4 1 < and if
+			choice( "M16a4 - 20 food" )choice: trade-firearms-m16a4
+		then
+		
+	then
+;
+
+} }
+
+map{ regiondef{
+: trader-mod-rifle dup .character@ args( trader chara )
+	0 <- chara .female!
+	10 <- chara .hattype!
+	WEAPON_FAL <- chara .weapona!
+	1 <- chara .weapon_nodropa!
+	WEAPON_FAL <- chara .weaponb!
+	1 <- chara .weapon_nodropb!
+	WEAPON_FAL <- chara .weaponc!
+	1 <- chara .weapon_nodropc!
+	1 LOOT_RIFLE_SHELL <- chara .lootamt!
+	2 for indcrate <- trader .pos lt .pos! immovable drift next
+	
+;
+
+
+} }

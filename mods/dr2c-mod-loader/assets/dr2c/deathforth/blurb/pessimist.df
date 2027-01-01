@@ -1,0 +1,146 @@
+: make-it
+	2nd-char choosechar
+	blurbslot 0= if 
+		"blurbsay.6626818548620795583" i18n.id! "We're never going to make it all the way to Canada!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		cattitude+ if
+			blurbslot 2 < if 
+				($ "text-block.2013337213580313897" i18n.id! "We can make it. It's definitely possible, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt blurbsay
+			then
+		else
+			STAT_MORALE me .stat--
+		then
+	then
+;
+
+: negative-tude
+2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.4636944583229193400" i18n.id! "Why Canada? There's no way it's going to be any better further north." 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			cattitude- not if
+				($ "text-block.6657338591038665558" i18n.id! "I'm getting tired of your negative attitude, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt blurbsay
+				"blurbsay.1760126486583961283" i18n.id! "Shut up or get out!" 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE 1st-char .stat--
+			else
+				"blurbsay.10208266776166317964" i18n.id! "Maybe you're right, but it might be the best choice we have." 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE 1st-char .stat++
+			then 
+		then
+	then
+;		
+
+: pessimist-somebullcrap
+	blurbslot 0= if // Conversation starter, then everyone in party responds
+		"blurbsay.15159778761545210592" i18n.id! "This is some BULLCRAP." 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		rnd5050 if
+			blurbslot 2 < if ($ "text-block.8709248463940485778" i18n.id! "I agree, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt blurbsay
+			then
+		else
+			STAT_MORALE me .stat--
+		then
+	then
+;
+
+: pessimist-whinetopic 1 12 rnd case
+	1 of "zombies" endof
+	2 of "being dirty" endof
+	3 of "the weather" endof
+	4 of "bugs" endof
+	5 of "how everyone is a jerk" endof
+	6 of ($ "text-block.14233650222675793581" i18n.id! me .name@ 0 i18n.arg! .. "'s dad" 0 i18n.strlit! $) i18n.fmt endof
+	7 of "Mondays" endof
+	8 of "their weapons" endof
+	9 of "how people smell" endof
+	10 of "having to use the bathroom" endof
+	11 of "how long the drive is" endof
+	12 of "having to eat canned food" endof
+	endcase ;
+
+: pessimist-whiner // Picks two other people, lowers their morale
+	blurbslot 0= if
+		qmsg ($ "text-block.10423718277077769173" i18n.id! me .name@ 0 i18n.arg! .. " whines incessantly about " 0 i18n.strlit! .. pessimist-whinetopic 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt txt
+	else
+		blurbslot 3 < if
+			STAT_MORALE me .stat--
+		then
+	then
+;
+
+: pessimist-brooding
+	blurbslot 0= if
+		qmsg ($ "text-block.14561025387798612294" i18n.id! me .name@ 0 i18n.arg! .. " broods about a tragic past....." 0 i18n.strlit! $) i18n.fmt txt
+	else
+		blurbslot 2 < if
+			rnd5050 if
+			qmsg ($ "text-block.18175670296564181638" i18n.id! me .name@ 0 i18n.arg! .. " does some serious eye rolling." 0 i18n.strlit! $) i18n.fmt txt then
+		then
+	then
+;
+
+	: pessimist-oneline1 "colon-def.2636522301988979480" i18n.id! "I freaking hate Mondays." 0 i18n.strlit! ;
+	: pessimist-oneline2 "colon-def.5163948922070822067" i18n.id! "Even in the post-apocalypse, I hate Mondays." 0 i18n.strlit! ;
+	: pessimist-oneline3 "colon-def.14755971459577299633" i18n.id! "Just can't stop thinking about Mondays and how I hate em." 0 i18n.strlit! ;
+	: pessimist-oneline4 "colon-def.9089285825794442977" i18n.id! "UGH! MONDAYS!" 0 i18n.strlit! ;
+	: pessimist-oneline5 "colon-def.14403151147820408094" i18n.id! "Hope I don't run into any more Mondays..." 0 i18n.strlit! ;
+// VVVVVVVV JONZ BLURBZ VVVVVVVVV
+	: pessimist-oneline6 "colon-def.10083826888942813287" i18n.id! "If it looks too good to be true, it probably is." 0 i18n.strlit! ;
+	: pessimist-oneline7 "colon-def.16859196955294065523" i18n.id! "I have a feeling that going to Canada is a waste of time." 0 i18n.strlit! ;
+	: pessimist-oneline8 "colon-def.3339062856272923678" i18n.id! "Always have a backup weapon, you never know when yours can break." 0 i18n.strlit! ;
+	: pessimist-oneline9 "colon-def.5833892119005146614" i18n.id! "I'm just waiting for this car to break down." 0 i18n.strlit! ;
+	: pessimist-oneline10 "colon-def.15422222427754943804" i18n.id! "This car is a ticking time-bomb." 0 i18n.strlit! ;
+	: pessimist-oneline11 "colon-def.12744323294533828971" i18n.id! "We will probably run out of gas before we get to Canada." 0 i18n.strlit! ;
+	: pessimist-oneline12 "colon-def.15072950386717506076" i18n.id! "I doubt that these tires will hold up for much longer." 0 i18n.strlit! ;
+	: pessimist-oneline13 "colon-def.2481518598281693674" i18n.id! "I doubt Canada will be any better than here." 0 i18n.strlit! ;
+	: pessimist-oneline14 "colon-def.12000075330486344778" i18n.id! "We're lost, aren't we?" 0 i18n.strlit! ;
+	: pessimist-oneline15 "colon-def.6988027894582873359" i18n.id! "There's no hope for us!" 0 i18n.strlit! ;
+	: pessimist-oneline16 "colon-def.3327486597229897751" i18n.id! "We shouldn't stop any more, we should keep on driving." 0 i18n.strlit! ;
+	: pessimist-oneline17 "colon-def.18432117499965634357" i18n.id! "We're asking for trouble if we keep on stopping in cities." 0 i18n.strlit! ;
+	: pessimist-oneline18 "colon-def.9196496480069206732" i18n.id! "I bet it is going to be too cold for everyone in Canada." 0 i18n.strlit! ;
+	: pessimist-oneline19 "colon-def.16721790568847661195" i18n.id! "Sure, there won't be as much mosquitoes in Canada but what about grizzly bears?" 0 i18n.strlit! ;
+	: pessimist-oneline20 "colon-def.5862911136241697458" i18n.id! "We got to have a plan in case the car breaks down." 0 i18n.strlit! ;
+	
+	deck-new
+		card: pessimist-oneline1
+		card: pessimist-oneline2
+		card: pessimist-oneline3
+		card: pessimist-oneline4
+		card: pessimist-oneline5
+		card: pessimist-oneline6
+		card: pessimist-oneline7
+		card: pessimist-oneline8
+		card: pessimist-oneline9
+		card: pessimist-oneline10
+		card: pessimist-oneline11
+		card: pessimist-oneline12
+		card: pessimist-oneline13
+		card: pessimist-oneline14
+		card: pessimist-oneline15
+		card: pessimist-oneline16
+		card: pessimist-oneline17
+		card: pessimist-oneline18
+		card: pessimist-oneline19
+		card: pessimist-oneline20
+		
+	constant PESSIMIST-ONELINERS
+	PESSIMIST-ONELINERS var pessimist-oneliners
+
+: pessimist-oneliner
+	pessimist-oneliners depths 0= if PESSIMIST-ONELINERS shuffles to pessimist-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+		card: make-it
+		card: negative-tude
+		card: pessimist-brooding
+		card: pessimist-whiner
+		card: pessimist-somebullcrap
+		20 cards: pessimist-oneliner
+
+	constant BLURB-DECK-PESSIMIST
+	BLURB-DECK-PESSIMIST var blurb-deck-pessimist

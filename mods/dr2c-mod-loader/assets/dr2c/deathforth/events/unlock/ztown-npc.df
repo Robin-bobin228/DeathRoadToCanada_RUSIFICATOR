@@ -1,0 +1,952 @@
+cyoa{ road{ regiondef{
+
+cyoa: info-dingus
+	"cyoa-title.5347867967905653333" i18n.id! "wugh" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.8956983557824341125" i18n.id! "Hi, I'm the Info Dingus" 0 i18n.strlit! i18n.id@ text!
+;
+
+uses events/unlock/perktrait.df
+uses events/unlock/perk1.df
+uses events/unlock/perk2.df
+uses events/unlock/perk3.df
+uses events/unlock/trait1.df
+uses events/unlock/gnome.df
+uses events/unlock/twitter.df
+
+: challenge-gamemodecheck
+	\ q update again... 
+	// Increment this 0 by 1 for each game mode with wins
+	0 gstats{
+		wins-normal		if 1+ then
+		wins-long		if 1+ then
+		wins-special	if 1+ then
+		wins-family		if 1+ then
+		wins-specialEX	if 1+ then
+		wins-familyEX	if 1+ then
+		wins-kepa		if 1+ then
+		wins-short		if 1+ then
+		wins-marathon	if 1+ then
+		wins-deadlier	if 1+ then
+		wins-endless	if 1+ then
+		wins-opp		if 1+ then
+		wins-quickdeath	if 1+ then
+		wins-4jerks		if 1+ then
+		wins-4jerksEX	if 1+ then
+		wins-weathermode	if 1+ then
+		wins-sceptermode	if 1+ then
+		wins-rpgmode	if 1+ then
+		wins-infectionmode	if 1+ then		
+		wins-mutationmode	if 1 + then 
+		wins-infectionmodeEX	if 1 + then 
+		wins-mutationmodeEX	if 1 + then 
+		wins-horrormode if 1 + then 
+	}
+;
+
+cyoa: challenge-statue1
+	gstats{ challenge-statue1 } 1 < if
+		"cyoa-title.12659343836610214697" i18n.id! "CHALLENGE OF MODES I" 0 i18n.strlit! i18n.id@ cyoa-title!
+		challenge-gamemodecheck 6 < if
+			($ "text-block.11255692762678448074" i18n.id! "Beat 6 different game modes to " 0 i18n.strlit! .. "unlock" 1 i18n.strlit! rainbold .. " an assortment of " 2 i18n.strlit! .. "9 NEW HATS" 3 i18n.strlit! rainbold .. " for the Custom Character Maker!" 4 i18n.strlit! $) i18n.fmt text!
+			($ "text-block.12999297496023042403" i18n.id! "Game Modes Beaten: " 0 i18n.strlit! bbold .. challenge-gamemodecheck 0 i18n.arg! $) i18n.fmt +crtext
+		else
+			($ "text-block.3280748616310727232" i18n.id! "You've beaten 6 different game modes!
+			" 0 i18n.strlit! .. "CHALLENGE COMPLETE!" 1 i18n.strlit! rainbold $) i18n.fmt text!
+			goodfx gstats{ 1 to challenge-statue1 } filesave{ save-global-stats }
+			"cyoa-text.440423419318477439" i18n.id! "New hats are permanently unlocked. Check them out in the Custom Character Maker!" 0 i18n.strlit! i18n.id@ +crtext
+			extrahatcheck
+		then
+	else
+		"cyoa-title.7736765676522239270" i18n.id! "CHALLENGE OF MODES I - COMPLETE!" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.15083568190267024472" i18n.id! "After beating 6 different game modes, you have earned a batch of 9 new hats for the Custom Character Maker! This includes much sought after hats such as:
+		" 0 i18n.strlit! .. "TOILET TANK WITH LID
+		HORSE HEAD HOOD
+		GOLDEN CROWN" 1 i18n.strlit! rbold .. "
+		AND MORE!
+		" 2 i18n.strlit! fbold $) i18n.fmt text!
+		extrahatcheck
+	then
+	choice( "choice-block.10335699275911193696" i18n.id! "BACK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: challenge-statue2
+	gstats{ challenge-statue1 } 2 < if
+		"cyoa-title.6452345384098702294" i18n.id! "CHALLENGE OF MODES II" 0 i18n.strlit! i18n.id@ cyoa-title!
+		challenge-gamemodecheck 10 < if
+			($ "text-block.7185777121015318461" i18n.id! "Beat 10 different game modes to " 0 i18n.strlit! .. "unlock" 1 i18n.strlit! rainbold .. " an assortment of " 2 i18n.strlit! .. "6 NEW HATS" 3 i18n.strlit! rainbold .. " and " 4 i18n.strlit! .. "8 NEW SHADES" 5 i18n.strlit! rainbold .. " for the Custom Character Maker!" 6 i18n.strlit! $) i18n.fmt text!
+			($ "text-block.12999297496023042403" i18n.id! "Game Modes Beaten: " 0 i18n.strlit! bbold .. challenge-gamemodecheck 0 i18n.arg! $) i18n.fmt +crtext
+		else
+			($ "text-block.4920057472015981144" i18n.id! "You've beaten 10 different game modes!
+			" 0 i18n.strlit! .. "CHALLENGE COMPLETE!" 1 i18n.strlit! rainbold $) i18n.fmt text!
+			goodfx gstats{ 2 to challenge-statue1 } filesave{ save-global-stats }
+			"cyoa-text.3118096382724673358" i18n.id! "New hats and shades are permanently unlocked. Check them out in the Custom Character Maker!" 0 i18n.strlit! i18n.id@ +crtext
+			extrahatcheck extraglassescheck
+		then
+	else
+		"cyoa-title.16227845895476882212" i18n.id! "CHALLENGE OF MODES II - COMPLETE!" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.15120705812266929074" i18n.id! "After beating 10 different game modes, you have earned a batch of 6 new hats and 8 new shades for the Custom Character Maker! This includes much sought after accessories such as:
+		" 0 i18n.strlit! .. "PRINCESS HAT (unisex)
+		DUNCE CAP
+		DISGUSTING BIRD
+		INCREDIBLE FACE DISGUISE
+		HI-TECH SHADES" 1 i18n.strlit! rbold .. "
+		AND MORE!
+		" 2 i18n.strlit! fbold $) i18n.fmt text!
+		extrahatcheck extraglassescheck
+	then
+	choice( "choice-block.10335699275911193696" i18n.id! "BACK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: challenge-statue3
+	gstats{ challenge-statue1 } 3 < if
+		"cyoa-title.9248280882246766539" i18n.id! "CHALLENGE OF MODES III" 0 i18n.strlit! i18n.id@ cyoa-title!
+		challenge-gamemodecheck 14 < if
+			($ "text-block.10418268854314407416" i18n.id! "Beat 14 different game modes to " 0 i18n.strlit! .. "unlock" 1 i18n.strlit! rainbold .. " an assortment of " 2 i18n.strlit! .. "12 NEW HATS" 3 i18n.strlit! rainbold .. " for the Custom Character Maker!" 4 i18n.strlit! $) i18n.fmt text!
+			($ "text-block.12999297496023042403" i18n.id! "Game Modes Beaten: " 0 i18n.strlit! bbold .. challenge-gamemodecheck 0 i18n.arg! $) i18n.fmt +crtext
+		else
+			($ "text-block.15594139676678264482" i18n.id! "You've beaten 14 different game modes!
+			" 0 i18n.strlit! .. "CHALLENGE COMPLETE!" 1 i18n.strlit! rainbold $) i18n.fmt text!
+			goodfx gstats{ 3 to challenge-statue1 } filesave{ save-global-stats }
+			"cyoa-text.440423419318477439" i18n.id! "New hats are permanently unlocked. Check them out in the Custom Character Maker!" 0 i18n.strlit! i18n.id@ +crtext
+			extrahatcheck
+		then
+	else
+		"cyoa-title.8747535382641093243" i18n.id! "CHALLENGE OF MODES III - COMPLETE!" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.16675125534623254699" i18n.id! "After beating 14 different game modes, you have earned a batch of 12 new hats for the Custom Character Maker! This includes much sought after hats such as:
+		" 0 i18n.strlit! .. "BIG FISH
+		TAM O' SHANTER
+		HEAD BOOT
+		CHEF HAT" 1 i18n.strlit! rbold .. "
+		AND MORE!
+		" 2 i18n.strlit! fbold $) i18n.fmt text!
+		extrahatcheck
+	then
+	choice( "choice-block.10335699275911193696" i18n.id! "BACK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: challenge-statue4
+	gstats{ challenge-statue1 } 4 < if
+		"cyoa-title.16201897630397215574" i18n.id! "CHALLENGE OF MODES IV" 0 i18n.strlit! i18n.id@ cyoa-title!
+		gstats{ best-gamemode-streak 4 } > challenge-gamemodecheck 13 > and if
+			($ "text-block.1275861678676238321" i18n.id! "You've streaked 5 different game modes!
+			" 0 i18n.strlit! .. "CHALLENGE COMPLETE!" 1 i18n.strlit! rainbold $) i18n.fmt text!
+			goodfx gstats{ 4 to challenge-statue1 } filesave{ save-global-stats }
+			"cyoa-text.440423419318477439" i18n.id! "New hats are permanently unlocked. Check them out in the Custom Character Maker!" 0 i18n.strlit! i18n.id@ +crtext
+			extrahatcheck
+		else
+			($ "text-block.17255887336850124390" i18n.id! "After beating the previous challenges, get a win streak of 5 different game modes to " 0 i18n.strlit! .. "unlock" 1 i18n.strlit! rainbold .. " an assortment of " 2 i18n.strlit! .. "18 NEW HATS" 3 i18n.strlit! rainbold .. " for the Custom Character Maker!" 4 i18n.strlit! $) i18n.fmt text!
+			($ "text-block.12999297496023042403" i18n.id! "Game Modes Beaten: " 0 i18n.strlit! bbold .. challenge-gamemodecheck 0 i18n.arg! $) i18n.fmt +crtext
+			($ "text-block.11573396614807949980" i18n.id! "Best Streak of Different Game Modes: " 0 i18n.strlit! bbold .. gstats{ best-gamemode-streak } 0 i18n.arg! $) i18n.fmt +crtext
+		then
+	else
+		"cyoa-title.12249764058359350576" i18n.id! "CHALLENGE OF MODES IV - COMPLETE!" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.8598240009213575820" i18n.id! "After streaking 5 different game modes, you have earned a batch of 18 new hats for the Custom Character Maker! This includes much sought after hats such as:
+		" 0 i18n.strlit! .. "GNOMEY CAP
+		TIN FOIL HAT
+		CARDBOARD MASK
+		WARLOCK HAT" 1 i18n.strlit! rbold .. "
+		AND MORE!
+		" 2 i18n.strlit! fbold $) i18n.fmt text!
+		extrahatcheck
+	then
+	choice( "choice-block.10335699275911193696" i18n.id! "BACK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: jerk-dingus
+	"cyoa-title.4817743752549113480" i18n.id! "The Jerk Store Called" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.17012224163010660495" i18n.id! "YOU'RE A JERK
+	OK, THAT'LL BE FIVE DOLLARS!
+
+	THANKS FOR SHOPPING
+	AT THE JERK STORE" 0 i18n.strlit! i18n.id@ text!
+	choice( "choice-block.6839918221177584079" i18n.id! "THEY'RE ALL OUT OF YOU" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: roaming-capyrun
+	"cyoa-title.15126850099763751699" i18n.id! "The Roaming Rodent" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13034204091480711230" i18n.id! "The rodent thing " 0 i18n.strlit! .. "(Capybara? Very large gerbil?)" 1 i18n.strlit! pbold .. " flees when you approach it.
+	It runs to the " 2 i18n.strlit! .. "NORTH-EAST!" 3 i18n.strlit! rainbold $) i18n.fmt text!
+	clear-cyoa deleteme
+;
+
+cyoa: ugnome-note
+	"cyoa-title.2536648121332145004" i18n.id! "From the Desk of Unomey" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.9228151018323542359" i18n.id! "The note reads as follows:" 0 i18n.strlit! $) i18n.fmt cyoa-text! 
+	"cyoa-text.12752306144316284582" i18n.id! "GET OUT OF MY HOUSE, YOU NERD!" 0 i18n.strlit! i18n.id@ pbold +crtext
+;
+
+// : tutorial-repeat 0 saveslot! MAIN_EVENT_NEW main-post-event "events/tutorial.df" $load-region to-mission ;
+: tutorial-repeat 0 saveslot! gstats{ 0 to tutorial-done save } sys_reset ;
+
+cyoa: tutorial
+	"Tutorial" $upper cyoa-title!
+	someicon
+	($ "text-block.4981422577535617822" i18n.id! "You can repeat the tutorial here!
+	This is handy if you missed info on things like dropping weapons, or throwing furniture.
+	This option will put you back on the title screen, just hit START to go into the tutorial again." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	
+		choice( "choice-block.7371116003843051647" i18n.id! "EXIT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.8169682618859637563" i18n.id! "Repeat Tutorial" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: tutorial-repeat
+;
+
+: dingus-deleted-dialog
+	FLASHY "BELETED!" .. $cyoa-ok-dialog "Dingus" $upper cyoa-title!
+;
+
+: deletedata-gstats gstats{ gstats-clear } sys_reset 5 0.95 2dup rumble-camera rumble-gui sfx{ rumble } dingus-deleted-dialog ;
+: deletedata-custchars filesave{ custchars-clear save-custchars load-custchars } dingus-deleted-dialog sfx{ creepy } ;
+: deletedata-both deletedata-custchars deletedata-gstats ;
+
+cyoa-blank: deletedata-gstats-confirm
+	"cyoa-text.4582216108343954793" i18n.id! "Are you sure you want to delete your stats, perks, and traits? This will also delete things such as game mode progress." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.13019123120577717559" i18n.id! "NOTE: Selecting this option will quit to the title screen." 0 i18n.strlit! i18n.id@ pbold +crtext
+	choice( "choice-block.17945810586434619122" i18n.id! "NO" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.10490024987764252750" i18n.id! "YES, DELETE THEM" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: deletedata-gstats
+;
+
+cyoa-blank: deletedata-custchars-confirm
+	"cyoa-text.14890756982155666174" i18n.id! "Are you sure you want to delete all your custom characters?" 0 i18n.strlit! i18n.id@ text!
+	choice( "choice-block.17945810586434619122" i18n.id! "NO" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.10490024987764252750" i18n.id! "YES, DELETE THEM" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: deletedata-custchars
+;
+
+cyoa-blank: deletedata-both-confirm
+	"cyoa-text.8777187660530936527" i18n.id! "Are you sure you want to delete stats, perks, traits, and your custom characters? This will also delete things such as game mode progress." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.13019123120577717559" i18n.id! "NOTE: Selecting this option will quit to the title screen." 0 i18n.strlit! i18n.id@ pbold +crtext
+	choice( "choice-block.17945810586434619122" i18n.id! "NO" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.16595628669669806844" i18n.id! "YES, DELETE ALL" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: deletedata-both
+;
+
+// Do ARE YOU SURE? choices too
+cyoa: deletedata
+	"Data Clear" $upper cyoa-title!
+	"cyoa-text.17765877383112877174" i18n.id! "I'M THE DATA DELETION DINGUS
+	I WILL DELETE ALL OF YOUR DATA!" 0 i18n.strlit! i18n.id@ rbold text!
+	"cyoa-text.8078145387329994437" i18n.id! "The skeleton makes rattling noises.
+	You can delete your game data here! Though, you probably shouldn't." 0 i18n.strlit! i18n.id@ +crtext
+	choice( "choice-block.7371116003843051647" i18n.id! "EXIT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.16811352532108902390" i18n.id! "Custom Characters" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: deletedata-custchars-confirm
+	choice( "choice-block.1090999300682806419" i18n.id! "Stats and Perks" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: deletedata-gstats-confirm
+	choice( "choice-block.15190767718316968278" i18n.id! "Clear Both" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: deletedata-both-confirm
+; 
+
+cyoa-blank: freeZP-give-go
+	iicon
+	"cyoa-text.12073217727765199042" i18n.id! "ZOMBO POINTS increased to 99!" 0 i18n.strlit! i18n.id@ rainbold text!
+	goodfx gstats{ 99 to zombo-point save }
+	
+;
+
+cyoa: freeZP-give
+	"cyoa-title.17176098463186664959" i18n.id! "Zombo Point Giveaway!" 0 i18n.strlit! i18n.id@ cyoa-title! iicon
+	"cyoa-text.4261942925845399806" i18n.id! "WELL IT'S THE TESTING BRANCH
+	SO I CAN GIVE YOU SOME ZOMBO POINTS" 0 i18n.strlit! i18n.id@ bbold text!
+	gstats{ zombo-point } 99 < if 
+		choice( "choice-block.3505628765899230706" i18n.id! "Give me those Zombo Points" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: freeZP-give-go
+	else
+		"COME BACK WHEN YOU HAVE LESS THAN 99 ZP!" bbold
+	then +crtext
+	choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	
+;
+
+cyoa-blank: gamemode-unlockening
+	iicon
+	"cyoa-text.363810609827635605" i18n.id! "Gamemodes unlocked!" 0 i18n.strlit! i18n.id@ rainbold text!
+	RED "TELL THE OTHER SYCAMORE, IF I SEE HIM, I AM GOING TO VAPORISE HIM." .. +crtext
+	WHITE "You had no idea the tree wars ran so deep." .. +crtext
+	goodfx 
+	
+	gstats{ 1 to wins-deadlier } 
+	gstats{ 1 to wins-infectionmode } 
+	gstats{ 1 to wins-4jerks }
+	gstats{ 1 to wins-4jerksEX } 
+	gstats{ 1 to wins-mutationmode } 
+	gstats{ 1 to wins-marathon } 
+	
+;
+
+cyoa-blank: perk-unlockening
+	iicon
+	"cyoa-text.8850154545396312620" i18n.id! "Perks and traits unlocked!" 0 i18n.strlit! i18n.id@ rainbold text!
+	PURPLE "you don't seem so evil." .. +crtext
+	RED "OH YOU HAVE NO IDEA. JUST THIS WEEK I LOBBED A GNOME OFF A CLIFF." .. +crtext
+	WHITE "Who could admit such a heinous crime?" .. +crtext
+	goodfx 
+	
+	gstats{ 3 to perk-healthcare }
+	gstats{ 3 to perk-mechanic }
+	gstats{ 3 to perk-athlete }
+	gstats{ 3 to perk-fighter }
+	gstats{ 3 to perk-surgeon }
+	gstats{ 3 to perk-gungineer }
+	gstats{ 3 to perk-guncrazy }
+	gstats{ 3 to perk-carnut }
+	gstats{ 3 to perk-megabuff }
+	gstats{ 3 to perk-ultrafit }
+	gstats{ 3 to perk-bruiser }
+	gstats{ 3 to perk-martialartist }
+	gstats{ 3 to perk-dogfriend }
+	gstats{ 3 to perk-explorer }
+
+	gstats{ 3 to perk-pathfinder }
+	gstats{ 3 to perk-haggler }
+	gstats{ 3 to perk-hiddenpotential }
+	gstats{ 3 to perk-exwrestler }
+	gstats{ 3 to perk-trademark }
+	gstats{ 3 to perk-naturalshot }
+	gstats{ 3 to perk-tstc }
+	gstats{ 3 to perk-shieldofhope }
+	gstats{ 3 to perk-archer }
+	gstats{ 3 to perk-pyro }
+
+	gstats{ 3 to perk-fierce }
+
+	gstats{ 3 to perk-support }
+	gstats{ 3 to perk-jackall }
+
+	gstats{ 3 to perk-tavern  }
+	gstats{ 3 to perk-kensai }
+	gstats{ 3 to perk-ranger  }
+
+	gstats{ 3 to perk-fencer  }
+	gstats{ 3 to perk-bigshot }
+
+	gstats{ 1 to trait-specialist }
+	gstats{ 1 to trait-animefan }
+	gstats{ 1 to trait-travellight }
+	gstats{ 1 to trait-grappler }
+	gstats{ 1 to trait-herotype }
+	gstats{ 1 to trait-soundsleep }
+	gstats{ 1 to trait-cityseek }
+	gstats{ 1 to trait-tinyeat }
+	gstats{ 1 to trait-gourmand }
+	gstats{ 1 to trait-phoenix }
+	gstats{ 1 to trait-fireproof }
+	gstats{ 1 to trait-fastlearn }
+
+	gstats{ 1 to trait-rand }
+	gstats{ 1 to trait-backwall }
+	
+	filesave{ save-global-stats }
+	perkdef{ defperks }
+	
+;
+
+cyoa: gamemode-unlocker
+	"cyoa-title.15956578668382268837" i18n.id! "TESTBRANCH UNLOCKER" 0 i18n.strlit! i18n.id@ cyoa-title! iicon
+	"cyoa-text.1159559248114731609" i18n.id! "I'M THE BIGGER AND EVIL-ER OF THE TWO
+	ANYWAY, I HEARD YOU NEED SOME GAMEMODES UNLOCKING
+	LET ME HACK THE MAINFRAME REAL QUICK" 0 i18n.strlit! i18n.id@ rbold text!
+	choice( "choice-block.13120828173847412362" i18n.id! "Give me those new gamemodes" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gamemode-unlockening
+	choice( "choice-block.8677408786173345742" i18n.id! "Give me all the perks & traits" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: perk-unlockening
+	choice( "choice-block.13999959462273922775" i18n.id! "OK NERD" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	
+;
+
+} } }
+
+map{ regiondef{
+
+: info-dingus
+	nomove-npc
+	40 lt .character@ .specialtype!
+	' infostats lt .cyoa!
+;
+
+: tutorial-dingus
+	nomove-npc
+	10 lt .character@ .specialtype!
+	' tutorial lt .cyoa!
+;
+
+: delete-dingus
+	nomove-npc
+	78 lt .character@ .specialtype!
+	' deletedata lt .cyoa!
+;
+
+: perk-event args( me eventid perk ) THING_EVENT_TIMER <- eventid <> if then;
+
+	<- me .cyoa@ 0= if then; // Just time out, don't display icon anymore
+
+	15 <- me .repeating_timer
+
+	<- me .nearest? if "" <- me .report then;
+
+	// <- me .loot@ dup 0= if drop 1 GREEN "$" .. else looticon then
+	// <- me GREEN "11" .. looticon - a ?
+	
+	<- perk 1 < if
+		<- me "?" pbold
+	else
+		<- me <- perk bbold
+	then 1 swap <- me .reportdurnow
+;
+
+
+(*
+	EXAMPLE USAGE: Create a new event handler for the specified value
+
+	gstats{ toilets-opened } pe: perk-event-toilet
+*)
+
+: pe: token $create last >body ! does> @ execute perk-event ;
+
+: gstat: postpone gstats{ postpone ' postpone } ;
+
+gstats{ ' perk1-stockleft } pe: perk1-stockleft-event
+gstat: perk2-stockleft pe: perk2-stockleft-event
+gstat: perk3-stockleft pe: perk3-stockleft-event
+gstat: trait1-stockleft pe: trait1-stockleft-event
+gstat: gnome-stockleft pe: gnome-stockleft-event
+gstat: twitter-twitsleft pe: twitter-twitsleft-event
+
+: total-unlocktally gstats{ perk1-unlocktally perk2-unlocktally perk3-unlocktally trait1-unlocktally + + + } ;
+// 14 right now without any unlocked, has to be increased if new perks are added that are pre-unlocked
+
+: total-upgradetally gstats{ perk1-upgradetally perk2-upgradetally perk3-upgradetally + + } ;
+// 23 with nothing unlocked currently.
+// Need to upgrade zombotown.df if either upgradetally or unlocktally changes.
+
+: unlocker-shared
+	// new-camper
+	nomove-npc
+	// 0.01 lt .character@ .ai.wander_chance!
+	1 lt .timer!
+;
+
+: perk-dingus unlocker-shared
+		
+	57 lt .character@ .specialtype!
+	' perk1-stockleft-event lt .events!
+	' perk-dingus lt .cyoa!
+;
+
+: perk1-dingus unlocker-shared
+		
+	12 lt .character@ .specialtype!
+	' perk1-stockleft-event lt .events!
+	' perk1-dingus lt .cyoa!
+;
+
+: perk2-dingus unlocker-shared
+		
+	25 lt .character@ .specialtype!
+	' perk2-stockleft-event lt .events!
+	' perk2-dingus lt .cyoa!
+;
+
+: perk3-dingus unlocker-shared
+		
+	46 lt .character@ .specialtype!
+	' perk3-stockleft-event lt .events!
+	' perk3-dingus lt .cyoa!
+;
+
+: trait1-dingus unlocker-shared
+		
+	24 lt .character@ .specialtype!
+	' trait1-stockleft-event lt .events!
+	' trait1-dingus lt .cyoa!
+;
+
+: jerk-dingus
+	// new-camper
+	nomove-npc
+	21 lt .character@ .specialtype!
+	
+	' trader-event lt .events!
+	1 lt .timer!
+
+	' jerk-dingus lt .cyoa!
+;
+
+: challenge-statue1 
+	spawn special_objects48_base_id 0x 24 + 2 + lt .spriteid! bbox immovable
+	' challenge-statue1 lt .cyoa!
+;
+
+: challenge-statue2
+	spawn special_objects48_base_id 0x 24 + 1 + lt .spriteid! bbox immovable
+	' challenge-statue2 lt .cyoa!
+;
+
+: challenge-statue3
+	spawn special_objects48_base_id 0x 24 + 3 + lt .spriteid! bbox immovable
+	' challenge-statue3 lt .cyoa!
+;
+
+: challenge-statue4
+	spawn special_objects48_base_id 0x 24 + 0 + lt .spriteid! bbox immovable
+	' challenge-statue4 lt .cyoa!
+;
+
+: generalinfo-duder
+	nomove-npc
+	' gameinfo lt .cyoa!
+;
+
+: unlockgnome unlocker-shared
+	lt .character@ .gnomify2
+	' gnome-stockleft-event lt .events!
+	' unlockgnome lt .cyoa!	
+;
+
+: ugnome-note wrotenote cyoa{ ' ugnome-note cyoa! } ;
+
+: unlockgnome-hut gstats{ ugnome-found } 1 < if unlockgnome else ugnome-note then ;
+: capy-gnort args( me )
+	<- me ($ "text-block.16122684820578837347" i18n.id! "*GNORT*" 0 i18n.strlit! rbold $) i18n.fmt <- me
+	.sprayit
+	// statmod{ .report } clear-cyoa
+	sfx{ sing 500 fx .d! 2.25 fx .pitch! 0.9 fx .q! <- me .adjust-vol } 
+;
+
+: capy-chat args( me )
+	gstats{ ugnome-found } 0 > if
+		<- me capy-gnort
+	else
+		cyoa{ roaming-capyrun }
+	then
+	; 
+
+: roaming-capybara
+	new-camper lt .character@ .gerbilfy
+	// 0.06 lt .character@ .ai.wander_chance!
+	' capy-chat lt .cyoa!
+;
+
+: hut-capybara
+	new-npc lt .character@ .gerbilfy
+	' capy-gnort lt .cyoa!
+;
+
+: freeZP-dingus
+	nomove-npc 
+	40 lt .character@ .specialtype!
+	
+	' trader-event lt .events!
+	1 lt .timer!
+	' freeZP-give lt .cyoa!
+;
+
+: evilsycamore-dingus
+	// new-camper
+	nomove-npc
+	147 lt .character@ .specialtype!
+	1 lt .character@ .female! 
+	' trader-event lt .events!
+	1 lt .timer!
+	' gamemode-unlocker lt .cyoa!
+;
+
+: twitter-chicken
+	nomove-npc
+	lt .character@ .chickenify
+	300 angle-colour 2 rgb* lt .clr!
+
+	' twitter-twitsleft-event lt .events!
+	1 lt .timer!
+	' twitterbird lt .cyoa!
+;
+
+} }
+
+// MANDIBLE
+
+cyoa{ regiondef{
+
+cyoa: sycamore-dingus
+	"cyoa-title.6836170249039544361" i18n.id! "Professor Sycamore" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.17323490777452317833" i18n.id! "Don't say timber, it gives me bad memories." 0 i18n.strlit! i18n.id@ pbold text!
+	"cyoa-text.7779416394073682709" i18n.id! "--- Professor Sycamore
+	Creator of: Death Road to Sycamore" 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.10840696203146123705" i18n.id! "Former modder, now DR2C's developer." 0 i18n.strlit! i18n.id@ rbold +crtext
+	"cyoa-text.9706168611888459452" i18n.id! "Contributed the PANCREAS, MANDIBLE, QUADRICEPS, RETINA & STOMACH updates." 0 i18n.strlit! i18n.id@ bbold +crtext
+	"cyoa-text.8105298513511725014" i18n.id! "BTW, the hatchet mafia is going to kill me." 0 i18n.strlit! i18n.id@ pbold +crtext 	
+	choice( "choice-block.1554256250704569583" i18n.id! "SICK-ERMORE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: modguard-dingus
+	"cyoa-title.2959726170583675502" i18n.id! "Hut Within a Hut" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.16410303682575658047" i18n.id! "I am the guardian of the Contributor Hut!
+	Past me are creators that have contributed new content to the Death Road! They are creators of Death Road to Canada mods, from our Discord! " 0 i18n.strlit! i18n.id@ text! "cyoa-text-append.17965376360290181694" i18n.id! "#mod-showcase" 0 i18n.strlit! i18n.id@ pbold +text "cyoa-text-append.7785925385312352278" i18n.id! " and " 0 i18n.strlit! i18n.id@ +text "cyoa-text-append.2372407362923884025" i18n.id! "#deathroad-modding" 0 i18n.strlit! i18n.id@ pbold +text 
+	
+	"cyoa-text.7940224449775389840" i18n.id! "Come inside to read their words of inspiration, and learn what they have added in each update!
+	It is a hut within the larger Info Hut!" 0 i18n.strlit! i18n.id@ +crtext
+	choice( "choice-block.685677807522069398" i18n.id! "Let's check out this hut" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+// Omentum
+cyoa: arq-dingus
+	"cyoa-title.15011880620219290675" i18n.id! "Arq" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"No really, I'm just some random guy." pbold cyoa-text!
+	"cyoa-text.16328706603807199758" i18n.id! "--- Arq
+	Creator of: drtc+, 100%OJ DRTC crossover, and more" 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.948386639311692372" i18n.id! "Contributions for OMENTUM Update: " 0 i18n.strlit! i18n.id@ rbold +crtext
+	"cyoa-text.280390132278456154" i18n.id! "+ Special characters Br*ck, Carter, Johnny, and Arq
+	+ Perks Fierce Hitter, Supporter, and Jack of All Trades
+	+ Traits Unpredictable and BACK TO THE WALL" 0 i18n.strlit! i18n.id@ bbold +crtext
+	"cyoa-text.14330711746639658989" i18n.id! "+ The FIRE EXTINGUISHER
+	+ AI Support for Grappler" 0 i18n.strlit! i18n.id@ bbold +crtext
+	"cyoa-text.4207668882629045890" i18n.id! "+ Small bug fixes" 0 i18n.strlit! i18n.id@ bbold +crtext
+	choice( "choice-block.16349099658720412445" i18n.id! "Thanks bro" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+\ stomach library 
+
+cyoa: librarian-dingus
+	"cyoa-title.1291892102861089620" i18n.id! "THE INFOMATIC LIBRARY" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.15909333020435420825" i18n.id! "hi there! welcome to the library." 0 i18n.strlit! i18n.id@ pbold text!
+	"cyoa-text.3138237787395063783" i18n.id! "Here you will find more detailed explanations of DRTC's stats and mechanics." 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.11851367098696831057" i18n.id! "All the info is labelled and free! You can read by interacting with the objects here." 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.8622889175402557149" i18n.id! "You may be wondering: how am I both here AND in the INFO HUT?" 0 i18n.strlit! i18n.id@ pbold +crtext
+	"cyoa-text.3502266442679513020" i18n.id! "It's very simple - UR MOM. Oh, and breaking causality, that too." 0 i18n.strlit! i18n.id@ pbold +crtext 	
+	choice( "choice-block.13001094608499484812" i18n.id! "OK JERK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: blackboard_combat_2
+	"cyoa-title.12425170549978389614" i18n.id! "NOTES ON COMBAT: 2" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.3882576093679746570" i18n.id! "Knocking down zombies is sometimes just as good as killing them." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.15723017218438118248" i18n.id! "Knocked down zombies always take at least 1 damage. Even a punch can kill zombies this way!" 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.1690443842508040355" i18n.id! "In addition, zombies in this state take 2x the damage from weapons." 0 i18n.strlit! i18n.id@ pbold +crtext
+	"cyoa-text.17915624575516160816" i18n.id! "Zombies on the floor are harder to move compared to upright ones." 0 i18n.strlit! i18n.id@ +crtext
+	choice( "choice-block.10120593640604630402" i18n.id! "THANKS FOR THE INFODUMP" 0 i18n.strlit! $) i18n.fmt ($ swap )choice 
+; 
+
+cyoa: blackboard_combat_1 
+	"cyoa-title.6080246474050746941" i18n.id! "NOTES ON COMBAT: 1" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.17070443525979343587" i18n.id! "Nearly all melee and ranged hits inflict stun to a zombie." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.13221848213299003152" i18n.id! "Whip class weapons are special, as they inflict stun for extra time compared to normal." 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.13544621811111420776" i18n.id! "Stunned zombies cannot do anything. This includes grappling and biting characters." 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.10601200298208560773" i18n.id! "You can also achieve this effect by knocking zombies down." 0 i18n.strlit! i18n.id@ pbold +crtext
+	choice( "choice-block.11872914637489691228" i18n.id! "THANKS NERD" 0 i18n.strlit! $) i18n.fmt ($ swap )choice 
+	choice( "choice-block.8172843620067814586" i18n.id! "Study combat further" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: blackboard_combat_2
+;
+
+cyoa: blackboard_combat
+	"cyoa-title.9307646240750466151" i18n.id! "NOTES ON COMBAT: 0" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.10596717658975634158" i18n.id! "All damage dealt to zombies, whether melee, explosion or bullet, is randomised." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.15558207184139433583" i18n.id! "Damage is a random number from 1 to 5, multiplied by weapon power, rounded down." 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.7881642370929674670" i18n.id! "For example, a hatchet has a power of 1.25. If a hatchet swing hits a zombie and rolls a 3, it would deal..." 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.4345482120992427483" i18n.id! "1.25 * 3 = 3.75, rounded down -> 3 damage to the zombie." 0 i18n.strlit! i18n.id@ pbold +crtext
+	"cyoa-text.16489694437763081205" i18n.id! "On every mode except MUTATION EXTREME, zombies have 5 HP." 0 i18n.strlit! i18n.id@ +crtext 	
+	choice( "choice-block.13999959462273922775" i18n.id! "OK NERD" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.8172843620067814586" i18n.id! "Study combat further" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: blackboard_combat_1
+;
+
+\ : DX WHITE 0x e0 $chr .. ;
+\ : D: WHITE 0x e1 $chr .. ;
+\ : :( WHITE 0x e2 $chr .. ;
+\ : :| WHITE 0x e3 $chr .. ;
+\ : :) WHITE 0x e4 $chr .. ;
+\ : :D WHITE 0x e5 $chr .. ;
+\ : =D WHITE 0x e6 $chr .. ;
+\ : ;) WHITE 0x 3 $chr .. ;
+: =DD WHITE 0x 16 + $chr .. ;
+
+: ORANGE GREEN ROLLCLR .. ;
+: TEAL PURPLE ROLLCLR .. ;
+: NAVY RED ROLLCLR .. ;
+: LIME BLUE ROLLCLR .. ;
+: NAVYBLUE RED ROLLCLR .. ;
+: YELLOW ORANGE BRIGHTER .. ;
+: ICE PINK ROLLCLR .. ;
+: BPFLASH SKULL ROLLCLR .. ; // blue and pink
+: BWFLASH BLINKY ROLLCLR .. ; // black and white
+: PBFLASH ORANGE BWFLASH .. ; // purple and black
+: PINKFLASH LIME BWFLASH .. ; // pink and black
+: LIMEFLSAH BLUE BWFLASH .. ;  // lime and black
+: BLUEFLASH RED BWFLASH .. ;  // black and blue
+: PINKFLASH2 YELLOW BWFLASH .. ; // a softer pink flash
+: ICY PINKFLASH2 BWFLASH .. ; // light blue and black!
+: YELLOWFLASH ICY BWFLASH .. ; // yellow and black
+: LIMEFLASH NAVYBLUE BWFLASH .. ; // lime and black
+: REDFLASH LIMEFLASH BWFLASH .. ; // red and black 
+: MONTY GREEN BWFLASH .. ;
+
+: rbold ($ RED .. swap .. WHITE $) ;
+: rainbold ($ RAINBOW .. swap .. WHITE $) ;
+: pbold ($ PURPLE .. swap .. WHITE $) ;
+: bbold ($ BLUE .. swap .. WHITE $) ;
+: obold ($ ORANGE .. swap .. WHITE $) ;
+: ybold ($ YELLOW .. swap .. WHITE $) ;
+: pibold ($ PINK .. swap .. WHITE $) ;
+: navybold ($ NAVYBLUE .. swap .. WHITE $) ;
+: limebold ($ LIME .. swap .. WHITE $) ;
+: ice ($ ICE .. swap .. WHITE $) ;
+: fbold ($ 5 textclr$ .. swap .. 0 textclr$ $) ;
+: orangeflash ($ ORANGE .. swap .. RAINBOW $) ;
+: icepulse ($ ICE .. swap .. FLASHY $) ;
+: redflash ($ RED .. swap .. RAINBOW $) ;
+: iceflash ($ TEAL .. swap .. WHITE $) ;
+
+cyoa: blackboard_chars_2 
+	"cyoa-title.13021532742682714992" i18n.id! "NOTES ON CHARACTERS: 2" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.8790561464027355257" i18n.id! "A good team is made up of a mix of support and combat characters." 0 i18n.strlit! i18n.id@ text!
+	"GOOD MELEE CHAR COMBOS: " rbold "Megabuff + Warrior, Martial Artist + Warrior, Fighter + Warrior, Fighter + Craftsman, Kensai + Berserk" .. +crtext
+	"GOOD RANGED CHAR COMBOS: " obold "Natural Shot + Calm Under Fire, Ranger + Hyperfixated, Gun Collector + Calm Under Fire, Gun Collector + Hyperfixated" ..  +crtext
+	"GOOD SUPPORT CHAR COMBOS: " ybold "Health Care + Nurturing, Surgeon + Civilized, Car Nut + Paranoid, Car Nut + Craftsman" .. +crtext
+	"GOOD UTILITY OR HYBRID COMBOS: " bbold "Explorer + City Seeker, Explorer + Gourmand, Pathfinder + Paranoid, Gungineer + Civilized" .. +crtext 	
+	"cyoa-text.2745424414659712488" i18n.id! "Experiment for yourself!" 0 i18n.strlit! i18n.id@ +crtext
+	choice( "choice-block.6650532307093067102" i18n.id! "CHARACTER SCHMARACTER" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: blackboard_chars_1
+	"cyoa-title.3516528002080754634" i18n.id! "NOTES ON CHARACTERS: 1" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"Angry-Strong" rbold " ... at most " D: " composure, at least " :D " strength." .. .. .. .. .. text!
+	"Paranoid" obold " ... at most " D: " attitude, at least " :D " wits." .. .. .. .. .. +crtext
+	"Calmshot" ybold " ... at least " :D " composure, at least " :D " shooting." .. .. .. .. .. +crtext
+	"Oblivious" bbold " ... at most " D: " wits, at least " :D " attitude." .. .. .. .. .. +crtext
+	"Bandit" ice " ... at most " D: " composure, at most " D: " loyalty." .. .. .. .. .. +crtext 	
+	"Charming" pbold " ... at least " :D " wits, at least " :D " attitude." .. .. .. .. .. +crtext
+	"Irritating" pibold " ... at most " D: " attitude, at most " D: " wits." .. .. .. .. .. +crtext
+	"cyoa-text.17368540747840822725" i18n.id! "Notable perk+trait combos are on the next page." 0 i18n.strlit! i18n.id@ +crtext 
+	choice( "choice-block.17461127407579626455" i18n.id! "THANKS FREAK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.16065006186901963641" i18n.id! "Study chars further" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: blackboard_chars_2
+;
+
+cyoa: blackboard_chars
+	"cyoa-title.17808090311330398456" i18n.id! "NOTES ON CHARACTERS: 0" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.4354118986466746836" i18n.id! "Character perks generally affect action and combat. Traits generally affect personality." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.2438578059423195111" i18n.id! "Traits may give certain stat combos. These combos present useful options in road events." 0 i18n.strlit! i18n.id@ pbold +crtext
+	"Stats are measured " DX " to " =D ", or 0 to 6 in numbers. MAX BONUSES move the range. A +1 bonus to a stat means the range is " D: " to "  =DD  .. .. .. .. .. .. .. ", or 1 to 7 in numbers." .. +crtext
+	"For example, the Paranoid stat combo is granted by at least " :D " Wits and at most " .. D: " attitude." .. .. .. +crtext
+	"cyoa-text.16201567440847835890" i18n.id! "Further stat combinations will be listed on the next page." 0 i18n.strlit! i18n.id@ +crtext 	
+	choice( "choice-block.9219834702089646568" i18n.id! "OK DORK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.16065006186901963641" i18n.id! "Study chars further" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: blackboard_chars_1
+;
+
+cyoa: book_melee_2
+	"cyoa-title.8103028145553822568" i18n.id! "NOTES ON MELEE STATS: DEXTERITY" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.13895668373156218575" i18n.id! "Dexterity is powerful, but the rarest stat to train." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.13720538383401109799" i18n.id! "Dexterity increases movement speed, allowing you to juke or escape easier." 0 i18n.strlit! i18n.id@ pbold +crtext
+	"cyoa-text.11115133866463802442" i18n.id! "Sources of dexterity are difficult to come by. Under the most ideal conditions, you might reach 3 dexterity, if you're lucky and use the right trait." 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.10969708259428364069" i18n.id! "High dexterity can make it significantly more difficult to get bitten. In Extreme Weather Mode, high dexterity can be a hinderance due to ice." 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.7424357747409425940" i18n.id! "If you have high morale before the City of Crushed Hopes siege, your characters may gain dexterity. The easiest way to ensure this occurs is to have spare food supplies." 0 i18n.strlit! i18n.id@ pbold +crtext 	
+	choice( "choice-block.15523093105369327594" i18n.id! "THANKS GIGANERD" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	\ choice( "choice-block.16065006186901963641" i18n.id! "Study chars further" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: book_melee_2 
+;
+
+cyoa: book_melee_1
+	"cyoa-title.15859631538279166525" i18n.id! "NOTES ON MELEE STATS: FITNESS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.4806918629047690718" i18n.id! "Fitness is also important, but harder to train." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.13337463212088410207" i18n.id! "6 points in fitness increase stamina regen by 1x, additively. An additional 1x is added for every 5 levels of fitness afterwards." 0 i18n.strlit! i18n.id@ pbold +crtext
+	"cyoa-text.7380594907704947785" i18n.id! "For example, a char at 6 fitness recovers stamina at 2x as fast. At 11 fitness, 3x as fast." 0 i18n.strlit! i18n.id@ +crtext
+	"Intermittent levels of fitness (like 4, 5, 8 or 9) do " "NOT" rbold .. " provide regen benefits." .. +crtext
+	"cyoa-text.4819953800562692273" i18n.id! "Every 2 cumulative points in STR and FIT decrease melee weapon cooldown by 10%, up to 0.65s cooldown." 0 i18n.strlit! i18n.id@ pbold +crtext 	
+	choice( "choice-block.3984361107537294446" i18n.id! "THANKS MEGANERD" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.3869561551724154997" i18n.id! "Study melee further" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: book_melee_2 
+;
+
+cyoa: book_melee
+	"cyoa-title.2984911165482987447" i18n.id! "NOTES ON MELEE STATS: STRENGTH" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.5252475303497586036" i18n.id! "Strength is an important melee stat. It is one of the easiest to train." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.10097790628104584600" i18n.id! "Every point of strength (and fitness, too) reduces weapon swing stamina cost. Strength also allows you to throw heavier objects." 0 i18n.strlit! i18n.id@ pbold +crtext
+	"cyoa-text.2767555060241163863" i18n.id! "Chairs can be thrown with 0 strength. Most furniture requires at least 2. Most bathroom or kitchen pieces require 7 or more." 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.17549126193205998895" i18n.id! "Heavier objects tend to be more resilient and deal more damage on impact." 0 i18n.strlit! i18n.id@ +crtext
+	"IMPORTANT NOTE: STRENGTH DOES " "NOT" rbold .. " AFFECT MELEE DAMAGE." .. +crtext 	
+	choice( "choice-block.13999959462273922775" i18n.id! "OK NERD" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.3869561551724154997" i18n.id! "Study melee further" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: book_melee_1 
+;
+
+cyoa: book_ranged_3
+	"cyoa-title.2234398630893847778" i18n.id! "NOTES ON RANGED STATS: RIFLE STATS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"Cowboy Rifle" rbold " - scales slowly. Penetrates 0-2 targets. Works best at 6 shooting." .. text!
+	"Hunting Rifle" obold " - scales normally. Penetrates 1-6 targets. Works best at 8 shooting." .. +crtext
+	"Sniper Rifle" ybold " - scales normally. Penetrates 1-5 targets. Quiet. Works best at 8 shooting." .. +crtext
+	"Slug Shotgun" bbold " - scales normally. Penetrates 2-8 targets. Works best at 9 shooting." .. +crtext
+	"M.O.A.R" ice " - scales quickly. Penetrates 3-11 targets. Max at 7 shooting." .. +crtext
+	"Mamba" pbold " - scales normally. Penetrates 1-4 targets. Max at 6 shooting." .. +crtext 
+	"cyoa-text.14062872715027443160" i18n.id! "Don't forget firearms. Save your ammo. Auto-weapons are powerful too!" 0 i18n.strlit! i18n.id@ +crtext
+	choice( "choice-block.3161025724901588304" i18n.id! "OK SNIPER" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	\ choice( "choice-block.15343785557447535132" i18n.id! "Study ranged further" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: book_ranged_3 
+;
+
+cyoa: book_ranged_2
+	"cyoa-title.5373729607382869937" i18n.id! "RANGED STATS: LINEAR PENETRATION" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.12735590905670646820" i18n.id! "Linear penetration is exclusive to select weapons." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.2160100296761561843" i18n.id! "This type is found on slow-firing rifles, including but not limited to..." 0 i18n.strlit! i18n.id@ pbold +crtext
+	"cyoa-text.14832357278639643111" i18n.id! "Cowboy Rifle, Hunting Rifle, Sniper Rifle, M.O.A.R, Slug Shotgun, Mamba" 0 i18n.strlit! i18n.id@ rainbold +crtext
+	"cyoa-text.8029288093341321960" i18n.id! "Linear penetration is consistent; every shot from these weapons will penetrate. The number of targets hit from these weapons scales LINEARLY with shooting." 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.9003277222582748180" i18n.id! "Under the right circumstances these weapons can penetrate objects and shelves." 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.15876564782012656365" i18n.id! "Every target penetrated incurs a multiplicative damage/knockback loss of 18% for the bullet." 0 i18n.strlit! i18n.id@ pbold +crtext 
+	"cyoa-text.667889512390949357" i18n.id! "The next page outlines some common rifle stats." 0 i18n.strlit! i18n.id@ +crtext
+	choice( "choice-block.2064444350329880054" i18n.id! "OK MARKSMAN" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.15343785557447535132" i18n.id! "Study ranged further" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: book_ranged_3 
+;
+
+cyoa: book_ranged_1
+	"cyoa-title.10057825678168364944" i18n.id! "RANGED STATS: NORMAL PENETRATION" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.5689068694233570934" i18n.id! "Normal penetration is the most common type." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.17778309183239161693" i18n.id! "This type is found on many automatic weapons, and particularly in revolvers." 0 i18n.strlit! i18n.id@ pbold +crtext
+	"cyoa-text.6177283124384661461" i18n.id! "Normal penetration is RNG based. In order for a shot to penetrate in this way, it must kill the initial target." 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.8627396130453088130" i18n.id! "In most cases, this type of penetration may occasionally give an additional hit or two." 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.552359863101035761" i18n.id! "Furthermore, these bullets are blocked by objects." 0 i18n.strlit! i18n.id@ +crtext 
+	"cyoa-text.5172539394044564101" i18n.id! "The next page outlines linear penetration." 0 i18n.strlit! i18n.id@ +crtext
+	choice( "choice-block.17667572972703293545" i18n.id! "OK HOTSHOT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.15343785557447535132" i18n.id! "Study ranged further" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: book_ranged_2 
+;
+
+cyoa: book_ranged
+	"cyoa-title.7295357761724553985" i18n.id! "NOTES ON RANGED STATS: SHOOTING" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.9029001077719940738" i18n.id! "Shooting is helpful for all firearms and essential for some. Firing in bursts helps with recoil." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.15708176943699275222" i18n.id! "Every point of shooting reduces post-shot recoil and improves bullet piercing." 0 i18n.strlit! i18n.id@ pbold +crtext
+	"Firearms have two types of penetration:" " normal" rbold .. " and " .. "linear." bbold .. +crtext
+	"cyoa-text.2218853752081248585" i18n.id! "Normal penetration is for nearly all non-rifle weapons. It scales with shooting and is RNG-based." 0 i18n.strlit! i18n.id@ +crtext
+	"Linear penetration is more powerful, more versatile and consistent." .. +crtext 
+	"cyoa-text.14154974182348549216" i18n.id! "The next page outlines their differences." 0 i18n.strlit! i18n.id@ +crtext
+	choice( "choice-block.13999959462273922775" i18n.id! "OK NERD" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.15343785557447535132" i18n.id! "Study ranged further" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: book_ranged_1 
+;
+
+
+cyoa: book_support_1
+	"cyoa-title.14600661442260663300" i18n.id! "NOTES ON SUPPORT STATS: MECHANICAL" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.12381602130770691666" i18n.id! "The mechanical stat affects your ability to restore your car as it takes damage." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.7114605808580969529" i18n.id! "Characters with a very low mechanical stat cannot repair the car. Different cars require different mechanical skill to repair." 0 i18n.strlit! i18n.id@ pbold +crtext
+	"cyoa-text.870619312828181992" i18n.id! "Every repair made to a car increases the difficulty of the next. For example, if a car takes 2 mechanical skill to repair, next time it'll take 3." 0 i18n.strlit! i18n.id@ +crtext
+	"The normal starting car requires " :) .. " (4) mechanical skill to repair the first time. Car Nuts may roll for slightly easier-to-repair cars." .. +crtext
+	"cyoa-text.6756030220173192802" i18n.id! "Keeping your car intact makes the journey safer by preventing nasty events and allowing time (i.e day) progression." 0 i18n.strlit! i18n.id@ pbold +crtext
+	choice( "choice-block.9194601034824018849" i18n.id! "OK GREASEBALL" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+\ 	choice( "choice-block.2905069707047086069" i18n.id! "Study support further" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: book_support_1  
+;
+
+cyoa: book_support
+	"cyoa-title.8950545828013811260" i18n.id! "NOTES ON SUPPORT STATS: MEDICAL" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.5546846770199732511" i18n.id! "The medical stat affects how efficiently your party can heal. Healing events occur inbetween every road event." 0 i18n.strlit! i18n.id@ text!
+	"Characters with very a low medical stat may improve slightly when healing. When improving in this way, they may not improve beyond " :| " (3) skill." .. .. +crtext
+	"Characters with a spectacularly high medical stat do not even require medical supplies (" medicon .. ") to heal." pbold .. pbold +crtext
+	"At 0 medical, you may heal once per heal event for 4 " medicon .. ". At 2 medical, you can heal 1x per heal event for 2 " medicon .. " per time. At 5 medical, twice per time, for 1 " medicon .. " per time." .. .. .. +crtext
+	"cyoa-text.17203195330064752655" i18n.id! "High medical also presents an easy counter for certain road events." 0 i18n.strlit! i18n.id@ pbold +crtext 
+	"cyoa-text.12346053381876881069" i18n.id! "The next page outlines the mechanical stat." 0 i18n.strlit! i18n.id@ +crtext
+	choice( "choice-block.7220857920587221544" i18n.id! "OK DOC" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.2905069707047086069" i18n.id! "Study support further" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: book_support_1  
+;
+
+} }
+
+map{ regiondef{
+
+: sycamore-dingus
+	// new-camper
+	nomove-npc
+	121 lt .character@ .specialtype!
+	1 lt .character@ .female! 
+
+	' sycamore-dingus lt .cyoa!
+;
+
+\ stomach library stuff 
+
+: librarian-dingus
+	// new-camper
+	nomove-npc
+	121 lt .character@ .specialtype!
+	1 lt .character@ .female! 
+
+	' librarian-dingus lt .cyoa!
+;
+
+: blackboard_combat_display args( me eventid )  
+	<- eventid THING_EVENT_TIMER = if 
+		15 <- me .timer! 
+			1 "COMBAT" <- me .reportdurnow
+		then 
+; 
+
+: blackboard_combat 
+		spawn
+		100 lt .hitpoints!
+		80 lt .mass! 
+		special_objects32_base_id 222 + lt .spriteid! 
+		' blackboard_combat lt .cyoa! 
+		' blackboard_combat_display lt .events! 
+		1 lt .timer!
+; 
+
+: blackboard_chars_display args( me eventid )  
+	<- eventid THING_EVENT_TIMER = if 
+		15 <- me .timer! 
+			1 "CHARACTERS" <- me .reportdurnow
+		then 
+; 
+
+: blackboard_chars 
+		spawn
+		100 lt .hitpoints!
+		80 lt .mass! 
+		special_objects32_base_id 222 + lt .spriteid! 
+		' blackboard_chars lt .cyoa! 
+		' blackboard_chars_display lt .events!
+		1 lt .timer! 
+; 
+
+: book_melee_display args( me eventid )  
+	<- eventid THING_EVENT_TIMER = if 
+		15 <- me .timer! 
+			1 "MELEE STATS" <- me .reportdurnow
+		then 
+; 
+
+: book_melee
+		spawn 
+		special_objects16_base_id 17 0 2 rnd + + spriteid! 
+		100 lt .hitpoints! 
+		80 lt .mass!
+		' book_melee lt .cyoa! 
+		' book_melee_display lt .events!
+		1 lt .timer! 
+;
+
+: book_ranged_display args( me eventid )  
+	<- eventid THING_EVENT_TIMER = if 
+		15 <- me .timer! 
+			1 "RANGED STATS" <- me .reportdurnow
+		then 
+; 
+
+: book_ranged
+		spawn 
+		special_objects16_base_id 17 0 2 rnd + + spriteid! 
+		100 lt .hitpoints! 
+		80 lt .mass!
+		' book_ranged lt .cyoa! 
+		' book_ranged_display lt .events!
+		1 lt .timer! 
+;
+
+: book_support_display args( me eventid )  
+	<- eventid THING_EVENT_TIMER = if 
+		15 <- me .timer! 
+			1 "SUPPORT STATS" <- me .reportdurnow
+		then 
+; 
+
+: book_support
+		spawn 
+		special_objects16_base_id 17 0 2 rnd + + spriteid! 
+		100 lt .hitpoints! 
+		80 lt .mass!
+		' book_support lt .cyoa! 
+		' book_support_display lt .events!
+		1 lt .timer! 
+;
+
+: modder-dingus
+	// new-camper
+	nomove-npc
+	120 lt .character@ .specialtype!
+
+	' modguard-dingus lt .cyoa!
+;
+
+: arq-dingus
+	nomove-npc
+	lt .character@ .arqify // be a pain to have to set all those head stuff again since it uses a specialbody, not a specialtype
+	' arq-dingus lt .cyoa!
+;
+
+
+} }

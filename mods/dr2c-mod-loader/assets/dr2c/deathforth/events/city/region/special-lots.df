@@ -1,0 +1,382 @@
+// uses events/block/sharedcitylayout.df - Try splitting it up later
+uses events/city/building-pick-layout.df
+
+map{ regiondef{
+
+0 value special-lot-mode
+
+	// Pick random lot on specific row
+	: special-row-lot 1 maxrows clamp args( row )
+		<- row lotsperblock * dup lotsperblock 1- - ($ "text-block.18392735368406636322" i18n.id! "CURBUILD " 0 i18n.strlit! .. curbuild 0 i18n.arg! .. " LOTMAX " 1 i18n.strlit! .. lotmax 1 i18n.arg! .. " SPECIAL-LOT " 2 i18n.strlit! .. special-lot 2 i18n.arg! .. " SPECIAL-BUILD " 3 i18n.strlit! .. special-lot-build 3 i18n.arg! .. " PLOTS-LEFT " 4 i18n.strlit! .. plots-left 4 i18n.arg! $) i18n.fmt print to special-lot
+	;
+	
+	: curbuildprinter
+		($ "text-block.18392735368406636322" i18n.id! "CURBUILD " 0 i18n.strlit! .. curbuild 0 i18n.arg! .. " LOTMAX " 1 i18n.strlit! .. lotmax 1 i18n.arg! .. " SPECIAL-LOT " 2 i18n.strlit! .. special-lot 2 i18n.arg! .. " SPECIAL-BUILD " 3 i18n.strlit! .. special-lot-build 3 i18n.arg! .. " PLOTS-LEFT " 4 i18n.strlit! .. plots-left 4 i18n.arg! $) i18n.fmt print
+	;
+
+	// Pick a random lot between 1 and MAXROW rows
+	: special-toprows-lot ( maxrow ) 1 maxrows clamp
+		lotsperblock * 1 rnd to special-lot
+	;
+
+	: special-any-lot maxrows special-toprows-lot ;
+
+	: standard-lot 1 to special-lot-mode ;
+
+	: special-lots-init
+		special-lot-mode 1 = if special-any-lot then;
+	;
+
+	// Tack this on to the end of stuff we're already doing
+	: blocks-start blocks-start special-lots-init ;
+
+	: random-lot-base
+			0 stack
+			' dirt-lot shove
+			' concrete-lot shove
+			' gravel-lot shove
+			' grass-lot shove
+		shuffles pops execute drop
+	;
+
+	: example-lot-build args( locid )
+
+		"sign-text.4135591822042975007" i18n.id! "SHOP & GO" 0 i18n.strlit! i18n.id@ sign-text!
+		0.0 0.5 1 sign-bg!
+		0.0 0.5 1 sign-border!
+		1 1 1 sign-fg!
+
+		<- locid prefab{ 5 6 1 shop }
+
+		random-lot-base
+
+		walkway
+	;
+
+	: example-special-lot-premission
+		standard-lot
+		"whatever tags" to special-lot-tags
+		' example-lot-build to special-lot-build
+
+		premission
+	;
+
+// Special lots
+	
+	: bar-premission
+		standard-lot
+		
+		"events/inner/shoploc.df" $load
+		
+		"bar" to special-lot-tags
+		' make-a-pub to special-lot-build premission
+	;
+	
+	: gunshop-premission
+		standard-lot
+
+		"events/inner/shoploc.df" $load	
+
+		"gunshop" to special-lot-tags
+		' make-a-gunshop to special-lot-build premission
+	;
+
+	: foodshop-premission
+		standard-lot
+		
+		"events/inner/shoploc.df" $load
+		
+		"foodshop" to special-lot-tags
+		' make-a-foodshop to special-lot-build premission
+	;
+	
+	: petshop-premission
+		standard-lot
+		
+		"events/inner/shoploc.df" $load
+		
+		"petshop" to special-lot-tags
+		' make-a-petshop to special-lot-build premission
+	;
+	
+	: minimart-premission
+		standard-lot
+		
+		"events/siege/gasbar-location.df" $load
+		"../deathforth/paul/gasbar.txt" $add-rooms
+		
+		"gasstation" to special-lot-tags
+		' example-lot-build to special-lot-build premission
+	;
+	
+	: clinic-premission
+		standard-lot
+
+		"events/inner/clinicloc.df" $load
+		"../deathforth/rooms/clinic.txt" $add-rooms
+		
+		"clinic" to special-lot-tags
+		' make-a-clinic to special-lot-build premission
+	;
+	
+	: police-premission
+		standard-lot
+
+		"events/inner/policeloc.df" $load
+		"../deathforth/rooms/police.txt" $add-rooms
+		
+		"police" to special-lot-tags
+		' make-a-police to special-lot-build premission
+	;
+	
+	: office-premission
+		standard-lot
+		
+		"events/inner/officeloc.df" $load
+		"../deathforth/rooms/bigoffice.txt" $add-rooms
+		
+		"office" to special-lot-tags
+		' make-a-office to special-lot-build premission
+	;
+	
+	: gym-premission
+		standard-lot
+		
+		"events/inner/gymloc.df" $load
+		"../deathforth/rooms/arcadegym.txt" $add-rooms
+		
+		"gym" to special-lot-tags
+		' make-a-gym to special-lot-build premission
+	;
+
+	: rescueapt-premission
+		standard-lot
+		
+		"events/inner/toughhouseloc.df" $load
+		
+		"rescueapartment" to special-lot-tags
+		' make-a-rescueapt to special-lot-build premission
+	;
+	
+	: rescuedogapt-premission
+		standard-lot
+		
+		"events/inner/toughhouseloc.df" $load
+		
+		"rescuedogapartment" to special-lot-tags
+		' make-a-barkapt to special-lot-build premission
+	;
+	
+	: infestedhouse-premission
+		standard-lot
+		
+		"events/inner/toughhouseloc.df" $load
+		
+		"infestedhouse" to special-lot-tags
+		' make-a-infest to special-lot-build premission
+	;
+	
+	: bannerhouse-premission
+		standard-lot
+		
+		"events/inner/toughhouseloc.df" $load
+		
+		"bannerhouse" to special-lot-tags
+		' make-a-banner to special-lot-build premission
+	;
+	
+	: sporting-premission
+		standard-lot
+		
+		"events/inner/shoploc.df" $load
+		
+		"sportingshop" to special-lot-tags
+		' make-a-sportshop to special-lot-build premission
+	;
+	
+	: jockshop-premission
+		standard-lot
+		
+		"events/inner/shoploc.df" $load
+		
+		"jockshop" to special-lot-tags
+		' make-a-jockshop to special-lot-build premission
+	;
+	
+	: campingshop-premission
+		standard-lot
+		
+		"events/inner/shoploc.df" $load
+		
+		"campingshop" to special-lot-tags
+		' make-a-camping to special-lot-build premission
+	;
+	
+	: hardwareshop-premission
+		standard-lot
+		
+		"events/inner/shoploc.df" $load
+		
+		"hardwareshop" to special-lot-tags
+		' make-a-hardware to special-lot-build premission
+	;
+	
+	: umbrellashop-premission
+		standard-lot
+		
+		"events/inner/shoploc.df" $load
+		
+		"umbrellashop" to special-lot-tags
+		' make-a-umbrella to special-lot-build premission
+	;
+	
+	: drugshop-premission
+		standard-lot
+		
+		"events/inner/shoploc.df" $load
+		
+		"drugshop" to special-lot-tags
+		' make-a-drugshop to special-lot-build premission
+	;
+	
+	: arcade-premission
+		standard-lot
+		
+		"events/inner/arcadeloc.df" $load
+		"../deathforth/rooms/arcadegym.txt" $add-rooms
+		
+		"arcade" to special-lot-tags
+		' make-a-arcade to special-lot-build premission
+	;
+	
+	: restaurant-premission
+		standard-lot
+		
+		"events/inner/shoploc.df" $load
+		
+		"restaurant" to special-lot-tags
+		' make-a-restaurant to special-lot-build premission
+	;
+	
+	: bookstore-premission
+		standard-lot
+		
+		"events/inner/shoploc.df" $load
+		
+		"bookshop" to special-lot-tags
+		' make-a-bookshop to special-lot-build premission
+	;
+	
+	: furnshop-premission
+		standard-lot
+		
+		"events/inner/shoploc.df" $load
+		
+		"furnstore" to special-lot-tags
+		' make-a-furnshop to special-lot-build premission
+	;
+	
+	: coffee-premission
+		standard-lot
+		
+		"events/inner/coffeeloc.df" $load
+		
+		"coffee" to special-lot-tags
+		' make-a-coffee to special-lot-build premission
+	;
+	
+	: example-special-choice choice( "choice-block.14669383852468810464" i18n.id! "VERY SPECIAL EMPTY BUILDING" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: example-special-lot-premission ;
+	
+	: bar choice( "choice-block.2501878906856085396" i18n.id! "BAR" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bar-premission ;
+	: gunshop choice( "choice-block.15514131722821712372" i18n.id! "GUN SHOP" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gunshop-premission ;
+	: foodshop choice( "choice-block.4853699567111942272" i18n.id! "GROCERY STORE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: foodshop-premission ;
+	: minimart choice( "choice-block.13730296304629266694" i18n.id! "CONVENIENCE MART" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: minimart-premission ;
+	: drugshop choice( "choice-block.13284436510336353843" i18n.id! "PHARMACY" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drugshop-premission ;
+	: hardwareshop choice( "choice-block.10016437330286993361" i18n.id! "HARDWARE STORE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: hardwareshop-premission ;
+	: police choice( "choice-block.6236946032766746460" i18n.id! "POLICE STATION" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: police-premission ;
+	: clinic choice( "choice-block.12656631133982370278" i18n.id! "MEDICAL CLINIC" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: clinic-premission ;
+	: campingshop choice( "choice-block.4062349758496721152" i18n.id! "CAMP SUPPLIES SHOP" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: campingshop-premission ;
+	: bannerhouse choice( "choice-block.86628015762898466" i18n.id! "LOST SAFEHOUSE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bannerhouse-premission ;
+	: gym choice( "choice-block.9341537325885377455" i18n.id! "STRENGTH & FITNESS GYM" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gym-premission ;
+	: rescueapt choice( "choice-block.10067188569945650438" i18n.id! "APARTMENT WITH 'HELP' BANNER" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rescueapt-premission ;
+	: office choice( "choice-block.4315671425960455312" i18n.id! "OFFICE BUILDING" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: office-premission ;
+	: jockshop choice( "choice-block.7166411315520639301" i18n.id! "ATHLETIC STORE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: jockshop-premission ;
+	: sporting choice( "choice-block.1883214264379668252" i18n.id! "SPORTING GOODS STORE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: sporting-premission ;
+	: infestedhouse choice( "choice-block.6269032182186683508" i18n.id! "INFESTED STRONGHOLD" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: infestedhouse-premission ;
+	: umbrellashop choice( "choice-block.12760533782396207733" i18n.id! "UMBRELLA SHOP" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: umbrellashop-premission ;
+	
+	: arcade choice( "choice-block.10268114027429552916" i18n.id! "ARCADE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: arcade-premission ;
+	: restaurant choice( "choice-block.17794107974832798259" i18n.id! "RESTAURANT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: restaurant-premission ;
+	: bookstore choice( "choice-block.4059171220002262799" i18n.id! "BOOK STORE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bookstore-premission ;
+	: furnshop choice( "choice-block.3460855839869017933" i18n.id! "FURNITURE STORE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: furnshop-premission ;
+	: coffeeshop choice( "choice-block.4097759521692071953" i18n.id! "COFFEE SHOP" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: coffee-premission ;
+	
+	// Below were going to be rare, but cancelled the idea of rare special-lots
+	
+	: rescuedogapt choice( "choice-block.11435839998910314135" i18n.id! "APARTMENT WITH 'BARK' BANNER" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rescuedogapt-premission ;
+	: petshop choice( "choice-block.5684310066763935762" i18n.id! "PET SHOP" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: petshop-premission ;
+	
+	// fast food place
+	
+} }
+
+0 var special-lot-deck
+
+regiondef{
+
+	deck-new
+	//	card: example-special-choice
+		card: bar
+		card: minimart
+		card: gunshop
+		card: foodshop
+	
+		card: drugshop
+		card: hardwareshop
+		card: police
+		card: clinic
+		card: campingshop
+		card: bannerhouse
+		card: gym
+		card: rescueapt
+		card: office
+		card: jockshop
+
+		card: sporting
+		card: infestedhouse
+		card: umbrellashop
+		
+		card: arcade
+		card: furnshop
+		card: restaurant
+		card: bookstore
+		card: coffeeshop
+
+		// Was going to have below be rare, but decided not to do rare special-lots
+		card: rescuedogapt
+		card: petshop
+		
+	constant SPECIAL-LOT-DECK
+	SPECIAL-LOT-DECK shuffles to special-lot-deck
+	
+}
+	
+	: lot-draw
+		special-lot-deck depths 0= if 
+			regiondef{ SPECIAL-LOT-DECK shuffles to special-lot-deck }
+		then
+		drawcard
+		special-lot-deck depths 0= if
+			choice( "choice-block.2207429177908993298" i18n.id! "Drive Away" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		else
+			drawcard
+		then
+		
+		\ STOMACH : TAXI PROVIDES ADDITIONAL CITY OPTION 
+		special-lot-deck depths 0= not  if
+		vehicle.which@ 27 = if
+			drawcard 
+		then then 
+		
+		dusk-music-setup
+	;

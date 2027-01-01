@@ -1,0 +1,258 @@
+
+cyoa{ road{ 
+
+
+: isgourmand? .trait@ "Gourmand" $= ;
+: numgourmandfilt args( chara ) <- chara isgourmand? ;
+: numgourmands team-stack ' numgourmandfilt stack-filter nip ;
+: gourmandcheck
+	checkchar isgourmand?
+;
+
+: petfilt args( chara ) <- chara ispet? ;
+: numpets team-stack ' petfilt stack-filter nip ;
+
+cyoa-choice: freaking
+($ Thegroup .. " runs away the car quickly and freaks out. The car is exploded with a loud sounds." $) cyoa-text!
+ car-lost
+ ' .morale-- foreach-team-char
+ bandit-ammomed2
+
+;
+
+: dismantle-result args( @ )
+		($ <- @ .colourname .. " learns a lesson from it." $) +crtext
+		<- @ .mechanicREV 
+	<- @ .mechanic++
+	<- @ .morale-- 
+	
+	-2 -3 rnd car-chassis+
+
+;
+
+: dismantle-result-died args( @ )
+		($ <- @ .colourname .. " disappears in a strong flash." $) +crtext
+
+;
+
+: dismantle-result-good args( @ )
+		($ <- @ .colourname .. " finds 3 pipe bombs in it and feels proud after dismantling the bomb." $) +crtext
+		3 WEAPON_PIPEBOMB trunk.weapon+
+		<- @ .mechanicREV 
+		<- @ .morale++
+	<- @ .mechanical < 6 if
+	<- @ .mechanic++
+	then
+	
+
+;
+
+: mechanic-enough? cchar .mechanical ;
+
+cyoa-choice: bomb-dismantle
+ mechanic-enough? 4 > if
+ ($ cname .. " dismantles it easily. 
+Everyone in the group is thankful to " .. cname .. "." $) cyoa-text! goodfx 
+
+cchar dismantle-result-good
+
+' .morale++ foreach-team-char
+
+ else
+     mechanic-enough? 1 > if
+        20 %chance if
+ ($ cname .. " dismantles it with sweating. 
+Everyone in the group is thankful to " .. cname .. "." $) cyoa-text! goodfx 
+
+cchar dismantle-result-good
+
+' .morale++ foreach-team-char
+
+        else
+ ($ "Unluckily, when the " .. cname .. " dismantles the last explosive in the bomb, the bomb explodes and hurt the " .. cname .. " and destories the loots with damaging the car!" $) cyoa-text! bitefx 
+ 
+ alive? if 
+ cchar dismantle-result
+ else
+ cchar dismantle-result-died
+ then
+ 
+ bandit-ammomed2
+ ouch--all
+        then
+     else
+ ($ "Unluckily, when the " .. cname .. " dismantles the last explosive in the bomb, the bomb explodes and hurt the " .. cname .. " and destories the loots with damaging the car!" $) cyoa-text! bitefx 
+ 
+ alive? if 
+ cchar dismantle-result
+ else
+ cchar dismantle-result-died
+ then
+ 
+ bandit-ammomed2
+ ouch--all
+     then
+ then
+
+
+;
+
+cyoa-bridge: bomb-dismantle-choose
+    image-bullet-bag
+	($ "Who can manage it." $) cyoa-text!
+	($ "Everyone is tense." $) +crtext
+	' bomb-dismantle cyoa-team-choice
+;
+
+cyoa-choice: coolit-bomb
+solo if
+cpet? if
+		($ cname .. " farts on the bomb." $)
+	else
+		($ cname .. " tells the bombs to" .. " COOL IT." pbold $)
+	then cyoa-text!
+else
+cpet? if
+		($ Thegroup .. " is shocked by " .. cname .. "'s action.
+		" .. cname .. " farts on the bomb." $)
+	else
+		($ Thegroup .. " is shocked by " .. cname .. "'s action.
+		" .. cname .. " tells the bombs to" .. " COOL IT." pbold $)
+	then  cyoa-text!
+then
+
+
+	
+	cool-it-7 if
+		($ "Suddenly, the bomb explodes and spread the candies everywhere and some pipe bombs." $)
+		+crtext morale3+all cooled-it goodfx 
+		10 trunk-food+
+		3 WEAPON_PIPEBOMB trunk.weapon+
+	else 
+	cool-it++
+	cpet? if
+	($ "Sadly, the bomb can not be stopped obviously and bombs explodes and hurt " .. thegroup .. "." $) 
+	    else
+		($ "Sadly, the bomb can not be calm down obviously and bombs explodes and hurt " .. thegroup .. "." $) 
+		then
+		+crtext bitefx morale2-all car-lost bandit-ammomed2
+		ouch--
+		-2 car-chassis+
+		75 %chance if
+		ouch--all
+		car-boom
+		then
+	then witsattREV 
+;
+
+cyoa-choice: hide-bomb
+image-bullet-bag
+($ cname .. " throws away the bomb and finds covers immediately. Only the car get damaged." $) cyoa-text!
+goodfx
+' .morale++ foreach-team-char
+-1 car-chassis+
+witsattREV
+
+;
+
+cyoa-choice: throw-bomb 
+image-bullet-bag
+($ cname .. " throws away the bomb and push down the others. Luckily, everyone in group are not injured by the bomb but the car get damaged." $) cyoa-text!
+goodfx
+' .morale++ foreach-team-char
+-1 car-chassis+
+witsattREV
+;
+
+
+cyoa-choice: eat-bomb
+($ cname .. " walks to the bomb and eats it." $) cyoa-text!
+	65 %chance if
+	"Fine! Whatever! I don't care!" text! 
+	goodfx
+	($ cname .. " explains that the bomb was delicious and " .. che .. " was " .. "'really hungry'" pbold .. "." $) +crtext 
+	cchar morale3+
+	cchar .vitality@ 6 < if 
+		1.5 cchar .scale.body.x!
+		cchar .vitality++ -1 STAT_DEXTERITY cchar .bonus+
+	then
+	else
+	"Bad! I really care it!" text! 
+	bitefx
+	ouch--
+	ouch--
+	ouch--
+	ouch--
+	alive? if
+	($ cname .. " is exploded with the sound of bomb but " .. che .. " is still alive." $) +crtext 
+	($ "Yummy but too painful." $) +crtext 
+	else
+	($ cname .. " is exploded with the sound of bomb." $) +crtext 
+	then
+	
+	then
+	
+;
+
+
+
+cyoa-bridge: eat-bomb-bridge
+image-bullet-bag
+' gourmandcheck pick-team-char 0= if false then; pickchar true if choosechar then
+cicon
+($ "'It is time to eat.' " .. cname .. " says." $) cyoa-text!
+cchar charchoice( " eats the bomb! Do it" )choice: eat-bomb
+cchar charchoice( " eats the bomb at once!" )choice: eat-bomb
+cchar charchoice( " eats the bomb immediately!" )choice: eat-bomb
+;
+
+cyoa-choice: pee
+($ "Uncanny, " .. cname .. " pees the bomb and the bomb is broken! The pet saves the car" .. solo not if " and the group" then .. "." $) cyoa-text!
+goodfx
+' .morale++ foreach-team-char
+;
+cyoa-bridge: pee-bridge
+' petcheck pick-team-char 0= if false then; pickchar true if choosechar then
+cicon
+($ cname .. " wants to pee." $) +crtext 
+cchar charchoice( " pees the bomb! Do it" )choice: pee
+cchar charchoice( " pees the bomb at once!" )choice: pee
+cchar charchoice( " pees the bomb immediately!" )choice: pee
+
+;
+
+cyoa: bomb-in-car
+	image-bullet-bag
+	"BOMB!" cyoa-title!
+	($ "Goddamn it! why are there still terrorists in the zombie world?
+	While " .. thegroup .. " was looting, someone threw a bomb in " .. thegroup .. "'s car.
+	When " .. thegroup .. " comes back, it is almost at the limit of bombimg!
+	It's really intractable. it will explode unless " .. thegroup .. " handles it." $) cyoa-text!
+	
+	    
+	    numpets 0 > if
+	    choice( " pees the bomb" )choice: pee-bridge
+	    then
+		
+	    most-grating if 
+			charchoice( " tells the bomb to 'Cool It'" fcoolit )choice: coolit-bomb
+		then
+		
+		most-paranoid if
+			solo if charchoice( " throws the bomb and finds covers" )choice: hide-bomb
+			else charchoice( " throws the bomb out the car" )choice: throw-bomb
+			then
+		then
+		
+		numgourmands 0 > if
+			choice( "Eat the bomb" )choice: eat-bomb-bridge
+		then
+		
+		
+	    choice( "Try to dismantle it" )choice: bomb-dismantle-choose
+	
+		choice( "Freaking out" )choice: freaking
+;
+
+} } 
+

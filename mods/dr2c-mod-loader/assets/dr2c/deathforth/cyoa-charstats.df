@@ -1,0 +1,1627 @@
+// Useful words for assigning CYOA roles
+0 value victim
+0 value bully
+0 value sc-camper
+
+
+: recruited 
+	+cr ($ "text-block.3825555739289707400" i18n.id! rname 0 i18n.arg! .. " joins the team!
+	Onward to Canada! " 0 i18n.strlit! $) i18n.fmt +text
+	recruitee .morale@ 2 < if
+		2 recruitee .morale!
+	then
+	recruitee .recruit
+	gstats{ ugnome-extraZP 2 > if 1 zombop+! then }
+
+	// if the character has a related THING, clear what it's following so it will follow the player
+	recruitee .thing@ if 0 recruitee .thing@ .ai.followid! then
+
+;
+
+// Word replacements that alter pronouns and such to the situation
+
+: xhis "colon-def.5349262340326799795" i18n.id! .female@ if "her" 0 i18n.strlit! else "his" 1 i18n.strlit! then i18n.id@ ;
+: xHis "colon-def.11692091821261815945" i18n.id! .female@ if "Her" 0 i18n.strlit! else "His" 1 i18n.strlit! then i18n.id@ ;
+: xhim "colon-def.1534293424383965714" i18n.id! .female@ if "her" 0 i18n.strlit! else "him" 1 i18n.strlit! then i18n.id@ ;
+: xhe "colon-def.17525664355468026094" i18n.id! .female@ if "she" 0 i18n.strlit! else "he" 1 i18n.strlit! then i18n.id@ ;
+: xHe "colon-def.15154473985759971912" i18n.id! .female@ if "She" 0 i18n.strlit! else "He" 1 i18n.strlit! then i18n.id@ ;
+
+: ghis "colon-def.3479277179320276949" i18n.id! solo if soloer xhis else "their" 0 i18n.strlit! then i18n.id@ ;
+: gHis "colon-def.16707351060936913400" i18n.id! solo if soloer xHis else "Their" 0 i18n.strlit! then i18n.id@ ;
+: ghim "colon-def.12373598374269683756" i18n.id! solo if soloer xhim else "them" 0 i18n.strlit! then i18n.id@ ;
+: ghe "colon-def.7646332427197405694" i18n.id! solo if soloer xhe else "the group" 0 i18n.strlit! then i18n.id@ ;
+: gHe "colon-def.3800766651670048385" i18n.id! solo if soloer xHe else "The group" 0 i18n.strlit! then i18n.id@ ;
+: gthey "colon-def.7648219536899857068" i18n.id! solo if soloer xhe else "they" 0 i18n.strlit! then i18n.id@ ;
+: gThey "colon-def.14972549606117658336" i18n.id! solo if soloer xHe else "They" 0 i18n.strlit! then i18n.id@ ;
+
+// Below words for putting in an extra s depending on group
+
+: g1s "colon-def.17112572309668450899" i18n.id! solo if "s" 0 i18n.strlit! else "" 1 i18n.strlit! then i18n.id@ ;
+: g2s "colon-def.14161407008764848572" i18n.id! team-count 2 = if "s" 0 i18n.strlit! else "" 1 i18n.strlit! then i18n.id@ ;
+: gs "colon-def.4476650149223550217" i18n.id! solo if "" 0 i18n.strlit! else "s" 1 i18n.strlit! then i18n.id@ ;
+: gS "colon-def.7081447557542952891" i18n.id! solo if "" 0 i18n.strlit! else "S" 1 i18n.strlit! then i18n.id@ ;
+
+: gare "colon-def.3182140283044846849" i18n.id! solo if "is" 0 i18n.strlit! else "are" 1 i18n.strlit! then i18n.id@ ;
+: gwere "colon-def.10435596506917815732" i18n.id! solo if "was" 0 i18n.strlit! else "were" 1 i18n.strlit! then i18n.id@ ;
+: gtheywere gthey .. " " .. gwere ;
+: gtheyare gthey .. " " .. gare ;
+: gTheyare gThey .. " " .. gare ;
+
+// Below example: "butt" aVSs = you're a butt versus you're butts, depending 2 or 3 people.
+: g2a "colon-def.1188488039794743989" i18n.id! team-count-alive 2 = if " a" 0 i18n.strlit! else "" 1 i18n.strlit! then i18n.id@ ;
+: g1a "colon-def.16447398629257110184" i18n.id! team-count-alive 1 = if " a" 0 i18n.strlit! else "" 1 i18n.strlit! then i18n.id@ ;
+: g1an "colon-def.3505594409227957505" i18n.id! team-count-alive 1 = if " an" 0 i18n.strlit! else "" 1 i18n.strlit! then i18n.id@ ;
+: g3s "colon-def.17198663030576981179" i18n.id! team-count-alive 2 > if "s" 0 i18n.strlit! else "" 1 i18n.strlit! then i18n.id@ ;
+: aVSs ($ g2a .. swap .. g3s $) ;
+: gaVSs ($ g1a .. swap .. gs $) ;
+: ganVSs ($ g1an .. swap .. gs $) ;
+
+: I-or-we "colon-def.1907215655285747270" i18n.id! team-count-alive 1 = if " I " 0 i18n.strlit! else " we " 1 i18n.strlit! then i18n.id@ ;
+: I-or-WE "colon-def.5672326564204030101" i18n.id! team-count-alive 1 = if " I " 0 i18n.strlit! else " WE " 1 i18n.strlit! then i18n.id@ ;
+: I-or-We "colon-def.16795870215086982568" i18n.id! team-count-alive 1 = if " I " 0 i18n.strlit! else " We " 1 i18n.strlit! then i18n.id@ ;
+
+: cname-he solo if soloer xhe else cname then ;
+: cname-He solo if soloer xHe else cname then ;
+: thegroup-him "colon-def.8551437483470128183" i18n.id! solo if soloer xhim else "the group" 0 i18n.strlit! then i18n.id@ ;
+: chis cchar xhis ;
+: cHis cchar xHis ;
+: chim cchar xhim ;
+: che cchar xhe ;
+: cHe cchar xHe ;
+
+: phis pchar xhis ;
+: pHis pchar xHis ;
+: phim pchar xhim ;
+: phe pchar xhe ;
+: pHe pchar xHe ;
+
+
+: rhis recruitee xhis ;
+: rhim recruitee xhim ;
+: rhe recruitee xhe ;
+: rHe recruitee xHe ;
+
+: vhis victim xhis ;
+: vhim victim xhim ;
+: vhe victim xhe ;
+: vHe victim xHe ;
+
+: bhim bully xhim ;
+: bhe bully xhe ;
+: bHe bully xHe ;
+
+
+: Thegroup "colon-def.14596980675305544134" i18n.id! solo if soloer .colourname else "The group" 0 i18n.strlit! then i18n.id@ ;
+: thegroup "colon-def.7374908462211903726" i18n.id! solo if soloer .colourname else "the group" 0 i18n.strlit! then i18n.id@ ;
+: yourteam "colon-def.8378549139680290833" i18n.id! solo if soloer .colourname else "your team" 0 i18n.strlit! then i18n.id@ ;
+
+: Theothers "colon-def.429420545733733929" i18n.id! team-count 2 = if notcname else "The other members" 0 i18n.strlit! then i18n.id@ ;
+: theothers "colon-def.12007508402686545515" i18n.id! team-count 2 = if notcname else "the other members" 0 i18n.strlit! then i18n.id@ ;
+: Theothersarename team-count 2 = if ($ "text-block.5694703891737027304" i18n.id! notcname 0 i18n.arg! .. " is" 0 i18n.strlit! $) i18n.fmt else "The others are" then ;
+
+: everyone "colon-def.11590236966333419834" i18n.id! team-count 2 = if notcname else "everyone" 0 i18n.strlit! then i18n.id@ ;
+: Everyone "colon-def.5089734234808711653" i18n.id! team-count 2 = if notcname else "Everyone" 0 i18n.strlit! then i18n.id@ ;
+
+: Theothersare "colon-def.1554635730615903164" i18n.id! team-count 2 = if "The other member is" 0 i18n.strlit! else "The other members are" 1 i18n.strlit! then i18n.id@ ;
+: theothersare "colon-def.12551515487120945190" i18n.id! team-count 2 = if "the other member is" 0 i18n.strlit! else "the other members are" 1 i18n.strlit! then i18n.id@ ;
+
+: attitudeREV STAT_ATTITUDE cchar .reveal ;
+: temperREV STAT_COMPOSURE cchar .reveal ;
+: loyaltyREV STAT_LOYALTY cchar .reveal ;
+: witsREV STAT_WITS cchar .reveal ;
+: witsattREV witsREV attitudeREV ;
+
+: aholeREV loyaltyREV temperREV ;
+
+: strengthREV STAT_STRENGTH cchar .reveal ;
+: medicalREV STAT_MEDICAL cchar .reveal ;
+: mechanicREV STAT_MECHANICAL cchar .reveal ;
+: shootingREV STAT_SHOOTING cchar .reveal ;
+: fitnessREV STAT_FITNESS cchar .reveal ;
+
+: rageREV temperREV strengthREV ;
+
+: allREV strengthREV shootingREV fitnessREV mechanicREV medicalREV witsattREV temperREV loyaltyREV ;
+
+: morale-- STAT_MORALE cchar .stat-- ;
+: morale2- STAT_MORALE cchar .stat2- ;
+: morale3- STAT_MORALE cchar .stat3- ;
+: morale4- STAT_MORALE cchar .stat4- ;
+
+: attitude-- STAT_ATTITUDE cchar .stat-- ;
+: temper-- STAT_COMPOSURE cchar .stat-- ;
+: loyalty-- STAT_LOYALTY cchar .stat-- ;
+: wits-- STAT_WITS cchar .stat-- ;
+
+: strength-- STAT_STRENGTH cchar .stat-- ;
+: medical-- STAT_MEDICAL cchar .stat-- ;
+: mechanic-- STAT_MECHANICAL cchar .stat-- ;
+: shooting-- STAT_SHOOTING cchar .stat-- ;
+: fitness-- STAT_FITNESS cchar .stat-- ;
+
+: morale++ STAT_MORALE cchar .stat++ ;
+: morale2+ STAT_MORALE cchar .stat2+ ;
+: morale3+ STAT_MORALE cchar .stat3+ ;
+: morale4+ STAT_MORALE cchar .stat4+ ;
+
+: vitality++ STAT_VITALITY cchar .stat++ ;
+: dexterity++ STAT_DEXTERITY cchar .stat++ ;
+
+: attitude++ STAT_ATTITUDE cchar .stat++ ;
+: temper++ STAT_COMPOSURE cchar .stat++ ;
+: loyalty++ STAT_LOYALTY cchar .stat++ ;
+: wits++ STAT_WITS cchar .stat++ ;
+
+: strength++ STAT_STRENGTH cchar HPlearn-stat gstats{ ' total-str+ ++ } stat-cheevs ;
+: medical++ STAT_MEDICAL cchar fastlearn-stat gstats{ ' total-med+ ++ } stat-cheevs ;
+: mechanic++ STAT_MECHANICAL cchar fastlearn-stat gstats{ ' total-mech+ ++ } stat-cheevs ;
+: shooting++ STAT_SHOOTING cchar fastlearn-stat gstats{ ' total-shoot+ ++ } stat-cheevs ;
+: fitness++ STAT_FITNESS cchar HPlearn-stat gstats{ ' total-fit+ ++ } stat-cheevs ;
+
+: ricon recruitee character# cyoa-char-icon! ;
+: dead? cchar .health@ 1 < ;
+
+0 value post-mission-cyoa
+
+: ouch-- cchar dup amresilient -1 = if team-attacked then ;
+: ouch2- cchar dup amresilient -1 = if team-attacked then cchar team-attacked ;
+: nonfatal cchar .health@ 1 > ;
+: alive? cchar .alive? ;
+: health++ cchar .health++ ;
+: despairbite cchar team-attacked 50 %chance if cchar team-attacked then ;
+: sting-- nonfatal if ouch-- then ;
+: sting2- cchar dup amresilient -1 = if sting-- then sting-- ;
+
+cyoa{
+
+: rewardevent-random
+	0 stack
+		' .fitness++ shove
+		' .strength++ shove
+		' .shooting++ shove
+		' .mechanic++ shove
+		' .medical++ shove
+	shuffles pops nip execute
+;
+
+cyoa-choice: toiletwishA
+	"cyoa-title.2080277206462667960" i18n.id! "Riches and Gold" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.5033233855466911469" i18n.id! "Cans of food start raining from the ceiling.
+		Finally. You're rich!
+		Then the roof collapses on top of " 0 i18n.strlit! .. pname 0 i18n.arg! .. "... " 1 i18n.strlit! $) i18n.fmt cyoa-text! goodfx clear-cyoa
+	15 20 rnd sfood
+	' xyzombceil 10 40 90 rnd zwave-ex	
+;
+
+cyoa-choice: toiletwishB
+		($ "text-block.3493202410809111650" i18n.id! pname 0 i18n.arg! .. " stares in horror as " 0 i18n.strlit! .. phis 1 i18n.arg! .. " skin turns to stone, trapping " 1 i18n.strlit! .. phim 2 i18n.arg! .. " in place forever as a statue.
+		No wait, it just kind of turned " 2 i18n.strlit! .. phis 3 i18n.arg! .. " skin gray." 3 i18n.strlit! $) i18n.fmt text! goodfx deleteme
+		pchar .vitality++ pchar .fullheal pchar .stoneclr
+;
+
+cyoa-choice: toiletwishC
+	"cyoa-title.4027511625954969735" i18n.id! "The Shocking Answer" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.1599058559588579996" i18n.id! "YEAH PRETTY MUCH says the genie. Then it just kind of hovers around, staring at " 0 i18n.strlit! .. pname 0 i18n.arg! .. " for awhile before it disappears." 1 i18n.strlit! $) i18n.fmt cyoa-text! badfx clear-cyoa deleteme
+	nearest .tpos anchor! 20 zombs
+;
+
+cyoa: toiletwishgenie // Added an underscore so that "toiletwish" isn't redefined, as that would mess up the next part
+	"cyoa-title.5947308131094289671" i18n.id! "The Wishing Toilet" 0 i18n.strlit! i18n.id@ cyoa-title!
+	picon!
+	($ "text-block.10042760140021795721" i18n.id! "When " 0 i18n.strlit! .. pname 0 i18n.arg! .. " opened the toilet, a magical genie appeared.
+	" 1 i18n.strlit! .. "THANKS FOR FREEING ME FROM THE TOILET," 2 i18n.strlit! pbold .. " it says. " 3 i18n.strlit! .. "NOW MAKE A WISH.
+	" 4 i18n.strlit! pbold .. pname 1 i18n.arg! .. " makes a wish:" 5 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.969435226003592836" i18n.id! "Don't make a wish yet" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.16329441677378772343" i18n.id! "I vant.. to bee rich" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: toiletwishA
+		choice( "choice-block.4225406385797150139" i18n.id! "Immortality" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: toiletwishB
+		choice( "choice-block.6334008976997742934" i18n.id! "Are you one of those evil genies?" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: toiletwishC
+;
+
+: toiletwish_
+	new-npc lt .character@ .genieify goodfx lt mission{ .smokepoof }
+	0.01 lt .character@ .ai.wander_chance! 0 lt .character@ .ai.loot_chance! 1 lt .unseen!
+	-30 lt .fade!
+	90 lt .stun!
+	180 lt .aim_angle!
+	cyoa{ ' toiletwishgenie cyoa! }
+;
+
+// Assign to the previously-defined toiletwish deferred word
+' toiletwish_ to toiletwish
+
+: foodamt
+	($ "text-block.6660412953599529673" i18n.id! " You have " 0 i18n.strlit! .. LOOT_FOOD looticon 0 i18n.arg! .. "" 1 i18n.strlit! .. trunk-food 1 i18n.arg! .. " food left. " 2 i18n.strlit! $) i18n.fmt +text
+;
+
+: gasamt
+	($ "text-block.6738512555795910513" i18n.id! " You have " 0 i18n.strlit! .. LOOT_GAS looticon 0 i18n.arg! .. "" 1 i18n.strlit! .. trunk-gas 1 i18n.arg! .. " gas left. " 2 i18n.strlit! $) i18n.fmt +text
+;
+
+cyoa: just-testing beep "cyoa-text.4332191047800517356" i18n.id! "TESTING POST-MISSION ROAD-STACKED CYOA" 0 i18n.strlit! i18n.id@ cyoa-text! ;
+
+// Special events called later on stack-road-action
+
+: comicbookgain shooting++ strength++ fitness++ morale3+ ;
+
+cyoa-choice: comicbook-who
+	chumany? if
+		($ "text-block.14700731795650476168" i18n.id! cname 0 i18n.arg! .. " gets to read " 0 i18n.strlit! .. "THE SPANDEX LEAGUE" 1 i18n.strlit! fbold .. ".
+		" 2 i18n.strlit! .. cHe 1 i18n.arg! .. " absorbs the contents! Sadly, " 3 i18n.strlit! .. che 2 i18n.arg! .. " ruins the comic book for others due to " 4 i18n.strlit! .. chis 3 i18n.arg! .. " grimy " 5 i18n.strlit! .. cfingspaws 4 i18n.arg! .. "." 6 i18n.strlit! $) i18n.fmt cyoa-text!
+		comicbookgain goodfx
+	else
+		($ "text-block.13236499792906261379" i18n.id! cname 0 i18n.arg! .. " completely ruins the comic.
+		Seems like someone doesn't like graphic novels." 0 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	then 
+;
+
+cyoa: comicbook-2
+	"cyoa-title.1935748442044969578" i18n.id! "It's a Graphic Novel NOT a Comic Book" 0 i18n.strlit! i18n.id@ cyoa-title!
+	picon!
+	dead? if
+		($ "text-block.16265806585424746651" i18n.id! "The comic book got torn up during the fighting." 0 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	then;
+	($ "text-block.11595527349984841929" i18n.id! Thegroup 0 i18n.arg! .. " got out with a comic book! It's full of stories of burly people punching each other and shooting each other with eye beams." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	solohuman if
+		choosehuman cicon
+		($ "text-block.12854987243461602500" i18n.id! cname-He 0 i18n.arg! .. " reads it and absorbs the wisdom contained within! It's informative and entertaining!" 0 i18n.strlit! $) i18n.fmt +crtext cchar comicbookgain
+	then;  
+		"cyoa-text.9552382625784366874" i18n.id! "Who should get to read it?" 0 i18n.strlit! i18n.id@ +crtext
+		' comicbook-who cyoa-team-choice
+;
+
+// More common events
+
+cyoa-choice: bookmag-who
+	chumany? if
+		($ "text-block.4471727273438459167" i18n.id! cname 0 i18n.arg! .. " gets to read " 0 i18n.strlit! .. bookmagtitle 1 i18n.arg! .. ".
+		" 1 i18n.strlit! .. cHe 2 i18n.arg! .. " absorbs the contents! Sadly, " 2 i18n.strlit! .. che 3 i18n.arg! .. " ruins the magazine for others due to " 3 i18n.strlit! .. chis 4 i18n.arg! .. " grimy " 4 i18n.strlit! .. cfingspaws 5 i18n.arg! .. "." 5 i18n.strlit! $) i18n.fmt cyoa-text!
+		cchar bookmaggain goodfx
+	else
+		($ "text-block.6664853141541744283" i18n.id! cname 0 i18n.arg! .. " completely ruins the magazine.
+		Seems like someone doesn't appreciate fine literature." 0 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	then 
+;
+
+cyoa: bookmag-get2
+	"cyoa-title.6007416345536428049" i18n.id! "Catch up on Reading" 0 i18n.strlit! i18n.id@ cyoa-title!
+	picon!
+	dead? if
+		($ "text-block.12316927215554699619" i18n.id! "The " 0 i18n.strlit! .. bookormag 0 i18n.arg! .. " was lost in the carnage." 1 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	then;
+	($ "text-block.17083048663908988604" i18n.id! Thegroup 0 i18n.arg! .. " now has the " 0 i18n.strlit! .. bookormag 1 i18n.arg! .. ", " 1 i18n.strlit! .. bookmagtitle 2 i18n.arg! .. "." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	solohuman if
+		choosehuman cicon
+		($ "text-block.2427191241962140273" i18n.id! cname-He 0 i18n.arg! .. " reads it and absorbs the knowledge!" 0 i18n.strlit! $) i18n.fmt +crtext cchar bookmaggain goodfx
+	then;  
+	bookmagtype 4 > if
+		"cyoa-text.5863010770446115045" i18n.id! "Everyone gets a chance to read it and learn some new things." 0 i18n.strlit! i18n.id@ +crtext ' bookmaggain foreach-human-char 
+	else
+		"cyoa-text.9552382625784366874" i18n.id! "Who should get to read it?" 0 i18n.strlit! i18n.id@ +crtext
+		' bookmag-who cyoa-team-choice
+	then
+;
+
+cyoa: bookmag-get
+	"cyoa-title.15034761715628359394" i18n.id! "Reading Material" 0 i18n.strlit! i18n.id@ cyoa-title!
+	picon!
+	($ "text-block.13490341154778264332" i18n.id! cname 0 i18n.arg! .. " finds a " 0 i18n.strlit! .. bookormag 1 i18n.arg! .. " in good condition, among the ruined magazines and books.
+	The " 1 i18n.strlit! .. bookormag 2 i18n.arg! .. "'s title is: " 2 i18n.strlit! .. bookmagtitle 3 i18n.arg! .. ".
+	" 3 i18n.strlit! .. cHe 4 i18n.arg! .. " stuffs it into " 4 i18n.strlit! .. chis 5 i18n.arg! .. " pack." 5 i18n.strlit! $) i18n.fmt cyoa-text!
+	deleteme
+	clear-cyoa goodfx mission{ ' bookmag-get2 to post-mission-cyoa }
+;
+
+cyoa-choice: recruit-replace
+	ricon
+	($ "text-block.6459430962482831324" i18n.id! cname 0 i18n.arg! .. " gets booted out of the group to make room for " 0 i18n.strlit! .. rname 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	ctakeweapons TEAM_STATUS_BAD_LEFT cchar .decruit 0.5 600 tone
+	recruited
+;
+
+cyoa-bridge: recruit-replace4
+	ricon
+	($ "text-block.13275406017480920409" i18n.id! "Who would you like to replace to make room for " 0 i18n.strlit! .. rname 0 i18n.arg! .. "?" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	' recruit-replace cyoa-team-choice
+;
+
+: recruit-replace?
+	// ' recruit-replace cyoa-team-choice
+	// Look into maybe removing this: jerk-get
+	// Doesn't use this: recruit-dog-feed recruit-familiarreplace? and the camp-recruits
+	team-count 3 > if
+		' recruit-replace 2 #cyoa-team-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit-replace4
+	else
+		' recruit-replace cyoa-team-choice
+	then
+	choice( "choice-block.13258562917499374677" i18n.id! "Leave " 0 i18n.strlit! .. rname 0 i18n.arg! .. " behind" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+(* : recruit-replace?-3 // The old recruit-replace?, currently used twice for annoying recruits in cyoa-k-recruit ... but I got rid of it because I added the pick someone else options to recruit-replace?
+	// This was formerly so you could avoid the pushy person with a full party, and so you could avoid the Dinkdoor guy if you used a cool-it but NOT if you recruited him without a cool-it.
+	// ' recruit-replace 3 #cyoa-team-choice choice( "choice-block.13258562917499374677" i18n.id! "Leave " 0 i18n.strlit! .. rname 0 i18n.arg! .. " behind" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+; *)
+
+cyoa: recruit-yes
+	team-full? if
+		($ "text-block.16969063960431809675" i18n.id! "The group is full.
+		Who would you like to replace to make room for " 0 i18n.strlit! .. rname 0 i18n.arg! .. "?" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		recruit-replace?
+	then;
+	ricon
+	($ "text-block.12994273305340005605" i18n.id! Thegroup 0 i18n.arg! .. " accepts " 0 i18n.strlit! .. rname 1 i18n.arg! .. " to the team!" 1 i18n.strlit! $) i18n.fmt cyoa-text! 2 300 tone
+		recruited
+;
+
+cyoa: recruit-yes-food args( food )
+	team-full? if
+		($ "text-block.8345139547037135924" i18n.id! "The group is full. Who would you like to replace to make room for " 0 i18n.strlit! .. rname 0 i18n.arg! .. "?" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+			<- food -1 * trunk-food+
+			' recruit-replace cyoa-team-choice 
+	then;
+	ricon
+	($ "text-block.6528831329833471856" i18n.id! Thegroup 0 i18n.arg! .. " recruits " 0 i18n.strlit! .. rname 1 i18n.arg! .. " to the team!" 1 i18n.strlit! $) i18n.fmt cyoa-text! 2 300 tone
+		<- food -1 * trunk-food+ recruited
+;
+
+: recruit-yesno
+	choice( "choice-block.10138113720704770239" i18n.id! "Ask " 0 i18n.strlit! .. rname 0 i18n.arg! .. " to join" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit-yes
+	choice( "choice-block.13258562917499374677" i18n.id! "Leave " 0 i18n.strlit! .. rname 0 i18n.arg! .. " behind" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+: npc-died 
+	"cyoa-title.8364213550311357483" i18n.id! "Lost to the Death Road" 0 i18n.strlit! i18n.id@ cyoa-title! 
+	($ "text-block.2807723805062299137" i18n.id! pname 0 i18n.arg! .. " gets there too late.
+	There's nothing that you can do for " 0 i18n.strlit! .. chim 1 i18n.arg! .. " now." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	clear-cyoa badfx
+; 
+
+0 value rescskilltype
+
+: rescskillup
+	rescskilltype case
+		// 0 of dup .strengthREV .strength++ endof - Got rid of the reveal
+		0 of .strength++ endof
+		1 of .fitness++ endof
+		2 of .medical++ endof
+		3 of .mechanic++ endof
+		4 of .shooting++ endof
+	endcase
+;
+: rescskillname
+	rescskilltype case
+		0 of "strength" endof
+		1 of "fitness" endof
+		2 of "medical" endof
+		3 of "mechanic" endof
+		4 of "shooting" endof
+	endcase
+;
+
+: rescskill-got
+	($ "text-block.16166411011684769544" i18n.id! Thegroup 0 i18n.arg! .. " gets all sorts of secret " 0 i18n.strlit! .. rescskillname 1 i18n.arg! .. " tips from " 1 i18n.strlit! .. rname 2 i18n.arg! .. "!
+	The training ends, and " 2 i18n.strlit! .. rname 3 i18n.arg! .. " departs." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+	// formerly cchar
+	' rescskillup foreach-human-char goodfx
+;
+
+ cyoa-choice: rescskill-who
+	choosehuman cicon
+	chumany? if
+		rescskill-got
+	else
+		($ "text-block.5067661644881977902" i18n.id! cname 0 i18n.arg! .. " doesn't understand " 0 i18n.strlit! .. rname 1 i18n.arg! .. "'s attempts at training, at all." 1 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	then 
+;
+
+cyoa: rescskill-choose
+ 	solohuman if
+		choosehuman cicon
+		rescskill-got
+	else  
+		($ "text-block.10149524209053871457" i18n.id! "Who should get the " 0 i18n.strlit! .. rescskillname 0 i18n.arg! .. " training?" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		' rescskill-who cyoa-team-choice
+	then
+;
+ 
+: rescskill-pick to rescskilltype 
+	// formerly rescskill-choose 
+	rescskill-who
+;
+
+: groupadd team-count 1 > if "Group " .. then ;
+
+: rescskill1-get 0 rescskill-pick ;
+: rescskill1 choice( "choice-block.16370275027841020822" i18n.id! groupadd "Strength Training" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rescskill1-get 
+	4 recruitee .strength!
+;
+: rescskill2-get 1 rescskill-pick ;
+: rescskill2 choice( "choice-block.5252320774297963150" i18n.id! groupadd "Fitness Training" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rescskill2-get 
+	4 recruitee .fitness!
+;
+: rescskill3-get 4 rescskill-pick ;
+: rescskill3 choice( "choice-block.234620945139218971" i18n.id! groupadd "Shooting Training" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rescskill3-get 
+	4 recruitee .shooting!
+;
+: rescskill4-get 3 rescskill-pick ;
+: rescskill4 choice( "choice-block.11229442829479906047" i18n.id! groupadd "Mechanic Training" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rescskill4-get 
+	4 recruitee .mechanical!
+;
+: rescskill5-get 2 rescskill-pick ;
+: rescskill5 choice( "choice-block.14071897755772873762" i18n.id! groupadd "Medical Training" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rescskill5-get 
+	4 recruitee .medical!
+;
+ 
+// Old way of doing it
+0 var rescue-skill-deck
+	deck-new
+	card: rescskill1
+	card: rescskill2
+	card: rescskill3
+	card: rescskill4
+	card: rescskill5
+constant RESCUE-SKILL
+RESCUE-SKILL shuffles to rescue-skill-deck
+
+: rescreward1-get 75 trunk-bullet+ ; 
+: rescreward1 choice( "choice-block.9596579545067841568" i18n.id! "Stash of 75 bullets" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rescreward1-get ;
+: rescreward2-get 60 trunk-rifle-shell+ ;
+: rescreward2 choice( "choice-block.866749801649244329" i18n.id! "Stash of 60 rifle ammo" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rescreward2-get ;
+: rescreward3-get 45 trunk-shotgun-shell+ ;
+: rescreward3 choice( "choice-block.7333801460498721188" i18n.id! "45 shotgun shells" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rescreward3-get ;
+: rescreward4-get 15 trunk-food+ ;
+: rescreward4 choice( "choice-block.5762661039886293908" i18n.id! "Stash of 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rescreward4-get ;
+: rescreward5-get 80 trunk-gas+ ;
+: rescreward5 choice( "choice-block.14470171882791482216" i18n.id! "Tank of 80 gas" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rescreward5-get ;
+: rescreward6-get 10 trunk-medical+ ;
+: rescreward6 choice( "choice-block.1612912983499275901" i18n.id! "Stash of 10 medical" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rescreward6-get ;
+: rescreward7-get morale2+all goodfx ;
+: rescreward8-get 5 groupheal goodfx ; // trader is 7
+: rescreward7 // Two for the price of one
+	choice( "choice-block.15010711445305078856" i18n.id! "Morale Pep Talk" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rescreward7-get
+	choice( "choice-block.12524825393854206127" i18n.id! groupadd "First Aid" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rescreward8-get 
+;
+ 
+0 var rescue-reward-deck
+	deck-new
+	card: rescreward1
+	card: rescreward2
+	card: rescreward3
+	card: rescreward4
+	card: rescreward5
+	card: rescreward6
+	card: rescreward7
+	// Training added to resc reward deck
+	card: rescskill1
+	card: rescskill2
+	card: rescskill3
+	card: rescskill4
+	card: rescskill5
+constant RESCUE-REWARD
+RESCUE-REWARD shuffles to rescue-reward-deck
+
+: rescue-reward-draw rescue-reward-deck drawcard ;
+: rescue-reward-shuffle
+	rescue-reward-deck depths 0= if RESCUE-REWARD shuffles to rescue-reward-deck then
+	rescue-reward-draw
+;
+: rescue-skill-shuffle
+	rescue-skill-deck depths 0= if RESCUE-SKILL shuffles to rescue-skill-deck then
+	rescue-skill-deck drawcard
+;
+
+: rescue-trainitem
+	// rescue-skill-shuffle
+	rescue-reward-shuffle
+	rescue-reward-draw
+;
+
+
+: recruit-choice
+	choice( "choice-block.8187430599833670072" i18n.id! "Recruit " 0 i18n.strlit! .. rname 0 i18n.arg! .. " to team" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit-yes
+;
+
+: rescue-reward
+	gstats{ ugnome-extraZP 0 > if 1 zombop+! then }
+	recruit-choice
+	rescue-trainitem
+;
+
+: judgerecruit
+	most-paranoid if choosechar
+		50 %chance if 
+			($ "text-block.8124966388816506289" i18n.id! cname 0 i18n.arg! .. " sizes up " 0 i18n.strlit! .. rhis 1 i18n.arg! .. " skills..." 1 i18n.strlit! $) i18n.fmt +crtext
+			recruitee dup .medicalREV dup .mechanicREV dup .shootingREV dup .strengthREV dup .fitnessREV
+		else
+			($ "text-block.4229798970118390573" i18n.id! cname 0 i18n.arg! .. " judges " 0 i18n.strlit! .. rhis 1 i18n.arg! .. " character..." 1 i18n.strlit! $) i18n.fmt +crtext
+			recruitee dup .attitudeREV dup .temperREV dup .witsREV dup .loyaltyREV
+		then goodfx witsattREV
+	then
+;
+
+cyoa: rescuedme
+	// rescue choosechar cicon
+	// Maybe need to do a check here to see if the rescue team was left alive
+	rescue to recruitee ricon
+	0 rescue .party!
+	recruitee .alive? if
+		"cyoa-title.13352558856261982267" i18n.id! "Rescue Successful!" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.9485363190495601822" i18n.id! rname 0 i18n.arg! .. " catches up with " 0 i18n.strlit! .. thegroup 1 i18n.arg! .. " at a safe spot.
+		" 1 i18n.strlit! .. rHe 2 i18n.arg! .. " offers a reward in thanks for saving " 2 i18n.strlit! .. rhim 3 i18n.arg! .. "!" 3 i18n.strlit! $) i18n.fmt cyoa-text!
+		rescue-reward
+		judgerecruit
+	else
+		"cyoa-title.8315488179903956397" i18n.id! "Yeah Well Nobody's Perfect" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.11432364358615489664" i18n.id! Thegroup 0 i18n.arg! .. " feels pretty guilty about " 0 i18n.strlit! .. rname 1 i18n.arg! .. " getting eaten.
+		Such is life, I suppose." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		morale--all
+	then
+;
+
+cyoa: rescueddog
+	// rescue choosechar cicon
+	rescue to recruitee ricon
+	0 rescue .party!
+	recruitee .alive? if
+		"cyoa-title.13352558856261982267" i18n.id! "Rescue Successful!" 0 i18n.strlit! i18n.id@ cyoa-title!
+		gstats{ ugnome-extraZP 0 > if 1 zombop+! then }
+		($ "text-block.3082495099206517473" i18n.id! rname 0 i18n.arg! .. " catches up with " 0 i18n.strlit! .. thegroup 1 i18n.arg! .. " at a safe spot.
+		" 1 i18n.strlit! .. rHe 2 i18n.arg! .. " seems like " 2 i18n.strlit! .. rhe 3 i18n.arg! .. " wants to stick around!" 3 i18n.strlit! $) i18n.fmt cyoa-text!
+		recruit-choice
+		choice( "choice-block.12646530285148890501" i18n.id! "Set " 0 i18n.strlit! .. rname 0 i18n.arg! .. " free" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: morale2+all
+		judgerecruit
+	else
+		"cyoa-title.15909663762772495458" i18n.id! "Dog Adoption Failed" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.9104785193576561360" i18n.id! Thegroup 0 i18n.arg! .. " feels guilty about " 0 i18n.strlit! .. rname 1 i18n.arg! .. " getting eaten.
+		A dog could have been really handy." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		morale2-all
+	then
+;
+
+cyoa-choice: chicken-dinner
+	"cyoa-text.7116746251436756368" i18n.id! "The chicken is returned to its component nugs." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.3926731125201593577" i18n.id! "Ashes to Ashes, Nugs to Nugs" 0 i18n.strlit! i18n.id@ pbold +crtext
+	"cyoa-text.3782641670727467886" i18n.id! "The beautiful cycle of life continues." 0 i18n.strlit! i18n.id@ +crtext
+	3 4 rnd trunk-food+ goodfx
+;
+
+cyoa-choice: chicken-free
+	"cyoa-text.3117437607255692338" i18n.id! "The chicken leaves behind an egg!
+	This is a sign of good luck! Probably." 0 i18n.strlit! i18n.id@ text!
+	morale++all goodfx
+	1 weapondef{ WEAPON_EGG } trunk.weapon+
+;
+
+root{ defer freechicken-cheevo }
+
+cyoa: rescuedchicken
+	rescue choosechar cicon 0 rescue .party!
+	rescue .alive? if
+		"cyoa-title.16826696226941623039" i18n.id! "Chicken Rescued!" 0 i18n.strlit! i18n.id@ cyoa-title!
+		gstats{ ugnome-extraZP 0 > if 1 zombop+! then }
+		($ "text-block.18282533673725017548" i18n.id! Thegroup 0 i18n.arg! .. " was able to get a chicken out of that farm!
+		The chicken wouldn't make for a good recruit.
+		It could be set free, or butchered for food. It doesn't have much meat on it, but it could be good for some chicken nuggets." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		choice( "choice-block.16313104898689940609" i18n.id! "Set chicken free" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: chicken-free
+		choice( "choice-block.11875007411325173831" i18n.id! "Nuggetify chicken" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: chicken-dinner
+		freechicken-cheevo
+	else
+		"cyoa-title.9196849255620070556" i18n.id! "Chicken Rescue Failed" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.16797584516711698107" i18n.id! Thegroup 0 i18n.arg! .. " feels vaguely guilty about the chicken being eaten.
+		It was a waste of a good chicken." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		morale--all badfx
+	then
+; 
+
+0 value gothic-ma
+0 value gothic-pa
+
+cyoa-choice: farmrescue-1
+	($ "text-block.12413518191833100938" i18n.id! Thegroup 0 i18n.arg! .. " gets some homespun wisdom on repairing rusty junk heaps of all shapes and stripes." 0 i18n.strlit! $) i18n.fmt text! picon
+	' .mechanicREV foreach-team-char ' .mechanic++ foreach-team-char goodfx ;
+cyoa-choice: farmrescue-2
+	($ "text-block.17013109948441348693" i18n.id! Thegroup 0 i18n.arg! .. " learns some old farmer healing remedies. Local medical herbs, ointments, home surgery techniques." 0 i18n.strlit! $) i18n.fmt text! picon
+	' .medicalREV foreach-team-char ' .medical++ foreach-team-char goodfx ;
+cyoa-choice: farmrescue-3 
+	($ "text-block.9821397948782816848" i18n.id! Thegroup 0 i18n.arg! .. " gets a nice sharp sickle as a gift. It's light, it doesn't break, and it can do some damage." 0 i18n.strlit! $) i18n.fmt text! picon 1 WEAPON_SICKLE trunk.weapon+ goodfx ;
+cyoa-choice: farmrescue-4 
+	($ "text-block.12504781584531005729" i18n.id! Thegroup 0 i18n.arg! .. " is lead to a stash of pickled fruits, vegetables, and weird meat! Jar food is a nice change from canned food." 0 i18n.strlit! $) i18n.fmt text! picon 10 trunk-food+ morale++all goodfx ;
+
+cyoa: farmrescue
+	"cyoa-title.11252243944325609120" i18n.id! "Gothic Farm Rescue" 0 i18n.strlit! i18n.id@ cyoa-title! picon
+	($ "text-block.13490804894740958469" i18n.id! Thegroup 0 i18n.arg! .. " escapes the farm!" 0 i18n.strlit! $) i18n.fmt text!
+	gothic-ma 0= not if
+		0 gothic-ma .party!
+		gothic-ma .alive? if
+			($ "text-block.15528151012957065280" i18n.id! "Ma" 0 i18n.strlit! pbold .. " escapes the farm, thanks to you!" 1 i18n.strlit! $) i18n.fmt +crtext
+		else
+			($ "text-block.11370815551467055614" i18n.id! "Ma" 0 i18n.strlit! pbold .. " did not escape with you." 1 i18n.strlit! $) i18n.fmt +crtext
+			morale--all
+		then
+	then
+	gothic-pa 0= not if
+		0 gothic-pa .party!
+		gothic-pa .alive? if
+			($ "text-block.12185050522200845452" i18n.id! "Pa" 0 i18n.strlit! pbold .. " survives thanks to your help!" 1 i18n.strlit! $) i18n.fmt +crtext
+		else
+			($ "text-block.15032294686167262049" i18n.id! "Pa" 0 i18n.strlit! pbold .. " didn't make it." 1 i18n.strlit! $) i18n.fmt +crtext
+			morale--all
+		then
+	then
+	gothic-ma 0= gothic-pa 0= and if "cyoa-text.12567218764873417134" i18n.id! "Unfortunately, neither of the farmers did." 0 i18n.strlit! i18n.id@ +crtext badfx morale--all then;
+	gothic-pa 0= not gothic-ma 0= not and if
+		gothic-pa .alive? gothic-ma .alive? and if
+			"cyoa-text.18021115336817877305" i18n.id! "Grateful to both be alive, they offer you a gift:" 0 i18n.strlit! i18n.id@ +crtext
+			choice( "choice-block.6654480200613522205" i18n.id! "Stash of 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: farmrescue-4
+			choice( "choice-block.17269632073275832848" i18n.id! "Pa's Fix-Em-Up Tips" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: farmrescue-1
+			choice( "choice-block.12203169669841230980" i18n.id! "Ma's Home Remedies" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: farmrescue-2
+			choice( "choice-block.2216688522784576427" i18n.id! "A Sturdy Sickle" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: farmrescue-3
+		then
+	then
+;
+
+: drunkchat-up
+	rescue choosechar cicon
+	($ "text-block.6327222436479960472" i18n.id! "OK, I'm awake!" 0 i18n.strlit! pbold .. "
+	" 1 i18n.strlit! .. cHe 0 i18n.arg! .. " says " 2 i18n.strlit! .. che 1 i18n.arg! .. "'ll follow you for awhile. Also that you should meet " 3 i18n.strlit! .. chim 2 i18n.arg! .. " outside of town, if you both make it." 4 i18n.strlit! $) i18n.fmt +crtext
+		1 rescue .party-familiar 0 nearest .unseen!
+		rescue .wakeup
+		mission{ ' rescuedme to post-mission-cyoa }
+		clear-cyoa
+;
+
+cyoa-choice: drunkchat-med
+	rescue choosechar
+	($ "text-block.2177268085571429111" i18n.id! pname 0 i18n.arg! .. " makes a careful diagnosis, and then starts kicking " 0 i18n.strlit! .. cname 1 i18n.arg! .. " on the rump." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	drunkchat-up
+;
+
+cyoa-choice: drunkchat-food
+	($ "text-block.16627695048439476053" i18n.id! pname 0 i18n.arg! .. " starts smooshing some food on " 0 i18n.strlit! .. cname 1 i18n.arg! .. "'s mouth as " 1 i18n.strlit! .. che 2 i18n.arg! .. " sleeps." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	-1 add-food
+	drunkchat-up
+;
+
+cyoa-choice: drunkchat-poke
+	($ "text-block.11943706558460964463" i18n.id! pname 0 i18n.arg! .. " pokes " 0 i18n.strlit! .. cname 1 i18n.arg! .. " to wake " 1 i18n.strlit! .. chim 2 i18n.arg! .. " up from sleep. It takes four consecutive hours of continuous poking." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	drunkchat-up
+	o'clock@ 4 + o'clock
+	4 7 rnd nearest .tpos anchor! zombs
+	// 6 10 rnd roomgen{ .zombspawn }
+;
+
+cyoa-choice: drunkchat-pet
+	($ "text-block.7401394128247430378" i18n.id! pname 0 i18n.arg! .. " starts licking " 0 i18n.strlit! .. cname 1 i18n.arg! .. "'s face as " 1 i18n.strlit! .. che 2 i18n.arg! .. " sleeps." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	drunkchat-up
+;
+
+cyoa: drunkchat
+	// rescue to recruitee ricon
+	rescue choosechar cicon
+	dead? if npc-died then;
+	"cyoa-title.5893232449831971274" i18n.id! "Passed Out" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13382926174606936864" i18n.id! pname 0 i18n.arg! .. " has seen this kind of thing before.
+	This person clearly drank too much soda judging from the bottles lying around.
+	Now " 0 i18n.strlit! .. che 1 i18n.arg! .. "'s in need of food to even out " 1 i18n.strlit! .. chis 2 i18n.arg! .. " blood sugar." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	pchar notpet? if
+		pchar .cmedical+ if
+			pchar charchoice( "choice-block.4840603676971900043" i18n.id! " revives using medical skills" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drunkchat-med
+		then
+		LOOT_FOOD pchar .lootamt@ 0 > if
+			choice( "choice-block.16241644837751583637" i18n.id! "Feed " 0 i18n.strlit! .. chim 0 i18n.arg! .. " 1 food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: drunkchat-food
+		else
+			"cyoa-text.9161696365509918217" i18n.id! "There might be some food in a nearby building..." 0 i18n.strlit! i18n.id@ +crtext
+		then
+	else
+		pchar charchoice( "choice-block.7843230468948986449" i18n.id! " revives " 0 i18n.strlit! .. chim 0 i18n.arg! .. " via face licking" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: drunkchat-pet
+	then
+	choice( "choice-block.12906989749892680687" i18n.id! "Leave " 0 i18n.strlit! .. chim 0 i18n.arg! .. " alone" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+	LOOT_FOOD pchar .lootamt@ 1 < if
+		choice( "choice-block.17792347081828280559" i18n.id! "Poke " 0 i18n.strlit! .. chim 0 i18n.arg! .. " for 4 hours" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: drunkchat-poke
+	then
+;
+
+cyoa-choice: rescueme-2
+	($ "text-block.9221552669056549665" i18n.id! cname 0 i18n.arg! .. " starts following " 0 i18n.strlit! .. pname 1 i18n.arg! .. "!
+	" 1 i18n.strlit! .. cHe 2 i18n.arg! .. " could be useful, if you can get " 2 i18n.strlit! .. chim 3 i18n.arg! .. " out of here alive. Or a handy distraction, if you can't." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+	rescueget mission{ ' rescuedme to post-mission-cyoa }
+;
+
+cyoa-choice: rescueme-d
+	($ "text-block.9221552669056549665" i18n.id! cname 0 i18n.arg! .. " starts following " 0 i18n.strlit! .. pname 1 i18n.arg! .. "!
+	" 1 i18n.strlit! .. cHe 2 i18n.arg! .. " could be useful, if you can get " 2 i18n.strlit! .. chim 3 i18n.arg! .. " out of here alive. Or a handy distraction, if you can't." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+	rescueget mission{ ' rescueddog to post-mission-cyoa }
+;
+
+cyoa: rescueme
+	rescue choosechar cicon
+	dead? if npc-died then;
+	"cyoa-title.13557323499127403886" i18n.id! "Everyone needs help sometimes" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.2731474743570981618" i18n.id! cname 0 i18n.arg! .. " says that " 0 i18n.strlit! .. che 1 i18n.arg! .. " really wants to get out of this place.
+	" 1 i18n.strlit! .. cHe 2 i18n.arg! .. " asks if " 2 i18n.strlit! .. che 3 i18n.arg! .. " can follow you around." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+		choice( "choice-block.4231788825800215369" i18n.id! "Let " 0 i18n.strlit! .. chim 0 i18n.arg! .. " follow you" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: rescueme-2
+		choice( "choice-block.6944551431978345075" i18n.id! "Leave " 0 i18n.strlit! .. chim 0 i18n.arg! .. " for now" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: dogrescue
+	rescue choosechar cicon
+	dead? if npc-died then;
+	
+	cchar .bodytype@ 20 = if
+	"cyoa-title.18131873574728813671" i18n.id! "The Ultra-Wiener" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.14210095049423861188" i18n.id! "You've never seen a more impressive wiener dog. This must have been a show dog, with papers. The dog is also wielding a shotgun.
+		His collar reads:" 0 i18n.strlit! .. " LIL' SAM BYOOL" 1 i18n.strlit! rainbold $) i18n.fmt text!
+		cchar .shootingREV cchar .witsREV		
+	else
+		"cyoa-title.17964538618782389673" i18n.id! "What's a dog doing here?" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.4858669279541446931" i18n.id! "The dog seems unusually tame! Most dogs that are still alive have become feral at this point. This dog seems eager to see humans." 0 i18n.strlit! $) i18n.fmt text!
+	then
+		choice( "choice-block.13397021614308089661" i18n.id! "Let dog follow you" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rescueme-d
+		choice( "choice-block.12786336322206542776" i18n.id! "Leave dog alone for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa-bridge: feral-recruit
+	cchar to recruitee goodfx clear-cyoa
+	($ "text-block.16692928172499061371" i18n.id! "The dog wants to follow " 0 i18n.strlit! .. pname 0 i18n.arg! .. "!" 1 i18n.strlit! $) i18n.fmt text!
+	pchar .morale++
+	0.25 cchar .ai.wander_chance! 0 nearest .unseen! cchar .yestake 
+	recruit-yesno
+;
+
+cyoa: feralrescue
+	interactee .character@ choosechar cicon
+	dead? if npc-died then;
+	"cyoa-title.17941455438482284484" i18n.id! "Dog Pack" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13803110798695472414" i18n.id! "The dog is feral! It's no longer capable of trusting humans. " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		mission-team-stack ' notpet? stack-filter nip 1 < if
+			choice( "choice-block.6668423547608091632" i18n.id! "Leave dog alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+			pchar dog? if 
+				choice( "choice-block.5542043777701472854" i18n.id! "Recruit the dog" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: feral-recruit
+				"This is no problem, as there are no humans around."				
+			else
+				($ "text-block.18385417940704509522" i18n.id! pname 0 i18n.arg! .. " isn't a dog. The feral dog growls in suspicion." 0 i18n.strlit! $) i18n.fmt
+			then +crtext
+		then;
+		pchar isdogpal? if
+			($ "text-block.8619390921750768842" i18n.id! "Of course, " 0 i18n.strlit! .. pname 0 i18n.arg! .. " is different! The dog starts to remember some long forgotten memories of when dogs and humans worked together... " 1 i18n.strlit! $) i18n.fmt +crtext
+			choice( "choice-block.5542043777701472854" i18n.id! "Recruit the dog" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: feral-recruit
+		else
+			"cyoa-text-append.5676830232217163733" i18n.id! "This dog's eyes glimmer with recognition for a brief moment..." 0 i18n.strlit! i18n.id@ +text
+		then
+		choice( "choice-block.6668423547608091632" i18n.id! "Leave dog alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+: southofshared
+	interactee .pos lt .pos! // Put it right on the CYOA target we are interacting with
+	lt .pos interactee .rad.y@ + lt .rad.x@ 2 * + lt .pos.y! // Move it down by the interactee's rectangular y radius and ours (circular) x2 (no guessing)
+	-16 lt .pos.z! // Start above ground
+	-1 lt .vel.z! // With a little bounce up
+;
+
+: southofcyoa
+	southofshared
+	lt .sproink // AND NEW SPECIAL FX
+;
+
+: southofaltar
+	southofshared
+	lt .poofmescary
+;
+
+: safe1-get 20 add-shell shotgun southofcyoa ;
+: safe1 choice( "choice-block.14500407859405281352" i18n.id! "Shotgun with 20 shells" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: safe1-get ;
+: safe2-get 36 add-bullet dolt southofcyoa ;
+: safe2 choice( "choice-block.14003116405268456672" i18n.id! "Magnum and 36 bullets" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: safe2-get ;
+: safe3-get 75 add-bullet ;
+: safe3 choice( "choice-block.18156972475536243669" i18n.id! "Box of 75 bullets" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: safe3-get ;
+: safe4-get 80 add-gas ;
+: safe4 choice( "choice-block.13875391053608640297" i18n.id! "Container of 80 gas" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: safe4-get ;
+: safe5-get 45 add-shell ;
+: safe5 choice( "choice-block.12705381000586930048" i18n.id! "Box of 45 shells" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: safe5-get ;
+: safe6-get 60 add-rifle ;
+: safe6 choice( "choice-block.8646787518259760760" i18n.id! "Box of 60 rifle ammo" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: safe6-get ;
+: safe7-get 10 add-medical ;
+: safe7 choice( "choice-block.12553363097786733804" i18n.id! "Pack of 10 medical" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: safe7-get ;
+: safe8-get 15 add-food ;
+: safe8 choice( "choice-block.16747317817212703977" i18n.id! "Stockpile of 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: safe8-get ;
+: safe9-get uzi southofcyoa ;
+: safe9 choice( "choice-block.4073809928739731835" i18n.id! "Submachine Gun" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: safe9-get ;
+: safe10-get hunting southofcyoa ;
+: safe10 choice( "choice-block.14946142101889121788" i18n.id! "Hunting Rifle" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: safe10-get ;
+: safe11-get 30 add-rifle rifle southofcyoa ;
+: safe11 choice( "choice-block.4797616829292371740" i18n.id! "Cowboy Rifle and 30 ammo" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: safe11-get ;
+: safe12-geta knight southofcyoa ;
+: safe12-getb ak47 southofcyoa ;
+: safe12-getc autoshot southofcyoa ;
+: safe12-getd slug southofcyoa ;
+: safe12
+	20 %chance if
+		choice( "choice-block.10824468871673742537" i18n.id! "Knight Sword" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: safe12-geta
+	else
+		25 %chance if
+			choice( "choice-block.9515675606692635543" i18n.id! "Rifled Slug Shotgun" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: safe12-getd
+		else
+			50 %chance if
+				choice( "choice-block.7313154014777293112" i18n.id! "Auto Shotgun" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: safe12-getc
+			else
+				choice( "choice-block.17177735841307197606" i18n.id! "Assault Rifle" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: safe12-getb
+			then
+		then
+	then
+ ;
+
+0 var safe-reward
+	deck-new
+	card: safe1
+	card: safe2
+	card: safe3
+	card: safe4
+	card: safe5
+	card: safe6
+	card: safe7
+	card: safe8
+	card: safe9
+	card: safe10
+	card: safe11
+	card: safe12
+constant SAFE-REWARD
+SAFE-REWARD shuffles to safe-reward
+
+: safe-reward-get
+	1 nearest .open!
+	safe-reward depths 0= if SAFE-REWARD shuffles to safe-reward then
+	4 for safe-reward drawcard next	
+	clear-cyoa resetsafe
+;
+: combo? safecombo 0 > ;
+
+cyoa: safe-crack
+	"cyoa-title.11883716566642500878" i18n.id! "Safe Cracked!" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.15363149716751245009" i18n.id! "It takes a couple hours, but " 0 i18n.strlit! .. pname 0 i18n.arg! .. " figures out the safe's combination!
+	Along with some now useless money, it had:" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	safe-reward-get
+	o'clock@ 2 + o'clock 6 10 rnd nearest .tpos anchor! zombs 
+;
+cyoa: safe
+	pchar humany? not if
+	"cyoa-title.10254860108935655323" i18n.id! "Safe vs Pets" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.4515477943108550796" i18n.id! pname 0 i18n.arg! .. " doesn't possess the brain necessary to be able to open a safe. Just another example of the human world's anti-" 0 i18n.strlit! .. cdogcat 1 i18n.arg! .. " bias." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	then;
+	combo? if 
+	"cyoa-title.9253608151427165577" i18n.id! "Safe Opened!" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.10557011825529723115" i18n.id! pname 0 i18n.arg! .. " unlocks and opens the safe!
+		Along with some now useless papers, it had:" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		safe-reward-get
+	else
+	"cyoa-title.3700969250042220509" i18n.id! "Locked Safe" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.2693441518654726062" i18n.id! "This safe is locked close, and too sturdy to destroy.
+	With luck the combination or key will be around, somewhere." 0 i18n.strlit! i18n.id@ cyoa-text!
+		pchar .cmechanic+ if
+			choice( "choice-block.15957026471722130875" i18n.id! "Leave it be for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+			pchar charchoice( "choice-block.11876676524479985030" i18n.id! " cracks the safe!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: safe-crack
+		then
+	then 
+	
+;
+
+cyoa: comboskel
+	"cyoa-title.14810968175657558676" i18n.id! "Combination Number" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13888755021622141212" i18n.id! "This skeleton is clutching a small piece of paper.
+	The paper has a series of numbers on it that looks like a padlock or safe combination!
+	" 0 i18n.strlit! .. pname 0 i18n.arg! .. " picks it up." 1 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	1 to safecombo clear-cyoa
+;
+
+cyoa: combokey
+	"cyoa-title.1186403572527845177" i18n.id! "Big Metal Key" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.2278850102565063551" i18n.id! "This big fancy key looks like it would unlock a safe!
+	" 0 i18n.strlit! .. pname 0 i18n.arg! .. " picks it up." 1 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	1 to safecombo deleteme
+;
+
+cyoa: combonote
+	"cyoa-title.14810968175657558676" i18n.id! "Combination Number" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.3884084693083349099" i18n.id! "This piece of paper has a series of numbers on it that looks like a padlock or safe combination!
+	" 0 i18n.strlit! .. pname 0 i18n.arg! .. " picks it up." 1 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	1 to safecombo deleteme
+;
+
+: lab1 
+	cchar .hairtype@ 0 = if 
+		($ "text-block.3085133979810424413" i18n.id! cname 0 i18n.arg! .. " grows new hair! Nice!" 0 i18n.strlit! $) i18n.fmt +crtext morale3+ goodfx
+		1 45 rnd cchar .hairtype!
+	else
+		($ "text-block.10528623164093003346" i18n.id! cname 0 i18n.arg! .. " loses " 0 i18n.strlit! .. chis 1 i18n.arg! .. " hair!" 1 i18n.strlit! $) i18n.fmt +crtext morale3- badfx
+		0 cchar .hairtype!
+	then
+;
+: lab2 
+	cchar .cwits+ if
+		($ "text-block.3707006109865510093" i18n.id! cname 0 i18n.arg! .. "'s eyes and mind are a bit more blurry..." 0 i18n.strlit! $) i18n.fmt +crtext wits-- shooting-- badfx
+		0.8 cchar .scale.head.x! 0.8 cchar .scale.head.y! 0.5 pchar .headoff.y!
+	else
+		($ "text-block.9851261522683227495" i18n.id! cname 0 i18n.arg! .. " feels more perceptive!" 0 i18n.strlit! $) i18n.fmt +crtext wits++ shooting++ goodfx
+		1.2 cchar .scale.head.x! 1.2 cchar .scale.head.y! 0.5 pchar .headoff.y!
+	then	
+;
+: lab3
+	cchar .dexterity@ 0 > if
+		($ "text-block.3429637746089292156" i18n.id! cname 0 i18n.arg! .. " feels like " 0 i18n.strlit! .. che 1 i18n.arg! .. " is slowing down..." 1 i18n.strlit! $) i18n.fmt +crtext 0 cchar .dexterity! badfx
+		0.7 pchar .scale.body.y!
+	else
+		($ "text-block.8835404065370312073" i18n.id! cname 0 i18n.arg! .. " feels faster!" 0 i18n.strlit! $) i18n.fmt +crtext dexterity++ goodfx
+		1.3 pchar .scale.body.y!
+	then	
+;
+: lab4
+	($ "text-block.12108836104406151059" i18n.id! cname 0 i18n.arg! .. " feels like a new person!" 0 i18n.strlit! $) i18n.fmt +crtext 6 cchar .morale! goodfx
+		0 3 rnd cchar .bodytype!
+		0 45 rnd cchar .hairtype!
+		0 15 rnd cchar .torsotype!
+		0 15 rnd cchar .legstype!	
+		0 11 rnd cchar .headtype!
+		cchar .female@ 0 = if 
+			1
+		else
+			0
+		then cchar .female!
+;
+: lab5
+	cpet? if
+		($ "text-block.5869821123851877407" i18n.id! cname 0 i18n.arg! .. " feels more human!" 0 i18n.strlit! $) i18n.fmt +crtext 1 cchar .loyalty! loyalty-- goodfx
+		// 0 cchar .pet! cchar statmod{ .undog } 0 3 rnd cchar .bodytype!
+		cchar .dogtosuperdog	
+	else
+		($ "text-block.5656226820148212270" i18n.id! cname 0 i18n.arg! .. " feels more loyal!" 0 i18n.strlit! $) i18n.fmt +crtext 5 cchar .loyalty! loyalty++ goodfx
+		cchar .doggify cchar .dogtosuperdog	
+	then loyaltyREV
+;
+: lab6
+	50 %chance if
+		($ "text-block.3348957048891668769" i18n.id! cname 0 i18n.arg! .. " feels like the world got bigger!" 0 i18n.strlit! $) i18n.fmt +crtext badfx
+		0.8 cchar .scale.head.x! 0.8 cchar .scale.head.y! 0.5 cchar .headoff.y!
+		0.7 cchar .scale.body.y! 0.7 cchar .scale.body.x!
+	else
+		($ "text-block.11662226077785375043" i18n.id! cname 0 i18n.arg! .. " feels large and in charge!" 0 i18n.strlit! $) i18n.fmt +crtext vitality++ goodfx
+		1.2 cchar .scale.head.x! 1.2 cchar .scale.head.y! 0.5 cchar .headoff.y!
+		1.2 cchar .scale.body.y! 1.2 cchar .scale.body.x!
+	then	
+;
+: lab7
+	cchar .vitality@ 3 > if
+		($ "text-block.18331894657868537391" i18n.id! cname 0 i18n.arg! .. " feels frail!" 0 i18n.strlit! $) i18n.fmt +crtext 2 cchar .vitality!  2 cchar .health! badfx
+		0.6 cchar .scale.body.x!
+	else
+		($ "text-block.1767252282063383509" i18n.id! cname 0 i18n.arg! .. " feels sturdy!" 0 i18n.strlit! $) i18n.fmt +crtext vitality++ goodfx
+		1.5 cchar .scale.body.x!
+	then	
+;
+: lab8
+	cchar .specialbody@ 73 = cchar .specialhead@ 73 = and if
+		($ "text-block.5888538563670679415" i18n.id! cname 0 i18n.arg! .. " turns into a dogdogdogtaur! It's unclear what this actually means..." 0 i18n.strlit! $) i18n.fmt +crtext
+	then;
+	cpet? if
+		($ "text-block.8637459122360481277" i18n.id! cname 0 i18n.arg! .. " turns into a dogman: a dog with the body of a human!" 0 i18n.strlit! $) i18n.fmt +crtext goodfx
+		0 cchar .pet! cchar statmod{ .undog } 0 3 rnd cchar .bodytype! 73 cchar .specialhead!
+	then;
+	cchar .specialbody@ 73 = cchar .specialhead@ 73 = or if
+		($ "text-block.2269500512172573728" i18n.id! cname 0 i18n.arg! .. " turns into a dogdogtaur! A dog with the arms of a human and the head of a dog and the legs of a dog!" 0 i18n.strlit! $) i18n.fmt +crtext goodfx 73 cchar .specialhead! cchar .dogtaur
+	else
+		($ "text-block.13284986939256551510" i18n.id! cname 0 i18n.arg! .. " turns into a dogtaur: a dog with the torso and arms of a human!" 0 i18n.strlit! $) i18n.fmt +crtext goodfx
+		cchar .dogtaur
+	then	
+;
+: lab9
+	cchar .specialtype@ 74 = if
+		($ "text-block.15280629429933296654" i18n.id! "A fly wanders into the machine! Doesn't seem to bother " 0 i18n.strlit! .. cname 0 i18n.arg! .. "..." 1 i18n.strlit! $) i18n.fmt +crtext
+	then;
+	cpet? if
+		($ "text-block.7908984015344761997" i18n.id! cname 0 i18n.arg! .. " turns into a dogfly! How horrifying!" 0 i18n.strlit! $) i18n.fmt +crtext goodfx
+		0 cchar .pet! cchar statmod{ .undog } 
+		50 %chance if 73 cchar .specialhead! cchar .flybody else 73 cchar .specialbody! cchar .flyhead then
+	then;
+	($ "text-block.3830229493054981005" i18n.id! "A fly wanders into the machine as it starts up! " 0 i18n.strlit! .. cname 0 i18n.arg! .. " gets spliced up with fly DNA! Bonus!!!" 1 i18n.strlit! $) i18n.fmt +crtext goodfx cchar
+	cchar .specialbody@ 74 = cchar .specialhead@ 74 = or if
+		.fly
+	else
+		rnd5050 if .flyhead else .flybody then
+	then	
+;
+
+
+0 var lab-effect
+	deck-new
+	card: lab1
+	card: lab2
+	card: lab3
+	card: lab4
+	card: lab5
+	card: lab6
+	card: lab7
+	card: lab8
+	card: lab9
+constant LAB-EFFECT
+LAB-EFFECT shuffles to lab-effect
+
+cyoa-choice: lab-go
+	"cyoa-title.7155932214035600175" i18n.id! "Experiment Results" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.5150251412037568173" i18n.id! cname 0 i18n.arg! .. " gets blasted by mysterious science rays until the machine ceases to work. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " feels energized!" 1 i18n.strlit! $) i18n.fmt text!
+	strength++ fitness++ cchar .fullheal
+	lab-effect depths 0= if LAB-EFFECT shuffles to lab-effect then
+	drawcard clear-cyoa
+;
+
+cyoa: lab
+	"cyoa-title.6064752314022714947" i18n.id! "Mysterious Device" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.15054657194021359864" i18n.id! "Looks like some sorta mad science thing. There's no telling what this could do if messed with." 0 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.15118787794426543749" i18n.id! "Leave it alone for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		pchar charchoice( "choice-block.1981883476088450256" i18n.id! " enters the machine!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: lab-go
+;
+
+: altarpush lt .poofmescary ;
+
+cyoa-choice: altar-1
+	($ "text-block.7693083460527362872" i18n.id! cname 0 i18n.arg! .. " touches the altar and is instantly blasted by strange energies!" 0 i18n.strlit! $) i18n.fmt text!
+	ouch2- bitefx 300 tint_trigger 0 light_mode!
+	alive? if 
+		($ "text-block.3416230129631014974" i18n.id! cHe 0 i18n.arg! .. " manages to survive, and feels different than before." 0 i18n.strlit! $) i18n.fmt +crtext goodfx
+		strength++ fitness++ shooting++
+	else
+		($ "text-block.3708776683313394191" i18n.id! "For " 0 i18n.strlit! .. chis 0 i18n.arg! .. " sacrifice, the altar bestows a gift!
+		In the distance, a " 1 i18n.strlit! .. "spooky goblin" 2 i18n.strlit! fbold .. " laughs in a goblin-like fashion." 3 i18n.strlit! $) i18n.fmt +crtext
+		33 %chance if ' .strength++ else 50 %chance if ' .fitness++ else ' .shooting++ then then foreach-team-char
+		goblin-laugh
+		0 6 rnd case
+		0 of 30 sshot altarpush shotgun southofaltar endof
+		1 of 50 sbullet altarpush dolt southofaltar endof
+		2 of 10 for 1 LOOT_FOOD spawnscat altarpush next endof
+		3 of 40 srifle altarpush rifle southofaltar endof
+		4 of 60 sgas altarpush endof
+		5 of 7 for 1 LOOT_MEDICAL spawnscat altarpush next endof
+		6 of 
+			70 %chance if 
+				33 %chance if aluminum else 50 %chance if machete2 else fire then then
+			else 
+				60 %chance if hunting else 70 %chance if uzi else autoshot then then
+			then southofaltar
+		endof endcase
+	then
+;
+
+cyoa: altar
+	"cyoa-title.1056589732561786066" i18n.id! "Sacrificial Altar" 0 i18n.strlit! i18n.id@ cyoa-title!
+	picon!
+	($ "text-block.4767378674011245426" i18n.id! cname 0 i18n.arg! .. " stands near a stone altar. It must be the source of the ominous feeling coming from this entire place.
+	The altar seems " 0 i18n.strlit! .. "extremely dangerous!" 1 i18n.strlit! rbold .. " It's a bit weird that someone would have this in their house.
+	It probably shouldn't be messed with!" 2 i18n.strlit! $) i18n.fmt text!
+	"cyoa-text.1012022251548495791" i18n.id! "WARNING: WILL KILL ANYONE NOT AT FULL HEALTH!" 0 i18n.strlit! i18n.id@ rbold +crtext
+		choice( "choice-block.698018356871363737" i18n.id! "Have " 0 i18n.strlit! .. cname 0 i18n.arg! .. " touch altar" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: altar-1
+		choice( "choice-block.10663998723788438992" i18n.id! "Leave altar alone for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+}
+
+: randommag
+	magazine 0 4 rnd cyoa{ to bookmagtype ' bookmag-get cyoa! } 50 health! scatter
+;
+
+: randombook
+	book 5 9 rnd cyoa{ to bookmagtype ' bookmag-get cyoa! } 50 health!
+;
+
+: randombookmag
+	50 %chance if
+	book 5 9
+	else
+		magazine 0 4
+	then rnd cyoa{ to bookmagtype ' bookmag-get cyoa! } 50 health!
+;
+
+: altar altarstand cyoa{ ' altar cyoa! } ;
+: laboratory labmachine cyoa{ ' lab cyoa! } ;
+: metalsafe safe cyoa{ ' safe cyoa! } ;
+: combokey goldkey cyoa{ ' combokey cyoa! } delete-covering ;
+: comboskel combokey skelscat ;
+// skelscat cyoa{ ' comboskel cyoa! } 12 health! ;
+: combonote wrotenote scatter cyoa{ ' combonote cyoa! } delete-covering ;
+
+: new-drunk-npc new-npc lt .character@ dup .liedown 1 lt .unseen! 
+	0 over .ai.wander_chance! 0 over .ai.attack_chance! drop
+	// lying on random side
+	rndsign 90 * lt .angle!
+	160 190 frnd lt .aim_angle! 
+	npc@rescue
+	lt cyoa{ ' drunkchat cyoa! }
+	lt .character@ .notake
+;
+
+: new-rescue-npc new-npc@ rescue-weapon over .weapona! 1 lt .unseen! 0 lt .leaveok! lt .character@ .notake npc@rescue cyoa{ ' rescueme cyoa! } drop ;
+: new-feraldog map{ selected } . cr new-npc@ .doggify 1 lt .unseen! 0 lt .leaveok! lt .character@ .notake npc@rescue lt cyoa{ ' feralrescue cyoa! } drop ;
+: new-rescue-dog 
+	map{ selected } . cr new-npc@ 
+	1 %chance kspet-checker 1 < and if
+		.sambyoolify
+	else
+		.doggify
+	then
+	1 lt .unseen! 0 lt .leaveok! 
+	npc@rescue lt cyoa{ ' dogrescue cyoa! } drop 
+;
+
+// FIXME: Things like these NPC words should be somewhere else
+: inside-npc new-npc 0 lt .leaveok! 1 lt .unseen! lt .character@ ;
+: still-npc new-npc 0 lt .leaveok! 1 lt .unseen! 0 lt .character@ .ai.wander_chance! 185 rnd5050 + lt .aim_angle! lt .character@ ;
+: nomove-npc new-npc lt .character@ args( ch )
+	185 rnd5050 + lt .aim_angle!
+	0 <- ch .ai.wander_chance!
+	50 <- ch .ai.safety_leash!
+;
+
+
+// Mansion loot
+
+: hauntedwareset hauntspoon .drift hauntfork .drift hauntknife .drift ;
+
+0 value mansiontype
+
+: mansionloot1
+	mansiontype 0 > if // If a GHOST MANSION
+		goldspear
+	else // If a normal dark mansion
+		goldknife
+	then .drift
+;
+: mansionloot2 hauntedwareset 3 4 rnd sfood ;
+// Used to be mansiontype 0 > if turretred else turretgreen then .drift
+: mansionloot3 mansiontype 0 > if 6 else 3 then for pukeyball .drift next ;
+: mansionloot4 mansiontype 0 > if dragonslayer else megaknight then .drift ;
+: mansionloot5 cavalry .drift ;
+
+0 stack
+	' mansionloot1 shove
+	' mansionloot2 shove
+	' mansionloot3 shove
+	' mansionloot4 shove
+	' mansionloot5 shove
+value mansionloot-picker-base
+mansionloot-picker-base shuffles var mansionloot-picker
+
+: mansionloot-pick mansionloot-picker depths 0= if mansionloot-picker-base shuffles to mansionloot-picker then pops nip execute ;
+
+// Effective stats used to be here, was moved to charfilt.df due to weird dependencies
+
+// =================
+// Quick stat checks
+// =================
+
+: statroll 2 skillcheck? ;
+
+: moraleroll cchar .morale statroll ;
+: attituderoll cchar .attitude statroll ;
+: temperroll cchar .composure statroll ;
+: loyaltyroll cchar .loyalty statroll ;
+: witsroll cchar .wits statroll ;
+
+: charm-sum dup .attitude swap .wits + ;
+: charmroll cchar charm-sum 2 / statroll ;
+
+: strengthroll cchar .strength statroll ;
+: medicalroll cchar .medical statroll ;
+: mechanicroll cchar .mechanical statroll ;
+: shootingroll cchar .shooting statroll ;
+: fitnessroll cchar .fitness statroll ;
+
+// checks for the choicechar to have over 4 or under 2 in a stat
+
+: cmorale- cchar .morale low ;
+: cattitude- cchar .attitude low ;
+: ctemper- cchar .composure low ;
+: cloyalty- cchar .loyalty low ;
+: cwits- cchar .wits low ;
+
+: cstrength- cchar .strength low ;
+: cmedical- cchar .medical low ;
+: cmechanic- cchar .mechanical low ;
+: cshooting- cchar .shooting low ;
+: cfitness- cchar .fitness low ;
+
+: cmorale+ cchar .morale high ;
+: cattitude+ cchar .attitude high ;
+: ctemper+ cchar .composure high ;
+: cloyalty+ cchar .loyalty high ;
+: cwits+ cchar .wits high ;
+
+: cstrength+ cchar .strength high ;
+: cmedical+ cchar .medical high ;
+: cmechanic+ cchar .mechanical high ;
+: cshooting+ cchar .shooting high ;
+: cfitness+ cchar .fitness high ;
+
+: morale+roll cmorale+ moraleroll or ;
+: attitude+roll cattitude+ attituderoll or ;
+: temper+roll ctemper+ temperroll or ;
+: loyalty+roll cloyalty+ loyaltyroll or ;
+: wits+roll cwits+ witsroll or ;
+: strength+roll cstrength+ strengthroll or ;
+: medical+roll cmedical+ medicalroll or ;
+: mechanic+roll cmechanic+ mechanicroll or ;
+: shooting+roll cshooting+ shootingroll or ;
+: fitness+roll cfitness+ fitnessroll or ;
+
+: decruited
+	+cr ($ "text-block.11062383599660644968" i18n.id! cname 0 i18n.arg! .. " has left the team!" 0 i18n.strlit! $) i18n.fmt +text
+;
+
+: screcruit recruitee .specialtype! ;
+: decruit-bad-silent TEAM_STATUS_BAD_LEFT cchar .decruit ;
+: decruit-bad decruited decruit-bad-silent badfx ;
+: decruit-bad-takeweapons ctakeweapons decruit-bad ;
+: decruit-bad-silent-takeweapons ctakeweapons decruit-bad-silent ;
+: decruit-good-silent ctakeweapons TEAM_STATUS_GOOD_LEFT cchar .decruit ;
+: decruit-good decruited decruit-good-silent goodfx ;
+
+
+// pain words moved upwards
+
+: 0weapona
+	cchar .weapona@ 0 > if
+		($ "text-block.15084457534236159416" i18n.id! cHe 0 i18n.arg! .. " loses " 0 i18n.strlit! .. chis 1 i18n.arg! .. " primary weapon!" 1 i18n.strlit! $) i18n.fmt +crtext
+		0 cchar .weapona!
+	then
+;
+: 0weaponb
+	cchar .weaponb@ 0 > if
+		($ "text-block.10073140068449133063" i18n.id! cHe 0 i18n.arg! .. " loses " 0 i18n.strlit! .. chis 1 i18n.arg! .. " secondary weapon!" 1 i18n.strlit! $) i18n.fmt +crtext
+		0 cchar .weaponb!
+	then
+;
+: 0weaponc
+	cchar .weaponb@ 0 > if
+		($ "text-block.17561802422389876985" i18n.id! cHe 0 i18n.arg! .. " loses " 0 i18n.strlit! .. chis 1 i18n.arg! .. " tertiary weapon!" 1 i18n.strlit! $) i18n.fmt +crtext
+		0 cchar .weaponc!
+	then
+;
+: 0weapons
+	cchar .weaponc@ 0 > cchar .weaponb@ 0 > cchar .weapona@ 0 > or or if
+		($ "text-block.3931671318589556968" i18n.id! cHe 0 i18n.arg! .. " loses " 0 i18n.strlit! .. chis 1 i18n.arg! .. " weapons!" 1 i18n.strlit! $) i18n.fmt +crtext
+		0 cchar .weaponb! 0 cchar .weapona! 0 cchar .weaponc!
+	then
+;
+
+: trunk.killer 
+	trunk.count 0 > if
+		($ "text-block.18221071964731373816" i18n.id! trunk.count rbold 0 i18n.arg! .. " WEAPONS LOST!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		trunk.clear
+	then
+;
+
+: morale--gourmandall ' .morale--gourmand foreach-team-char ;
+
+: stay-warm
+	gamedef{ ' weathermode gamemode? } if
+		trunk-food team-count >= if
+			($ "text-block.13832710529227949437" i18n.id! Thegroup 0 i18n.arg! .. " has to eat extra to keep warm." 0 i18n.strlit! $) i18n.fmt +crtext 
+			team-count -1 * LOOT_FOOD trunk.loot+
+		else
+			($ "text-block.386546220041011740" i18n.id! Thegroup 0 i18n.arg! .. " doesn't have enough food to stay warm. Frost nips at their fingers." 0 i18n.strlit! $) i18n.fmt +crtext 
+			' .morale-- foreach-team-char
+			trunk-food -1 * LOOT_FOOD trunk.loot+ 
+			badfx
+		then
+	then
+;
+
+: eat-icecream args( chara ) 
+	vehicle.which@ 14 = if 
+		50 %chance if 
+			($ "text-block.1164627152259225860" i18n.id! <- chara .name@ 0 i18n.arg! .. " decides to have some ice cream from the truck for dessert. It's a small, if usually forgotten, comfort." 0 i18n.strlit! $) i18n.fmt +crtext
+			<- chara .morale++ 
+		then 
+		
+		<- chara .trait@ "BERSERK!" $= if 
+			($ "text-block.8211011367877844893" i18n.id! <- chara .name@ 0 i18n.arg! .. " shovels so much ice cream into their mouth that they get brainfreeze right away." 0 i18n.strlit! $) i18n.fmt +crtext
+			<- chara .morale--
+		then
+	then 
+;		
+
+: eat-feast args( chara )
+
+	<- chara .trait@ "Gourmand" $= if then; 
+
+	<- chara .attitude 1 < if 
+			($ "text-block.9319704257660732424" i18n.id! <- chara .name@ 0 i18n.arg! .. " doesn't really understand the taste palette, but food is food." 0 i18n.strlit! $) i18n.fmt +crtext
+		else
+			($ "text-block.1514802303182251164" i18n.id! <- chara .name@ 0 i18n.arg! .. " thinks the meal was great! It tastes amazing!" 0 i18n.strlit! $) i18n.fmt +crtext
+			<- chara .morale++ 
+		then
+
+; 		
+
+
+
+0 value GOURMANDS_ACTIVE 
+0 value GOURMAND_TONIGHT 
+
+: has_gourmands args( chara ) 
+	<- chara .health@ 0 > if
+		<- chara .trait@ "Gourmand" $= if 
+			GOURMANDS_ACTIVE 1 + to GOURMANDS_ACTIVE
+			<- chara .name@ to GOURMAND_TONIGHT
+		then 
+	then 
+; 
+
+
+: chowtime
+
+	0 to GOURMANDS_ACTIVE
+	' has_gourmands foreach-human-char
+	
+	
+	fullmeal GOURMANDS_ACTIVE 0 > and if \ retina : Gourmand buff , restores morale for EVERYBODY at mealtime 
+		($ "text-block.1711421889153348961" i18n.id! Thegroup 0 i18n.arg! .. " eats a fantastic meal, served up by " 0 i18n.strlit! GOURMAND_TONIGHT pbold .. "!" 1 i18n.strlit! .. 1 i18n.arg! $) i18n.fmt
+		cyoa-text-append
+		chowday
+		goodfx
+		' .cmorale-recover foreach-team-char
+		stay-warm
+		' eat-icecream foreach-human-char
+		' eat-feast foreach-human-char
+	then; 
+	
+	fullmeal if
+		($ "text-block.908516024699976787" i18n.id! Thegroup 0 i18n.arg! .. " eats a decent meal." 0 i18n.strlit! $) i18n.fmt
+		cyoa-text-append
+		chowday
+		goodfx
+		' .cmorale-recover foreach-team-char
+		stay-warm
+		' eat-icecream foreach-human-char
+	
+		
+	then;
+	halfmeal if
+		($ "text-block.5485272712600879227" i18n.id! Thegroup 0 i18n.arg! .. " is low on food, and eats less." 0 i18n.strlit! $) i18n.fmt
+		cyoa-text-append
+		chowday
+		badfx
+		' .morale-- foreach-team-char morale--gourmandall
+		stay-warm
+	then;
+	trunk-food 0 = if
+		($ "text-block.8399821766016743295" i18n.id! Thegroup 0 i18n.arg! .. " finds that there is no food left at all. Despair creeps in." 0 i18n.strlit! $) i18n.fmt
+		cyoa-text-append
+		stay-warm
+		team-count 1 > if
+			' .morale3- foreach-team-char
+		else
+			soloer .morale2-
+		then morale--gourmandall badfx
+	then;
+	($ "text-block.7646348130460360488" i18n.id! Thegroup 0 i18n.arg! .. " didn't have nearly enough food to eat. Doubt festers." 0 i18n.strlit! $) i18n.fmt
+		cyoa-text-append
+	chowday
+	stay-warm
+	badfx
+	' .morale2- foreach-team-char morale--gourmandall
+;
+
+// Sleeping
+
+: tired statmod{ .tired } ;
+: untired statmod{ .untired } ;
+
+: nosleep ' tired foreach-team-char ;
+: sleep	' untired foreach-team-char ;
+: sleep-except cchar tired cchar ' untired foreach-team-char-except ;
+
+\ stomach : fixing trader camp and event food consumption
+
+: chow_and_rest args( chara ) 
+	<- chara .pet@ 1 = if 
+		1 + 
+	else 
+		<- chara .trait@ "Gourmand" $= if 
+			3 + 
+		else
+			<- chara .trait@ "Tiny Eater" $= if 
+				1 + 
+			else 
+				2 + 
+	then then then
+	\ <- chara statmod{ .untired }
+;		
+
+: chow_calc_anytime
+	0
+	' chow_and_rest foreach-team-char 
+	\ every char contributes their food eat value to the stack
+	\ which is summed progressively and returned at the end of the loop 
+; 
+ 
+: trade_chow 
+chow_calc_anytime
+-1 * trunk-food+ 
+; 
+
+: 50nosleep 50 %chance if tired then ;
+: 5050nosleep ' 50nosleep foreach-team-char ;
+
+: tiredcamp chowtime nosleep ;
+: fullcamp chowtime sleep ;
+
+// Words for trading
+: charm-text choosechar 
+	($ "text-block.12309180510308829003" i18n.id! "The trader falls for " 0 i18n.strlit! .. cname 0 i18n.arg! .. "'s charm and gives extra!" 1 i18n.strlit! $) i18n.fmt 
+	+crtext +cr witsREV attitudeREV cicon
+;
+
+: charm-gas	most-charming if charm-text 40 trunk-gas+ then ;
+: charmhalf-gas	most-charming if charm-text 20 trunk-gas+ then ;
+
+: charm-bullet most-charming if charm-text 30 trunk-bullet+ then ;
+: charmhalf-bullet most-charming if charm-text 15 trunk-bullet+ then ;
+
+: charm-shotgun-shell most-charming if charm-text 20 trunk-shotgun-shell+ then ;
+: charmhalf-shotgun-shell most-charming if charm-text 10 trunk-shotgun-shell+ then ;
+
+: charm-rifle-shell	most-charming if charm-text 25 trunk-rifle-shell+ then ;
+: charmhalf-rifle-shell	most-charming if charm-text 12 trunk-rifle-shell+ then ;
+
+: charm-medical	most-charming if charm-text 5 trunk-medical+ then ;
+: charmhalf-medical	most-charming if charm-text 2 trunk-medical+ then ;
+
+: charm-allammo	most-charming if charm-text 20 trunk-bullet+ 10 trunk-shotgun-shell+ 15 trunk-rifle-shell+ then ;
+: charmhalf-allammo	most-charming if charm-text 10 trunk-bullet+ 5 trunk-shotgun-shell+ 7 trunk-rifle-shell+ then ;
+
+: food-all-to-gas trunk-food 10 * trunk-gas+ eat-all ;
+: food-15-to-gas 150 trunk-gas+ -15 trunk-food+ charm-gas ;
+: food-10-to-gas 100 trunk-gas+ -10 trunk-food+ charmhalf-gas ;
+: food-5-to-gas 50 trunk-gas+ -5 trunk-food+ ;
+
+: food-all-to-bullet trunk-food 8 * trunk-bullet+ eat-all ;
+: food-15-to-bullet 120 trunk-bullet+ -15 trunk-food+ charm-bullet ;
+: food-10-to-bullet 80 trunk-bullet+ -10 trunk-food+ charmhalf-bullet ;
+: food-5-to-bullet 40 trunk-bullet+ -5 trunk-food+ ;
+
+: food-all-to-shotgun-shell trunk-food 5 * trunk-shotgun-shell+ eat-all ;
+: food-15-to-shotgun-shell 75 trunk-shotgun-shell+ -15 trunk-food+ charm-shotgun-shell ;
+: food-10-to-shotgun-shell 50 trunk-shotgun-shell+ -10 trunk-food+ charmhalf-shotgun-shell ;
+: food-5-to-shotgun-shell 25 trunk-shotgun-shell+ -5 trunk-food+ ;
+
+: food-all-to-rifle-shell trunk-food 6 * trunk-rifle-shell+ eat-all ;
+: food-15-to-rifle-shell 90 trunk-rifle-shell+ -15 trunk-food+ charm-rifle-shell ;
+: food-10-to-rifle-shell 60 trunk-rifle-shell+ -10 trunk-food+ charmhalf-rifle-shell ;
+: food-5-to-rifle-shell 30 trunk-rifle-shell+ -5 trunk-food+ ;
+
+: food-all-to-medical trunk-food 1 * trunk-medical+ eat-all ;
+: food-15-to-medical 15 trunk-medical+ -15 trunk-food+ charm-medical ;
+: food-10-to-medical 10 trunk-medical+ -10 trunk-food+ charmhalf-medical ;
+: food-5-to-medical 5 trunk-medical+ -5 trunk-food+ ;
+
+: food-all-to-allammo 
+	trunk-food 5 * trunk-bullet+ 
+	trunk-food 4 * trunk-rifle-shell+ 
+	trunk-food 3 * trunk-shotgun-shell+ 
+	eat-all 
+;
+: food-15-to-allammo 75 trunk-bullet+ 45 trunk-shotgun-shell+ 60 trunk-rifle-shell+ -15 trunk-food+ charm-allammo ;
+: food-10-to-allammo 50 trunk-bullet+ 30 trunk-shotgun-shell+ 40 trunk-rifle-shell+ -10 trunk-food+ charmhalf-allammo ;
+: food-5-to-allammo 25 trunk-bullet+ 15 trunk-shotgun-shell+ 20 trunk-rifle-shell+ -5 trunk-food+ ;
+
+: rob-guiltloyal
+	dup .cloyalty+ if
+		dup .loyaltyREV
+		dup .morale2-
+	then;
+	dup .loyaltyREV
+	dup .morale--
+;
+: rob-guilt?
+	dup .cloyalty- if
+		dup .loyaltyREV
+		dup .morale++
+	then;
+	rob-guiltloyal
+;
+: rob-guilt2?
+	dup .cloyalty- if dup .loyaltyREV then;
+	rob-guiltloyal
+;
+: rob-guilt	' rob-guilt? foreach-team-char ;
+: rob-guilt2 ' rob-guilt2? foreach-team-char ;
+
+: rob-fail?
+	70 %chance if .ouch-- else .morale2- then
+;
+: rob-fail ouch-- ' rob-fail? foreach-team-char ;
+: rob-megafail?
+	dup .ouch-- dup .morale3-
+;
+: rob-megafail ' rob-megafail? foreach-team-char ouch-- ;
+
+// Words for dealing with bandits
+
+: ezbandit? road{ easybandit-mode } 0 > ;
+: ezbandit2/ ezbandit? if 2 / then ;
+
+: anyammo? trunk-bullet 1 > trunk-rifle-shell 1 > trunk-shotgun-shell 1 > or or ;
+
+: ishaggler? statmod{ .haggler? } ;
+: numhaggler team-stack ' ishaggler? stack-filter ;
+: haggler? numhaggler 0 > ;
+
+: bandit-toll team-count 
+	ezbandit? if // EZ mode
+		haggler? gstats{ perk-haggler } 2 >= and if drop
+			gstats{ perk-haggler } 3 >= if
+			2
+			else
+			3
+			then * 1
+		else drop // No haggler
+			3 * 3
+		then
+	else // Deadlier and beyond
+		haggler? gstats{ perk-haggler } 2 >= and if drop
+			gstats{ perk-haggler } 3 >= if
+			3			
+			else
+			4
+			then * 2
+		else drop // No haggler
+			4 * 4 
+		then
+	then +
+;
+// 5 * 5 + ;
+: bandit-toll2 bandit-toll 1.3 / >int ;
+
+: bandit-toll? trunk-food bandit-toll 1 - > ;
+: bandit-toll-pay bandit-toll -1 * trunk-food+ badfx ;
+: bandit-toll-pay2 bandit-toll2 -1 * trunk-food+ badfx ;
+: bandit-ammo
+	trunk-bullet 0 > if trunk-bullet ezbandit2/ -1 * trunk-bullet+ then
+	trunk-rifle-shell 0 > if trunk-rifle-shell ezbandit2/ -1 * trunk-rifle-shell+ then
+	trunk-shotgun-shell 0 > if trunk-shotgun-shell ezbandit2/ -1 * trunk-shotgun-shell+ then
+;
+: bandit-med
+	trunk-medical 0 > if trunk-medical ezbandit2/ -1 * trunk-medical+ then
+;
+: bandit-gas
+	trunk-gas 0 > if trunk-gas -1 * trunk-gas+ then
+;
+: bandit-gastank
+	trunk-gas 100 > if trunk-gas 100 - -1 * >int trunk-gas+ then
+;
+: bandit-ammomed bandit-ammo bandit-med ;
+: bandit-food trunk-food 0 > if eat-all then ;
+: bandit-ammofood bandit-food bandit-ammo ;
+: bandit-most bandit-ammofood bandit-med ;
+: bandit-mostgas bandit-most bandit-gastank ;
+: bandit-all bandit-most bandit-gas ;
+
+: bandit-ammo2
+	trunk-bullet 1 > if trunk-bullet 2 / ezbandit2/ -1 * >int trunk-bullet+ then
+	trunk-rifle-shell 1 > if trunk-rifle-shell 2 / ezbandit2/ -1 * >int trunk-rifle-shell+ then
+	trunk-shotgun-shell 1 > if trunk-shotgun-shell 2 / ezbandit2/ -1 * >int trunk-shotgun-shell+ then
+;
+: bandit-med2
+	trunk-medical 1 > if trunk-medical 2 / ezbandit2/ -1 * >int trunk-medical+ then
+;
+: bandit-ammomed2
+	bandit-ammo2 bandit-med2
+;
+: bandit-food2
+	trunk-food 1 > if trunk-food 2 / ezbandit2/ -1 * >int trunk-food+ then
+;
+: bandit-supplies2
+	bandit-ammomed2 bandit-food2 bandit-gastank
+;
+
+: vname victim .colourname ;
+: bname bully .colourname ;
+: bully-st bully if bully .specialtype@ then; 0 ;
+: camper-st sc-camper if sc-camper .specialtype@ then; 0 ;
+

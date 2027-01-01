@@ -1,0 +1,71 @@
+
+cyoa{
+
+: npc-heman-go 
+	($ "text-block.3074035479764379261" i18n.id! "I agree with you!" 0 i18n.strlit! pbold $) i18n.fmt text!
+	($ "text-block.5325511192506754611" i18n.id! cname 0 i18n.arg! .. " says he'll help you until you're on your way!" 0 i18n.strlit! $) i18n.fmt +crtext
+	ccharget
+;
+
+cyoa-choice: npc-heman-fab
+	npc-heman-go
+	($ "text-block.10662926508041095110" i18n.id! "He bestows upon " 0 i18n.strlit! .. pname 0 i18n.arg! .. " some of his " 1 i18n.strlit! .. "FABULOUS POWER" 2 i18n.strlit! rainbold $) i18n.fmt +crtext
+	pchar .strength++ pchar .fitness++
+;
+
+cyoa-choice: npc-heman-mor
+	npc-heman-go
+	($ "text-block.16778289437821765501" i18n.id! "He bestows renewed " 0 i18n.strlit! .. "COURAGE" 1 i18n.strlit! rainbold .. " upon " 2 i18n.strlit! .. pname 0 i18n.arg! .. "." 3 i18n.strlit! $) i18n.fmt +crtext
+	pchar .morale4+
+;
+
+cyoa-choice: npc-heman-vit
+	npc-heman-go
+	($ "text-block.17616774102633304763" i18n.id! "He bestows upon " 0 i18n.strlit! .. pname 0 i18n.arg! .. " great " 1 i18n.strlit! .. "DETERMINATION" 2 i18n.strlit! rainbold $) i18n.fmt +crtext
+	pchar .vitality++ pchar .health++
+;
+
+cyoa: npc-heman
+	"cyoa-title.3144900238665573612" i18n.id! "Herman" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cicon
+	($ "text-block.7614890588681419967" i18n.id! "The burly man in a strange costume speaks to " 0 i18n.strlit! .. pname 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt text!
+	($ "text-block.17222596220447666296" i18n.id! "What do you think is the most important quality in a hero?" 0 i18n.strlit! pbold $) i18n.fmt +crtext
+		choice( "choice-block.15259364565188902354" i18n.id! "Don't answer yet" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.12277209645875059627" i18n.id! "Fabulous Power" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: npc-heman-fab
+		choice( "choice-block.15589734957227602491" i18n.id! "Courage" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: npc-heman-mor
+		choice( "choice-block.14301389868321773814" i18n.id! "Determination" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: npc-heman-vit
+;
+
+}
+
+: .heman args( char )
+	18 <- char .specialtype!
+	"Prince Herman" <- char .name!
+	WEAPON_CLAYMORE <- char .weapona!
+	1 <- char .weapon_nodropa!
+	6 <- char .strength!
+	6 <- char .fitness!
+	4 <- char .vitality!
+	4 <- char .health!
+	0 <- char .female!
+	<- char cyoa{ ' npc-heman cyoa! }
+	drop
+;
+
+locdef{
+		
+location
+		tags: heman
+		max-rooms: 2
+		entry-tags: trashed
+		script: set-theme-house
+		pre-script: set-theme-house
+		
+		room-choice: trashed
+			room-weight: 10
+			room-count: 2
+			room-script: nad
+			room-post-script: still-npc .heman
+			filter-only
+			
+}

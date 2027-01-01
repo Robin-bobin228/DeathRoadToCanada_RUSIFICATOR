@@ -1,0 +1,234 @@
+(* uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+uses charstatmods.df *)
+
+// Gnomey, Horse Mann, Metal Knight, Cleaning Lady, DSYP, Ridic Fishing, Anime Girl, G*rf
+
+road{
+
+0 value knight-countdown
+
+}
+
+cyoa{ road{
+
+cyoa-bridge: grf-recruit
+	ricon
+	"G***" recruitee .name!
+	($ "text-block.14558030292136642362" i18n.id! rname 0 i18n.arg! .. " says something but it's too muffled to understand.
+	Welcome to a new world of terror." 0 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+		team-count 3 > if
+			"cyoa-text.15071876725038955091" i18n.id! "You'll have to boot someone to make room for this abomination:" 0 i18n.strlit! i18n.id@ +crtext recruit-replace?
+		then;
+		recruitee .strengthREV recruitee .fitnessREV recruitee .attitudeREV
+		recruited
+;
+
+cyoa: grf-test
+	"cyoa-title.5463800368141886880" i18n.id! "The Final Monday" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon 
+	6 recruitee .morale! 31 screcruit 0 recruitee .attitude! -4 STAT_MORALE recruitee .bonus!
+	($ "text-block.1661571427749380477" i18n.id! Thegroup 0 i18n.arg! .. " is scavenging through a restaurant, finding nothing. " 0 i18n.strlit! .. cname-He 1 i18n.arg! .. " discovers a deflated, filthy life-sized mascot character against one of the walls.
+	Suddenly, the mascot moves and screams:
+	" 1 i18n.strlit! .. "I FREAKING HATE MONDAYS
+	" 2 i18n.strlit! rbold .. cname 2 i18n.arg! .. " almost passes out from surprise." 3 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone		
+		choice( "choice-block.4659510575955011445" i18n.id! "Recruit for some reason" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: grf-recruit
+		choice( "choice-block.6801542906315861438" i18n.id! "Get out of there fast" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa-bridge: anime-recruit
+	ricon 2 to anime-countdown recruitee .strengthREV recruitee .fitnessREV recruitee .attitudeREV
+	// recruitee .name@ 5 $left "-chan" $cat recruitee .name! - Old, bugged out with tiny names
+	// recruitee .name@ dup $len 8 min $left "-chan" $cat recruitee .name!
+	"Lovely Power" recruitee .perk!
+	($ "text-block.12605119514335217864" i18n.id! rname 0 i18n.arg! .. " sparkles, lifts her LOVELY WAND, and emits heart beams.
+	" 0 i18n.strlit! .. "A new team! Let's make a difference!" 1 i18n.strlit! rainbold $) i18n.fmt cyoa-text!
+	team-count 3 > if
+		"cyoa-text.1174260753515039134" i18n.id! "The group's too big to recruit her! Replace someone:" 0 i18n.strlit! i18n.id@ +crtext
+		recruit-replace?
+	then;
+ goodfx
+		recruited
+;
+
+cyoa: anime-test
+	"cyoa-title.14574667956794308519" i18n.id! "The Power of Anime" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	5 recruitee .morale! recruitee .animeify ricon
+	($ "text-block.8403260916805590332" i18n.id! Thegroup 0 i18n.arg! .. " gets ambushed by a horde of zombies. While running, " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " encounter" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " a woman, already swarmed into a corner.
+	It looks hopeless, then she suddenly turns into an " 2 i18n.strlit! .. "ANIME MAGICAL GIRL" 3 i18n.strlit! rainbold .. ".
+	The zombies don't have a chance against this." 4 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.6201518997926335781" i18n.id! "Recruit her" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: anime-recruit
+		choice( "choice-block.2823346351045636424" i18n.id! "Part ways" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa-bridge: billy-recruit
+	ricon
+	"Billy" recruitee .name!
+	($ "text-block.5461291558971799426" i18n.id! cname 0 i18n.arg! .. " finds a rowboat. It takes awhile to get to the old man. The man doesn't talk and his expression is hard to read, but he steps on your boat." 0 i18n.strlit! .. " ><> " 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+		team-count 3 > if
+			"cyoa-text.14592427108899228777" i18n.id! "Kick someone out to make room for him:" 0 i18n.strlit! i18n.id@ +crtext recruit-replace?
+		then;
+		recruitee .shootingREV
+		recruited
+;
+
+cyoa: billy-test
+	"cyoa-title.9741675266788438952" i18n.id! "Ridiculous Screenshake" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	3 recruitee .morale! recruitee .billify
+	($ "text-block.7486399226748735293" i18n.id! Thegroup 0 i18n.arg! .. " is taking a break near a lake.
+	There's an old man in a boat in the distance, fishing.
+	He flips the fishing rod and dozens of fish fly high into the air. He then gets out a pistol and starts shooting them. The world seems to shake.
+	During the middle of this, he switches out for a shotgun." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.2969302983904933604" i18n.id! "Recruit him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: billy-recruit
+		choice( "choice-block.7421284493565187300" i18n.id! "Leave him be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa-bridge: dsyp-recruit
+	ricon
+	"DSYP" recruitee .name!
+	($ "text-block.1874126151620897310" i18n.id! rname 0 i18n.arg! .. " seems to accept your offer. He didn't say anything or even react at all, except he did get into the car. If he doesn't jump out, then it's a done deal." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	team-count 3 > if
+		"cyoa-text.154130877318793611" i18n.id! "You'll need to boot someone else out to make room:" 0 i18n.strlit! i18n.id@ +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: dsyp-test
+	"cyoa-title.16087878755745348897" i18n.id! "DSYP" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	ricon
+	3 recruitee .morale! recruitee .dsypify
+	($ "text-block.12111918493885526922" i18n.id! Thegroup 0 i18n.arg! .. " finds a man in a bathroom.
+	The man says nothing.
+	He may be upset that you barged into a bathroom, but his face is expressionless. So who knows.
+	He's purple for some reason. Pinkish-purple." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.2969302983904933604" i18n.id! "Recruit him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: dsyp-recruit
+		choice( "choice-block.7421284493565187300" i18n.id! "Leave him be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa-bridge: cleaner-recruit
+	ricon
+	($ "text-block.11368516150292795167" i18n.id! rname 0 i18n.arg! .. " spins her mop rapidly around her wrist.
+	" 0 i18n.strlit! .. "Time to clean up this mess!
+	" 1 i18n.strlit! pbold .. "Mop water soaks " 2 i18n.strlit! .. thegroup 1 i18n.arg! .. " pretty bad." 3 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	team-count 3 > if
+		"cyoa-text.9462788368411044682" i18n.id! "Remove someone to make room:" 0 i18n.strlit! i18n.id@ +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: cleaner-test
+	"cyoa-title.6342859892591642976" i18n.id! "Cleaning Up" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .cleanerify
+	($ "text-block.6874116777223921427" i18n.id! "You find a woman in an abandoned town, resting in a looted store.
+	She's wearing a cleaning uniform.
+	" 0 i18n.strlit! .. "I wear these clothes because they're comfortable and stain resistant.
+		And I use this mop as a weapon because it's a good weapon! That's all! Stop asking me questions!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.6201518997926335781" i18n.id! "Recruit her" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: cleaner-recruit
+		choice( "choice-block.2641923496213935614" i18n.id! "Leave her be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa-bridge: knight-recruit 
+	ricon 4 6 rnd to knight-countdown
+	"Knight" recruitee .name!
+	($ "text-block.10648663849889324846" i18n.id! rname 0 i18n.arg! .. " eases her metal self into the car. The suspension buckles a bit.
+	" 0 i18n.strlit! .. "Let's help one another on our quests!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+		team-count 3 > if
+			"cyoa-text.14249251881390742332" i18n.id! "You'll have to replace someone for the knight:" 0 i18n.strlit! i18n.id@ +crtext recruit-replace?
+		then;
+		recruitee .strengthREV recruitee .fitnessREV
+		recruited
+;
+
+// Maybe check if HORSE MANN is in your group and sell him to her??
+cyoa: knight-test
+	"cyoa-title.553703963341018914" i18n.id! "Steel Hitchhiker" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	ricon
+	4 recruitee .morale! recruitee .knightify
+	($ "text-block.15102503812881369783" i18n.id! Thegroup 0 i18n.arg! .. " is driving north and sees a knight walking along the road, in full plate armor.
+	The knight explains that she used to have a horse, but it got zombified." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		($ "text-block.9869587976955401701" i18n.id! " She offers to help you in your next battle, in exchange for a ride." 0 i18n.strlit! $) i18n.fmt +text
+		choice( "choice-block.4078842631496852685" i18n.id! "Accept offer" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: knight-recruit
+		choice( "choice-block.8637590246788654842" i18n.id! "Decline offer" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+
+cyoa-bridge: horse-recruit
+	ricon
+	($ "text-block.1505345984343267767" i18n.id! "The man ignores " 0 i18n.strlit! .. cname 0 i18n.arg! .. "'s offer to join the group, but it soon becomes obvious that he just isn't listening.
+	The car pulls ahead a bit and " 1 i18n.strlit! .. cname 1 i18n.arg! .. " reaches over and opens one of the back doors. The man jumps in." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		team-count 3 > if
+			"cyoa-text.3734047167905351142" i18n.id! "Boot someone out to get a horse:" 0 i18n.strlit! i18n.id@ +crtext recruit-replace?
+		then;
+		recruitee .strengthREV recruitee .fitnessREV recruitee
+		recruited
+;
+
+cyoa-choice: horse-boost
+	ricon
+	($ "text-block.2089569707809169410" i18n.id! Thegroup 0 i18n.arg! .. " imagines what it would be like to be a horse.
+	" 0 i18n.strlit! .. "WOW
+	NICE
+	INCREDIBLE" 1 i18n.strlit! rbold $) i18n.fmt cyoa-text! goodfx
+		' .morale++ foreach-team-char
+;
+
+cyoa: horse-test
+	"cyoa-title.7767135463754589815" i18n.id! "A Lovely Horse" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	"Horse" recruitee .name!
+	ricon
+	6 recruitee .morale! recruitee .horsify
+	($ "text-block.14062960941026110196" i18n.id! "There's a man running alongside the road.
+	His horse mask is flopping back and forth with every step.
+	" 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " has never seen someone so free." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.2969302983904933604" i18n.id! "Recruit him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: horse-recruit
+		choice( "choice-block.14283778920915531717" i18n.id! "Imagine being a horse" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: horse-boost	
+;
+
+cyoa-bridge: gnomey-recruit
+	ricon
+	team-count 3 > if
+		($ "text-block.4866494460292576480" i18n.id! rname 0 i18n.arg! .. " flips out.
+		" 0 i18n.strlit! rbold .. "You can't RECRUIT anyone if you already have 4 people!
+		You just can't do it! Haven't you been paying ATTENTION?
+		" 1 i18n.strlit! pbold .. rname 1 i18n.arg! .. " storms back into his hut and slams the door.
+		Boot someone from the group and try again:" 2 i18n.strlit! $) i18n.fmt cyoa-text! badfx recruit-replace?
+	then;
+	($ "text-block.11028567574319237026" i18n.id! rname 0 i18n.arg! .. " jumps onto his rodent thing.
+	" 0 i18n.strlit! .. "You have a ZOMBIE problem? That's GNOME PROBLEM.
+	" 1 i18n.strlit! pbold .. "The rodent rears back and whinnies dramatically.
+	" 2 i18n.strlit! .. rname 1 i18n.arg! .. " points towards the horizon and winks. " 3 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		recruitee .strengthREV recruitee .attitudeREV recruitee .medicalREV
+		recruited
+;
+
+cyoa: gnomey-test
+	"cyoa-title.1913138179184944787" i18n.id! "THE TRIUMPHANT RETURN OF GNOMEY" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	"Gnomey" recruitee .name!
+	ricon
+	6 recruitee .morale! recruitee .gnomify
+	($ "text-block.8355438017001708939" i18n.id! Thegroup 0 i18n.arg! .. " takes a wrong turn down a country road, and comes across a house.
+	The house is a large mushroom, nearly as big as a person. There's a little gated area outside with some sort of exotic rodent grunting inside of it.
+	A gnome steps out of the house and starts " 0 i18n.strlit! .. "SHRIEKING" 1 i18n.strlit! rbold .. " and pointing at you." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.2969302983904933604" i18n.id! "Recruit him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gnomey-recruit
+		choice( "choice-block.6850085909608012904" i18n.id! "Run for the car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+} }
+
+

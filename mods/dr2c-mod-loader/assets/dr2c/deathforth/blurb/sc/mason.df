@@ -1,0 +1,77 @@
+: mason-stareat
+	blurbslot 0= if 
+		solo if 
+			($ "text-block.17653149856867631468" i18n.id! "stares at nothing in particular while sharpening his machete." 0 i18n.strlit! $) i18n.fmt blurbdo 
+		then;
+		($ "text-block.14607750339574675466" i18n.id! "stares at " 0 i18n.strlit! .. 2nd-char .name@ 0 i18n.arg! .. " while sharpening his machete." 1 i18n.strlit! $) i18n.fmt blurbdo
+	else
+		blurbslot 2 < if
+			50 %chance if
+				($ "text-block.5600259078432946081" i18n.id! "Uhhh... crap." 0 i18n.strlit! $) i18n.fmt blurbsay
+			else
+				($ "text-block.14955581987889979586" i18n.id! "squirms in discomfort." 0 i18n.strlit! $) i18n.fmt blurbdo
+			then
+			99 %chance if 
+				($ "text-block.4309996689862999912" i18n.id! "continues staring." 0 i18n.strlit! $) i18n.fmt 1st-char .blurbdo
+			else
+				($ "text-block.4026746428345212471" i18n.id! "HI I'M MASON MOORHIZ" 0 i18n.strlit! $) i18n.fmt 1st-char .blurbsay
+			then
+			STAT_MORALE me .stat--
+		then
+	then
+;
+
+	: MASON-oneline1 "colon-def.7063644989273447785" i18n.id! " stares silently." 0 i18n.strlit! ;
+	: MASON-oneline2 "colon-def.6830598672902591917" i18n.id! " quietly seethes with rage." 0 i18n.strlit! ;
+	: MASON-oneline3 "colon-def.443780133090358925" i18n.id! " emits an aura of malice." 0 i18n.strlit! ;
+	: MASON-oneline4 "colon-def.3370930960691173780" i18n.id! " stares at nothing." 0 i18n.strlit! ;
+	: MASON-oneline5 "colon-def.3662243508466301212" i18n.id! " wheezes menacingly." 0 i18n.strlit! ;
+	: MASON-oneline6 "colon-def.4704823363181192605" i18n.id! " sits completely motionless while holding a cleaver." 0 i18n.strlit! ;
+	: MASON-oneline7 "colon-def.8630936158769162157" i18n.id! " thinks about something, probably murder." 0 i18n.strlit! ;
+	: MASON-oneline8 "colon-def.16728545445826045537" i18n.id! " contemplates the meaning of life." 0 i18n.strlit! ;
+	: MASON-oneline9 "colon-def.1866441621041079148" i18n.id! " briefly grunts to itself." 0 i18n.strlit! ;
+	: MASON-oneline10 "colon-def.3502210123556191618" i18n.id! " develops a cramp from sitting around." 0 i18n.strlit! ;
+	: MASON-oneline11 "colon-def.14416894007879722374" i18n.id! " wipes blood off of cleaver." 0 i18n.strlit! ; 
+	: MASON-oneline12 "colon-def.3340521643936697841" i18n.id! " wipes blood off of mask." 0 i18n.strlit! ; 
+	: MASON-oneline13 "colon-def.8248211863533777920" i18n.id! " holds cleaver over head, ready to swing at anything." 0 i18n.strlit! ;
+	: MASON-oneline14 "colon-def.12762142681102726232" i18n.id! " somehow has more blood on himself than he did a couple minutes ago." 0 i18n.strlit! ;
+
+	deck-new
+		card: MASON-oneline1
+		card: MASON-oneline2
+		card: MASON-oneline3
+		card: MASON-oneline4
+		card: MASON-oneline5
+		card: MASON-oneline6
+		card: MASON-oneline7
+		card: MASON-oneline8
+		card: MASON-oneline9
+		card: MASON-oneline10
+		card: MASON-oneline11
+		card: MASON-oneline12
+		card: MASON-oneline13
+		card: MASON-oneline14
+	constant MASON-ONELINERS
+	MASON-ONELINERS var mason-oneliners
+	MASON-ONELINERS shuffles to mason-oneliners
+
+: mason-oneliner
+	mason-oneliners depths 0= if MASON-ONELINERS shuffles to mason-oneliners then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. mason-oneliners drawcard $) txt
+	then
+;
+
+: ...say
+	blurbslot 0= if 
+		"blurbsay.2522146603233383429" i18n.id! "..." 0 i18n.strlit! i18n.id@ blurbsay
+	then
+;
+
+	deck-new
+	14 cards: mason-oneliner
+	5 cards: ...say
+
+	constant BLURB-MASON-DECK
+	BLURB-MASON-DECK var blurb-mason-deck
+	BLURB-MASON-DECK shuffles to blurb-mason-deck

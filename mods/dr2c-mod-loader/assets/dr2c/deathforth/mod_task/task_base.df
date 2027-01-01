@@ -1,0 +1,93 @@
+// uses mod_task/task_effect.df
+0 value task-word
+0 stack constant TASK_LIST
+0 stack var task-full-list
+
+: task-tev> token evaluate ;
+: [context-word] last postpone literal ; immediate
+
+
+0 
+  enum TASK_TITLE
+  enum TASK_DESC     
+  enum TASK_TICK    
+constant TASK_COUNT
+
+
+
+: task-initial ( string --  ) args( code-word )
+    TASK_COUNT array
+      TASK_TITLE            "TASK TITLE"          poke
+      TASK_DESC             "Task Description"    poke
+      TASK_TICK             "?"                   poke
+    task-word >body !
+;
+
+: task-effect: ( name --  )
+    token dup $create
+    
+    last to task-word
+    task-full-list last shove drop
+    "-code" $cat dup task-initial
+    ::
+;
+
+: task-title-set ( string 'word --  ) args( name effect )
+    <- effect >body @
+    TASK_TITLE <- name poke
+    <- effect >body !
+;
+
+: task-title: parse-line task-word task-title-set ;
+
+
+
+: task-desc-set ( string 'word --  ) args( desc effect )
+    <- effect >body @
+    TASK_DESC <- desc poke
+    <- effect >body !
+;
+: task-desc: parse-line task-word task-desc-set ;
+
+: task-get-title ( 'word -- string )
+    >body @
+    TASK_TITLE peek nip
+;
+
+: task-get-desc ( 'word -- string )
+    >body @
+    TASK_DESC peek nip
+;
+
+: task-context ( 'word --  ) args( effect )
+    "" print
+    ($ <- effect >name $upper $) print
+    ($ "Title: " .. <- effect task-get-title $) print
+    ($ "Description: " .. <- effect task-get-desc $) print
+    "" print
+;
+
+: task-print-it-all
+    TASK_LIST depths for
+        i picks task-context
+    next drop
+;
+
+
+: task-announce-effect ( 'word --  ) args( effect )
+    300
+    leader_charid@ 
+    ($ ":(" $)
+    ($ <- effect task-get-title $upper .. ": " .. <- effect task-get-desc $) 
+   
+    popup_dis
+    1 popup_mode!
+;
+
+
+: task-execute-effect-announce ( 'word --  ) 0 args( effect-word effect-flags )
+    
+    ($ "TASK DEBUG: Executed " .. <- effect-word task-get-title "quoted $) print
+    
+        <- effect-word task-announce-effect
+;

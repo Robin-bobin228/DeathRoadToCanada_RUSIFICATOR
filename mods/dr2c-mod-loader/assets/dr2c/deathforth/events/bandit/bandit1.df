@@ -1,0 +1,412 @@
+
+cyoa{ road{
+
+: bandithurt
+	ezbandit? if 
+		ouch--all
+	else
+		ouch12rnd--all
+	then
+;
+
+: haggler-morale 
+	haggler? if else morale--all then
+;
+
+: bandit-give-in
+	($ "text-block.11709856501148112450" i18n.id! Thegroup 0 i18n.arg! .. " decides to play it safe. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " give" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " into the bandits' demands." 2 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+;
+cyoa-choice: bandit-pay-foodtoll
+	someicon bandit-give-in bandit-toll-pay haggler-morale 
+;
+cyoa-choice: bandit-pay-lowtoll
+	someicon bandit-give-in eat-all bandit-ammomed2 haggler-morale
+;
+cyoa-choice: bandit-pay-badtoll
+	someicon bandit-give-in bandit-ammomed 
+		// check if in car
+		vehicle.which@ 0 if
+			bandit-gas
+		else
+			bandit-gastank
+		then morale2-all
+;
+cyoa-choice: bandit-start-fight
+	($ "text-block.377912469892496613" i18n.id! Thegroup 0 i18n.arg! .. " knows that every single one of " 0 i18n.strlit! .. ghis 1 i18n.arg! .. " supplies are essential for " 1 i18n.strlit! .. ghis 2 i18n.arg! .. " chances of reaching Canada. So " 2 i18n.strlit! .. gthey 3 i18n.arg! .. " fight" 3 i18n.strlit! .. g1s 4 i18n.arg! .. "." 4 i18n.strlit! $) i18n.fmt cyoa-text! someicon bitefx
+		ezbandit? if 
+			ouch--all
+		else
+			70 %chance if
+				ouch12rnd--all
+			then;
+			ouch2-all
+		then
+;
+
+: bandit-demand
+	bandit-toll? if
+		($ "text-block.9720475965859676000" i18n.id! bandit-toll 0 i18n.arg! .. " food " 0 i18n.strlit! .. "to pass safely." 1 i18n.strlit! rbold $) i18n.fmt +text
+		choice( "choice-block.127542156169089470" i18n.id! "Pay toll of " 0 i18n.strlit! .. bandit-toll 0 i18n.arg! .. " food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-pay-foodtoll
+	else
+		trunk-food 4 > if
+			ezbandit? if 
+				($ "text-block.17356414559669282949" i18n.id! "the remainder of your food, and a quarter of your ammo and medical supplies." 0 i18n.strlit! rbold $) i18n.fmt 
+			else
+				($ "text-block.17036136327354579305" i18n.id! "the remainder of your food, and half of your ammo and medical supplies." 0 i18n.strlit! rbold $) i18n.fmt 
+			then +text
+			choice( "choice-block.1513524597056879234" i18n.id! "Give in to bandit demands" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-pay-lowtoll
+		else
+			ezbandit? if
+				($ "text-block.13073696460150546615" i18n.id! "all your extra gas, and half of your ammo and medical supplies!" 0 i18n.strlit! rbold $) i18n.fmt
+			else
+				($ "text-block.10401045745317472383" i18n.id! "all of your ammo, medical supplies, and extra gas tanks!" 0 i18n.strlit! rbold $) i18n.fmt
+			then +text
+			choice( "choice-block.4983304489890528997" i18n.id! "Give in to harsh bandit demands" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-pay-badtoll
+		then
+	then
+;
+: bandit-fight
+	choice( "choice-block.15435625130292884389" i18n.id! "Refuse and fight!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-start-fight
+;
+: bandit-demand-fight
+	bandit-demand bandit-fight
+;
+
+cyoa-choice: bandit-charm-sucker
+	($ "text-block.14982961458408315026" i18n.id! cname 0 i18n.arg! .. " tricks the bandits. While they wait for supplies to be dropped, " 0 i18n.strlit! .. ghe 1 i18n.arg! .. " runs into the car and peels out.
+	The bandits manage to shoot the car as it's speeding away! They only have time to graze it." 1 i18n.strlit! $) i18n.fmt cyoa-text! -1 car-chassis+ bitefx
+	car-chassis 0 > if
+		"cyoa-text.2495226466202968721" i18n.id! "The car gets an extra hole or two added to it, and is otherwise fine." 0 i18n.strlit! i18n.id@ +crtext
+	then loyaltyREV
+;
+
+cyoa-choice: bandit-charm-tp
+	($ "text-block.14632638153230952852" i18n.id! Thegroup 0 i18n.arg! .. ", not willing or able to spare other supplies, decides to dump out " 0 i18n.strlit! .. ghis 1 i18n.arg! .. " extra weapons from the trunk.
+	" 1 i18n.strlit! .. "EXTRA WEAPONS LOST!" 2 i18n.strlit! rbold $) i18n.fmt cyoa-text! trunk.clear badfx
+;
+
+cyoa-choice: bandit-charm-morale
+	($ "text-block.13941702142101049300" i18n.id! Thegroup 0 i18n.arg! .. ", not willing or able to spare other supplies, decides to lose some treasured personal items to the bandits.
+	" 0 i18n.strlit! .. "WHAT A BUMMER!" 1 i18n.strlit! rbold $) i18n.fmt cyoa-text! badfx morale3-all
+;
+
+cyoa-bridge: bandit-start-charm
+	($ "text-block.16551105159285804995" i18n.id! cname 0 i18n.arg! .. " offers a compromise to the bandits. " 0 i18n.strlit! .. gHe 1 i18n.arg! .. " will leave something the bandits want on the road, then drive away. No harm will come to either side." 1 i18n.strlit! $) i18n.fmt cyoa-text! witsattREV 
+	"cyoa-text.13500432738913472970" i18n.id! "The supplies will be:" 0 i18n.strlit! i18n.id@ +crtext
+		trunk-food bandit-toll2 1 - > if
+			choice( "choice-block.12589131322606648212" i18n.id! bandit-toll2 0 i18n.arg! .. " food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-toll-pay2
+		then
+		cloyalty- if
+			choice( "choice-block.16242770539227355109" i18n.id! "SEE YA, NERDS!!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-charm-sucker
+		then
+		trunk-bullet 1 > trunk-rifle-shell 1 > trunk-shotgun-shell 1 > or or if
+			choice( "choice-block.13341917173753670656" i18n.id! "Half your ammo" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-ammo2
+		then
+		trunk-gas 100 > if
+			choice( "choice-block.16655856228018228985" i18n.id! "Your extra gas tanks" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-gastank
+		then
+		trunk-medical 1 > if
+			choice( "choice-block.6558968383751924400" i18n.id! "Half your medical supplies" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-med2
+		then
+		choice( "choice-block.1698134613725482182" i18n.id! "Personal treasures" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-charm-morale
+		trunk.count 0 > if
+			choice( "choice-block.1351743067901590505" i18n.id! "All trunk weapons" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-charm-tp
+		then
+;
+: bandit-charm
+	most-charming if 
+		charchoice( "choice-block.4419492087366195374" i18n.id! " offers a compromise" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-start-charm
+	then
+;
+
+// Toll road
+
+cyoa-bridge: bandit-tollroad-coolit
+	cpet? if
+		($ "text-block.6074418132540305374" i18n.id! cname 0 i18n.arg! .. " farts on the toll bridge." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.11264779149337814134" i18n.id! cname 0 i18n.arg! .. " tells the bridge bandits to" 0 i18n.strlit! .. " COOL IT." 1 i18n.strlit! pbold $) i18n.fmt
+	then cyoa-text!
+	cool-it-7 if
+		char-gen to recruitee "Bridge Bandit" recruitee .name!
+		($ "text-block.12226052553610053008" i18n.id! "This really makes the bandits think.
+		Have they just been too greedy?
+		They offer a gift in order to start making amends!" 0 i18n.strlit! $) i18n.fmt
+		+crtext morale3+all rescue-trainitem cooled-it goodfx
+	else cool-it++
+		($ "text-block.2240598274936810014" i18n.id! "The bandits refuse to lower the bridge until they get most of " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. "'s supplies." 1 i18n.strlit! $) i18n.fmt +crtext badfx bandit-mostgas morale2-all
+	then witsattREV 
+;
+
+cyoa-choice: bandit-tollroad-shoot
+	($ "text-block.9583848898376358487" i18n.id! Thegroup 0 i18n.arg! .. " draws " 0 i18n.strlit! .. ghis 1 i18n.arg! .. " weapon" 1 i18n.strlit! .. gs 2 i18n.arg! .. " on the bandits." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	($ "text-block.9106250954829151811" i18n.id! gThey 0 i18n.arg! .. " " 0 i18n.strlit! .. gare 1 i18n.arg! .. " so fast that the bandits are overwhelmed, and forced to lower the bridge.
+	" 1 i18n.strlit! .. Thegroup 2 i18n.arg! .. " passes through the bridge unharmed." 2 i18n.strlit! $) i18n.fmt +crtext goodfx
+;
+
+cyoa-choice: bandit-tollroad-jump
+	($ "text-block.16034542207468384534" i18n.id! cname 0 i18n.arg! .. " is real mad about having to pay bridge tolls, even post-civilization. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " runs right into the retracted bridge, sending the car flying past." 1 i18n.strlit! $) i18n.fmt cyoa-text! temperREV car-jump
+;
+
+cyoa: bandit-tollroad
+
+	($ "text-block.13516915065810422139" i18n.id! "Bandits are guarding a retracted bridge over a river. They demand that anyone passing pays a toll.
+	" 0 i18n.strlit! .. "They want " 1 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+		bandit-demand-fight
+		shooting-total 12 > roadtrip-has-firearm? and if
+			choice( "choice-block.17322342003946476936" i18n.id! "Brandish guns" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-tollroad-shoot
+		then
+		most-grating if
+			charchoice( "choice-block.4044863886949494877" i18n.id! " tells Bandits to 'Cool It'" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: bandit-tollroad-coolit
+		then
+		smartest-pass if
+			smartest charchoice( "choice-block.5267416911455745593" i18n.id! ": Take a detour instead" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car-detour
+		then
+		angriest-pass if 
+			angriest choosechar chumany? if
+				cchar charchoice( "choice-block.11731623213862002395" i18n.id! ": LET'S JUMP IT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-tollroad-jump
+			then
+		then
+;
+
+// Quiet Ambush
+
+cyoa-choice: bandit-quiet-paranoid
+	($ "text-block.16145848144512447163" i18n.id! cname 0 i18n.arg! .. " calls the bandits on their bluff, immediately. Before the bandits can yell, " 0 i18n.strlit! .. cname 1 i18n.arg! .. " is already making tons of noise.
+	As the bandits panic and the zombies rush in, " 1 i18n.strlit! .. thegroup 2 i18n.arg! .. " saunters away by a side route. It pays to constantly plan for the worst!" 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx morale++ morale++all witsREV attitudeREV
+;
+
+cyoa-choice: bandit-quiet-angry
+	($ "text-block.14770476876893360515" i18n.id! "With no warning and not a single word, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " runs up to the nearest bandit and punches him in the face, knocking him out. Then " 1 i18n.strlit! .. cname 1 i18n.arg! .. " does the same thing to a second bandit before calming down.
+	Everyone's stunned. The remaining three bandits decide they should quietly pick up their friends and leave." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx morale++ morale++all temperREV strengthREV
+;
+
+cyoa-choice: bandit-quiet-pay
+	($ "text-block.16978456108561137383" i18n.id! Thegroup 0 i18n.arg! .. " pays the bandits their extortion fee, instead of risking the carnage." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	-10 trunk-food+ badfx
+;
+
+: bandit-quiet-roll
+	50 %chance if
+		"cyoa-text.790249640461072929" i18n.id! "One of the bandits yells, and chaos erupts as the zombies swarm out. Escape was messy." 0 i18n.strlit! i18n.id@ +crtext ouch--all badfx
+	else
+		($ "text-block.3310782502055783580" i18n.id! "The bandits were all talk, and don't make a sound when their bluff is called. " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " goes back to the car as the bandits creep away." 1 i18n.strlit! $) i18n.fmt +crtext goodfx
+	then
+;
+
+cyoa-choice: bandit-quiet-nofood
+	choosehuman cicon
+	($ "text-block.16007023995203567495" i18n.id! cname 0 i18n.arg! .. " explains that " 0 i18n.strlit! .. ghe 1 i18n.arg! .. " doesn't have enough food." 1 i18n.strlit! $) i18n.fmt cyoa-text! 
+	trunk-food 4 > if
+		"cyoa-text.13369882594811870763" i18n.id! "The bandits don't seem to want to want to risk the carnage, so they accept taking less food." 0 i18n.strlit! i18n.id@ +crtext eat-all
+	else
+		"cyoa-text.5259494325902275667" i18n.id! "The bandits think that this is a lie!" 0 i18n.strlit! i18n.id@ +crtext
+		bandit-quiet-roll
+	then
+;
+
+cyoa-choice: bandit-quiet-yell
+	choosehuman cicon
+	($ "text-block.352813248780929945" i18n.id! cname 0 i18n.arg! .. " calls the bandit's bluff." 0 i18n.strlit! $) i18n.fmt cyoa-text! 
+	bandit-quiet-roll
+;
+
+cyoa-bridge: bandit-quiet-coolit
+	cpet? if
+		($ "text-block.17798172209780680895" i18n.id! cname 0 i18n.arg! .. " farts really faintly at the bandits." 0 i18n.strlit! .. " Silent... but deadly." 1 i18n.strlit! pbold $) i18n.fmt
+	else	
+		($ "text-block.289575715462255549" i18n.id! "In a faint whisper, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " tells the bandits to" 1 i18n.strlit! .. " COOL IT." 2 i18n.strlit! pbold $) i18n.fmt 
+	then cyoa-text!
+	cool-it-7 if
+		char-gen to recruitee "Quiet Bandit" recruitee .name!
+		($ "text-block.3448502029544493468" i18n.id! "The bandits freeze in place, with no idea what to do. One offers a bribe if " 0 i18n.strlit! .. cname 0 i18n.arg! .. " will just go away and never return.
+		The bandits can give their supplies, or silently teach zombie secrets through sign language." 1 i18n.strlit! $) i18n.fmt
+		+crtext 
+		rescue-trainitem 
+		cooled-it goodfx
+	else cool-it++
+		"cyoa-text.10519635489367121737" i18n.id! "The bandits are, for what feels like a long time, taken aback by this." 0 i18n.strlit! i18n.id@ +crtext 
+		bandit-quiet-roll
+	then witsattREV 
+;
+
+cyoa: bandit-quiet
+	image-frowning-man
+	($ "text-block.5576187808828057668" i18n.id! "Five bandits ambush " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " while " 1 i18n.strlit! .. gtheyare 1 i18n.arg! .. " about to sneak into a zombie infested house.
+	The bandits speak in a half-whisper, afraid to attract undead attention. They say to hand them over some supplies, or they'll yell." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+		trunk-food 9 > if
+			choice( "choice-block.9507817827212016187" i18n.id! "Give 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-quiet-pay
+		else
+			choice( "choice-block.7006781979130478759" i18n.id! "Don't have the food!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-quiet-nofood
+		then		
+		most-angrystrong if 
+			charchoice( "choice-block.8515846833392774864" i18n.id! " goes on a rampage" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-quiet-angry
+		then
+		most-paranoid if 
+			charchoice( "choice-block.15019744155203930348" i18n.id! " already had a plan" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-quiet-paranoid
+		then
+		most-grating if 
+			charchoice( "choice-block.4044863886949494877" i18n.id! " tells Bandits to 'Cool It'" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: bandit-quiet-coolit
+		then
+		choice( "choice-block.2634811320414451291" i18n.id! "Call bluff" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-quiet-yell
+;
+
+// Buff Bandits
+
+cyoa-choice: bandit-buff-pose
+	($ "text-block.17240306418068741648" i18n.id! cname 0 i18n.arg! .. " challenges the bandits to a pose-off." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	cstrength+ if
+		($ "text-block.11754571738769717017" i18n.id! cHe 0 i18n.arg! .. " does an incredible flexing routine, honed by training. The bandits clearly lose, and have to let " 0 i18n.strlit! .. thegroup 1 i18n.arg! .. " go due to the Bodybuilder's Code." 1 i18n.strlit! $) i18n.fmt +crtext goodfx morale2+all strengthREV
+	then;
+	
+	cstrength- if
+		90 %chance if
+			($ "text-block.13693867173147203768" i18n.id! cHe 0 i18n.arg! .. " is nowhere near the muscle mass of the bandits. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " loses the pose-off almost instantly. The bandits take a lot of extra supplies, even ones they don't need, to teach " 1 i18n.strlit! .. thegroup 2 i18n.arg! .. " a lesson about the weak challenging the swole. " 2 i18n.strlit! $) i18n.fmt +crtext morale--all bandit-most bandit-gastank badfx
+		else
+			($ "text-block.6743788518209479144" i18n.id! "By some strange twist of fate, " 0 i18n.strlit! .. che 0 i18n.arg! .. " somehow wins the pose-off due to a little known loophole in the bodybuilding judge's rulebook. The bandits are pretty angry about this, but their hands are tied by their rules." 1 i18n.strlit! $) i18n.fmt +crtext strength++ goodfx morale++all
+		then strengthREV
+	then;
+	
+	strengthroll if
+		($ "text-block.12576806113444024147" i18n.id! cHe 0 i18n.arg! .. " manages to somehow beat the bandits in a bodybuilding competition, both in the flexing segments and the talent segment! " 0 i18n.strlit! .. Thegroup 1 i18n.arg! .. " is let go." 1 i18n.strlit! $) i18n.fmt
+		+crtext goodfx strength++ morale++all strengthREV
+	then;
+	($ "text-block.4289975016297442800" i18n.id! cname 0 i18n.arg! .. " loses the pose-off. It's humiliating, and the bandits take a lot of supplies as punishment for the hubris of challenging them." 0 i18n.strlit! $) i18n.fmt +crtext
+		morale-- badfx bandit-ammomed2 bandit-food
+;
+
+cyoa-bridge: bandit-buff-coolit
+	cpet? if
+		($ "text-block.14009597149984621384" i18n.id! cname 0 i18n.arg! .. " farts at the bandits, and also the concept of bodybuilding." 0 i18n.strlit! $) i18n.fmt
+	else	
+		($ "text-block.1765689971630672691" i18n.id! cname 0 i18n.arg! .. " tells the buff bandits to" 0 i18n.strlit! .. " COOL IT." 1 i18n.strlit! pbold $) i18n.fmt
+	then cyoa-text!
+	cool-it-7 if
+		char-gen to recruitee "Buff Bandit" recruitee .name!
+		($ "text-block.3316508986826220652" i18n.id! "They are impressed by this bold attitude!
+		They declare " 0 i18n.strlit! .. chim 0 i18n.arg! .. " their honorary champion!
+		The bandits offer a gift:" 1 i18n.strlit! $) i18n.fmt
+		+crtext morale3+all rescskill1 rescue-reward-shuffle recruit-choice cooled-it goodfx
+	else cool-it++
+		($ "text-block.17522545234941108439" i18n.id! "The bandits are enraged by this negative attitude, and take out their anger on " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. "'s car. They all punch it bare-handed, doing some serious damage." 1 i18n.strlit! $) i18n.fmt +crtext -2 car-chassis+ badfx	
+		morale--all bitefx
+		"cyoa-text.6100637469271466382" i18n.id! "The buff bandits run off, flexing. Even the dog." 0 i18n.strlit! i18n.id@ +crtext	
+	then witsattREV
+;
+
+cyoa-choice: bandit-buff-obliv
+	($ "text-block.5042960999386480951" i18n.id! cname 0 i18n.arg! .. " asks the buff bandits about their " 0 i18n.strlit! .. "SWEATBANDS" 1 i18n.strlit! pbold .. " and " 2 i18n.strlit! .. "CONSTANTLY LIFTING DUMBBELLS WHILE TALKING.
+	" 3 i18n.strlit! pbold .. "The bandits talk about an amazing lost tradition of " 4 i18n.strlit! .. "BODYBUILDING" 5 i18n.strlit! rbold .. " that was lost when civilization fell.
+	They show what they mean in an inspiring muscle exhibition. In the process, the bandits forget about robbing " 6 i18n.strlit! .. thegroup 1 i18n.arg! .. "." 7 i18n.strlit! $) i18n.fmt cyoa-text!
+	morale2+all goodfx witsattREV
+;
+
+cyoa: bandit-buff
+	image-buff-bandit
+	"cyoa-title.14377260111779654976" i18n.id! "They're all wearing sweat bands" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.1530146736539303812" i18n.id! "Bandits appear, all wearing sweatbands and all super buff, even their dog. They demand protein powder!
+	" 0 i18n.strlit! .. "They will also accept " 1 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+		bandit-demand
+		strongest charchoice( "choice-block.7003961974781369464" i18n.id! " challenges them to a pose-off" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-buff-pose
+		most-grating if
+			charchoice( "choice-block.11554233971023001714" i18n.id! " tells bandits to 'Cool It'" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: bandit-buff-coolit
+		then
+		most-oblivious if
+			charchoice( "choice-block.5299945991360023938" i18n.id! " asks what's up with outfits" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-buff-obliv
+		then
+		bandit-fight
+		
+;
+
+// Greedy bandits that demand all of your stuff
+
+: bandit-allofit-ez
+	ezbandit? if "half of the" else "all" then
+;
+
+cyoa-choice: bandit-allofit-pay
+	($ "text-block.3799770083298244897" i18n.id! "The bandits go through " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. "'s things and take all the food and " 1 i18n.strlit! .. bandit-allofit-ez 1 i18n.arg! .. " supplies.
+	" 2 i18n.strlit! .. Thegroup 2 i18n.arg! .. " isn't happy about this, but at least the bandits didn't steal the car or even siphon out the gas. In exchange for the cooperation, they also returned any weapons." 3 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	bandit-most
+	morale2-all
+;
+: bandit-allofit-check args( chara ) 
+	<- chara .cfitness+ if
+		<- chara .sting--
+	else
+		<- chara .cfitness- if
+			<- chara .ouch2-
+		else
+			<- chara .ouch-- 50 %chance if <- chara .sting-- then
+		then
+	then <- chara .fitnessREV
+;
+cyoa-choice: bandit-allofit-run
+	($ "text-block.2042623046117064450" i18n.id! Thegroup 0 i18n.arg! .. " decides to make a run for it, thinking that the hard won supplies are worth the risk.
+	The bandits start shooting!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	solo if
+		cfitness+ if
+			($ "text-block.4757347217379392388" i18n.id! cname 0 i18n.arg! .. " runs and runs, without getting tired! " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " only gets grazed." 1 i18n.strlit! $) i18n.fmt +crtext sting--
+		else
+			cfitness- if
+				($ "text-block.13207650160293029830" i18n.id! cname 0 i18n.arg! .. " runs a few feet before getting winded.
+				" 0 i18n.strlit! .. cHe 1 i18n.arg! .. " gets hit hard." 1 i18n.strlit! $) i18n.fmt +crtext ouch2-
+			else
+				($ "text-block.6372297691201593438" i18n.id! cname 0 i18n.arg! .. " runs as far as " 0 i18n.strlit! .. che 1 i18n.arg! .. " can! " 1 i18n.strlit! .. cHe 2 i18n.arg! .. " gets hit." 2 i18n.strlit! $) i18n.fmt +crtext ouch-- 50 %chance if sting-- then
+			then
+		then
+	else
+		' bandit-allofit-check foreach-team-char
+	then bitefx
+;
+cyoa-bridge: bandit-allofit-coolit
+	cpet? if
+		($ "text-block.1137470455331033218" i18n.id! cname 0 i18n.arg! .. " farts at the bandits, giving them all " 0 i18n.strlit! .. chis 1 i18n.arg! .. " fart gas." 1 i18n.strlit! $) i18n.fmt
+	else	
+		($ "text-block.3746932740768509905" i18n.id! cname 0 i18n.arg! .. " tells the bandits to" 0 i18n.strlit! .. " COOL IT." 1 i18n.strlit! pbold $) i18n.fmt 
+	then cyoa-text!
+	cool-it-7 if
+		char-gen to recruitee "Reformed Bandit" recruitee .name!
+		($ "text-block.14078130729562041882" i18n.id! "This stops the bandits in their tracks.
+		What if they've been living their lives wrong this whole time?
+		Could things have gone better if they simply 'cooled it'?
+		They decide to only do good things from now on, and offer a gift!
+		" 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " is unharmed, with " 1 i18n.strlit! .. ghis 1 i18n.arg! .. " spirits uplifted." 2 i18n.strlit! $) i18n.fmt
+		+crtext morale3+all rescue-trainitem cooled-it goodfx
+	else cool-it++
+		($ "text-block.10288367306217099980" i18n.id! "The bandits are not amused by this at all. They open fire as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " tries to run away." 1 i18n.strlit! $) i18n.fmt +crtext 
+		notsolo if 
+			($ "text-block.10553747293610513570" i18n.id! "On the plus side, most of the bullets hit " 0 i18n.strlit! .. cname 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt +crtext
+		then
+		ouch2- sting--all bitefx
+	then witsattREV 
+;
+
+cyoa-choice: bandit-allofit-paranoid
+	($ "text-block.10482657482475588211" i18n.id! "Always wary, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " was on guard before the ambush. " 1 i18n.strlit! .. cHe 1 i18n.arg! .. " dashes to a nearby but easy to overlook bit of cover. " 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	notsolo if ($ "text-block.9550463358593691313" i18n.id! Everyone 0 i18n.arg! .. " follows " 0 i18n.strlit! .. chim 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt +text then
+	"cyoa-text.7957903872993589770" i18n.id! "The bandits lose their overwhelming advantage, and run away after a brief fight." 0 i18n.strlit! i18n.id@ +crtext bitefx sting--all witsattREV
+;
+
+cyoa: bandit-allofit
+	"cyoa-title.7156395129338072286" i18n.id! "Yer Money vs Yor Life" 0 i18n.strlit! i18n.id@ cyoa-title! image-man-with-gun
+	($ "text-block.1895320116345784166" i18n.id! "Bandits catch " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " by surprise, in a really terrible spot for " 1 i18n.strlit! .. ghim 1 i18n.arg! .. " to fight in.
+	They demand that all food and " 2 i18n.strlit! .. bandit-allofit-ez 2 i18n.arg! .. " supplies are handed over!
+	" 3 i18n.strlit! .. "YER MONEY OR YOR LIFE!" 4 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+		most-charming if 
+			charchoice( "choice-block.4419492087366195374" i18n.id! " offers a compromise" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-start-charm
+		else
+			choice( "choice-block.4251986513403859510" i18n.id! "Give up supplies" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-allofit-pay
+		then
+		most-grating if 
+			charchoice( "choice-block.4044863886949494877" i18n.id! " tells Bandits to 'Cool It'" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: bandit-allofit-coolit
+		then
+		most-paranoid if 
+			charchoice( "choice-block.5302128154236074515" i18n.id! ": We can fight them!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-allofit-paranoid
+		then
+		choice( "choice-block.7368905674726574494" i18n.id! "Run for it!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bandit-allofit-run
+;		
+
+} }
+
+

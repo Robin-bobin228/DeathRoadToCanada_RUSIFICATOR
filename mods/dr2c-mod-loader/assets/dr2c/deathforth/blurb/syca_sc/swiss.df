@@ -1,0 +1,61 @@
+: SWISS-oneline1 "幸好戟能塞进车里。" ;
+: SWISS-oneline2 "鼓捣猫宁！" ;
+: SWISS-oneline3 "有兴趣买个咕咕钟吗？" ;
+: SWISS-oneline4 "想买个旧牛铃不？" ;
+: SWISS-oneline5 "这当然是正经工作，闭嘴闭嘴闭嘴！" ;
+: SWISS-oneline6 "您雇佣的是全世界最优秀的前现代军队。" ;
+: SWISS-oneline7 "我们最大的麻烦——僵尸和那些红脸拿弩的小矮子。" ;
+: SWISS-oneline8 "我得说，您这匹马可真够特别的。" ;
+: SWISS-oneline9 "天杀的！" ;
+: SWISS-oneline10 "我睡觉也穿着这身盔甲，万一有拿燧发枪的恶棍呢。" ;
+: SWISS-oneline11 "为了瑞士！" ;
+: SWISS-oneline12 "走运的是，凡是得用三米长杆解决的问题，我都能搞定。" ;
+: SWISS-oneline13 "皇家骑警就是群冒牌货。我才是正主儿。" ;
+: SWISS-oneline14 "要我说，每个卫兵都配辆丰田，咱们的效率会高得多。" ;
+: SWISS-oneline15 "别担心，今晚吃的是肉糊糊。" ;
+: SWISS-oneline16 "戟还有一个好处——能当超大的烤肉串扦子。" ;
+: SWISS-oneline17 "我对瑞士小姐不承担任何责任或所有权。" ;
+: SWISS-oneline18 "千万别带刀去参加长柄武器格斗。" ;
+: SWISS-oneline19 "千万别带长柄武器去参加枪战……好吧，偶尔可以。" ;
+: SWISS-oneline20 "戟的其他用途——当特大号千斤顶用。" ;
+: SWISS-oneline21 "这盔甲防弹片好得很。防僵尸就烂透了。" ;
+
+	deck-new
+		card: SWISS-oneline1
+		card: SWISS-oneline2
+		card: SWISS-oneline3
+		card: SWISS-oneline4
+		card: SWISS-oneline5
+		card: SWISS-oneline6
+		card: SWISS-oneline7
+		card: SWISS-oneline8
+		card: SWISS-oneline9
+		card: SWISS-oneline10
+		card: SWISS-oneline11
+		card: SWISS-oneline12
+		card: SWISS-oneline13
+		card: SWISS-oneline14
+		card: SWISS-oneline15
+		card: SWISS-oneline16
+		card: SWISS-oneline17
+		card: SWISS-oneline18
+		card: SWISS-oneline19
+		card: SWISS-oneline20
+		card: SWISS-oneline21
+	constant SWISS-ONELINERS
+	SWISS-ONELINERS var SWISS-oneliners
+	SWISS-ONELINERS shuffles to SWISS-oneliners
+
+: SWISS-oneliner
+	SWISS-oneliners depths 0= if SWISS-ONELINERS shuffles to SWISS-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	21 cards: SWISS-oneliner
+
+	constant BLURB-SWISS-DECK
+	BLURB-SWISS-DECK var blurb-SWISS-deck
+	BLURB-SWISS-DECK shuffles to blurb-SWISS-deck

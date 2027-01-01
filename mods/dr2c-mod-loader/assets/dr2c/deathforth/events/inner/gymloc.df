@@ -1,0 +1,169 @@
+cyoa{ 
+
+cyoa: gym-sweaty
+	"cyoa-title.10956846635576709593" i18n.id! "Ew gross" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.14364363135792044494" i18n.id! "This gym equipment is all covered in sweat now!
+	No way is " 0 i18n.strlit! .. pname 0 i18n.arg! .. " touching it." 1 i18n.strlit! $) i18n.fmt text!
+	clear-cyoa badfx
+;
+
+: gym-barbell-end 
+	pchar .dead? if ($ "text-block.14642403624815052337" i18n.id! cname 0 i18n.arg! .. " dies from this weightlifting mishap." 0 i18n.strlit! $) i18n.fmt +crtext
+	else
+		strengthREV "cyoa-text.12936465271265476417" i18n.id! "An hour passed during that impromptu workout session." 0 i18n.strlit! i18n.id@ +crtext
+	then clear-cyoa ' gym-sweaty this-cyoa o'clock@ 1 + o'clock
+		team-nearby? not if	
+			($ "text-block.9449660403243270479" i18n.id! "There was no one around to defend " 0 i18n.strlit! .. pname 0 i18n.arg! .. " during the workout, so " 1 i18n.strlit! .. phe 1 i18n.arg! .. " had to fend off zombies between reps. Watch out!" 2 i18n.strlit! $) i18n.fmt +crtext
+			6 11 rnd roomgen{ .zombspawn } 
+		then
+	;
+cyoa-choice: gym-barbell-1 
+	($ "text-block.704399356451737811" i18n.id! cname 0 i18n.arg! .. " takes off most of the weight from the barbell and then starts " 0 i18n.strlit! .. "PUMPING IRON" 1 i18n.strlit! pbold .. " with the mostly empty bar." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	cstrength- if
+		($ "text-block.9509928930440286104" i18n.id! "It's still a great workout for " 0 i18n.strlit! .. chim 0 i18n.arg! .. ". And nothing is broken or ruptured in the process!" 1 i18n.strlit! $) i18n.fmt +crtext
+		strength++ goodfx
+	else
+		"cyoa-text.17997914258671145031" i18n.id! "It just wasn't enough weight to really do anything. The zombies weren't impressed, either." 0 i18n.strlit! i18n.id@ +crtext badfx
+	then
+	gym-barbell-end
+;
+cyoa-choice: gym-barbell-2
+	($ "text-block.12131731945431997711" i18n.id! cname 0 i18n.arg! .. " takes off some weight from the barbell, but not so much that " 0 i18n.strlit! .. phe 1 i18n.arg! .. " can't " 1 i18n.strlit! .. "GET SUPER PUMPED" 2 i18n.strlit! rbold .. "." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+	cstrength- if
+		($ "text-block.7218689103917107735" i18n.id! "That was too much weight! " 0 i18n.strlit! .. cHe 0 i18n.arg! .. " hears something in " 1 i18n.strlit! .. chis 1 i18n.arg! .. " body make a funny snapping sound." 2 i18n.strlit! $) i18n.fmt +crtext
+		ouch-- badfx gym-barbell-end
+	then;
+	cstrength+ if
+		($ "text-block.5244964619183889334" i18n.id! cname 0 i18n.arg! .. " was disappointed with the workout. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " will have to push " 1 i18n.strlit! .. chim 2 i18n.arg! .. "self more in the future." 2 i18n.strlit! $) i18n.fmt +crtext badfx gym-barbell-end
+	then;
+	($ "text-block.6191838164377473631" i18n.id! cHe 0 i18n.arg! .. " makes a lot of strained grunting noises as that bar gets lifted. What a workout!" 0 i18n.strlit! $) i18n.fmt +crtext goodfx strength++ gym-barbell-end
+;
+cyoa-choice: gym-barbell-3
+	($ "text-block.3202342376471110401" i18n.id! cname 0 i18n.arg! .. " attempts to lift the ridiculously overloaded barbell. " 0 i18n.strlit! .. "
+	IF THE BAR AIN'T BENDING YOU'RE JUST PRETENDING" 1 i18n.strlit! fbold .. "
+	-- Ancient Bodybuilder Wisdom" 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	cstrength+ if
+		($ "text-block.16800801751631127499" i18n.id! cHe 0 i18n.arg! .. " lifts it, though " 0 i18n.strlit! .. chis 1 i18n.arg! .. " eyes almost pop out of " 1 i18n.strlit! .. chis 2 i18n.arg! .. " head." 2 i18n.strlit! $) i18n.fmt +crtext
+		strength++ morale++ goodfx
+	else
+		($ "text-block.15855714276770964148" i18n.id! "Trying to lift that was a catastrophically bad idea! " 0 i18n.strlit! .. cname 0 i18n.arg! .. " feels something in " 1 i18n.strlit! .. chis 1 i18n.arg! .. " body explode." 2 i18n.strlit! $) i18n.fmt +crtext
+		ouch2- badfx
+	then
+	gym-barbell-end
+;
+
+cyoa: gym-barbell
+	"cyoa-title.2473418106110015040" i18n.id! "I.T.B.A.B.Y.J.P." 0 i18n.strlit! i18n.id@ cyoa-title!
+	picon!
+	"cyoa-text.4662896212410395482" i18n.id! "There's a fully loaded olympic weight set here. The amount of weight on it can be adjusted down to a less hernia-causing amount." 0 i18n.strlit! i18n.id@ cyoa-text!
+	cpet? if
+		($ "text-block.13702054131040356664" i18n.id! "Unfortunately, olympic weightlifting really isn't designed to work with " 0 i18n.strlit! .. pname 0 i18n.arg! .. "'s body." 1 i18n.strlit! $) i18n.fmt
+	+crtext then;
+	team-nearby? not if
+		($ "text-block.6514215013522160964" i18n.id! "With no one nearby to watch out for zombies, it might be dangerous to get a workout in." 0 i18n.strlit! $) i18n.fmt +crtext
+	else
+		($ "text-block.1962903078295572042" i18n.id! pname 0 i18n.arg! .. " considers taking a break to get some strength training in as " 0 i18n.strlit! .. phe 1 i18n.arg! .. " is guarded." 1 i18n.strlit! $) i18n.fmt +crtext
+	then
+		choice( "choice-block.7806890139613517311" i18n.id! "Lift Light Weight" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gym-barbell-1
+		choice( "choice-block.8462374790229228366" i18n.id! "Lift Heavy Weight" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gym-barbell-2
+		choice( "choice-block.18097455014265498815" i18n.id! "Lift Massive Weight" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gym-barbell-3
+	choice( "choice-block.11070205079144097281" i18n.id! "Leave it for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+: gym-bike-end 
+	pchar .dead? if ($ "text-block.16756508385852411785" i18n.id! cname 0 i18n.arg! .. " dies on the exercise bike from the sheer exertion." 0 i18n.strlit! $) i18n.fmt +crtext
+	else
+		fitnessREV "cyoa-text.6957689395511559411" i18n.id! "An hour passed during that exercise session." 0 i18n.strlit! i18n.id@ +crtext
+	then clear-cyoa ' gym-sweaty this-cyoa o'clock@ 1 + o'clock
+	team-nearby? not if	
+			($ "text-block.13897837553612550816" i18n.id! "There was no one around to defend " 0 i18n.strlit! .. pname 0 i18n.arg! .. " during the workout, so " 1 i18n.strlit! .. phe 1 i18n.arg! .. " had to fend off zombies while cycling. Watch out!" 2 i18n.strlit! $) i18n.fmt +crtext
+			6 11 rnd roomgen{ .zombspawn } 
+		then
+	; 
+cyoa-choice: gym-bike-1 
+	($ "text-block.8254107185348063893" i18n.id! cname 0 i18n.arg! .. " sets the stationary cycle to " 0 i18n.strlit! .. "PAVED ROAD ON THE MOON" 1 i18n.strlit! pbold .. " and starts moving " 2 i18n.strlit! .. chis 1 i18n.arg! .. " legs." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+	cfitness- if
+		($ "text-block.3407802948955824023" i18n.id! "It's good exercise for " 0 i18n.strlit! .. chim 0 i18n.arg! .. ", due to being very out of shape." 1 i18n.strlit! $) i18n.fmt +crtext
+		fitness++ goodfx
+	else
+		"cyoa-text.10482089881419384732" i18n.id! "The exercise wasn't really much better than just sitting around in the car." 0 i18n.strlit! i18n.id@ +crtext badfx
+	then
+	gym-bike-end
+;
+cyoa-choice: gym-bike-2
+	($ "text-block.18442066107394981139" i18n.id! cname 0 i18n.arg! .. " sets the stationary cycle to " 0 i18n.strlit! .. "UPHILL COUNTRY ROAD" 1 i18n.strlit! rbold .. " and starts pumping " 2 i18n.strlit! .. chis 1 i18n.arg! .. " legs." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+	cfitness- if
+		($ "text-block.3183635386140806474" i18n.id! cHe 0 i18n.arg! .. " manages to pull something in " 0 i18n.strlit! .. chis 1 i18n.arg! .. " leg! The pain makes " 1 i18n.strlit! .. chim 2 i18n.arg! .. " fall off the bike." 2 i18n.strlit! $) i18n.fmt +crtext
+		sting-- badfx gym-bike-end
+	then;
+	cfitness+ if
+		($ "text-block.2777009157395531581" i18n.id! cname 0 i18n.arg! .. " didn't even break a sweat! It does nothing for improving " 0 i18n.strlit! .. chis 1 i18n.arg! .. " fitness." 1 i18n.strlit! $) i18n.fmt +crtext badfx gym-bike-end
+	then;
+	($ "text-block.9821284974197690633" i18n.id! cHe 0 i18n.arg! .. " produces a whole river of sweat. What a workout!" 0 i18n.strlit! $) i18n.fmt +crtext goodfx fitness++ gym-bike-end
+;
+cyoa-choice: gym-bike-3
+	($ "text-block.11421171543067906176" i18n.id! cname 0 i18n.arg! .. " sets the cycle to " 0 i18n.strlit! .. "DEATH ROAD TO CANADA" 1 i18n.strlit! fbold .. " and starts straining " 2 i18n.strlit! .. chis 1 i18n.arg! .. " legs to their limit." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+	cfitness+ if
+		($ "text-block.10052243452322789730" i18n.id! cHe 0 i18n.arg! .. " truly " 0 i18n.strlit! .. "FEELS THE BURN!" 1 i18n.strlit! rbold $) i18n.fmt +crtext
+		fitness++ morale++ goodfx
+	else
+		($ "text-block.13182691182778443547" i18n.id! cname 0 i18n.arg! .. " doesn't last long before falling down from exhaustion. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " gasps and horks up an organ." 1 i18n.strlit! $) i18n.fmt +crtext
+		sting2- badfx
+	then
+	gym-bike-end
+;
+
+cyoa: gym-bike
+	"cyoa-title.11213963878726713110" i18n.id! "Cardiovascular Training" 0 i18n.strlit! i18n.id@ cyoa-title!
+	picon!
+	"cyoa-text.15503753578033938318" i18n.id! "There's a deluxe UltraMegaFit brand stationary cycle here. Unlike treadmills, this works with the electricity cut off." 0 i18n.strlit! i18n.id@ cyoa-text!
+	cpet? if
+		($ "text-block.3237245013800579563" i18n.id! "Unfortunately, this device just isn't designed to work with " 0 i18n.strlit! .. pname 0 i18n.arg! .. "'s body." 1 i18n.strlit! $) i18n.fmt
+	+crtext then;
+	cchar .perk@ "T*S*T*C" $= if
+		($ "text-block.16111856669208677126" i18n.id! "Unfortunately, " 0 i18n.strlit! .. pname 0 i18n.arg! .. " does NOT do cardio!" 1 i18n.strlit! $) i18n.fmt
+	+crtext then;
+	team-nearby? not if
+		($ "text-block.6514215013522160964" i18n.id! "With no one nearby to watch out for zombies, it might be dangerous to get a workout in." 0 i18n.strlit! $) i18n.fmt +crtext
+	else
+		($ "text-block.7717455507607402181" i18n.id! pname 0 i18n.arg! .. " considers taking a break to get some fitness training in as " 0 i18n.strlit! .. phe 1 i18n.arg! .. " is guarded." 1 i18n.strlit! $) i18n.fmt +crtext
+	then
+		choice( "choice-block.3500477971506104032" i18n.id! "Light Exercise" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gym-bike-1
+		choice( "choice-block.3934752313245071249" i18n.id! "Heavy Exercise" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gym-bike-2
+		choice( "choice-block.9849244715133277300" i18n.id! "INTENSE EXERCISE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gym-bike-3
+	choice( "choice-block.11070205079144097281" i18n.id! "Leave it for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+}
+			
+map{ roomgen{
+			
+: gymcyoa 50 %chance if olympicbar cyoa{ ' gym-barbell cyoa! } else gymbike cyoa{ ' gym-bike cyoa! } then ;
+
+} }
+
+locdef{
+		
+location: gym
+		max-rooms: 2
+		entry-tags: gym-entry
+		script: yall-theme 
+
+	: gymstuff
+		4 9 rnd for roomgen{ dumbbell } scatter next
+		1 3 rnd for roomgen{ barbell } scatter next
+	;
+
+		room-choice: gym-entry
+			room-weight: 10
+			room-count: 1
+			room-script: 
+			room-post-script: 10diff %zombs gymstuff
+			filter-only		
+
+		room-choice: restroom
+			room-weight: 10
+			room-count: 1
+			room-script: floor-bath
+			
+}

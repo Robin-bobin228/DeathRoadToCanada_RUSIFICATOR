@@ -1,0 +1,20 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+cyoa{ road{
+
+cyoa: jerk-camp
+	sc-camper choosechar cicon
+	"cyoa-title.612573797173436073" i18n.id! "WHAT A JERK" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.3059658087564641617" i18n.id! "In the middle of the night, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " decides to steal as much of the food that he can carry before abandoning the mission.
+	" 1 i18n.strlit! .. "What a jerk." 2 i18n.strlit! rbold $) i18n.fmt cyoa-text! decruit-bad-silent
+	trunk-food 5 < if "cyoa-text.4220859282717154333" i18n.id! "At least there wasn't much to steal." 0 i18n.strlit! i18n.id@ +crtext then
+		trunk-food 30 < if eat-all else -30 trunk-food+ then
+	team-count 0 > if +cr fullcamp then
+;
+
+} }
+
+

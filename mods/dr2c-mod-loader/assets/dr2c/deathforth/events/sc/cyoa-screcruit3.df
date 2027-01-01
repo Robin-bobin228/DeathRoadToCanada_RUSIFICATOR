@@ -1,0 +1,297 @@
+(* uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+uses charstatmods.df *)
+
+// Cat Lady, Ninja, Turkey, Evil Clown, Rollerderby, Jerk, Dog Man
+
+road{
+
+0 value ninja-countdown
+
+}
+
+cyoa{ road{
+
+cyoa-choice: dogman-recruit
+	ricon
+	($ "text-block.7810704434025948753" i18n.id! "The hobbling person sniffs the air for a bit while staring at " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt text!
+	team-count 3 > if
+	"cyoa-text.18152504486245638164" i18n.id! "The team makes room for this strange figure by replacing:" 0 i18n.strlit! i18n.id@ +crtext recruit-replace?
+	then;
+	"cyoa-text.9758517517512453859" i18n.id! "It takes a bit of struggling with the door, but eventually it gets in the car." 0 i18n.strlit! i18n.id@ +crtext goodfx
+		recruited
+;
+
+cyoa: dogman-test
+	"cyoa-title.345461976315307993" i18n.id! "Hobbling Traveller" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee ricon
+	4 recruitee .morale! recruitee .dogmanify
+	($ "text-block.13770268907258892842" i18n.id! Thegroup 0 i18n.arg! .. " is driving down a quiet back road and sees a strange figure.
+	It is hobbling around with no coordination.
+	The figure is maybe intoxicated, or maybe wounded?" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.8429278700496032222" i18n.id! "Offer it a ride" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: dogman-recruit
+		choice( "choice-block.11096758391070167012" i18n.id! "Keep driving" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+
+// Jerk stuff below
+
+: jerk-get recruitee .witsREV recruitee .attitudeREV recruitee .temperREV team-count 3 > if "cyoa-text.5311209163876568865" i18n.id! "Boot someone to make room:" 0 i18n.strlit! i18n.id@ +crtext recruit-replace? else recruited then ;
+
+cyoa-choice: jerk-leave-yes
+	ricon
+	($ "text-block.9107229210674746799" i18n.id! rname 0 i18n.arg! .. " makes an expression that's a mix of relief and a smirk.
+	" 0 i18n.strlit! .. "Great! You won't regret this! Here's that food." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	2 trunk-food+ jerk-get goodfx
+;
+
+cyoa-choice: jerk-leave4
+	ricon
+	($ "text-block.3124723266073685948" i18n.id! "I DIDN'T NEED YOU ANYWAY!
+	" 0 i18n.strlit! rbold .. rname 0 i18n.arg! .. " continues to yell as " 1 i18n.strlit! .. thegroup 1 i18n.arg! .. " leaves." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+;
+
+cyoa-choice: jerk-leave3
+	ricon
+	($ "text-block.16453722780324299142" i18n.id! "I am begging you! I know I'll die here without help! I'm useless, just take pity on me and let me join your group! I'll do extra work! You can't just leave me here! PLEASE!" 0 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+		choice( "choice-block.17024596363017848165" i18n.id! "Ok! Whatever!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: jerk-leave-yes
+		choice( "choice-block.16498546474315263477" i18n.id! "Leave silently" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: jerk-leave4
+;
+
+cyoa-choice: jerk-leave2
+	ricon
+	($ "text-block.5650199930171997761" i18n.id! "Oh, come on! Please? Pretty please?" 0 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+		choice( "choice-block.14703991245257201862" i18n.id! "Ok, fine" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: jerk-leave-yes
+		choice( "choice-block.2790331266208161548" i18n.id! "No!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: jerk-leave3
+;
+
+cyoa-choice: jerk-ransom
+	ricon
+	($ "text-block.7605496271843004150" i18n.id! "HEH HEH" 0 i18n.strlit! rbold .. "
+	Thanks a lot, Obama." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	trunk-food 20 < if eat-all else -20 trunk-food+ then
+	jerk-get
+;
+
+cyoa-choice: jerk-leave 
+	ricon
+	team-count 3 > if
+		($ "text-block.6823951548004226444" i18n.id! rname 0 i18n.arg! .. " snorts.
+		" 0 i18n.strlit! .. "Yeah, you better run.
+		" 1 i18n.strlit! pbold .. rname 1 i18n.arg! .. " chortles." 2 i18n.strlit! $) i18n.fmt cyoa-text! badfx morale--all
+	then;
+	($ "text-block.7121491259082901452" i18n.id! rname 0 i18n.arg! .. "'s voice gets panicked all of a sudden. " 0 i18n.strlit! .. "WAIT!" 1 i18n.strlit! rbold .. "
+	You can't just leave me here! Come on, take me with you. I'll give you a bunch of food, make it worth your time. Do we have a deal?" 2 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+		choice( "choice-block.1785863309451473403" i18n.id! "Yes" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: jerk-leave-yes
+		choice( "choice-block.3930319895206832853" i18n.id! "No" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: jerk-leave2
+;
+
+cyoa-choice: jerk-recruit 
+	ricon
+	team-count 3 > if
+		($ "text-block.13958177620693869565" i18n.id! rname 0 i18n.arg! .. " makes an exaggerated PFFFFT sound.
+		" 0 i18n.strlit! .. "You must have known the group is full. Are you some kind of dingus or something?
+		" 1 i18n.strlit! pbold .. rname 1 i18n.arg! .. " throws in an eye roll, for free." 2 i18n.strlit! $) i18n.fmt cyoa-text! badfx morale--all
+	then;
+	($ "text-block.14805382819597090432" i18n.id! rname 0 i18n.arg! .. " chortles. " 0 i18n.strlit! .. "HEH HEH" 1 i18n.strlit! rbold .. "
+	Yeah I bet you want me to join you. How about you pay me up front?" 2 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	trunk-food 19 > if
+		choice( "choice-block.4486218122754260668" i18n.id! "Give him 20 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: jerk-ransom
+	then
+	trunk-food 20 < trunk-food 0 > and if
+		choice( "choice-block.9205487309198375662" i18n.id! "Give him " 0 i18n.strlit! .. trunk-food 0 i18n.arg! .. " food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: jerk-ransom
+	then
+	choice( "choice-block.2824514065503017687" i18n.id! "Refuse and leave" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: jerk-leave
+;
+
+cyoa: jerk-test
+	"cyoa-title.14644926946680489696" i18n.id! "Whatta Jerk" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	ricon
+	21 screcruit 5 recruitee .morale! 
+	0 recruitee .attitude! 0 recruitee .wits! 0 recruitee .loyalty! 0 recruitee .composure!
+	($ "text-block.9193290855081293682" i18n.id! Thegroup 0 i18n.arg! .. " finds a mansion that has a bunch of random crap in it. There are a lot of expensive and also now useless TVs strewn about, some still in their boxes. Bottles are everywhere. Outside, there's a muscle car crashed into the stagnant pool.
+	" 0 i18n.strlit! .. "Hey, get the heck out of my house!
+	" 1 i18n.strlit! rbold .. "A man appears, introducing himself as the mayor of the town. He corrects himself and says he's the Governor-Emperor." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.2969302983904933604" i18n.id! "Recruit him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: jerk-recruit
+		choice( "choice-block.7421284493565187300" i18n.id! "Leave him be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: jerk-leave
+;
+
+cyoa-bridge: roller-recruit
+	ricon
+	team-count 3 > if
+		recruitee .strengthREV recruitee .fitnessREV recruitee .temperREV
+		($ "text-block.10123508666529544634" i18n.id! rname 0 i18n.arg! .. " suggests that you let her tie a rope to the bumper of the car, and she can just hold onto it as you drive. That way, car space won't be an issue.
+		That is a terrible idea. Kick someone out to make room:" 0 i18n.strlit! $) i18n.fmt cyoa-text! recruit-replace?
+	then;
+	($ "text-block.13488611589055105570" i18n.id! rname 0 i18n.arg! .. " agrees to join, as long as she's able to smash things to her heart's content." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		recruitee .strengthREV recruitee .fitnessREV recruitee .temperREV
+		recruited
+;
+
+cyoa: roller-test
+	"cyoa-title.16413465006851906237" i18n.id! "The Big Rollerderby" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	ricon
+	3 recruitee .morale! recruitee .rollerify
+	($ "text-block.6186423226073091794" i18n.id! Thegroup 0 i18n.arg! .. " stumbles onto an abandoned rollerskating rink. Inside is a woman zipping around on skates as a zombie lurches towards her. The zombie isn't gaining any ground.
+	She does a little twirl and then splatters the zombie with a wrench, never stumbling as she resumes her skating." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.6201518997926335781" i18n.id! "Recruit her" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: roller-recruit
+		choice( "choice-block.2641923496213935614" i18n.id! "Leave her be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+: clown-floorit 
+($ "text-block.15624083079041056471" i18n.id! cname 0 i18n.arg! .. " jams " 0 i18n.strlit! .. chis 1 i18n.arg! .. " foot into the gas pedal and " 1 i18n.strlit! .. "FLOORS IT! " 2 i18n.strlit! rbold $) i18n.fmt
+;
+cyoa-choice: clown-flee
+	ricon
+	clown-floorit cyoa-text!
+	solo if
+		($ "text-block.9198297007369831910" i18n.id! cHe 0 i18n.arg! .. " turns " 0 i18n.strlit! .. chis 1 i18n.arg! .. " head to the right and the clown is right there in the car with " 1 i18n.strlit! .. chim 2 i18n.arg! .. ".
+		With a blink, the clown is gone. Maybe a hallucination?" 2 i18n.strlit! $) i18n.fmt +text sfx{ creepy }
+	then;
+	($ "text-block.1054489825009283556" i18n.id! "But there's no escape. It's already in the car.
+	Maybe it was always in the car." 0 i18n.strlit! $) i18n.fmt +text badfx
+	recruited
+;
+
+cyoa-choice: clown-recruit
+	ricon
+	($ "text-block.5768791966207486754" i18n.id! "Why did you do that? Why?" 0 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+		recruited
+;
+
+cyoa: clown-test
+	"cyoa-title.15290221483519687427" i18n.id! "Some kind of nightmare?" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	"Clown" recruitee .name!
+	"is a funny clown!" recruitee .job!
+	someone choosechar
+	ricon 29 screcruit 
+	6 recruitee .morale! 0 recruitee .attitude!
+	-1 STAT_MORALE recruitee .bonus!
+	($ "text-block.3098305098063693896" i18n.id! "The car is driving down the highway and it approaches a figure in the rain.
+	" 0 i18n.strlit! .. cname 0 i18n.arg! .. " slows down to see who it is.
+	It's a clown. It holds out a little clown horn and honks. The sound is so distorted." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	team-count 3 > if
+	clown-floorit +cr +text +cr
+	($ "text-block.959029111913606266" i18n.id! gHe 0 i18n.arg! .. " is deeply disturbed and vows to forget this ever happened." 0 i18n.strlit! $) i18n.fmt +text
+	then;	
+		choice( "choice-block.15969024593889172506" i18n.id! "Let the clown in the car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: clown-recruit
+		choice( "choice-block.1840208204595745259" i18n.id! "FLOOR IT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: clown-flee
+;
+
+: turkey-meal
+	($ "text-block.2512758896279041458" i18n.id! Thegroup 0 i18n.arg! .. " eats a huge Thanksgiving meal.
+	Delicious!
+	There's even some leftovers!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	' .morale++ foreach-team-char
+	8 trunk-food+
+;
+
+cyoa-choice: turkey-eat
+	ricon
+	turkey-meal
+;
+
+cyoa-choice: turkey-recruit
+	ricon
+	($ "text-block.7543093148401555745" i18n.id! "Big mistake! Now the turkey thinks " 0 i18n.strlit! .. cname 0 i18n.arg! .. " is its mother!
+		It starts following " 1 i18n.strlit! .. chim 1 i18n.arg! .. " around." 2 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+		recruited
+;
+
+cyoa: turkey-test
+	"cyoa-title.15634470607788798766" i18n.id! "HAPPY THANKSGIVING" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	"Turkey" recruitee .name!
+	someone choosechar
+	ricon 27 screcruit
+	3 recruitee .morale!
+	($ "text-block.8278333490158330323" i18n.id! "It's that time of the year! A turkey appears!
+	It's pretty big so it might actually be a guy in a turkey suit.
+	No one can say for sure." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.7435466580462534957" i18n.id! "Eat Turkey" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: turkey-eat
+		choice( "choice-block.13678083731753266651" i18n.id! "Spare Turkey" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: turkey-recruit
+;
+
+cyoa-choice: ninja-flee
+	ricon
+	($ "text-block.642391193281346413" i18n.id! rname 0 i18n.arg! .. " hops down and slams a smoke bomb into the ground.
+	She's gone!" 0 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+;
+
+cyoa-bridge: ninja-recruit
+	ricon
+	($ "text-block.16361562102877310766" i18n.id! rname 0 i18n.arg! .. " takes the food and then slams a smoke bomb into the ground. She's gone!
+	No wait, she's in the car now." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		team-count 3 > if
+			"cyoa-text.16161586817418177753" i18n.id! "Boot someone from the team to make room:" 0 i18n.strlit! i18n.id@ +crtext -10 trunk-food+ recruit-replace?
+		then;
+		recruitee .strengthREV recruitee .fitnessREV recruitee .temperREV
+		-10 trunk-food+
+		recruited 
+		3 4 rnd to ninja-countdown
+;
+
+cyoa: ninja-test
+	"cyoa-title.8581557917169457988" i18n.id! "Ninja Strike 3: Third Strike" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	"Ninja" recruitee .name!
+	ricon
+	5 recruitee .morale! recruitee .ninjaify
+	($ "text-block.14572159132231315802" i18n.id! Thegroup 0 i18n.arg! .. " finds a trail of zombies, all cleanly cut in half.
+	Following the trail leads to someone dressed in a ninja costume, standing on a dumpster with a dramatic crossing-arms pose. Her impractical-length headband waves in the wind." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	trunk-food 9 > if
+		choice( "choice-block.1786841229481119203" i18n.id! "Bribe her to join for 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: ninja-recruit
+	then
+		choice( "choice-block.15671303933844461229" i18n.id! "Approach her" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: ninja-flee
+		choice( "choice-block.2641923496213935614" i18n.id! "Leave her be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa-choice: catlady-crumb
+	ricon
+	($ "text-block.16505878312482458805" i18n.id! rname 0 i18n.arg! .. " seems disappointed by the amount of food you gave her, but only for the briefest moment.
+	" 0 i18n.strlit! .. "Thanks for the cat food! Please pet the kitties! " 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+		eat-all ' .morale++ foreach-team-char
+;
+
+cyoa-choice: catlady-recruit
+	ricon
+	team-count 3 > if
+		($ "text-block.7242110075269099730" i18n.id! rname 0 i18n.arg! .. " is delighted by the makeshift cat food!
+		She shows the group her special reserve of cats dressed in little clothes and the ones that are less likely to bite hard enough to draw blood." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		' .morale2+ foreach-team-char
+	else
+		($ "text-block.3679520691458249982" i18n.id! "Much like the cats she loves, " 0 i18n.strlit! .. rname 0 i18n.arg! .. " now sees you as a source of food that she can then give directly with her cats. She starts following you around." 1 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		recruitee .witsREV recruitee .attitudeREV
+		recruited
+	then
+	-8 trunk-food+
+;
+
+cyoa: catlady-test
+	"cyoa-title.457125848354305133" i18n.id! "House of Meows" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	"Cat Lady" recruitee .name!
+	ricon
+	4 recruitee .morale! recruitee .catladyify
+	($ "text-block.13423224368809774160" i18n.id! Thegroup 0 i18n.arg! .. " detects an overpowering stench, different from the usual smell of death.
+	They follow it to a house full of cats. No one has seen a cat for ages!
+	A woman is among the cats, and she asks right away if " 0 i18n.strlit! .. thegroup 1 i18n.arg! .. " has any spare cat food." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	trunk-food 7 > if
+		choice( "choice-block.10331483386678328792" i18n.id! "Give her 8 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: catlady-recruit
+	then
+	trunk-food 8 < trunk-food 0 > and if
+		choice( "choice-block.10718494338561698600" i18n.id! "Give her " 0 i18n.strlit! .. trunk-food 0 i18n.arg! .. " food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: catlady-crumb
+	then
+		choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+
+
+} }
+
+

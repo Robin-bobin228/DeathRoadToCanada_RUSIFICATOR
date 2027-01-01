@@ -1,0 +1,138 @@
+
+uses paul/region-layout.df
+
+: testrecruit
+	// still-npc cyoa{ ' opp-recruit cyoa! }
+	// ' trader-event lt .events! 1 lt .timer!
+	inside-npc
+	// Could possibly have recruits be similar to OPPmode later for testregion. RE: No food reqs, uses still-npc, and includes a 0.25 recruitee .ai.wander_chance! on recruit
+	// For now I just let them wander around
+;
+
+cyoa{
+
+cyoa-bridge: camp-testing-recruit
+	ricon 4 recruitee .morale! clear-cyoa
+	0 recruit-yes-food 
+	"cyoa-text.3555213421713800515" i18n.id! "I hope you enjoy the new character! Be sure to give us feedback." 0 i18n.strlit! i18n.id@ pbold +crtext
+	\ recruitee .strengthREV recruitee .fitnessREV recruitee .attitudeREV
+;
+
+cyoa: camp-rec-rohoa
+	"cyoa-title.11918372316631833455" i18n.id! "NEWEST CHARS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.9002392467307295827" i18n.id! "Try out the new character for free! You can find them here, but in the new update, they'll be found in camps instead." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	"cyoa-text.16684045191151227116" i18n.id! "Admiral Raven gets significant CD bonuses in water tiles and rain. She's a good shot, mechanic, and bandit counter. Also: harpoon gun." 0 i18n.strlit! i18n.id@ rbold +crtext
+
+		choice( "choice-block.15256594001179358345" i18n.id! "Leave them for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.8995230466785484598" i18n.id! "Hire them" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-testing-recruit	
+;
+
+cyoa: camp-rec-ember
+	"cyoa-title.11918372316631833455" i18n.id! "NEWEST CHARS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.9002392467307295827" i18n.id! "Try out the new character for free! You can find them here, but in the new update, they'll be found in camps instead." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	"cyoa-text.15910875295135921778" i18n.id! "Zeus has chain lightning that charges on melee attacks. He can also cause lightning strikes on-hit." 0 i18n.strlit! i18n.id@ rbold +crtext
+
+		choice( "choice-block.15256594001179358345" i18n.id! "Leave them for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.8995230466785484598" i18n.id! "Hire them" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-testing-recruit	
+;
+
+cyoa: camp-rec-ringmaster
+	"cyoa-title.11918372316631833455" i18n.id! "NEWEST CHARS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.9002392467307295827" i18n.id! "Try out the new character for free! You can find them here, but in the new update, they'll be found in camps instead." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	"cyoa-text.2160279638618098399" i18n.id! "This character gains a new weapon when she kills with her locked-slot weapon. This also makes bullets fly everywhere!" 0 i18n.strlit! i18n.id@ rbold +crtext
+
+		choice( "choice-block.15256594001179358345" i18n.id! "Leave them for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.8995230466785484598" i18n.id! "Hire them" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-testing-recruit	
+;
+
+cyoa: camp-rec-rubick
+	"cyoa-title.11918372316631833455" i18n.id! "NEWEST CHARS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.15810360498045256417" i18n.id! "Try out the new character for free! You can find them here, but in the new update, they'll be on the road instead." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	"cyoa-text.12566002147059120517" i18n.id! "This character can copy other character's weapons. They can also wield magic." 0 i18n.strlit! i18n.id@ rbold +crtext
+
+		choice( "choice-block.15256594001179358345" i18n.id! "Leave them for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.8995230466785484598" i18n.id! "Hire them" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-testing-recruit	
+;
+
+cyoa: camp-rec-pew
+	"cyoa-title.11918372316631833455" i18n.id! "NEWEST CHARS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.15810360498045256417" i18n.id! "Try out the new character for free! You can find them here, but in the new update, they'll be on the road instead." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	"cyoa-text.493942952919589802" i18n.id! "This character has a unique shotgun with high knockback. They're also quite beefy." 0 i18n.strlit! i18n.id@ rbold +crtext
+
+		choice( "choice-block.15256594001179358345" i18n.id! "Leave them for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.8995230466785484598" i18n.id! "Hire them" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-testing-recruit	
+;
+
+}
+
+map{ regiondef{
+' plotgrass >defer ft
+
+: new_weapons_rectum 
+
+fn_fal 
+the1911
+goldenaxe1 
+goldenaxe2 
+fire
+pickaxe 
+bardiche 
+medieval 
+
+; 
+
+: pt
+	xyp.xy ft // Plot the current floor by default
+	
+	xyp.i char R = if ' plotpave to ft then;
+	xyp.i char r = if xyp.xy grassedge then;
+	
+	xyp.i char g = if ' plotpave to ft xyp.xy ft xyp.xy grassedge then;
+	xyp.i char G = if ' plotpave to ft xyp.xy grassedge then;
+	
+	xyp.i char A = if testrecruit lt-here cyoa{ ' camp-rec-ringmaster lt .cyoa! } .bayonetta_ify lt-here then;
+	xyp.i char B = if testrecruit lt-here cyoa{ ' camp-rec-rohoa lt .cyoa! } .ravenify lt-here then;
+	xyp.i char C = if testrecruit lt-here cyoa{ ' camp-rec-ember lt .cyoa! } .zeusify lt-here then;
+	xyp.i char D = if testrecruit lt-here cyoa{ ' camp-rec-rubick lt .cyoa! } .rubick_ify lt-here then;
+	xyp.i char E = if testrecruit lt-here cyoa{ ' camp-rec-pew lt .cyoa! } .pewterify lt-here then;
+	
+	xyp.i char f = if campfire-simple lt-here then;
+	xyp.i char w = if new_weapons_rectum then;
+
+;
+
+"
+.....................
+.D.B..A..C...........
+E.....f..............
+.....................
+...................w.
+gGGGGGGGGGGGGGGGGGGGG
+RRRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRRR
+RRRRRRRRRRRRRRRRRRRRR"
+constant maplayout
+
+: plotmap
+	0 -1 maplayout xyplot: pt
+;
+: site-setup
+	1 no_time! 12 o'clock
+	plotmap
+	mission{ no-edge-spawns }
+	// 50 %mv-up 48 %chars-up
+;
+
+trade-camp-reset
+region: arq-testing-loc
+	w: maplayout layoutw
+	h: maplayout layouth
+	trade-mode
+	post-script: site-setup
+} }

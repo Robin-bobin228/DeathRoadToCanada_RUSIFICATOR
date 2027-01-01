@@ -1,0 +1,140 @@
+: dull-werewolf
+	blurbslot 0= if
+		"blurbsay.6651610565130939303" i18n.id! "Why couldn't it have been a werewolf apocalypse?" 0 i18n.strlit! i18n.id@ blurbsay
+		"blurbsay.14498810432990680566" i18n.id! "At least then there'd be WEREWOLVES." 0 i18n.strlit! i18n.id@ blurbsay
+	then
+;
+
+	: dull-oneline19 "colon-def.3409172782272186397" i18n.id! "If everyone listened to me, we'd be in Canada already!" 0 i18n.strlit! ;
+	: dull-oneline22 "colon-def.12638163195123362937" i18n.id! "No one ever listens to me!" 0 i18n.strlit! ;
+
+	: dull-oneline1 "colon-def.13416922508601809125" i18n.id! "This wouldn't a happened if we kept Obama out of the White House." 0 i18n.strlit! ;
+	: dull-oneline2 "colon-def.1938634092820063258" i18n.id! "Thanks a lot zombie Obama." 0 i18n.strlit! ;
+	: dull-oneline3 "colon-def.8839365033813562495" i18n.id! "We should try to set the zombies on fire more. Easiest way." 0 i18n.strlit! ;
+	: dull-oneline4 "colon-def.13545386966039583160" i18n.id! "What's with all this zombie stuff?" 0 i18n.strlit! ;
+	: dull-oneline5 "colon-def.11153789778686383336" i18n.id! "Why aren't these zombies running fast like in the movies?" 0 i18n.strlit! ;
+// VVVVVVVV JONZ BLURBZ VVVVVVVVV
+	: dull-oneline6 "colon-def.160543210982691988" i18n.id! "Where are the exploding zombies and the tongue ones?" 0 i18n.strlit! ;
+	: dull-oneline7 "colon-def.8126233569355901910" i18n.id! "Are we there yet?" 0 i18n.strlit! ;
+	: dull-oneline8 "colon-def.3945927523507328283" i18n.id! "Free healthcare... in Obama's America." 0 i18n.strlit! ;
+	: dull-oneline9 "colon-def.7319818058553174373" i18n.id! "I know what I'm doing, I've played a lot of zombie games." 0 i18n.strlit! ;
+	: dull-oneline21 "colon-def.14869127378920750537" i18n.id! "I don't want to go to Canada! It's too cold!" 0 i18n.strlit! ;
+// VVVVVVVV DONZ BLURBZ VVVVVVVVV	
+	: dull-oneline10 "colon-def.2252976598295332858" i18n.id! "I could sure go for ANYTHING ELSE right now." 0 i18n.strlit! ;
+	: dull-oneline11 "colon-def.979775455152487750" i18n.id! "Wasn't the apocalypse supposed to be rad cars, leather, and way less waiting?" 0 i18n.strlit! ;
+	: dull-oneline12 "colon-def.3547579964747590201" i18n.id! "Zombies. Blech. So gauche. What is this, 2004?" 0 i18n.strlit! ;
+	: dull-oneline13 "colon-def.8896379801265567194" i18n.id! "I wish I was playing more videogames and less hiding from zombies." 0 i18n.strlit! ;
+	: dull-oneline14 "colon-def.18102498685802286115" i18n.id! "I wonder if we can keep one for a pet." 0 i18n.strlit! ;
+	: dull-oneline15 "colon-def.438764227196275440" i18n.id! "Remember fun? I remember fun. Man, I miss fun." 0 i18n.strlit! ;
+	: dull-oneline16 "colon-def.16118318575733219764" i18n.id! "I guess this is forever now. It sure feels like forever." 0 i18n.strlit! ;
+	: dull-oneline17 "colon-def.8809439402077343981" i18n.id! "We should ditch the car and find a big zombie we can ride around on." 0 i18n.strlit! ;	
+	: dull-oneline18 "colon-def.2496425482858640700" i18n.id! "None of these zombies has anything interesting to say." 0 i18n.strlit! ;
+	: dull-oneline20 "colon-def.4024946176775973947" i18n.id! "What we need is a LOT of chainsaws." 0 i18n.strlit! ;
+
+	deck-new
+		card: dull-oneline1
+		card: dull-oneline2
+		card: dull-oneline3
+		card: dull-oneline4
+		card: dull-oneline5
+		card: dull-oneline6
+		card: dull-oneline7
+		card: dull-oneline8
+		card: dull-oneline9
+		card: dull-oneline10
+		card: dull-oneline11
+		card: dull-oneline12
+		card: dull-oneline13
+		card: dull-oneline14
+		card: dull-oneline15
+		card: dull-oneline16
+		card: dull-oneline17
+		card: dull-oneline18
+		card: dull-oneline19
+		card: dull-oneline20
+		card: dull-oneline21
+		card: dull-oneline22
+		
+	constant DULL-ONELINERS
+	DULL-ONELINERS var dull-oneliners
+
+: dull-oneliner
+	dull-oneliners depths 0= if DULL-ONELINERS shuffles to dull-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+: dull-question
+	blurbslot 0= if
+		"blurbsay.15108648397250696146" i18n.id! "Are we there yet?" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			"blurbsay.14085808485924064518" i18n.id! "NO, STOP ASKING!" 0 i18n.strlit! i18n.id@ blurbsay
+			STAT_MORALE 1st-char .stat--
+		then
+	then
+;
+	
+: obama-this
+2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.12959350790432306101" i18n.id! "This wouldn't have happened if Obama..." 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			cwits- not if
+				($ "text-block.1425289797283660498" i18n.id! "It doesn't matter anymore, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt blurbsay
+				"blurbsay.10768638949612019683" i18n.id! "TALK ABOUT SOMETHING ELSE!" 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE 1st-char .stat--
+		else
+			"blurbsay.7206758156567658548" i18n.id! "I know! Thanks a lot, Obama!" 0 i18n.strlit! i18n.id@ blurbsay
+			STAT_MORALE me .stat++
+			STAT_MORALE 1st-char .stat++
+		then then
+	then
+;
+
+: zombie-games
+	2nd-char choosechar
+	blurbslot 0= if 
+		"blurbsay.6362885739412186252" i18n.id! "This is all just like my online zombie video games!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if		
+			cwits- if
+				($ "text-block.9675663777526531565" i18n.id! "I love those games, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "!" 1 i18n.strlit! $) i18n.fmt blurbsay
+			else
+				STAT_MORALE me .stat--
+			then
+		then
+	then
+;
+
+: dull-dullaggro1
+2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.15963160951334824852" i18n.id! "Next time we stop I want to use the car battery to power my game console!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			ctemper+ cwits- or if
+				($ "text-block.3323129836700210600" i18n.id! "Only if you 1v1 me, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt blurbsay
+				"blurbsay.5556877534697201043" i18n.id! "No items, no bullcrap." 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE me .stat++
+				STAT_MORALE 1st-char .stat++
+			else
+				"blurbsay.5812292381104984572" i18n.id! "No." 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE 1st-char .stat--
+			then 
+		then
+	then
+;	
+
+	deck-new
+		card: zombie-games
+		card: obama-this
+		card: dull-question
+		card: dull-dullaggro1
+		card: dull-werewolf
+		22 cards: dull-oneliner
+
+	constant BLURB-DECK-DULL
+	BLURB-DECK-DULL var blurb-deck-dull

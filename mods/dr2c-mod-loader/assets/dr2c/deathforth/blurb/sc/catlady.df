@@ -1,0 +1,53 @@
+	: CATLADY-oneline1 "colon-def.18154762578868918614" i18n.id! "How can anyone be sad when there's so many kitties?" 0 i18n.strlit! ;
+	: CATLADY-oneline2 "colon-def.4480899788890612798" i18n.id! "I love my kitties!" 0 i18n.strlit! ;
+	: CATLADY-oneline3 "colon-def.7778333155896777860" i18n.id! "You can never have enough cats!" 0 i18n.strlit! ;
+	: CATLADY-oneline4 "colon-def.14939690698509182446" i18n.id! "We should take a teensy bit of our food to feed the cats!" 0 i18n.strlit! ;
+	: CATLADY-oneline5 "colon-def.8544390393519773849" i18n.id! "Pincher is the rebel of my group of cats!" 0 i18n.strlit! ;
+	: CATLADY-oneline6 "colon-def.17070423170319927657" i18n.id! "My cats don't bite those are just kisses!" 0 i18n.strlit! ;
+	: CATLADY-oneline7 "colon-def.11054559819198554232" i18n.id! "*Good* people are never allergic to cats." 0 i18n.strlit! ;
+	: CATLADY-oneline8 "colon-def.1988337037313921599" i18n.id! "Cats always cheer me up!" 0 i18n.strlit! ;
+	: CATLADY-oneline9 "colon-def.6889129159037088082" i18n.id! "I think I might be queen of the cats!" 0 i18n.strlit! ;
+	: CATLADY-oneline10 "colon-def.801013007697053455" i18n.id! "Other cat ladies are just *pretenders*." 0 i18n.strlit! ;
+	: CATLADY-oneline11 "colon-def.4861296438574564665" i18n.id! "Heeeere kitty kitty." 0 i18n.strlit! ;
+	: CATLADY-oneline12 "colon-def.15357568769544865017" i18n.id! "Cats are people too!" 0 i18n.strlit! ;
+	: CATLADY-oneline13 "colon-def.3526948926338110479" i18n.id! "I'm suspicious of anyone that doesn't like cats." 0 i18n.strlit! ;
+	: CATLADY-oneline14 "colon-def.15126072812517169345" i18n.id! "If my cats don't like you, I don't like you!" 0 i18n.strlit! ;
+	: CATLADY-oneline15 "colon-def.15298772328739031930" i18n.id! "It must be a sign of affection when they vomit on the carpet." 0 i18n.strlit! ;
+	: CATLADY-oneline16 "colon-def.17094174188012884652" i18n.id! "Umm, my cats only eat moist canned food." 0 i18n.strlit! ;
+	: CATLADY-oneline17 "colon-def.7801442659333726609" i18n.id! "Some of my cats are lactose intolerant." 0 i18n.strlit! ;
+
+	deck-new
+		card: CATLADY-oneline1
+		card: CATLADY-oneline2
+		card: CATLADY-oneline3
+		card: CATLADY-oneline4
+		card: CATLADY-oneline5
+		card: CATLADY-oneline6
+		card: CATLADY-oneline7
+		card: CATLADY-oneline8
+		card: CATLADY-oneline9
+		card: CATLADY-oneline10
+		card: CATLADY-oneline11
+		card: CATLADY-oneline12
+		card: CATLADY-oneline13
+		card: CATLADY-oneline14
+		card: CATLADY-oneline15
+		card: CATLADY-oneline16
+		card: CATLADY-oneline17
+	constant CATLADY-ONELINERS
+	CATLADY-ONELINERS var catlady-oneliners
+	CATLADY-ONELINERS shuffles to catlady-oneliners
+
+: catlady-oneliner
+	catlady-oneliners depths 0= if CATLADY-ONELINERS shuffles to catlady-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	17 cards: catlady-oneliner
+
+	constant BLURB-CATLADY-DECK
+	BLURB-CATLADY-DECK var blurb-catlady-deck
+	BLURB-CATLADY-DECK shuffles to blurb-catlady-deck

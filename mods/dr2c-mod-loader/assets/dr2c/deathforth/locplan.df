@@ -1,0 +1,252 @@
+0 var 3-loc-stack
+
+: cyoa-3-locs
+	3-loc-stack sizes for 3-loc-stack drawcard next drop
+
+	// cyoa-add-choice "choice.16377058956254461085" i18n.id! "KEEP DRIVING OR SOMETHING" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+;
+
+: test-bar cyoa-add-choice "choice.12724299706934253915" i18n.id! "bar" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ;
+: test-mart cyoa-add-choice "choice.4965298012645715629" i18n.id! "minimart" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ;
+: test-gunshop cyoa-add-choice "choice.11321778077781808649" i18n.id! "gunshop" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ;
+: test-dingus choice( "choice-block.10393209487968136053" i18n.id! "Gravel Road" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: roadloot-gravel ;
+
+: fchoice-card: fbold choice-card: ;
+: rchoice-card: rbold choice-card: ;
+
+deck-new
+	"Untouched Grocery Store" fchoice-card: grocery-death
+	"Hunting Lodge" fchoice-card: cabin1-huntlodge
+	"Hazardous Materials" fchoice-card: rare1-hazmat
+	"Danger Rangers" fchoice-card: rare1-rangers
+	"Kung Fu Master" fchoice-card: rare1-bruce
+	"UFO Landing Site" fchoice-card: rare1-ufo
+	"Hermit's Cabin" fchoice-card: rare1-hermit
+	"Giant Animal" fchoice-card: rare1-hotdog
+	"Malicious House" fchoice-card: rare1-altar
+	"Mystery Factory" fchoice-card: rare1-factory
+	"Museum" fchoice-card: rare1-museum
+	"Fishing Cabins" fchoice-card: rare1-fish
+	"Junkyard Pals" fchoice-card: rare1-junk
+	"Concrete Bunker" fchoice-card: rare1-bunker
+	"Ominous Labs" fchoice-card: rare1-lab
+	"Spooky Graveyard" fchoice-card: rare2-draculagrave
+	"Raging Inferno" fchoice-card: rare2-inferno
+	"Gothic Farm" fchoice-card: rare2-farm
+	"Haunted Mansion" fchoice-card: rare2-ghostmansion
+	"Frozen Friend" fchoice-card: rare2-caveman
+	"Military Depot" fchoice-card: liver-mbunker
+	"Abandoned Warehouse" fchoice-card: rare1-warehouse
+	"Desolate Depot" fchoice-card: rare1-busdepot 
+	"Putrid Bog" fchoice-card: rare1-marshland
+	"Maleficent Metro" fchoice-card: rare1-train
+value loc-pick-rare-base
+
+loc-pick-rare-base shuffles var loc-pick-rare
+
+: get-a-rare-loc loc-pick-rare
+	depths 0= if loc-pick-rare-base shuffles to loc-pick-rare then
+pops nip ;
+
+// Maybe make the above draw nothing if it runs out? Or could have it draw a normal location instead, see trader shuffler for a defer example. Currently not changing it, as it's an impossible situation right now. Will change when we do endless.
+
+: get-and-execute-rare-loc get-a-rare-loc execute ;
+
+: rare-loc-number 3 gstats{ ugnome-rarelocs } 0 > if // 3 if no upgrades, up to 5 if maxed
+	gstats{ ugnome-rarelocs } 2 > if 2 else 1 then else 0 then + ;
+
+deck-new
+	"choice.4160738768014454101" i18n.id! "Big House" 0 i18n.strlit! i18n.id@ choice-card: inner7-cyoa
+	"choice.16074491085585217382" i18n.id! "Swarmed Apartment" 0 i18n.strlit! i18n.id@ choice-card: inner8-cyoa // sorta hard, but not fully...
+	"choice.2791408764547968406" i18n.id! "Prepper Cabin" 0 i18n.strlit! i18n.id@ choice-card: cabin1-stash
+	"choice.9793833304887467671" i18n.id! "Stash in the Woods" 0 i18n.strlit! i18n.id@ choice-card: cabin1-night
+	"choice.9364950068003418931" i18n.id! "Busy Hotel" 0 i18n.strlit! i18n.id@ choice-card: inner4-cyoa
+	"choice.12069420561457566232" i18n.id! "Bullet-Ridden House" 0 i18n.strlit! i18n.id@ choice-card: inner6-cyoa
+	"Lost Stronghold" rchoice-card: card4-cyoa // Same as Swarmed Apartment but harder
+	"Gas Station Siege" rchoice-card: siege1-gas
+	"Police Headquarters" rchoice-card: policeHQ-cyoa
+	"choice.15506125376320115877" i18n.id! "Hospital Raid" 0 i18n.strlit! i18n.id@ choice-card: hospital-cyoa
+	"choice.1111820670634591213" i18n.id! "Big Office Complex" 0 i18n.strlit! i18n.id@ choice-card: doubleoffice-cyoa
+	"choice.14862130815393060246" i18n.id! "Fancy Office" 0 i18n.strlit! i18n.id@ choice-card: safeoffice-cyoa
+	"choice.10143818530865984938" i18n.id! "Fancy House" 0 i18n.strlit! i18n.id@ choice-card: safeinhouse-cyoa
+	"Riled Up House" rchoice-card: maginhouse-cyoa // Designated hard due to aggression
+	"Riled Up Apartment" rchoice-card: maginapt-cyoa
+	"choice.2169123529658907904" i18n.id! "Gym Apartment" 0 i18n.strlit! i18n.id@ choice-card: gymapt-cyoa // Formerly Big Apartment, this is more descriptive
+	"choice.10950830479762802516" i18n.id! "Dead Arcade" 0 i18n.strlit! i18n.id@ choice-card: bigarcade-cyoa
+	"choice.7905288539576994451" i18n.id! "Grocery Store" 0 i18n.strlit! i18n.id@ choice-card: grocery1
+	"choice.17867211177373033092" i18n.id! "Big Grocery Store" 0 i18n.strlit! i18n.id@ choice-card: grocery2
+	"Packed Grocery Store" rchoice-card: grocery3
+	"choice.13489741012791910493" i18n.id! "Hardware Store" 0 i18n.strlit! i18n.id@ choice-card: hardware
+	"choice.17547649438457599498" i18n.id! "Crowded Yall-Mart" 0 i18n.strlit! i18n.id@ choice-card: yallmart-mid
+	"Deadly Yall-Mart" rchoice-card: yallmart-hard
+	"choice.6447907666354459985" i18n.id! "Bookstore" 0 i18n.strlit! i18n.id@ choice-card: bookstore
+	"choice.2479638749377201168" i18n.id! "Sporting Goods Store" 0 i18n.strlit! i18n.id@ choice-card: sporting
+	"choice.9410414999903902781" i18n.id! "Fancy Factory" 0 i18n.strlit! i18n.id@ choice-card: indust-safe // actually Successful Factory
+	"choice.9055176606196557727" i18n.id! "Commercial Row" 0 i18n.strlit! i18n.id@ choice-card: 4commercial-cyoa
+	"choice.2826137918777029801" i18n.id! "Small Suburb" 0 i18n.strlit! i18n.id@ choice-card: 4suburb-cyoa
+	"choice.8307241408724734355" i18n.id! "Apartment Row" 0 i18n.strlit! i18n.id@ choice-card: 4apartment-cyoa
+	"Apartment Rescue" rchoice-card: rescueapt-cyoa
+	"House Rescue" rchoice-card: rescuehouse-cyoa
+	"Grocery Rescue" rchoice-card: rescuegrocery
+	"Factory Rescue" rchoice-card: rescueindust
+	"Sewer Rescue" rchoice-card: rescuesewer
+	"Roadside Rescue" rchoice-card: siege1-rescuerest
+	"Cabin Rescue" rchoice-card: siege1-rescuecabin
+	"Gas Station Rescue" rchoice-card: siege1-rescuegas
+	"Mall Rescue" rchoice-card: rescuemall
+	"Shopping Mall" rchoice-card: malltest
+	"Swarmed Gym" rchoice-card: swarmgym-cyoa
+	"Swarmed Arcade" rchoice-card: swarmarcade-cyoa
+	"choice.1027448017066570428" i18n.id! "Rest Stop" 0 i18n.strlit! i18n.id@ choice-card: rest-stop 
+	"Swarmed Rest Stop" rchoice-card: rest-death // Roadside Nightmare
+	"choice.6933019359124571306" i18n.id! "Rest Stop with Car" 0 i18n.strlit! i18n.id@ choice-card: rest-car // Roadside Car Stop
+	"choice.6267538518235825910" i18n.id! "Junkyard with Car" 0 i18n.strlit! i18n.id@ choice-card: junk-car // Junkyard Car Parking
+	"choice.2700247204224843428" i18n.id! "Junkyard" 0 i18n.strlit! i18n.id@ choice-card: junk-loot
+	"choice.3633266362444155259" i18n.id! "Secure Junkyard" 0 i18n.strlit! i18n.id@ choice-card: junk-safe
+	"choice.17722178063158305017" i18n.id! "Cabin with Car" 0 i18n.strlit! i18n.id@ choice-card: cabin1-car // Car Rental Cabin
+	"choice.10142428146334748062" i18n.id! "City Row with Car" 0 i18n.strlit! i18n.id@ choice-card: houserow-car // Free Car!
+	"Burning House" rchoice-card: burnhouse
+	"choice.2715738558686125976" i18n.id! "Quiet Farm" 0 i18n.strlit! i18n.id@ choice-card: farm-toolbarn
+	"Barn Rescue" rchoice-card: farm-pigbarn
+	"Dark Mansion" rchoice-card: darkmansion
+	"Graveyard with Car" rchoice-card: mandible-graveyard
+	"Busy Park with Car" rchoice-card: mandible-crowded
+	"choice.9318794627241497156" i18n.id! "Public Park" 0 i18n.strlit! i18n.id@ choice-card: mandible-park
+	"choice.8096772729234581736" i18n.id! "Precarious Prison" 0 i18n.strlit! i18n.id@ choice-card: q-hmp 
+	"choice.11818719690946430754" i18n.id! "Beautiful Beach" 0 i18n.strlit! i18n.id@ choice-card: q-beach 
+	"City Central Bank" rchoice-card: r-bank
+	"Antiquated Citadel" rchoice-card: s-citadel
+	rare-loc-number cards: get-and-execute-rare-loc
+value loc-pick-stack-base
+
+loc-pick-stack-base shuffles var loc-pick-stack
+
+deck-new
+	"choice.9909947112749580869" i18n.id! "Quiet Hotel" 0 i18n.strlit! i18n.id@ choice-card: inner3-cyoa
+	"choice.5026334731708494891" i18n.id! "House on the Road" 0 i18n.strlit! i18n.id@ choice-card: inner5-cyoa
+	"choice.1027448017066570428" i18n.id! "Rest Stop" 0 i18n.strlit! i18n.id@ choice-card: rest-easy
+	"choice.12586110027429188115" i18n.id! "Yall-Mart" 0 i18n.strlit! i18n.id@ choice-card: yallmart-easy
+	"choice.6361638291859793983" i18n.id! "Quiet Factory" 0 i18n.strlit! i18n.id@ choice-card: indust-easy
+	"choice.3932598279047073095" i18n.id! "Rail Yard" 0 i18n.strlit! i18n.id@ choice-card: s-railyard
+	"choice.13242168496665665478" i18n.id! "Parking Lot" 0 i18n.strlit! i18n.id@ choice-card: s-multistory
+value easyloc-pick-stack-base
+
+easyloc-pick-stack-base shuffles var easyloc-pick-stack
+
+: get-a-loc loc-pick-stack
+	depths 0= if loc-pick-stack-base shuffles to loc-pick-stack then
+pops nip ;
+
+: get-a-loc-easy easyloc-pick-stack
+	depths 0= if easyloc-pick-stack-base shuffles to easyloc-pick-stack then
+pops nip ;
+
+: explorer-pick
+	explorer? if drop 3 else drop 
+		10 %chance if 3 else 2 then
+	then 
+;
+
+: pick-3-locs 
+	explorer-pick stack sizes for get-a-loc shove next to 3-loc-stack
+	cyoa-3-locs
+;
+
+: pick-3-locs-easy 3 stack sizes for get-a-loc-easy shove next to 3-loc-stack
+	cyoa-3-locs
+;
+
+: locpick-redrawcost road{ car-guzzle 2.5 * } >int ;
+
+: explorer-redrawcost 
+	gstats{ perk-explorer } 3 >= if
+		road{ car-guzzle 1.5 * } >int
+	else 
+		gstats{ perk-explorer } 2 >= if
+			road{ car-guzzle 2 * } >int
+		else
+			locpick-redrawcost
+		then
+	then
+;
+
+: locpick-repick
+	cyoa-start
+	"cyoa-title.13556722086850971441" i18n.id! "Driving All Over" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.9329881954157689704" i18n.id! Thegroup 0 i18n.arg! .. " decides to burn some gas in hopes of finding more interesting places. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " find" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " some new locations: " 2 i18n.strlit! $) i18n.fmt text!
+	locpick-redrawcost -1 * trunk-gas+ -1 car-tune+
+	pick-3-locs
+	gas-skip
+;
+
+: explorer-repick
+	cyoa-start
+	"cyoa-title.5698355934427475241" i18n.id! "Careful Exploration" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.4137105640948669436" i18n.id! Thegroup 0 i18n.arg! .. " takes more time to explore. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " find" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " some new locations: " 2 i18n.strlit! $) i18n.fmt text!
+	explorer-redrawcost -1 * trunk-gas+ -1 car-tune+
+	pick-3-locs
+	gas-skip
+;
+
+: explorer-reroll
+	explorer? nip if
+		trunk-gas explorer-redrawcost 1- > if
+			choice( "choice-block.17902556420933994461" i18n.id! "Explorer: " 0 i18n.strlit! pbold .. "Drive More - " 1 i18n.strlit! .. explorer-redrawcost 0 i18n.arg! .. " gas" 2 i18n.strlit! $) i18n.fmt ($ swap )choice: explorer-repick
+		else
+			gas-skip
+		then
+	else
+		trunk-gas locpick-redrawcost 1- > if
+			choice( "choice-block.2893546322452626546" i18n.id! "Drive Around More - " 0 i18n.strlit! .. locpick-redrawcost 0 i18n.arg! .. " gas" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: locpick-repick
+		else
+			gas-skip
+		then
+	then
+;
+
+: cartmap-repick regiondef{ ' cartmap-bought -- }
+	cyoa-start
+	"cyoa-title.17334075289652409262" i18n.id! "Map map map" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.11224038359937910925" i18n.id! Thegroup 0 i18n.arg! .. " takes out the map and uses it to find new locations:" 0 i18n.strlit! $) i18n.fmt text!
+	pick-3-locs
+	explorer-reroll
+;
+
+: locpick
+	cyoa-start
+	"cyoa-title.5068761134507265375" i18n.id! "Always Be Looting" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.16902362859869659624" i18n.id! "While driving on the Death Road, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " decides to make a stop for supplies: " 1 i18n.strlit! $) i18n.fmt text!
+	pick-3-locs
+	regiondef{ cartmap-bought } if
+		choice( "choice-block.913431206371860959" i18n.id! "Cartographer's Map: " 0 i18n.strlit! pbold .. "3 New Locations" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: cartmap-repick
+	else
+		explorer-reroll
+	then
+;
+
+' locpick to innereventdefer
+
+: easylocpick
+	cyoa-start
+	"cyoa-title.11434288637205609456" i18n.id! "Embarking on the Death Road" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.6970253290245853013" i18n.id! "To start the journey, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " decides to grab some supplies from a nearby location.
+		In order to survive the Death Road, you'll need to hoard as many supplies as you can! You will also need to find ways to train and grow your team." 1 i18n.strlit! $) i18n.fmt text!
+	// Temp Testing
+	// choice( "choice-block.10027076922487692835" i18n.id! "Frozen Friend" 0 i18n.strlit! fbold $) i18n.fmt ($ swap )choice: rare2-caveman
+	pick-3-locs-easy
+	explorer? if drop
+		easyloc-pick-stack drawcard
+	then
+;
+	
+(* AUTO CHOICE DECK EXAMPLE
+
+deck-new 
+	"choice.1027448017066570428" i18n.id! "Rest Stop" 0 i18n.strlit! i18n.id@ choice-card: beep ( <- the choice handler, i.e. rest-stop )
+value choices-list
+
+: test-cyoa cyoa-start choices-list drawcard ;
+
+;
+
+*)

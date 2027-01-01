@@ -1,0 +1,51 @@
+	: SAMEDI-oneline1 "colon-def.12496154074967076834" i18n.id! "I love skeletons!" 0 i18n.strlit! ;
+	: SAMEDI-oneline2 "colon-def.6349872740842140380" i18n.id! "Skeletons are pretty cool." 0 i18n.strlit! ;
+	: SAMEDI-oneline3 "colon-def.1103498659647564708" i18n.id! "If this was a skelocalypse I'd be set for life." 0 i18n.strlit! ;
+	: SAMEDI-oneline4 "colon-def.14478574997467394119" i18n.id! "The good thing about zombies is that there's a skeleton inside of them." 0 i18n.strlit! ;
+	: SAMEDI-oneline5 "colon-def.6196590141018821650" i18n.id! "Everyone has a skeleton inside them, dying to get out!" 0 i18n.strlit! ;
+	: SAMEDI-oneline6 "colon-def.13960587837985612684" i18n.id! "These zombos aren't my fault. I work exclusively with skeletons." 0 i18n.strlit! ;
+	: SAMEDI-oneline7 "colon-def.12296614034761663234" i18n.id! "I hope I get to see some skeletons." 0 i18n.strlit! ;
+	: SAMEDI-oneline8 "colon-def.1046768008664113760" i18n.id! "I stuffed a lot of bones into the trunk, for future minions." 0 i18n.strlit! ;
+	: SAMEDI-oneline9 "colon-def.4107928114297603653" i18n.id! "I prefer calling them 'zombos', to differentiate them from zombies." 0 i18n.strlit! ;
+	: SAMEDI-oneline10 "colon-def.17842265420995017460" i18n.id! "Too many Romero zombos, too little skeletons!" 0 i18n.strlit! ;
+	: SAMEDI-oneline11 "colon-def.15432378124292726276" i18n.id! "All the zombos are controlled by tiny parasitic ants. Aim for the ants." 0 i18n.strlit! ;
+	: SAMEDI-oneline12 "colon-def.4852108301216462128" i18n.id! "The zombos don't seem magical. The explanation is probably more sci-fi." 0 i18n.strlit! ;
+	: SAMEDI-oneline13 "colon-def.17362401818389727436" i18n.id! "My skeletons will defend me, don't worry." 0 i18n.strlit! ;
+	: SAMEDI-oneline14 "colon-def.9879209465288464086" i18n.id! "If only this car was made out of skeletons." 0 i18n.strlit! ;
+	: SAMEDI-oneline15 "colon-def.14760039920572571691" i18n.id! "Skeletal furniture is the next big thing. I want a bone throne." 0 i18n.strlit! ;
+	: SAMEDI-oneline16 "colon-def.3903727547739017403" i18n.id! "I wish there were more options for bone weaponry, besides femurs." 0 i18n.strlit! ;
+
+	deck-new
+		card: SAMEDI-oneline1
+		card: SAMEDI-oneline2
+		card: SAMEDI-oneline3
+		card: SAMEDI-oneline4
+		card: SAMEDI-oneline5
+		card: SAMEDI-oneline6
+		card: SAMEDI-oneline7
+		card: SAMEDI-oneline8
+		card: SAMEDI-oneline9
+		card: SAMEDI-oneline10
+		card: SAMEDI-oneline11
+		card: SAMEDI-oneline12
+		card: SAMEDI-oneline13
+		card: SAMEDI-oneline14
+		card: SAMEDI-oneline15
+		card: SAMEDI-oneline16
+	constant SAMEDI-ONELINERS
+	SAMEDI-ONELINERS var samedi-oneliners
+	SAMEDI-ONELINERS shuffles to samedi-oneliners
+
+: samedi-oneliner
+	samedi-oneliners depths 0= if SAMEDI-ONELINERS shuffles to samedi-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	16 cards: samedi-oneliner
+
+	constant BLURB-SAMEDI-DECK
+	BLURB-SAMEDI-DECK var blurb-samedi-deck
+	BLURB-SAMEDI-DECK shuffles to blurb-samedi-deck

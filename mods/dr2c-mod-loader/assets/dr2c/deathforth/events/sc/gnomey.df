@@ -1,0 +1,28 @@
+cyoa{ road{
+
+cyoa: gnomey-despair
+	someicon
+	solo if
+		"cyoa-title.617355672980757949" i18n.id! "The Heartbreaking Conclusion" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.2287001886709792367" i18n.id! cname 0 i18n.arg! .. " rides his rodent into the woods.
+		He finds a quiet clearing and stands in the middle of it.
+		There, he turns into a tree. Forever.
+		The rodent witnesses this and tears form in its eyes.
+		" 0 i18n.strlit! .. "THE END.... OR IS IT?" 1 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+	else
+		"cyoa-title.7508133351129499025" i18n.id! "Gnome Fury" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.2129713131137200686" i18n.id! cname 0 i18n.arg! .. " stomps and fumes in piping-hot rage.
+		" 0 i18n.strlit! .. "OOOO! I'M SO ANGRY RIGHT NOW! OOOOOO!" 1 i18n.strlit! pbold .. "
+		His rodent runs away in a panic as " 2 i18n.strlit! .. cname 1 i18n.arg! .. " starts to float into the air.
+		Beams of light emanate from his body, and with a flash, he's gone. His ghostly voice echoes all around:
+		" 3 i18n.strlit! .. "I'VE ASCENDED INTO GODHOOD NOW, YOU DINKS" 4 i18n.strlit! rbold .. "
+		" 5 i18n.strlit! .. cname 2 i18n.arg! .. " has left the team!" 6 i18n.strlit! $) i18n.fmt cyoa-text!
+		"cyoa-text.10484945861692939729" i18n.id! "However, he has left something behind in the trunk!" 0 i18n.strlit! i18n.id@ bbold +crtext
+		2 WEAPON_PUNCHQUEST trunk.weapon+
+	then
+	decruit-bad-silent-takeweapons
+;
+
+} }
+
+

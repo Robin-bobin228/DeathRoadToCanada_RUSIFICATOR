@@ -1,0 +1,554 @@
+
+mission{
+
+// : random-death-phrase
+
+// pick from list
+0 stack
+	"shove.7783708953991192395" i18n.id! "BARF!" 0 i18n.strlit! i18n.id@ shove
+	"shove.9471537228991327086" i18n.id! "OH, DANG" 0 i18n.strlit! i18n.id@ shove
+	"shove.4041789075658130532" i18n.id! "DANG IT!" 0 i18n.strlit! i18n.id@ shove
+	"shove.1566342400084095590" i18n.id! "C... CANADA" 0 i18n.strlit! i18n.id@ shove
+	"shove.12176919959307954316" i18n.id! "noooooo" 0 i18n.strlit! i18n.id@ shove
+	"shove.8382776257186722944" i18n.id! "oh poop" 0 i18n.strlit! i18n.id@ shove
+	"shove.3833895847039104070" i18n.id! "uh wait... aaaaa" 0 i18n.strlit! i18n.id@ shove
+	"shove.16307332567086419183" i18n.id! "dangummit" 0 i18n.strlit! i18n.id@ shove
+	"shove.10825040165017452671" i18n.id! "argh" 0 i18n.strlit! i18n.id@ shove
+	"shove.543611313014118689" i18n.id! "woops" 0 i18n.strlit! i18n.id@ shove
+	"shove.11468981812827009162" i18n.id! "I regret nothing!" 0 i18n.strlit! i18n.id@ shove
+	"shove.3297407118981657520" i18n.id! "I regret everything!" 0 i18n.strlit! i18n.id@ shove
+	"shove.17642782775869373063" i18n.id! "Tell Tim Horton I..." 0 i18n.strlit! i18n.id@ shove
+	"shove.14223236104475453447" i18n.id! "aaaaaaaaa!" 0 i18n.strlit! i18n.id@ shove
+	"shove.6188498167365904078" i18n.id! "This is everyone's fault but me!" 0 i18n.strlit! i18n.id@ shove
+	"shove.3056779167039237330" i18n.id! "Real mature, zombies! REAL mature!" 0 i18n.strlit! i18n.id@ shove
+	"shove.13501223104059982903" i18n.id! "aaaaa!" 0 i18n.strlit! i18n.id@ shove
+	"shove.18346521411880658995" i18n.id! "heeeelp!" 0 i18n.strlit! i18n.id@ shove
+	"shove.18326513390423869199" i18n.id! "Catch you on the flip side" 0 i18n.strlit! i18n.id@ shove
+	"shove.2173005009535049286" i18n.id! "This dude is biting me!" 0 i18n.strlit! i18n.id@ shove
+	"shove.14249144691215758809" i18n.id! "Argh!" 0 i18n.strlit! i18n.id@ shove
+	"shove.12145197364317880322" i18n.id! "Well... could be worse" 0 i18n.strlit! i18n.id@ shove
+	"shove.1903315940479461238" i18n.id! "I knew this would happen!" 0 i18n.strlit! i18n.id@ shove
+	"shove.736203724263847429" i18n.id! "Oh uh... woops!" 0 i18n.strlit! i18n.id@ shove
+	"shove.11671779337831992224" i18n.id! "Ow! Ow!!" 0 i18n.strlit! i18n.id@ shove
+	"shove.12347326914849186100" i18n.id! "Hey... cut it out" 0 i18n.strlit! i18n.id@ shove
+	"shove.16649255869320696292" i18n.id! "I hope I don't turn into a skeleton" 0 i18n.strlit! i18n.id@ shove
+	"shove.14417496333021545426" i18n.id! "Please don't throw my skeleton around" 0 i18n.strlit! i18n.id@ shove
+	"shove.12417111707952929588" i18n.id! "If only I threw more chairs..." 0 i18n.strlit! i18n.id@ shove
+	"shove.15542940484951573586" i18n.id! "consarnit" 0 i18n.strlit! i18n.id@ shove
+	"shove.17529331788991250328" i18n.id! "dagnabbit" 0 i18n.strlit! i18n.id@ shove
+	"shove.9478656110845977155" i18n.id! "Fine! This is fine!" 0 i18n.strlit! i18n.id@ shove
+	"shove.8699309050709714921" i18n.id! "Aaaaargh!" 0 i18n.strlit! i18n.id@ shove
+	"shove.1234397533620713667" i18n.id! "Whatever!" 0 i18n.strlit! i18n.id@ shove
+	"shove.12411667746634165176" i18n.id! "Who needs Canada, anyway?" 0 i18n.strlit! i18n.id@ shove
+	"shove.1358887697353673590" i18n.id! "No!" 0 i18n.strlit! i18n.id@ shove
+	"shove.1365575769665991402" i18n.id! "Caaaaaaaaaaaaaaaaarl!" 0 i18n.strlit! i18n.id@ shove
+	"shove.15524487105335053570" i18n.id! "Ouch!" 0 i18n.strlit! i18n.id@ shove
+	"shove.13835216419681397356" i18n.id! "Wait, I think I dropped my gum!" 0 i18n.strlit! i18n.id@ shove
+	"shove.1658079886817828863" i18n.id! "Time out! Time out!" 0 i18n.strlit! i18n.id@ shove
+	"shove.3549150636825991931" i18n.id! "Wait, that one didn't count!" 0 i18n.strlit! i18n.id@ shove
+	"shove.948047600932242551" i18n.id! "Wait! I get a do-over!" 0 i18n.strlit! i18n.id@ shove
+	"shove.7230849373404381600" i18n.id! "This is all YOUR fault!" 0 i18n.strlit! i18n.id@ shove
+	"shove.382675354027524163" i18n.id! "Uh... I meant to do that!" 0 i18n.strlit! i18n.id@ shove
+	"shove.5533846280735822125" i18n.id! "This is aaaaall part of the plan, heh" 0 i18n.strlit! i18n.id@ shove
+	"shove.7960003322171636691" i18n.id! "Tell everyone my last words were cool!" 0 i18n.strlit! i18n.id@ shove
+	"shove.10824495397460219142" i18n.id! "Cheaters! You zombies cheated!" 0 i18n.strlit! i18n.id@ shove
+	"shove.5485586309441179902" i18n.id! "Save me, Rosdower!" 0 i18n.strlit! i18n.id@ shove
+	"shove.11784955922139805257" i18n.id! "saaave meeeeeee" 0 i18n.strlit! i18n.id@ shove
+	"shove.364884888818604577" i18n.id! "Uhhh... little help?" 0 i18n.strlit! i18n.id@ shove
+	"shove.4658023056156668100" i18n.id! "halp" 0 i18n.strlit! i18n.id@ shove
+	"shove.6152371645716078826" i18n.id! "heeelp meeeee" 0 i18n.strlit! i18n.id@ shove
+	"shove.11035417813006795337" i18n.id! "Don't worry, I have a plan!" 0 i18n.strlit! i18n.id@ shove
+	"shove.2854852307775212124" i18n.id! "Ow ow ow ow ow" 0 i18n.strlit! i18n.id@ shove
+	"shove.14799377846870493803" i18n.id! "No one touch any of my stuff!" 0 i18n.strlit! i18n.id@ shove
+	"shove.9493774391558924055" i18n.id! "Bury me... with my food cans!" 0 i18n.strlit! i18n.id@ shove
+	"shove.9423589907414889281" i18n.id! "Bury me with my beloved car keys!" 0 i18n.strlit! i18n.id@ shove
+	"shove.11304984455962629866" i18n.id! "Bury me with a sweet headstone!" 0 i18n.strlit! i18n.id@ shove
+	"shove.1370448170949683811" i18n.id! "Oh well! Better luck next time." 0 i18n.strlit! i18n.id@ shove
+	"shove.4474631561827941385" i18n.id! "That was close! Oh wait, ow!" 0 i18n.strlit! i18n.id@ shove
+	"shove.17903734744758703727" i18n.id! "I got a problem, here." 0 i18n.strlit! i18n.id@ shove
+	"shove.14761893925982558989" i18n.id! "That stings!" 0 i18n.strlit! i18n.id@ shove
+	"shove.14424906741415836859" i18n.id! "Ha! That tickles!" 0 i18n.strlit! i18n.id@ shove
+	"shove.12299155338625876991" i18n.id! "Bring it on!!!" 0 i18n.strlit! i18n.id@ shove
+	"shove.14766396200318061903" i18n.id! "WOOOooooooouch!" 0 i18n.strlit! i18n.id@ shove
+	"shove.5157764330124484391" i18n.id! "No problem! I got this!" 0 i18n.strlit! i18n.id@ shove
+	"shove.10272269094567682786" i18n.id! "Argh! Run for it!" 0 i18n.strlit! i18n.id@ shove
+	"shove.1993690965624261084" i18n.id! "This was a bad idea!" 0 i18n.strlit! i18n.id@ shove
+	"shove.2112678831129022470" i18n.id! "Wait! I got something in my eye!" 0 i18n.strlit! i18n.id@ shove
+	"shove.14388895317565310514" i18n.id! "I'm fine. I'll walk it off!" 0 i18n.strlit! i18n.id@ shove
+	"shove.5635760792167948379" i18n.id! "Just got the wind knocked outta me." 0 i18n.strlit! i18n.id@ shove
+	"shove.18249393693460102180" i18n.id! "Heh, this is nothing! I've had worse!" 0 i18n.strlit! i18n.id@ shove
+	"shove.2171399215246092924" i18n.id! "I can still do this! One second!" 0 i18n.strlit! i18n.id@ shove
+	"shove.17839082389031836087" i18n.id! "What-ever!" 0 i18n.strlit! i18n.id@ shove
+	"shove.15249965084234896448" i18n.id! "*rolling eyes at zombies in disgust*" 0 i18n.strlit! i18n.id@ shove
+	"shove.17378267203145355380" i18n.id! "Excuse me... stop eating me please" 0 i18n.strlit! i18n.id@ shove
+	"shove.10673544018317580524" i18n.id! "Hey! Bad zombie! Bad!" 0 i18n.strlit! i18n.id@ shove
+	"shove.17800091340098621492" i18n.id! "Slow zombies aren't supposed to be dangerous!" 0 i18n.strlit! i18n.id@ shove
+	"shove.13744439716421423909" i18n.id! "eeeeep" 0 i18n.strlit! i18n.id@ shove
+	"shove.8473408451386323664" i18n.id! "shrieeeeeeek" 0 i18n.strlit! i18n.id@ shove
+	"shove.1463398200980712204" i18n.id! "*g...gulp*" 0 i18n.strlit! i18n.id@ shove
+	"shove.14746160212101110225" i18n.id! "I'm in for it now!" 0 i18n.strlit! i18n.id@ shove
+	"shove.17200427348354520317" i18n.id! "I've had it now!" 0 i18n.strlit! i18n.id@ shove
+	"shove.509229101382182584" i18n.id! "This is it for me!" 0 i18n.strlit! i18n.id@ shove
+	"shove.6947032864763734828" i18n.id! "No fair!" 0 i18n.strlit! i18n.id@ shove
+	"shove.3126652320036587107" i18n.id! "No way!" 0 i18n.strlit! i18n.id@ shove
+	"shove.4850048626621599119" i18n.id! "Either these zombies go... or I do!" 0 i18n.strlit! i18n.id@ shove
+	"shove.3481224199153560784" i18n.id! "gurk" 0 i18n.strlit! i18n.id@ shove
+	"shove.16660084264278076741" i18n.id! "owowowowow" 0 i18n.strlit! i18n.id@ shove
+	"shove.17659961747456085320" i18n.id! "ugh!" 0 i18n.strlit! i18n.id@ shove
+	"shove.5280697986343527506" i18n.id! "OOF!" 0 i18n.strlit! i18n.id@ shove
+	"shove.1147610193966451753" i18n.id! "For cripes sake..." 0 i18n.strlit! i18n.id@ shove
+	"shove.14164318110549158476" i18n.id! "Ow my spleen" 0 i18n.strlit! i18n.id@ shove
+	"shove.8224246453951684441" i18n.id! "I hope that's just ketchup" 0 i18n.strlit! i18n.id@ shove
+	"shove.910948167313685478" i18n.id! "Well I'll be a monkey's uncle. I'm dead!" 0 i18n.strlit! i18n.id@ shove
+	"shove.4682688629454400190" i18n.id! "KAKAROOOOT!!" 0 i18n.strlit! i18n.id@ shove
+	"shove.13770443203296279413" i18n.id! "Zombie spit, gross" 0 i18n.strlit! i18n.id@ shove
+	"shove.5326091019271774346" i18n.id! "No matter what... you gotta strut" 0 i18n.strlit! i18n.id@ shove
+	"shove.17662789549438779730" i18n.id! "I've had worse..." 0 i18n.strlit! i18n.id@ shove
+	"shove.3914382801833692911" i18n.id! "ZOINKS!" 0 i18n.strlit! i18n.id@ shove
+	"shove.9647636506098772647" i18n.id! "KHAAAAAAAN!!" 0 i18n.strlit! i18n.id@ shove
+	"shove.10913948154321537575" i18n.id! "Canada, more like Can'tada" 0 i18n.strlit! i18n.id@ shove
+var death-saying-stack
+
+// shuffles pops nip
+// ;
+
+0 stack
+	"shove.14152541632478792402" i18n.id! "These zombies are sassing me back" 0 i18n.strlit! i18n.id@ shove
+	"shove.14149297382668397351" i18n.id! "Getting a little personal." 0 i18n.strlit! i18n.id@ shove
+	"shove.15468413723214729820" i18n.id! "There's no hope!" 0 i18n.strlit! i18n.id@ shove
+	"shove.18334800255715841270" i18n.id! "*YAWN*" 0 i18n.strlit! i18n.id@ shove
+	"shove.16757947889886600962" i18n.id! "I got bit, it's not a big deal!" 0 i18n.strlit! i18n.id@ shove
+	"shove.9070065796664065044" i18n.id! "Cut it out, you nerd!" 0 i18n.strlit! i18n.id@ shove
+	"shove.7549774716753693035" i18n.id! "No probs" 0 i18n.strlit! i18n.id@ shove
+	"shove.9983377472425825671" i18n.id! "What a tiny little bite" 0 i18n.strlit! i18n.id@ shove
+	"shove.5286455548565996932" i18n.id! "2 legit 2 quit" 0 i18n.strlit! i18n.id@ shove
+	"shove.15329568783829688573" i18n.id! "I'm too PUMPED to die!" 0 i18n.strlit! i18n.id@ shove
+	"shove.11430296684037536897" i18n.id! "Stop touchings me!" 0 i18n.strlit! i18n.id@ shove
+	"shove.10548448003248085295" i18n.id! "That's my purse, I don't know you" 0 i18n.strlit! i18n.id@ shove
+	"shove.9175440879226599788" i18n.id! "What - ever!" 0 i18n.strlit! i18n.id@ shove
+	"shove.2049660625041098086" i18n.id! "SHIELD...OF...HOPE" 0 i18n.strlit! i18n.id@ shove
+	"shove.2963917405150131317" i18n.id! "Shield... of.... HOPE" 0 i18n.strlit! i18n.id@ shove
+	"shove.3616388251966800862" i18n.id! "I can still make it! To Canada!" 0 i18n.strlit! i18n.id@ shove
+	"shove.2230405863311124745" i18n.id! "I can still run... there's still hope!" 0 i18n.strlit! i18n.id@ shove
+	"shove.5909827133366052508" i18n.id! "Still standing!" 0 i18n.strlit! i18n.id@ shove
+	"shove.13309811113298305446" i18n.id! "Ow ow ow ow" 0 i18n.strlit! i18n.id@ shove
+	"shove.18210849008200978266" i18n.id! "No problem, no problem" 0 i18n.strlit! i18n.id@ shove
+	"shove.7836534848692780251" i18n.id! "I'm ok... I wasn't bit!" 0 i18n.strlit! i18n.id@ shove
+	"shove.10730270103582280194" i18n.id! "I can walk this off!" 0 i18n.strlit! i18n.id@ shove
+	"shove.18440357990537807148" i18n.id! "I'm still feeling pretty optimistic, I think!" 0 i18n.strlit! i18n.id@ shove
+	"shove.485656934047442786" i18n.id! "SHIELD OF HOPE!" 0 i18n.strlit! i18n.id@ shove
+	"shove.8703745882078905656" i18n.id! "SHIIIIEEEEELLLD OF HOOOOOOOPE!" 0 i18n.strlit! i18n.id@ shove
+var shieldofhope-saying-stack
+
+: random-death-phrase death-saying-stack rndpicks nip ;
+: shieldofhope-phrase shieldofhope-saying-stack rndpicks nip ;
+
+: .shieldofhope-saying args( thing ) shieldofhope-phrase <- thing statmod{ .yellmsglong } ;
+: .death-saying args( thing ) random-death-phrase <- thing statmod{ .yellmsglong } ;
+: thingyell .thing@ statmod{ .yellmsglong } ;
+
+: death-handler args( chara )
+	<- chara .char-droploot
+	deadtally
+	
+	<- chara dog? if
+		70 %chance if
+			"whiiiiiiiine" <- chara thingyell
+		else
+			"ARRROOOOOO!" <- chara thingyell
+		then
+	then;
+
+	<- chara goat? if
+		1 %chance if
+			"this was NOT a goat simulator reference" fbold <- chara thingyell
+		else
+			"BAAAAAAAAAAA!" fbold <- chara thingyell
+		then
+	then;
+	
+	<- chara pig? if
+		1 %chance if
+			"SOME PIG" fbold <- chara thingyell
+		else
+			"SQUEEEEEL!" rbold <- chara thingyell
+		then
+	then;	
+	
+	<- chara cat? if
+		1 %chance if
+			"i hate mondays" fbold <- chara thingyell
+		else
+			"HISSSSSSSSSSSSS!" fbold <- chara thingyell
+		then
+	then;
+	
+	<- chara ispet? if
+		"BLORFFF!" <- chara thingyell
+	then;
+
+	// TODO: Enumerate special characters instead of using magic numbers
+
+	<- chara .specialtype@ 76 = if RED "*GNOOOOORT*" .. <- chara thingyell then;
+	<- chara .specialtype@ 77 = if RED "nuuuuuuurp!" .. <- chara thingyell then;
+	
+	<- chara .perk@ "BART" $= if RED "DON'T HAVE.... COW" .. <- chara thingyell then;
+	
+	<- chara .specialtype@ 79 = if RED "COLD.... STEEEEEEEL" .. <- chara thingyell then;
+	<- chara .specialtype@ 93 = if RED "............." .. <- chara thingyell then;
+	<- chara .specialtype@ 95 = if RED "YOU ARE DEAD... no wait I am dead" .. <- chara thingyell then;
+	<- chara .specialtype@ 97 = if RED "SEE YOU LATER BUB" .. <- chara thingyell then;
+	<- chara .perk@ "Skeleton Queen" $= if "Finally, I get to be 100% skeleton!" <- chara thingyell then;
+	<- chara .specialtype@ 104 = if RED "THANKS A LOT... OBAMA... CAAAAAAAAAW" .. <- chara thingyell then;
+
+	<- chara .specialtype@ 106 = if RED "BURY ME... WITH MY LOG" .. <- chara thingyell then;
+	<- chara .specialtype@ 108 = if RED "YAAAAARRRRRggghhhhh!" .. <- chara thingyell then;
+	<- chara .specialtype@ 109 = <- chara .specialtype@ 110 = or if FLASHY "ZZZZZZZZZT!" .. <- chara thingyell then;
+	<- chara .specialtype@ 39 = if RED "SHAZBOT!" .. <- chara thingyell then;
+	<- chara .specialtype@ 40 = if BLUE "HONK!" .. <- chara thingyell then;
+	<- chara .specialtype@ 88 = if FLASHY "*TWANG*" .. <- chara thingyell then;
+	<- chara .specialtype@ 96 = if RED "I'M BONED!" .. <- chara thingyell then;
+	<- chara .specialtype@ 98 = if BLUE "ANOTHER DISASTER CAUSED BY COSPLAY!" .. <- chara thingyell then;
+	<- chara .specialtype@ 102 = if RED "The future is crap!" .. <- chara thingyell then;
+	<- chara .specialtype@ 10 = if RED "I made a little miscalculation..." .. <- chara thingyell then;
+	<- chara .specialtype@ 20 = if RED "For the bees!" .. <- chara thingyell then;
+	<- chara .specialtype@ 90 = if RED "I hope you all burn!" .. <- chara thingyell then;
+	<- chara .brck?				if RED ($ "text-block.8185640469728504746" i18n.id! <- chara .name@ 0 i18n.arg! .. " whited out!" 0 i18n.strlit! $) i18n.fmt <- chara thingyell then;
+	<- chara .cart?				if RED "I'll make a map of Heaven next!" <- chara thingyell then;
+	<- chara .johnny? 			if RED "DAMN YOU ALL!" .. <- chara thingyell then;
+	<- chara .arq? 				if FLASHY "you suck" .. <- chara thingyell then;
+	<- chara .brckmon? 			if RED "..." .. <- chara thingyell then;
+	
+	<- chara .specialtype@ 121 = if GREEN "it's OK, i'll be back in 250 years!" .. <- chara thingyell then; \ Sycamore 
+	<- chara .specialtype@ 153 = if RED "LOOKS LIKE WE FOUND OUT WHO THE REAL JOKER IS." .. <- chara thingyell then; \ Jimbo  
+	
+	// Default sayings, if none of above apply
+	70 %chance if
+		<- chara .thing@ .death-saying
+	else
+		"BARF!" <- chara thingyell
+	then
+;
+
+statmod{
+: human-thing-events (* "HUMAN THING EVENT: " type PRINTSTACK *) 0 args( thing eventid chara )
+	<- thing .character@ -> chara
+
+//	beep
+//	"EVENT ID: " type <- eventid .s cr
+
+		 <- eventid THING_EVENT_WAS_HIT
+		?(
+	
+		// <- chara .dead? if then; - Doesn't work with a dead cancel
+		<- chara .health@ 1 < if
+			<- chara isbort? if 
+				<- thing .pos 12 xypowboom -1 lt .hitcheck.blast! 
+				RED "AY CRUMBO!!!" .. <- chara thingyell
+				<- chara .fullheal <- chara .superbortify 
+			then;
+			<- chara .trait@ "AMERICA" $= if 
+				<- thing .pos 12 xypowboom -1 lt .hitcheck.blast! 
+				RED "CAAAAAAAAAAAAAAW!" .. <- chara thingyell
+				<- chara .july4ify 
+			then;
+			<- chara .trait@ "One Foot in Grave" $= if 
+				<- thing .pos 12 xypowboom -1 lt .hitcheck.blast! 
+				RED "The skeleton was inside of me the whole time!" .. <- chara thingyell
+				<- chara .deadsamedify
+			then;
+			<- chara .perk@ "Shield of Hope" $= <- chara .morale SHIELDOFHOPE_MIN > and if
+				<- chara morale--hopeshield
+				<- chara .thing@ .shieldofhope-saying
+				1 <- chara .health!
+				1 <- thing .hitpoints!
+			else
+				<- chara .trait@ "Phoenix" $= if
+					<- thing .pos 12 xypowboom -1 lt .hitcheck.blast!
+					<- chara .phoenixify
+					<- chara .perk@ "Pyromaniac" $= if then;
+					25 <- chara .thing@ .flammability!
+				then
+			then
+		then
+			
+		);
+	
+		THING_EVENT_DIED
+		?(
+
+			<- chara .name@ type " DIED!!!!" print
+			<- chara death-handler
+
+		);
+
+		// Here you can set up anything on the human THING when it's created in a mission
+		THING_EVENT_NEW
+		?(
+			// Change radius to smaller value here if you want
+
+			5 <- thing .rad.x!
+
+		);
+
+		THING_EVENT_GOT_FATIGUED
+		?(
+			<- chara .tired? if <- chara MOD_TIRED #mod-icon$ <- thing .report then;
+		);
+		
+		drop // remove <- eventid from stack
+;
+}
+
+last human-default-events!
+
+
+// /////////////// //
+// HUMAN AI ORDERS //
+// /////////////// //
+
+-1 value last-combat-order
+-1 value last-tactic-order
+
+: check-new-combat
+	last-combat-order orders_combat@ dup ( last order order ) to last-combat-order ( last order ) <> ( true/false )
+;
+
+: check-new-tactic
+	last-tactic-order orders_tactic@ dup to last-tactic-order <>
+;
+
+0 enum COMBAT_AUTO
+enum COMBAT_MELEE
+enum COMBAT_GUNS
+drop
+
+0 enum TACTIC_AUTO
+enum TACTIC_FLEE
+enum TACTIC_ATTACK
+drop
+
+: combat_report
+	orders_combat@ case
+		COMBAT_MELEE of
+			"SMASHIN!"
+		endof
+		COMBAT_GUNS of 
+			"SHOOTIN!"
+		endof
+		otherwise
+			"EITHER"
+		( COMBAT_AUTO )
+	endcase
+;
+
+: tactic_report
+	orders_tactic@ case
+		TACTIC_FLEE of 
+			"RUNNIN!"
+		endof
+		TACTIC_ATTACK of
+			"FIGHTIN!"
+		endof
+		otherwise
+			"DEFEND"
+		( TACTIC_AUTO )
+	endcase
+;
+
+: report-orders
+	"COMBAT : " combat_report .. cr$ .. " TACTIC : " .. tactic_report ..
+	180 view_w 0.5 * 8 msgtickxy2
+;
+
+: loyalty-space args( chara )
+	<- chara .loyalty 4 > if
+		20
+	else
+		<- chara .loyalty 2 < if
+			40
+		else
+			30
+		then
+	then
+;
+
+: .char-update-tactic-ai args( chara )
+	orders_tactic@ case
+		TACTIC_FLEE of
+			0 <- chara .ai.loot_chance!
+			0.01 <- chara .ai.wander_chance! // Don't look around
+			0	<- chara .ai.rush_chance!
+			4	<- chara .ai.attack_level!
+			<- chara loyalty-space 2 /  dup <- chara .ai.follow_leash! 8 + <- chara .ai.safety_leash!
+			-1   <- chara .ai.pickup_gun_max!
+			-1  <- chara .ai.pickup_melee_max!
+		endof
+		TACTIC_ATTACK of
+			<- chara .composure 4 > if 0.5 else 1 then <- chara .ai.rush_chance!
+			0	<- chara .ai.attack_level! 
+			<- chara loyalty-space  <- chara .ai.follow_leash!
+			1   <- chara .ai.pickup_gun_max!
+			3   <- chara .ai.pickup_melee_max!
+		endof
+		otherwise
+			<- chara .composure 2 < if 0.5 else 0 then	<- chara .ai.rush_chance!
+			2	<- chara .ai.attack_level! 		
+			<- chara loyalty-space	<- chara .ai.follow_leash!
+			1   <- chara .ai.pickup_gun_max!
+			3   <- chara .ai.pickup_melee_max!
+		( TACTIC_AUTO )
+	endcase
+;
+
+: .char-update-combat-ai args( chara )
+
+	orders_combat@ case
+		COMBAT_MELEE of
+			0	<- chara .ai.threat_respond_chance!
+			1	<- chara .ai.threat_threshold!
+			1	<- chara .ai.threat_relax_chance!
+		endof
+		COMBAT_GUNS of 
+			1	<- chara .ai.threat_respond_chance!
+			0	<- chara .ai.threat_threshold!
+			0	<- chara .ai.threat_relax_chance!
+		endof
+		otherwise
+			1	<- chara .ai.threat_respond_chance!
+			0.9	<- chara .ai.threat_threshold!
+			0.8	<- chara .ai.threat_relax_chance!
+		( COMBAT_AUTO )
+	endcase
+;
+
+: update-team-combat-ai
+	mission-team-stack depths for pops .char-update-combat-ai next drop
+;
+
+: update-team-tactic-ai
+	mission-team-stack depths for pops .char-update-tactic-ai next drop
+;
+
+: .reset-ai
+	dup .default-ai-setup 
+	.thing@
+		0 over .ai.threat_mode!
+		0 over .ai.threat_time!
+		0 over .ai.safety_time!
+	drop
+;
+
+: refresh-team-ai
+
+	mission-team-stack depths for pops .reset-ai next drop
+
+	update-team-tactic-ai
+	update-team-combat-ai
+;
+
+: change-team-orders
+	sfx{ fm 1 fx .j! 0.5 fx .duty! 0.5 fx .scale! } // BLURBLURBLE
+	refresh-team-ai report-orders
+;
+
+last to main-event-mission-orders
+
+: clown-end-day
+	road{ nearcanada-day 1 + road-trip-days - } 1 < if
+		cheevo: clown-swarm
+		zombieclowns
+	then
+;
+
+
+: time-music-reset
+	' noop to main-event-mission-sunrise
+	' noop to main-event-mission-noon
+	' noop to main-event-mission-sunset
+	' noop to main-event-mission-dusk
+	' noop to main-event-mission-nightfall
+;
+
+
+: zombies-setup
+	zombiedefaults
+	29 stpick if clown-end-day then
+;
+
+last to main-event-mission-setup
+
+// Arq adding this to do the fierce crit checks
+: crit-thing-events over .character@ 0 args( thing eventid chara justhit )
+	<- eventid THING_EVENT_DID_HIT <> ?; // was anything hit?
+	// perkdef{ <- chara .fierce% } 0?; // do they even have fierce perk or trait?
+	<- thing .wielded 0= <- chara .weapon_default@ 0= and ?; // don't do the below if using the weak default punch
+	<- thing .fatigue@ 60 > ?; // are they sweating?
+	<- thing .just_hit_id@ #thing -> justhit // save whatever character hit into an args for easy calling
+	<- justhit .zomb? 0?; // is it a zombie? if no, don't do the below
+	perkdef{ <- chara .fierce% } %chance if // % chance of procing
+		0 <- justhit .hitpoints! // CRIT, KILL IT
+		RED "CRIT!" .. <- thing .yellmsg
+	then
+;
+
+: .char-special-condition args( char )
+	// "Fart" <- char .name!
+	// <- char .trait@ "Fireproof" $= if - OLD FIREPROOF METHOD
+	<- char statmod{ .fireproof? } if
+		0 <- char .thing@ .flammability!
+	then
+	perkdef{ <- char .fierce% } if // do they even have fierce perk or trait?
+		' crit-thing-events <- char .thing@ .events!
+	then
+;
+
+: mission-ai-config
+	mission-team-stack depths for pops .char-special-condition next drop
+	refresh-team-ai
+; 
+
+last to main-event-mission-start
+
+
+\ Q update 
+\ RPG mode powerup drops 
+
+statmod{
+
+: powerup_drop 1 6 rnd case 
+	1 of dexup endof 
+	2 of strup endof 
+	3 of shtup endof 
+	4 of fitup endof 
+	5 of mechup endof 
+	6 of medup endof 
+	endcase
+; 
+
+
+: zombie-thing-events args( thing eventid )
+
+
+	gamedef{ ' thelongsiege gamemode? } if	
+
+    <- eventid THING_EVENT_DIED <> if then;
+		0.5 %chance if
+					powerup_drop <- thing .pos lt .pos! sfx{ growl 3 pitch! 400 a! }
+				then
+			then
+			
+	HERO_TYPE_FUND 6 + 0 180 clamp to HERO_TYPE_FUND 		
+  
+;
+
+last to zombie-default-events!
+
+
+
+}
+
+
+
+
+}

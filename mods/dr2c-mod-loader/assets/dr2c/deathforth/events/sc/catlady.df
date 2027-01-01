@@ -1,0 +1,29 @@
+cyoa{ road{
+
+cyoa: catlady-camp
+	sc-camper choosechar cicon
+	"cyoa-title.15178026190438234599" i18n.id! "Cat food is expensive" 0 i18n.strlit! i18n.id@ cyoa-title!
+	trunk-food 4 < if
+		($ "text-block.11826498122817719328" i18n.id! cname 0 i18n.arg! .. " is fed up with the food situation. She takes her enormous swarm of cats and the remaining food, then leaves the team." 0 i18n.strlit! $) i18n.fmt cyoa-text! decruit-bad-silent-takeweapons eat-all
+	else
+	($ "text-block.8637737490080611383" i18n.id! "Before camping for the day, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " gets her hands on the food and throws a bunch on the ground. A large swarm of cats appear out of seemingly nowhere and consume it." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		trunk-food 7 > if -8 trunk-food+ else eat-all then
+	then
+	badfx team-count 0 > if +cr fullcamp then
+;
+
+
+cyoa: catlady-despair
+	bully choosechar cicon
+	"cyoa-title.6908226925169086317" i18n.id! "Cat Party" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.4682063201668516539" i18n.id! cname 0 i18n.arg! .. "'s expression brightens.
+	" 0 i18n.strlit! .. "Who can stay sad when they have kitties?" 1 i18n.strlit! pbold .. "
+	A swarm of adorable cats show up!" 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	' .morale2+ foreach-team-char goodfx
+	trunk-food 7 > if "cyoa-text.10461974479404407737" i18n.id! "They get into the food and eat a bunch." 0 i18n.strlit! i18n.id@ +crtext -8 trunk-food+ then;
+	trunk-food 0 > if "cyoa-text.15481571488424777809" i18n.id! "They eat the remaining food." 0 i18n.strlit! i18n.id@ +crtext eat-all then;
+;
+	
+} }
+
+

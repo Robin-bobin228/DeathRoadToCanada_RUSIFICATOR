@@ -1,0 +1,1441 @@
+cyoa{ road{
+
+: image-bison-def 79 cyoa-image-icon! ;
+
+
+cyoa-choice: drts-bison-calmshot
+	($ "text-block.5890925314305116565" i18n.id! Thegroup 0 i18n.arg! .. " gathers, firearms in hand. Maybe if they simply scare the bison with their guns, they can get on with the day." 0 i18n.strlit! $) i18n.fmt text!
+
+	($ "text-block.4249709288948508139" i18n.id! cname 0 i18n.arg! .. " fires off a few rounds. One pings off of a lamppost and nails a nearby bison. Woops!" 0 i18n.strlit! $) i18n.fmt +crtext 
+
+	($ "text-block.3134230938817845184" i18n.id! "The bison disperse, fleeing in rapid terror! At least it's over quickly." 0 i18n.strlit! $) i18n.fmt +crtext
+	morale++all 
+	goodfx 
+	
+	($ "text-block.7200963948821252731" i18n.id! cname 0 i18n.arg! .. " thinks that was a pretty good shot." 0 i18n.strlit! $) i18n.fmt +crtext
+	cchar .shooting++ 
+	cchar .morale++ 
+	
+	($ "text-block.2401926230210189478" i18n.id! "Some spare meat is scavenged from the fallen bison after the rest of the horde is gone." 0 i18n.strlit! $) i18n.fmt +crtext
+	4 trunk-food+
+	
+;
+
+cyoa-choice: drts-bison-angrystrong
+	($ "text-block.10526577638285226459" i18n.id! cname 0 i18n.arg! .. " steps forward to take on the horde, all on " 0 i18n.strlit! .. chis 1 i18n.arg! .. " own. For most this would be suicide; bison are dangerous creatures." 1 i18n.strlit! $) i18n.fmt cyoa-text! 
+	
+	cchar .trait@ "BERSERK!" $= if 
+		($ "text-block.406963644106660708" i18n.id! PURPLE "BERSERRRRRKKKKKKKKKKKK!!!" 0 i18n.strlit! .. $) i18n.fmt +crtext  1 rumble 
+	then 
+	
+	STAT_STRENGTH cchar .effstat 11 < if 
+		($ "text-block.10571553987022440699" i18n.id! WHITE "For " 0 i18n.strlit! .. cname .. ", it IS suicide. Even though " 1 i18n.strlit! .. che 0 i18n.arg! .. " is fairly strong, they'll never be as strong as a multi-tonne horde of beese (plural for bison.)" 2 i18n.strlit! .. 1 i18n.arg! $) i18n.fmt +crtext 
+	else 
+		($ "text-block.8969617264039655719" i18n.id! "...but " 0 i18n.strlit! cname .. " is built different. As hardy and manical as any bison, they tear through the horde one-by-one, suplexing and batting away several of the herd's members." 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+		($ "text-block.12262796987958097376" i18n.id! "The herd disperses. They know their superior. They know the tale of the " 0 i18n.strlit! RAINBOW "MEGABUFF!!!" 1 i18n.strlit! .. .. $) i18n.fmt +crtext
+		($ "text-block.2589178677173866604" i18n.id! "The group is able to get past, without even damaging their car!" 0 i18n.strlit! $) i18n.fmt +crtext
+		10 trunk-food+
+		morale++all morale++all goodfx    
+	then;
+	
+	($ "text-block.16153925065638301058" i18n.id! "Unfortunately, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " gets mauled pretty bad." 1 i18n.strlit! rbold $) i18n.fmt +crtext 
+	
+	badfx 
+	morale-- 
+	morale-- 
+	ouch--
+	ouch--
+	
+	cchar .trait@ "BERSERK!" $= if
+		cchar .health@ 0 > if 
+		($ "text-block.15062463457172760586" i18n.id! cname 0 i18n.arg! .. WHITE "TRIUMPHS!?" 0 i18n.strlit! .. $) i18n.fmt +crtext
+		($ "text-block.3190393812218480184" i18n.id! FLASHY "MAX STRENGTH INCREASED?!" 0 i18n.strlit! .. $) i18n.fmt +crtext 
+		1 STAT_STRENGTH cchar .bonus+ 
+		\ nice reward... if you can survive!! ;3 
+		then 
+	then 
+	
+	($ "text-block.11859396370014722761" i18n.id! WHITE "The car survives without damage, at least." 0 i18n.strlit! .. $) i18n.fmt +crtext
+	cchar .strength++
+	
+;
+
+cyoa-choice: drts-bison-coolit 
+
+	cchar .pet@ 0 = if 
+		($ "text-block.13346048191036512499" i18n.id! cname 0 i18n.arg! .. " stands atop of a footstool and proudly proclaims " 0 i18n.strlit! .. chis 1 i18n.arg! .. " speech: " 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	else 
+		($ "text-block.10231481216606201910" i18n.id! cname 0 i18n.arg! .. " sits atop of a footstool and proudly yaps " 0 i18n.strlit! .. chis 1 i18n.arg! .. " speech: " 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	then 
+	
+	($ "text-block.18303718158198601075" i18n.id! "HI BISON PEOPLE. I THINK YOU SHOULD COOL IT. THAT WOULD BE AWESOME. I THINK." 0 i18n.strlit! rbold $) i18n.fmt +crtext
+	
+	($ "text-block.4447687250318541363" i18n.id! "MOOO. MOOOOOO. HEY, WE'RE WALKIN' HERE. (American bison famously have urban dialects.)" 0 i18n.strlit! bbold $) i18n.fmt +crtext
+	
+	cool-it 3 > if 
+		($ "text-block.16205418331889620202" i18n.id! "Round the group the bison gather. This must be them... " 0 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.1709622581676768448" i18n.id! "THE CHOSEN ONE" 0 i18n.strlit! fbold $) i18n.fmt +crtext
+		($ "text-block.14080208975143784384" i18n.id! "(Bison tales speak of a chosen individual they are duty-bound to help! What a rich and profound culture.)" 0 i18n.strlit! bbold $) i18n.fmt +crtext
+		($ "text-block.6109427156808333487" i18n.id! WHITE "The bison carry the group to a nearby gas station! It's loaded with supplies!" 0 i18n.strlit! .. $) i18n.fmt +crtext
+		cooled-it 
+		
+		50 trunk-gas+ 
+		8 trunk-food+ 
+		2 trunk-medical+ 
+		morale++all
+		morale++all 
+	then; 
+
+	($ "text-block.17048775852150566385" i18n.id! "To absolutely nobody's surprise, this doesn't work. How embarassing! Hours pass before the car finally has enough space to get through." 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	cool-it++
+	badfx
+	
+	morale--all
+	morale--all
+	
+;
+
+: drtc-terror-check args( chara )
+	<- chara .composure@ 3 > if 
+		($ "text-block.11514623261631663595" i18n.id! <- chara .name@ pbold " is able to remain calm despite the loud noises." 0 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext 
+		<- chara .temperREV 
+	else
+		50 %chance if 
+			($ "text-block.511450327706837164" i18n.id! <- chara .name@ pbold " FREAKS OUT! This is terrifying!" 0 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+			<- chara .attitudeREV
+			<- chara .morale--
+		else
+			($ "text-block.14604501257283705159" i18n.id! <- chara .name@ pbold " shrieks like a child!" 0 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+			<- chara .attitudeREV
+			<- chara .morale--
+		then 
+	then 
+;
+
+cyoa-choice: drts-bison-massacre
+	($ "text-block.3568408624901469207" i18n.id! Thegroup 0 i18n.arg! .. " decides to just book it through the horde. Herds and hordes aren't so different, right?" 0 i18n.strlit! $) i18n.fmt text!
+	
+	($ "text-block.14706919481113346088" i18n.id! "Two bison are knocked out the way before the rest start to angrily maul the car! Terror ensues." 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	' drtc-terror-check  foreach-team-char
+	
+	morale--all
+	
+	($ "text-block.3749536634191779033" i18n.id! "
+	The group survives, but not before hours of mauling. Eventually, the bison lose interest, and retreat back to whence they came." 0 i18n.strlit! $) i18n.fmt +text
+	
+	car-plowthrough
+
+	($ "text-block.8287427406273028834" i18n.id! RED "
+	...that could have been much, much worse!" 0 i18n.strlit! .. $) i18n.fmt +text
+	badfx 
+	
+;
+
+: drtc-bison-check args( @ )
+	<- @ .cattitude+ if 
+		($ "text-block.10386462803324468719" i18n.id! <- @ .colourname 0 i18n.arg! .. " thinks the whole experience was beautiful, in a way." 0 i18n.strlit! $) i18n.fmt +crtext 
+		<- @ .attitudeREV
+	else
+		50 %chance if 
+			($ "text-block.11168328920928500596" i18n.id! <- @ .colourname 0 i18n.arg! .. " hates waiting around! Waiting around is for dinks!" 0 i18n.strlit! $) i18n.fmt +crtext 
+			<- @ .attitudeREV
+			<- @ .morale--
+		else
+			($ "text-block.12061748515113194269" i18n.id! <- @ .colourname 0 i18n.arg! .. " waits so long they pee themselves!" 0 i18n.strlit! $) i18n.fmt +crtext 
+			<- @ .attitudeREV
+			<- @ .morale--
+			<- @ .morale--
+		then 
+	then 
+;
+
+
+cyoa-choice: drts-bison-wait
+	($ "text-block.8182387698202620821" i18n.id! Thegroup 0 i18n.arg! .. " decides to sit in the car and just wait the herd out; simply let nature take its course." 0 i18n.strlit! $) i18n.fmt text!
+	
+	($ "text-block.16419542325531377655" i18n.id! "Hours pass..." 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	($ "text-block.8306436321739298105" i18n.id! "And then more hours pass..." 0 i18n.strlit! $) i18n.fmt +crtext
+
+	($ "text-block.11786220087733535742" i18n.id! "...And even more. " 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	badfx 
+	
+	' drtc-bison-check  foreach-team-char +cr
+	
+;
+
+cyoa-choice: drts-bison-nearby
+	($ "text-block.16948245924654131571" i18n.id! Thegroup 0 i18n.arg! .. " decides to go for a walk while the bison are crossing. Why spend all that time waiting?" 0 i18n.strlit! $) i18n.fmt text!
+	
+	($ "text-block.5164889747988305647" i18n.id! "There's fields and fields of bison. All in one line, all politely crossing one-by-one." 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	\ wits-total 6 > if 
+	\	($ "text-block.4194483551893698857" i18n.id! "This must be the annual trans-continental bison crossing! Yes, that MUST be it." 0 i18n.strlit! $) i18n.fmt +crtext
+    \	then 
+	
+	\ waaaa theres no explorer interaction waaaa 
+	\ NO there is NOTHING here its just FIELDS and BISON and a rest stop 
+
+		($ "text-block.10927958751340132651" i18n.id! "A few minutes after leaving their car, a bandit finds it and attempts to break in. Leaving your car alone is a perilous decision!" 0 i18n.strlit! $) i18n.fmt +crtext
+	
+		most-paranoid if choosechar
+		\ car-stolen trunk.killer bandit-gas bandit-food bandit-med bandit-ammo2 morale3-all
+			goodfx 
+			($ "text-block.1620364504279286974" i18n.id! cname 0 i18n.arg! .. " had a bad feeling about this place and went to check up on the car half-way through." 0 i18n.strlit! $) i18n.fmt +crtext
+			($ "text-block.9452885089875658857" i18n.id! "The carjacking is prevented! The bandit drops his crowbar and runs." 0 i18n.strlit! $) i18n.fmt +crtext
+			1 WEAPON_CROWBAR trunk.weapon+ 
+		else 
+			badfx 
+			($ "text-block.206866312733995860" i18n.id! "The bandit breaks in!" 0 i18n.strlit! " The entire car is prime for the taking!" 1 i18n.strlit! rbold .. $) i18n.fmt +crtext
+			car-stolen trunk.killer bandit-gas bandit-food bandit-med bandit-ammo2 morale3-all
+		then 
+	
+	($ "text-block.12939545820324131673" i18n.id! "By walking around for a bit, the group find a location or two nearby. If desired, they could loot the location while they wait." 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	($ "text-block.3030994026974736410" i18n.id! "Pick a new location to explore:" 0 i18n.strlit! bbold $) i18n.fmt +crtext
+	
+	choice( "choice-block.2548076655491939730" i18n.id! "Rest Stop" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: rest-easy
+	choice( "choice-block.9365868026479507615" i18n.id! "Quiet Yallmart" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: yallmart-easy
+	choice( "choice-block.18359179979209493925" i18n.id! "Give up exploring" 0 i18n.strlit! $) i18n.fmt ($ swap )choice 
+	\ deja vu... 
+;
+
+: bicoolit 
+	cool-it 3 > if 
+	"!!!" fbold .. 
+	then
+;
+
+cyoa: drts-bison 
+	"cyoa-title.535574907916096726" i18n.id! "Wish We Had A Lasso" 0 i18n.strlit! i18n.id@ cyoa-title!
+	image-bison-def
+	($ "text-block.12157557153626835609" i18n.id! Thegroup 0 i18n.arg! .. " happens upon a herd crossing the road. The road is narrow and has hedges and walls either side. Something must be done quickly; the bison herd is already becoming " 0 i18n.strlit! .. "irate." 1 i18n.strlit! rbold $) i18n.fmt text!
+		most-angrystrong if
+			charchoice( "choice-block.16414846770907998795" i18n.id! ": I'll take 'em!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-bison-angrystrong
+		then
+		most-grating if
+			charchoice( "choice-block.16504077595926864494" i18n.id! ": TELL BISON TO COOL IT" 0 i18n.strlit! bicoolit $) i18n.fmt ($ swap )choice: drts-bison-coolit 
+		then
+		calmshot-check if
+			charchoice( "choice-block.5689162513558362698" i18n.id! ": Calmly scare them away" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-bison-calmshot
+		then
+		vehicle.which@ 0 > if 
+			choice( "choice-block.4978261828992767683" i18n.id! "Run them over" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-bison-massacre
+			choice( "choice-block.16802314182428629062" i18n.id! "Explore nearby on foot" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-bison-nearby
+		then 
+		choice( "choice-block.8878172592963930864" i18n.id! "Wait them out" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-bison-wait
+	\ 	choice( "choice-block.14250969019131457820" i18n.id! "Explore nearby" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-bison-nearby
+;
+
+\ uses extra/sycamore_events.df
+
+: image-submarine-def 78 cyoa-image-icon! ;
+
+: forge_insult 1 21 rnd case 
+	1 of "SCURVY-RIDDEN " endof 
+	2 of "TWINKLING " endof 
+	3 of "BOTTOMFEEDER " endof 
+	4 of "LITTLE MAMA'S BOY " endof 
+	5 of "LANDGRUBBER " endof 
+	6 of "DINKFEST " endof 
+	7 of "TWO-TONGUE " endof 
+	8 of "POOPDECK SHIRTSTAIN " endof 
+	9 of "DINGUS " endof 
+	10 of "OBSERVER-UN-MEMBER-STATE " endof 
+	11 of "GOATLICKIN' SWINE " endof 
+	12 of "PIGSTY " endof 
+	13 of "HORSEMOUTH " endof 
+	14 of "COLDPLAY-ENJOYIN' " endof 
+	15 of "TIMES-TABLES STRUGGLING " endof 
+	16 of "SCRUNGLEBERRY " endof 
+	17 of "MOULDY TWITTER-POSTIN' " endof 
+	18 of "BITE-OF-87 VICTIM SON OF A " endof
+	19 of "COMPLETE FAILURE " endof 
+	20 of "OUTDATED GAME ENGINE " endof
+	21 of "SYCAMORE " endof 
+	endcase
+; 
+
+0 value DUE_INSULT 
+
+\ In future: construct random insult each time
+
+cyoa-choice: drts-sub-rob
+	($ "text-block.7915277427095988976" i18n.id! cname 0 i18n.arg! .. " draws their weapons and demands the captain hand over his stuff. The captain has other ideas." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	
+	($ "text-block.12451901268051545967" i18n.id! "OH YOU SCURVY-RIDDEN TWINKLING LITTLE MAMA'S BOY DIRTY ROTTEN LANDGRUBBER DINKFEST TWO-TONGUE POOPDECK SHIRTSTAIN OBSERVER-UN-MEMBER-STATE GOATLICKIN' SWINE." 0 i18n.strlit! pbold $) i18n.fmt +crtext 
+	
+	($ "text-block.13712424793262535921" i18n.id! "There is no competition. No resistance. This captain has a mouth like a machine gun. " 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	($ "text-block.12532847183165510678" i18n.id! cname 0 i18n.arg! .. " doesn't even want to carry on with the robbery anymore. These insults hurt in places they didn't even know existed." 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	sfx{ badfx }
+	
+	($ "text-block.10919295793506690075" i18n.id! cname 0 i18n.arg! .. " has a crisis. Was this the sum of their entire life? Is this all they are? Had the skeleton been right, all along?" 0 i18n.strlit! $) i18n.fmt +crtext
+	morale4- 
+		
+	($ "text-block.5861675271464319215" i18n.id! "The survivors of this VERBAL BOMB decide to flee before the captain can undo their egos any further." 0 i18n.strlit! $) i18n.fmt +crtext
+	
+;
+
+cyoa-choice: drts-sub-kill
+	($ "text-block.18325013476116370592" i18n.id! cname 0 i18n.arg! .. " launches at the undead creature with their weapons! Fragile knuckles be damned! " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	
+	($ "text-block.1402851128576356651" i18n.id! "Skeletons are for losers! Also, I WANT YOUR HAT!" 0 i18n.strlit! fbold $) i18n.fmt +text
+	
+	\ cchar .strength@ STAT_STRENGTH cchar .bonus@ + 16 * print 
+	cstrength+ if
+	
+	($ "text-block.6434015783790846501" i18n.id! cname 0 i18n.arg! .. " fights the skeleton, tearing it limb from limb! Bones crack on both sides! The fight is intense. " 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	($ "text-block.17004230022909935646" i18n.id! cname 0 i18n.arg! .. " emerges victorious! The captain's hat is plucked from the viscera, along with other valuables." 0 i18n.strlit! $) i18n.fmt +crtext
+		cchar .strength++ 
+		sting--
+		47 cchar .hattype!
+		cchar .name@ "Cpt. " swap .. cchar .name! 
+		4 WEAPON_FEMUR trunk.weapon+ 
+		6 trunk-food+ 
+		10 20 rnd trunk-gas+ 
+		3 4 rnd trunk-medical+ 
+		1 WEAPON_CUTLASS trunk.weapon+ 
+	
+	else 
+	
+	($ "text-block.2128001667730802789" i18n.id! cname 0 i18n.arg! .. " fights the skeleton! It's not close. This captain is a seasoned combat veteran! Those boney fingers hurt!" 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	sfx{ badfx } 
+	
+	sting--
+	sting--
+	morale-- 
+	
+	($ "text-block.7564162059926101533" i18n.id! cname 0 i18n.arg! .. " yelps so loudly that nearby glass shatters. " 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	($ "text-block.1594859523924846426" i18n.id! "BEGONE WITH YE, FICKLE, FRAIL FLESHLING!" 0 i18n.strlit! fbold $) i18n.fmt +crtext
+	
+		most-calmshot if choosechar
+			($ "text-block.14108782529772805591" i18n.id! "And for most fights, that would be the end of it. Rather than let the captain get away, however, " 0 i18n.strlit! cname .. " spies an opportunity." 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+			($ "text-block.12719513539493975898" i18n.id! cname 0 i18n.arg! .. " grabs a nearby rock and lobs it squarely at the captain's head! The captain falls over into a limp pile." 0 i18n.strlit! $) i18n.fmt +crtext
+			($ "text-block.2469761213741949028" i18n.id! "The House of Undead Skeleton Fights would ordinarily look down upon such a timid victory, but this is the apocalypse. Who cares? Free loot!" 0 i18n.strlit! $) i18n.fmt +crtext
+			
+			4 WEAPON_FEMUR trunk.weapon+ 
+			6 trunk-food+ 
+			10 20 rnd trunk-gas+ 
+			3 4 rnd trunk-medical+ 
+			1 WEAPON_CUTLASS trunk.weapon+ 
+			morale++all 
+		then 
+		\ No hat without first beating the captain in combat. The House says so! 
+
+	then 
+	
+;
+
+cyoa-choice: drts-sub-locker
+	($ "text-block.3148420685073031490" i18n.id! cname 0 i18n.arg! .. " decides to ask about the DANDY BONES FOOT LOCKER that they'd heard so much about. " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	
+	10 %chance if 
+	\ "Sycamore - WTF is this?" 
+	\ I don't know! xD I thought a copypasta would be fitting/funny. 
+	($ "text-block.594231677478597470" i18n.id! "ARH, SO YOU BE WANTING TO KNOW MY TALE? I'VE SEEN THE LOCKER MY LAD. NAE, I OWN IT. COMMON MISCONCEPTION ABOUT THE LOCKER: TIS ACTUALLY MY WEBSITE. I SETS IT UP MYSELF SO I DID. TIS THE FINEST WEBSITE IN ALL THE ATLANTIC OCEAN, WHICH IS NOT AS IMPRESSIVE NOW I SAY IT ALOUD. I BE SELLIN' KOREAN POP MUSIC. VERY POPULAR DOWN THERE! I MAKE A KILLIN' OFF IT TOO. ALL ILLEGAL OBVIOUSLY, BUT WHO'S TO STOP ME? I'M TEN BILLION FEET UNDER THE FLOOR ME HEARTY. NO POLICE DOWN THERE." 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	\ ($ "text-block.7732655514532324850" i18n.id! "ERRR...WHAT WERE YOU ASKING AGAIN? OH YES, THE LOCKER. I KNOW ABOUT IT. I HOST IT. GOOD DOMAIN TOO, I CALL 'ER THELOCKEROFJONES.COM. BOUGHT THE WEBSITE OFF SOME BLOKE IN FLORIDA. YOU SEE HE USED TO SELL OTHER STUFF. NOT ANYMORE OF COURSE. HE'S DEAD. I PUT HIM IN THE LOCKER. OH, FORGOT TO MENTION! THAT'S MY OTHER SERVICE. KILLING RANDOM STRANGERS. DON'T WORRY THOUGH, YOU GUYS ARE FINE. UNLESS YOU CALL THE POLICE, IN WHICH CASE, I'LL THINK ABOUT KILLING YOU." 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	($ "text-block.14363220326135362821" i18n.id! " KILLING ISN'T THAT MUCH FUN. NOT AS FUN AS JPOP OR KPOP. YOU SHOULD TRY BOTH AT ONCE. I RECOMMEND IT. ANYWAY, JPOP. NO. KPOP. WANT MY ADVICE? OPEN A KPOP STORE. THEN OPEN A REGULAR POP STORE. THAT'S CALLED BRANDING." 0 i18n.strlit! pbold $) i18n.fmt +text 
+	\ ($ "text-block.9001846929872783036" i18n.id! "FIRST RULE OF BUSINESS: DON'T DO BUSINESS. OPEN A WEBSITE INSTEAD AND DO THAT. I OPENED MY WEBSITE AND NOW I'M KNOWN BY ABOUT THREE PEOPLE ONLINE. ANYWAY, VISIT MY WEBSITE. YOU'LL LIKE IT THERE. UNLESS YOU DON'T LIKE IT, IN WHICH CASE, PLEASE LET ME KNOW. UNFORTUNATELY DUE TO COMPANY POLICY, I WILL HAVE YOU TO KILL YOU IN THAT CASE. BUT WE DO HAVE A NICE REFUND POLICY. OH AND A NICE WEBSITE." 0 i18n.strlit! pbold $) i18n.fmt +crtext 
+	($ "text-block.11196474290503957236" i18n.id! "Months later, long, long after the group is gone, the skeleton captain is still ranting about his website. He's been set in motion, and he won't stop until the last syllable of recorded time." 0 i18n.strlit! $) i18n.fmt +crtext
+	($ "text-block.10984812542981862868" i18n.id! "Who knows how long they might've been there otherwise?" 0 i18n.strlit! $) i18n.fmt +crtext
+	morale++all 
+	
+	choice( "choice-block.11487061390499765074" i18n.id! "COOL WEBSITE BRO" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then; 
+	
+	($ "text-block.15260146890126839919" i18n.id! "AYE. TIS A SAD TALE. I WAS SUNK IN ME PRIME. ALAS, TIS THE WAY IT GOES. MAYBE IT WASN'T FOR ME. " 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	($ "text-block.6361447954859226410" i18n.id! "BUT MAYBE IT'LL BE FOR YOU. YOU KNOW WHAT? HAVE THIS." 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	
+	($ "text-block.14646111220455022918" i18n.id! "The captain gives the group a spare weapon as thanks for listening to him!" 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	morale++all 
+	
+	50 %chance if 
+		50 %chance if 
+			1 WEAPON_PISTOL trunk.weapon+ 
+			($ "text-block.6753461129094823659" i18n.id! "PISTOL GET!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		else
+			1 WEAPON_SHOTGUN trunk.weapon+ 
+			($ "text-block.3723716909963980120" i18n.id! "SHOTGUN GET!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		then 
+	else 
+		50 %chance if 
+			1 WEAPON_DOLT trunk.weapon+ 
+			($ "text-block.12397963016057710521" i18n.id! "DOLT GET!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		else
+			1 WEAPON_RIFLE trunk.weapon+ 
+			($ "text-block.9218868557884871204" i18n.id! "RIFLE GET!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		then
+	then 
+	
+;
+
+
+cyoa-choice: drts-sub-sink
+	($ "text-block.11729725333874384298" i18n.id! cname 0 i18n.arg! .. " decides to ask how the submarine sank. " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	
+	($ "text-block.2283882414978123480" i18n.id! "WELL, IT'S A LONG STORY. TO CUT IT SHORT, I POOPED MY PANTS REAL BAD. DON'T LAUGH. I SEE YOU LAUGHING. ARGH." 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	
+	\ This is inspired by a real life event where a ww2 submarine captain had his ship sunk coz he pooped and flushed it incorrectly. 
+	\ Lesson learned: never poop. 
+	
+	($ "text-block.15350851827041613062" i18n.id! "HA. HAHAHAHA. LOSER. sorry." 0 i18n.strlit! bbold $) i18n.fmt +crtext 
+	
+	($ "text-block.7763740260635440269" i18n.id! cname 0 i18n.arg! .. " learns a valuable but honestly only vaguely related lesson in naval warfare...and shooting!" 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	($ "text-block.9667510741273528119" i18n.id! cname 0 i18n.arg! .. " silently wonders where the submarine is now." 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	cchar .shooting++ 
+	morale++ 
+;
+
+
+: subcoolit 
+	cool-it 6 > if 
+	"!!!" fbold .. 
+	then
+;
+
+\ Surprise!!! cooling it is actually ok!!! hes the original cool-it guy!!!
+ 
+cyoa-choice: drts-sub-coolit 
+	($ "text-block.15356206819875717000" i18n.id! cname 0 i18n.arg! .. " tells the submarine captain to " 0 i18n.strlit! "COOL IT..." 1 i18n.strlit! rbold .. $) i18n.fmt cyoa-text! 
+	($ "text-block.186722693317486780" i18n.id! "COOL IT YE SAY? WHAT, LIKE ICE? GOOD IDEA. WE CAN COOL IT AT MY HIDEOUT. YARGH." 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	($ "text-block.14478926640188416935" i18n.id! "The captain invites the group to his personal hideout and offers them drinks! This is great!" 0 i18n.strlit! $) i18n.fmt +crtext
+	morale2+all 
+	($ "text-block.11330769105187053832" i18n.id! "I'VE TOLD PEOPLE TO COOL IT MY WHOLE LIFE. THE MOMENT I DO, THEY STOP BEING FRIENDS. COULDN'T POSSIBLY KNOW WHY. YARGH." 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	($ "text-block.4012703432318121386" i18n.id! "How tragic. After a few hours of relaxing and talking, they say their farewells and head back onto their journey." 0 i18n.strlit! $) i18n.fmt +crtext
+
+	cool-it 6 > if 
+		($ "text-block.15116296191429214441" i18n.id! "YARRRGGHHHHHH!!! WAIT! WAITTTT!!!" 0 i18n.strlit! pbold $) i18n.fmt +crtext
+		($ "text-block.15586511200646371246" i18n.id! "As the group exits, the captain chases after them, captain's hat in-hand." 0 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.12016897756911278296" i18n.id! "HERE. TAKE THIS. YOU'RE THE FIRST FRIENDS I'VE HAD IN DECADES." 0 i18n.strlit! pbold $) i18n.fmt +crtext
+		($ "text-block.1720250309987715078" i18n.id! cname 0 i18n.arg! .. " puts the hat on. They feel strangely more powerful!" 0 i18n.strlit! $) i18n.fmt +crtext
+		cooled-it
+		morale2+ 
+		($ "text-block.8547197487482582558" i18n.id! "MAX STRENGTH & VITALITY INCREASED!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		STAT_STRENGTH cchar .bonus@ 1 + cchar .bonus! 
+		cchar .vitality@ 1 + 0 6 clamp cchar .vitality! 
+		47 cchar .hattype!
+		cchar .name@ "Cpt. " swap .. cchar .name! 
+		cooled-it
+	then; 
+	
+	cool-it++ 
+;
+
+0 value THE_OFFER 
+
+: take_car_give_food 
+	THE_OFFER trunk-food+ 
+	0 vehicle.which! 
+	car-lost
+; 
+
+: take_food_give_car 
+	THE_OFFER -1 * trunk-food+ 
+	1 26 rnd vehicle.which!
+; 
+
+cyoa-choice: drts-sub-trade
+	($ "text-block.9890247559222983332" i18n.id! Thegroup 0 i18n.arg! .. " asks if the captain would like to trade. He proposes an offer: " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	
+	5 15 rnd to THE_OFFER
+	
+
+	
+	vehicle.which@ 0 = if 
+		($ "text-block.17802172358270551304" i18n.id! "YE BE IN NEED OF A VEHICKLE VESSEL? YARGH. I CAN OFFER YE ONE, IF YE HAVE THE FUNDS!" 0 i18n.strlit! pbold $) i18n.fmt +crtext
+		($ "text-block.1777370892878984984" i18n.id! "The captain offers to take " 0 i18n.strlit! THE_OFFER rbold " food " 1 i18n.strlit! rbold .. .. "in exchange for giving you a (random) vehicle. You will keep your weapons and loot." 2 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext 
+		
+		trunk-food 1 - THE_OFFER > not if
+			($ "text-block.1776086154275307218" i18n.id! "The group can't spare the food!" 0 i18n.strlit! rbold $) i18n.fmt 
+		then 
+
+		choice( "choice-block.17169051060655868264" i18n.id! "Reject offer" 0 i18n.strlit! $) i18n.fmt ($ swap )choice 
+		trunk-food 1 - THE_OFFER > if 
+			choice( "choice-block.4078842631496852685" i18n.id! "Accept offer" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: take_food_give_car
+		then 
+	else 	
+		($ "text-block.5044518770853028664" i18n.id! "YARGH, WHY NOT. TIS A FINE LAND VESSEL YE POSSESS. I'LL TRADE YOU FOOD FOR IT." 0 i18n.strlit! pbold $) i18n.fmt +crtext
+		($ "text-block.8591950280435874661" i18n.id! "The captain offers " 0 i18n.strlit! THE_OFFER rbold " food " 1 i18n.strlit! rbold .. .. "in exchange for your vehicle. You will keep your weapons and loot." 2 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext 
+		choice( "choice-block.17169051060655868264" i18n.id! "Reject offer" 0 i18n.strlit! $) i18n.fmt ($ swap )choice 
+		choice( "choice-block.4078842631496852685" i18n.id! "Accept offer" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: take_car_give_food
+	then 
+	
+	morale++ 
+;
+
+cyoa: drts-submarine  
+	"cyoa-title.4641123157552884074" i18n.id! "THE U.S.S RUSTOLEUM" 0 i18n.strlit! i18n.id@ cyoa-title!
+	image-submarine-def
+	($ "text-block.8629652803724483413" i18n.id! Thegroup 0 i18n.arg! .. " is exploring near the coast when they meet a skeleton captain of an old, withered submarine that sunk nearby! The apocalypse brought him out of his home." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	($ "text-block.4718142066646818273" i18n.id! "HI THERE. I'M NOT EVIL. PINKIE PROMISE!" 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	($ "text-block.17100277135101951789" i18n.id! "His boney pinkie then falls off." 0 i18n.strlit! $) i18n.fmt +crtext 
+	($ "text-block.6465948100027271339" i18n.id! "What was the topic of their discussion?" 0 i18n.strlit! $) i18n.fmt +crtext 
+	most-ahole if
+	 	charchoice( "choice-block.9175208612654174667" i18n.id! ": Your loot, please!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-sub-rob
+	then
+	strongest charchoice( "choice-block.18260493123451867036" i18n.id! ": WANNA FIGHT?" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-sub-kill 
+	
+	most-grating if
+		charchoice( "choice-block.5880309294623186157" i18n.id! ": TELL HIM TO COOL IT" 0 i18n.strlit! subcoolit $) i18n.fmt ($ swap )choice: drts-sub-coolit 
+	then
+	
+	numhaggler 0 > if 
+		choice( "choice-block.11313187881869217616" i18n.id! "Trade with him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-sub-trade 
+	then 
+
+	smartest charchoice( "choice-block.18392533960403331665" i18n.id! ": D*VY JONES LOCKER" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-sub-locker
+	calmest charchoice( "choice-block.2108645233160097857" i18n.id! ": How'd you sink?" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-sub-sink
+;
+
+
+cyoa-choice: drts-carnival-strong
+	($ "text-block.9552452099314086811" i18n.id! cname 0 i18n.arg! .. " plays " 0 i18n.strlit! "THE STRONGMANN GAME! " 1 i18n.strlit! fbold .. "It's one of those old games where you smash a button with a hammer to see how SWOLE you are." 2 i18n.strlit! .. $) i18n.fmt cyoa-text! 
+
+	strengthroll if 
+		($ "text-block.4823692767939859790" i18n.id! "DING DING DING DING DING" 0 i18n.strlit! fbold $) i18n.fmt +crtext
+		($ "text-block.6081913455455213592" i18n.id! "YOU'RE A REAL SWOLE MOLE!" 0 i18n.strlit! fbold $) i18n.fmt +crtext
+		morale++ goodfx 
+	else 
+		($ "text-block.4823692767939859790" i18n.id! "DING DING DING DING DING" 0 i18n.strlit! fbold $) i18n.fmt +crtext
+		($ "text-block.16181860515603401812" i18n.id! "FINAL VERDICT: MID-MUSCLE" 0 i18n.strlit! fbold $) i18n.fmt +crtext
+		morale-- badfx 
+	then 
+		($ "text-block.10732654472561276352" i18n.id! "These carnival games are really getting out of hand." 0 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.10245469327606939944" i18n.id! "Smashing that button repeatedly was great exercise! " 0 i18n.strlit! cname .. " feels so much stronger already!" 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+		cchar .strength++ 
+; 
+
+
+cyoa-choice: drts-carnival-shoot
+	($ "text-block.13085966998168860806" i18n.id! cname 0 i18n.arg! .. " plays " 0 i18n.strlit! "THE CLAY BIRD SHOOTING GAME! " 1 i18n.strlit! fbold .. "There's a clay disk launcher and an intact double-barrel shotgun." 2 i18n.strlit! .. $) i18n.fmt cyoa-text! 
+	($ "text-block.15629513576093750150" i18n.id! cname 0 i18n.arg! .. " finds some ammo and takes the shotgun for themselves." 0 i18n.strlit! $) i18n.fmt +crtext
+	8 12 rnd LOOT_SHOTGUN_SHELL trunk.loot+ 
+	1 WEAPON_DSHOTGUN trunk.weapon+ 
+
+	($ "text-block.1210099441573261427" i18n.id! "BANG BANG BANG!" 0 i18n.strlit! fbold $) i18n.fmt +crtext
+	($ "text-block.6625282677953252090" i18n.id! "WOW, NICE SHOT, YA DINGUS!" 0 i18n.strlit! fbold $) i18n.fmt +crtext
+	($ "text-block.10732654472561276352" i18n.id! "These carnival games are really getting out of hand." 0 i18n.strlit! $) i18n.fmt +crtext
+
+	shootingroll if 
+		($ "text-block.10605813707213087247" i18n.id! cname 0 i18n.arg! .. " missed nearly every disk except the last! The launcher machine dispenses a singular can of beans." 0 i18n.strlit! $) i18n.fmt +crtext
+		2 trunk-food+ 
+		morale++ goodfx 
+	else 
+		($ "text-block.13739413468188181392" i18n.id! cname 0 i18n.arg! .. " missed every single shot and almost fell over in the process! At least it was good shooting practice." 0 i18n.strlit! $) i18n.fmt +crtext
+		morale-- badfx 
+	then 
+		($ "text-block.1515689211779284988" i18n.id! "That was a tough challenge! " 0 i18n.strlit! cname .. " is already a better shot as a result." 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+		cchar .shooting++ 
+; 
+
+
+cyoa-choice: drts-carnival-mech
+	($ "text-block.13741113529097869554" i18n.id! cname 0 i18n.arg! .. " plays " 0 i18n.strlit! "THE DODGEMS SMASHING GAME! " 1 i18n.strlit! fbold .. "There's a series of dinky iittle dodgem cars left to rot." 2 i18n.strlit! .. $) i18n.fmt cyoa-text! 
+	($ "text-block.3372844542206014267" i18n.id! cname 0 i18n.arg! .. " finds some gas and a wrench in the backrooms of the dodgems circuit." 0 i18n.strlit! $) i18n.fmt +crtext
+	20 30 rnd LOOT_GAS trunk.loot+ 
+	1 WEAPON_WRENCH trunk.weapon+ 
+
+	($ "text-block.3303656605660685042" i18n.id! "BOUNCE BOUNCE BOUNCE BOUNCE CRAAASSSSSSH!" 0 i18n.strlit! fbold $) i18n.fmt +crtext
+	($ "text-block.13385717633441833915" i18n.id! "AMAZING! YOU DRIVE LIKE A DRUNKEN SQUIRREL!" 0 i18n.strlit! fbold $) i18n.fmt +crtext
+	($ "text-block.10732654472561276352" i18n.id! "These carnival games are really getting out of hand." 0 i18n.strlit! $) i18n.fmt +crtext
+
+	mechanicroll if 
+		($ "text-block.5782244767123373370" i18n.id! cname 0 i18n.arg! .. " bashes around on the dodgems for a while. They even manage to avoid breaking any bones!" 0 i18n.strlit! $) i18n.fmt +crtext 
+		morale2+ goodfx 
+	else 
+		($ "text-block.12209075098211604113" i18n.id! cname 0 i18n.arg! .. " crashes into a wall at high speed halfway through! Something cracks in their back. Youch!" 0 i18n.strlit! $) i18n.fmt +crtext
+		morale-- sting-- badfx 
+	then 
+		($ "text-block.415493950526535118" i18n.id! "Driving around with some janky controls is difficult, but " 0 i18n.strlit! cname .. " gains a slightly better understanding of machines as a result." 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+		cchar .mechanic++ 
+; 
+
+
+cyoa-choice: drts-carnival-fit
+	($ "text-block.4522804153734690876" i18n.id! cname 0 i18n.arg! .. " jumps on " 0 i18n.strlit! "THE GIANT HAMPSTER WHEEL! " 1 i18n.strlit! fbold .. "There's a bunch of wires attached that seem to lead everywhere." 2 i18n.strlit! .. $) i18n.fmt cyoa-text! 
+	($ "text-block.2679225303660479018" i18n.id! cname 0 i18n.arg! .. " finds a leather whip nearby. Whatever was this used for?" 0 i18n.strlit! $) i18n.fmt +crtext
+	1 WEAPON_MIDWHIP trunk.weapon+ 
+
+	($ "text-block.18423357498387277888" i18n.id! "WHIRRRRR WHIRRRRR WHIRRRRRRRRRRR!" 0 i18n.strlit! fbold $) i18n.fmt +crtext
+	($ "text-block.12875011921136415731" i18n.id! "The rest of the carnival briefly illuminates! The wheel is a generator!" 0 i18n.strlit! bbold $) i18n.fmt +crtext
+	($ "text-block.10743493649092446811" i18n.id! "The lights look amazing!" 0 i18n.strlit! $) i18n.fmt +crtext
+	morale++ 
+
+	fitnessroll if 
+		($ "text-block.2050529487937696049" i18n.id! cname 0 i18n.arg! .. " runs like the wind! The wheel turns at blistering speeds!" 0 i18n.strlit! $) i18n.fmt +crtext 
+		morale++ goodfx 
+	else 
+		($ "text-block.882787361079732010" i18n.id! cname 0 i18n.arg! .. " loses their balance and slips off the wheel. They pull something in their leg!" 0 i18n.strlit! $) i18n.fmt +crtext
+		morale-- badfx 
+	then 
+		($ "text-block.2061588254941366682" i18n.id! "All that running was great exercise! " 0 i18n.strlit! cname .. " feels their glutes stregthen." 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+		cchar .fitness++ 
+; 
+
+
+
+cyoa: drts-carnival 
+	"cyoa-title.6036837529787193176" i18n.id! "DARK CARNIVAL" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.1639346890464035278" i18n.id! Thegroup 0 i18n.arg! .. " arrives at an old forgotten carnival grounds. Amidst many empty stalls, some barely functional games remain." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	($ "text-block.5471185494342695196" i18n.id! "Although many of them were just well-disguised scams before the apocalypse, there's nobody to stop them having fun now." 0 i18n.strlit! $) i18n.fmt +crtext
+	($ "text-block.12908421741886362356" i18n.id! "There's enough time to play a game. Which?" 0 i18n.strlit! $) i18n.fmt +crtext  
+
+	strongest charchoice( "choice-block.3791153512800693831" i18n.id! ": Strongman Hammer!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-carnival-strong 
+	shootest charchoice( "choice-block.9461561391730863992" i18n.id! ": Clay Shooting!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-carnival-shoot
+	mechanicest charchoice( "choice-block.9894717746898359370" i18n.id! ": Dodgems!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-carnival-mech 
+	fittest charchoice( "choice-block.16354953805512386284" i18n.id! ": Hampster Wheel!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-carnival-fit 
+
+;
+
+cyoa-choice: drts-cult-calmshot
+	($ "text-block.15870010907307228266" i18n.id! "Alone, " 0 i18n.strlit! cname .. " faces down the alley, weapons drawn. They glance between each bandit; the bandits stare." 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt cyoa-text! 
+	($ "text-block.6854984760149099215" i18n.id! "The bandits rush down the alleyway towards " 0 i18n.strlit! cname .. "! " 1 i18n.strlit! .. cname 0 i18n.arg! .. " quickly aims at each!" 2 i18n.strlit! .. 1 i18n.arg! $) i18n.fmt +crtext
+	($ "text-block.6149598288560492762" i18n.id! cHe 0 i18n.arg! .. " blasts the approaching bandits easily! The rest" 0 i18n.strlit! " flee in terror!" 1 i18n.strlit! fbold .. $) i18n.fmt +crtext
+	($ "text-block.16053386257437291394" i18n.id! "ITS FLYYYYY MOON. No, wait that's not how it goes..." 0 i18n.strlit! bbold $) i18n.fmt +crtext
+	($ "text-block.897666780771707029" i18n.id! "The group is able to get through unscathed!" 0 i18n.strlit! $) i18n.fmt +crtext
+	morale2+all 
+	morale++ 
+	goodfx
+	\ bonus morale for being so peak 
+; 
+
+cyoa-choice: drts-cult-paranoid
+	($ "text-block.10205436181062061392" i18n.id! "The plan is simple: charge down the alleyway at full speed, and take the distracted bandits by surprise." 0 i18n.strlit! $) i18n.fmt cyoa-text! 
+	($ "text-block.2698587964151243507" i18n.id! Thegroup 0 i18n.arg! .. " rushes down the alleyway, weapons ready! Combat ensues, but the group has the upper hand!" 0 i18n.strlit! $) i18n.fmt +crtext
+ 
+	team-count 1 = strength-total 10 < or if 
+		($ "text-block.13200351495803181994" i18n.id! Thegroup 0 i18n.arg! .. " takes some hits. The fighting is intense! Perhaps the plan would've worked better if they'd been more swole." 0 i18n.strlit! $) i18n.fmt +crtext
+		sting--all 
+	else	
+		($ "text-block.14841372813909911411" i18n.id! "The bandits are beaten! They stood no chance against the team's strength!" 0 i18n.strlit! $) i18n.fmt +crtext
+	then 
+	goodfx 
+	
+	($ "text-block.11917571005209483556" i18n.id! "The rest of the bandits flee! Everybody makes it safely through the remainder of the alleyway." 0 i18n.strlit! $) i18n.fmt 
+	morale++all 
+
+; 
+
+cyoa-choice: drts-cult-ahole
+	($ "text-block.4072134618358900739" i18n.id! "Whilst most would fall victim to this bandit group, " 0 i18n.strlit! cname .. " understands this is one of the oldest tricks in the book." 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt cyoa-text! 
+	($ "text-block.816669992337612637" i18n.id! cname 0 i18n.arg! .. " disguises themselves as a bandit, creating a hood with a nearby trash bag. Casually, " 0 i18n.strlit! che .. " approaches the cultists." 1 i18n.strlit! .. 1 i18n.arg! $) i18n.fmt +crtext
+	 
+	($ "text-block.12828448914996697154" i18n.id! "HEY FELLOW CULTISTS. COME WITH ME. I FOUND SOME LOSERS TO ROB!" 0 i18n.strlit! bbold $) i18n.fmt +crtext
+	
+	witsroll if 
+		($ "text-block.4009579045916568672" i18n.id! "The bandits believe the shoddy disguise! " 0 i18n.strlit! cname .. " leads them right into their carefully planned trap!" 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext 
+		
+		solo if 
+			($ "text-block.791598780917393542" i18n.id! "Whilst the bandits are distracted, " 0 i18n.strlit! che .. " slips away!" 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+		else 
+			($ "text-block.15531030182101359550" i18n.id! "The group robs the cultists instead! Free loot! Revenge!" 0 i18n.strlit! $) i18n.fmt +crtext
+			5 trunk-food+ 
+			20 trunk-gas+ 
+			4 trunk-medical+ 
+			18 32 rnd LOOT_SHOTGUN_SHELL trunk.loot+ 
+			18 32 rnd LOOT_RIFLE_SHELL trunk.loot+ 
+			18 32 rnd LOOT_BULLET trunk.loot+ 
+			($ "text-block.10665985579106708559" i18n.id! "The cultists are embarassed by their stupidity!" 0 i18n.strlit! $) i18n.fmt +crtext
+			morale2+all
+			goodfx 
+		then 
+	else 
+		($ "text-block.8757558482616948877" i18n.id! "The bandits see through the disguise almost immediately." 0 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.2521369287657545470" i18n.id! "They beat up " 0 i18n.strlit! cname .. " pretty bad with their weapons!" 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+		morale2-
+		ouch--
+		sting-- 
+		sting--
+		badfx 
+		($ "text-block.13003412106959800332" i18n.id! "The bandits finally disperse, allowing the group to traverse through." 0 i18n.strlit! $) i18n.fmt +crtext
+	then 
+
+; 
+
+: revoke_weapons args( chara ) 
+	0 <- chara .weapona! 
+	0 <- chara .weaponb! 
+	0 <- chara .weaponc! 
+	
+	0 <- chara .weapon_nodropa! 
+	0 <- chara .weapon_nodropb! 
+	0 <- chara .weapon_nodropc! 
+; 
+
+cyoa-choice: drts-cult-smart 
+	($ "text-block.9182569045121791086" i18n.id! cname 0 i18n.arg! .. " tries to reason with the bandits. Surely pure " 0 i18n.strlit! "LOGIC AND REASON" 1 i18n.strlit! fbold .. " can dispel their bandit ways?" 2 i18n.strlit! .. $) i18n.fmt cyoa-text!
+	
+	50 %chance if 
+		($ "text-block.831155119709592339" i18n.id! "The bandits laugh at this zany attempt to disparage their " 0 i18n.strlit! "SACRED OBAMA, THE FORETOLD GREAT CREATOR!" 1 i18n.strlit! fbold .. $) i18n.fmt +crtext
+		($ "text-block.11634742284629590059" i18n.id! "Then they rob the group for everything they're carrying." 0 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.17353785050815061332" i18n.id! "CHARACTER WEAPONS LOST!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		' revoke_weapons foreach-team-char
+		badfx 
+		bandit-most
+		($ "text-block.5768331620543937467" i18n.id! "Having taken enough for themselves, the cultists let the group through." 0 i18n.strlit! $) i18n.fmt +crtext
+	else 
+		($ "text-block.7661058010646845068" i18n.id! "WE...WE WERE WRONG? ALL THIS TIME? THE GREAT CREATOR WAS NOT OBAMA AFTER ALL?" 0 i18n.strlit! pbold $) i18n.fmt +crtext
+		($ "text-block.15429518194607995629" i18n.id! "YEAH HE'S JUST THE PRESIDENT OR SOMETHING. I DON'T KNOW, I DIDN'T PASS HISTORY." 0 i18n.strlit! bbold $) i18n.fmt +crtext
+		($ "text-block.1804572081127860750" i18n.id! "The bandits look at one another awkwardly. Obama...a mere president? They believed a lie, all this time?" 0 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.13254930102823857519" i18n.id! "The group of bandits go their separate ways, clearing the way for the group to pass through the alleyway. That was easy!" 0 i18n.strlit! $) i18n.fmt +crtext
+		morale++all
+		goodfx
+		cname witsREV 
+	then 
+; 
+
+: composure-total 0 ' sum-composures foreach-team-char ;
+
+cyoa-choice: drts-cult-sneak
+	($ "text-block.1118083431466928563" i18n.id! Thegroup 0 i18n.arg! .. " try to sneak around the cultists. This means going the whole long way around the edge of town, a lengthy and dangerous prospect." 0 i18n.strlit! $) i18n.fmt cyoa-text! 
+	($ "text-block.6828433425725236100" i18n.id! "Whilst trying to dodge the cultist patrols, they're forced to hide away in a dilapidated house." 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	composure-total team-count / >int 2 > if 
+	\ if the group is, on average, average-ly composed, 
+		($ "text-block.4282439429536131693" i18n.id! "Everybody keeps calm! The bandits are successfully evaded. Nobody even so much as squealed!" 0 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.15163290621569723093" i18n.id! "Still, knowing that imminent death might be around the corner is mildly terrifying!" 0 i18n.strlit! $) i18n.fmt +crtext
+		morale--all
+		goodfx 
+	else 
+		($ "text-block.17923975970245283351" i18n.id! Thegroup 0 i18n.arg! .. " is quickly discovered thanks to incessant " 0 i18n.strlit! "shrieking and screaming!" 1 i18n.strlit! fbold .. $) i18n.fmt +crtext
+		($ "text-block.7830553502511861991" i18n.id! "Then bandits rob them for everything they're carrying." 0 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.17353785050815061332" i18n.id! "CHARACTER WEAPONS LOST!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		' revoke_weapons foreach-team-char
+		morale2-all
+		bandit-most
+		badfx 
+		($ "text-block.12067803394018933952" i18n.id! "The team is eventually allowed to pass and escape." 0 i18n.strlit! $) i18n.fmt +crtext
+	then 
+; 
+
+cyoa-choice: drts-cult-fight
+	($ "text-block.8330931630297616951" i18n.id! "In the alleyway there's little cover for the fight. The fighting is brutal on both sides." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	($ "text-block.3472495197961254556" i18n.id! "After a protracted fight, the bandits flee down the alleyway. The path ahead is clear!
+	" 0 i18n.strlit! $) i18n.fmt  +crtext bitefx ouch--all ouch--all
+;
+
+
+: image-cult-def 80 cyoa-image-icon! ;
+
+cyoa: drts-cultists
+	image-cult-def
+	"cyoa-title.4151320229996556723" i18n.id! "OOGA CHAKA OOGA CHAKA" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.4034930956021368095" i18n.id! "Whilst adventuring through a town, " 0 i18n.strlit! Thegroup .. " gets lost. The only way back is through a single, dark alleyway." 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt cyoa-text!
+	($ "text-block.5817945517999475942" i18n.id! "Down the alleyway, a group of " 0 i18n.strlit! "hooded cult-like individuals " 1 i18n.strlit! rbold .. "gather round burning drums, chanting some kind of horrible mantra." 2 i18n.strlit! .. $) i18n.fmt +crtext
+	($ "text-block.14601524221838354603" i18n.id! "These cultists look dangerous. Who knows what they're capable of?" 0 i18n.strlit! rbold $) i18n.fmt +crtext  
+	($ "text-block.5826517283846230232" i18n.id! "There's no way out but through. Something MUST be done:" 0 i18n.strlit! $) i18n.fmt +crtext  
+
+	calmshot-check if 
+		charchoice( "choice-block.255310222736103774" i18n.id! ": SHOWDOWN TIME" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-cult-calmshot 
+	then 
+	
+	most-paranoid if 
+		charchoice( "choice-block.10995590271658063462" i18n.id! ": Catch them off-guard!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-cult-paranoid 
+	then 
+	
+	most-ahole if 
+		charchoice( "choice-block.6328166117703070915" i18n.id! ": I know their tricks!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-cult-ahole 
+	then  
+	
+	smartest charchoice( "choice-block.6665526877086396526" i18n.id! ": Reason with them" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-cult-smart 
+	
+	choice( "choice-block.11412557087188285375" i18n.id! "Try to sneak around" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-cult-sneak 
+	choice( "choice-block.10610078221524246217" i18n.id! "Fight the bandits" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: drts-cult-fight 
+;
+
+\ ----------------------------------------
+\ NEW EVENTS FOR TRACHEA BELOW -----------
+\ ----------------------------------------
+
+cyoa-choice: t-mech-disassemble
+	($ "text-block.3009048431195198219" i18n.id! cname 0 i18n.arg! .. " stands before the mech, gazing up at it to study it for weaknesses. " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		cwits+ if 
+			($ "text-block.15163288166704011745" i18n.id! cname 0 i18n.arg! .. " quickly deduces that the 'mech' is actually just made of really compact cardboard." 0 i18n.strlit! $) i18n.fmt +text 
+			
+			cmechanic+ if
+				($ "text-block.11367919636668077696" i18n.id! "They kick the mech in the shins, where the glue and joints are weakest!" 0 i18n.strlit! $) i18n.fmt +crtext
+				($ "text-block.15712327908417441010" i18n.id! "The mech crumbles like a tower of blocks into rubble, followed by a loud CRASH. " 0 i18n.strlit! $) i18n.fmt +crtext
+				($ "text-block.11297486951461140238" i18n.id! "Usually, this wouldn't have worked. But the tinker-engineer type is always watching your craftsmanship. They know your sins. ALWAYS." 0 i18n.strlit! $) i18n.fmt +text 
+				morale++ morale++ goodfx mechanicREV 
+			else 
+				($ "text-block.2284980615055516763" i18n.id! cname 0 i18n.arg! .. " doesn't know what to do next! The robot picks them up and launches them into the ground. The group is forced to flee!" 0 i18n.strlit! $) i18n.fmt +crtext
+				morale2-all ouch-- sting-- badfx mechanicREV 
+			then 
+		
+		else 
+			($ "text-block.10297152643317124722" i18n.id! cname 0 i18n.arg! .. " awkwardly tries for several minutes to deduce a weakness." 0 i18n.strlit! $) i18n.fmt +text
+			($ "text-block.6661065136981793980" i18n.id! "The bandit mech becomes bored and kicks them at high velocity into a tree!" 0 i18n.strlit! $) i18n.fmt +crtext  
+				morale2- ouch-- ouch-- badfx 
+		then
+		witsREV
+;
+
+cyoa-choice: t-mech-coolit 
+	($ "text-block.17418249030170541204" i18n.id! cname 0 i18n.arg! .. " yells " 0 i18n.strlit! "COOL IT!!!" 1 i18n.strlit! rbold .. $) i18n.fmt cyoa-text! 
+
+	cool-it 6 > if 
+		($ "text-block.13168869548450119683" i18n.id! "COOL...COOL IT? HMMM. MAYBE YOU'RE RIGHT. I DO NEED BETTER COOLING SYSTEMS...GREAT IDEA!" 0 i18n.strlit! pbold $) i18n.fmt +crtext
+		($ "text-block.6433424811397623490" i18n.id! "The mech gives the group payment for their ingenious idea!" 0 i18n.strlit! $) i18n.fmt +crtext
+		65 165 rnd trunk-gas+ 
+		50 LOOT_SHOTGUN_SHELL trunk.loot+ 
+		50 LOOT_RIFLE_SHELL trunk.loot+ 
+		50 LOOT_BULLET trunk.loot+ 
+		cooled-it goodfx witsattREV
+	then; 
+	
+	($ "text-block.18414231958657008779" i18n.id! cname 0 i18n.arg! .. " and the robot hold a stare for several seconds before the mech starts attacking the team!" 0 i18n.strlit! $) i18n.fmt +crtext
+		ezbandit? if 
+			ouch--all
+		else
+			ouch12rnd--all
+		then		
+		
+	car-break cool-it++ 
+	
+	team-count 0 > if 
+		($ "text-block.6820433696303536042" i18n.id! Thegroup 0 i18n.arg! .. " is forced to flee!" 0 i18n.strlit! $) i18n.fmt +crtext witsattREV
+	else 
+		($ "text-block.5272868442178788639" i18n.id! "The group would flee...if there was anybody left." 0 i18n.strlit! $) i18n.fmt +crtext
+	then 
+	
+;
+
+cyoa-choice: t-mech-paranoid 
+	($ "text-block.14933000678507052413" i18n.id! cname 0 i18n.arg! .. " genuinely believed there was an enormous mech! You never know what's around the corner in the zombocalypse. They quickly form a plan!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	($ "text-block.7964612962146353366" i18n.id! "EJECT! EJECT EJECT EJECT!" 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	($ "text-block.6584538026404785091" i18n.id! "The robot makes a creaking, whirring noise. It can't tell the difference between the bandit's voice and " 0 i18n.strlit! cname .. "! It ejects the bandit high into the atmosphere!" 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+	($ "text-block.6052682405741308051" i18n.id! "CURSEEEE YOUUUUUU EJECTTTT BUTTONNNNNNNNNNNnnnnnnnn......" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+	morale++all morale++ goodfx
+	
+	cchar .perk@ "Pyromaniac" $= if 
+		($ "text-block.711996821356432867" i18n.id! cname 0 i18n.arg! .. " sets fire to it anyway." 0 i18n.strlit! $) i18n.fmt +crtext
+		morale++ 
+	then 
+
+;
+
+
+cyoa-choice: t-mech-calmshot  
+	($ "text-block.9251232092247209535" i18n.id! cname 0 i18n.arg! .. " draws their weapons and aims for the knees of the robot!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	($ "text-block.8852818825923472837" i18n.id! "They destroy the knees of the robot in a hail of bullet fury!" 0 i18n.strlit! $) i18n.fmt +crtext
+	($ "text-block.2353501839271273271" i18n.id! cname 0 i18n.arg! .. " is too quick for the mech bandit! It wobbles back and forth dramatically, before falling flat into a heap." 0 i18n.strlit! $) i18n.fmt +crtext 
+	morale++all morale++ goodfx shootingREV temperREV shooting++
+	
+	12 38 rnd LOOT_SHOTGUN_SHELL trunk.loot+ 
+	12 38 rnd LOOT_RIFLE_SHELL trunk.loot+ 
+	12 38 rnd LOOT_BULLET trunk.loot+ 
+;
+
+: bandit-mechtakestuff
+	trunk-gas 0 > if trunk-gas -1 * trunk-gas+ then
+	trunk-bullet 0 > if trunk-bullet -1 * trunk-bullet+ then
+	trunk-rifle-shell 0 > if trunk-rifle-shell -1 * trunk-rifle-shell+ then
+	trunk-shotgun-shell 0 > if trunk-shotgun-shell -1 * trunk-shotgun-shell+ then
+	
+;
+
+cyoa-choice: t-mech-paytoll
+	($ "text-block.11709856501148112450" i18n.id! Thegroup 0 i18n.arg! .. " decides to play it safe. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " give" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " into the bandits' demands." 2 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	bandit-mechtakestuff haggler-morale 
+;
+
+\ TODO: TEST EVENT, FIX PAYTOLL 
+
+\ THE MECHA BANDIT  
+cyoa: t-mechabandit 
+	"cyoa-title.14186856582025741178" i18n.id! "BANDFORMERS...BANDITS IN DISGUISE" 0 i18n.strlit! i18n.id@ cyoa-title!
+	\ image-submarine-def
+	($ "text-block.2001431605530893230" i18n.id! Thegroup 0 i18n.arg! .. " is travelling steadily along a stretch of road when a bandit in some kind of mech steps out from behind an apartment. Through a dry text-to-speech voice, it speaks:" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	($ "text-block.520875634110790975" i18n.id! "ALL YOUR LOOT IS BELONG TO US." 0 i18n.strlit! rbold $) i18n.fmt +crtext 
+	($ "text-block.2082576420000731371" i18n.id! "The mech demands all of your gas and ammunition to pass." 0 i18n.strlit! rbold $) i18n.fmt +crtext 
+	
+	mechanicest charchoice( "choice-block.11589877724237876580" i18n.id! ": Dismantle it!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: t-mech-disassemble  
+	
+	most-grating if
+		charchoice( "choice-block.5880309294623186157" i18n.id! ": TELL HIM TO COOL IT" 0 i18n.strlit! subcoolit $) i18n.fmt ($ swap )choice: t-mech-coolit  
+	then
+	
+	most-paranoid if
+		charchoice( "choice-block.13080525891970236649" i18n.id! " thought a giant mech might be nearby" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: t-mech-paranoid   
+	then
+
+	calmshot-check if
+		charchoice( "choice-block.18204620115271808593" i18n.id! " blasts the mech's knees" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: t-mech-calmshot 
+	then
+	
+	choice( "choice-block.12459958561592584215" i18n.id! "Pay the toll" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: t-mech-paytoll 
+	bandit-fight
+	
+;
+
+: copbanditcoolit 
+	cool-it 3 > if 
+	"!!!" fbold .. 
+	then
+;
+
+0 stack
+	WEAPON_PIPEBOMB shove
+	WEAPON_MOLOTOV shove
+	WEAPON_GRENADE shove 
+constant WEAPON_LIST_ARSON
+
+: team-has-arson? WEAPON_LIST_ARSON roadtrip-has-weapontype? ;
+
+cyoa-choice: t-cop-ahole 
+	($ "text-block.3274999267695396911" i18n.id! cname 0 i18n.arg! .. " has no fear of cops. They reach into the pocket." 0 i18n.strlit! $) i18n.fmt cyoa-text! 
+		
+		team-has-arson? if 
+			($ "text-block.5048297842281699926" i18n.id! cname 0 i18n.arg! .. " pulls out a bomb and casually threatens the bandits with it!" 0 i18n.strlit! $) i18n.fmt +crtext
+			($ "text-block.6523403038151282112" i18n.id! "TAKE A LOOK AT THIS! IT'S US OR YOU, NERDS! YOUR CHOICE!" 0 i18n.strlit! pbold $) i18n.fmt +crtext
+			($ "text-block.9491674979792436529" i18n.id! "The bandits reluctantly agree to let " 0 i18n.strlit! Thegroup .. " pass so they aren't blown to smithereens." 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+		else 
+			($ "text-block.3449577404802151111" i18n.id! cname 0 i18n.arg! .. " doesn't actually own anything pocket-sized and explosive enough, so is forced to pretend." 0 i18n.strlit! $) i18n.fmt +crtext
+			($ "text-block.15078391784964818095" i18n.id! "Luckily, " 0 i18n.strlit! cname .. " is an amazing liar. " 1 i18n.strlit! .. cHe 0 i18n.arg! .. " successfully fools the bandits with a bottle of juice!" 2 i18n.strlit! .. 1 i18n.arg! $) i18n.fmt +crtext
+			($ "text-block.2311749656301422586" i18n.id! "The bandits reluctantly agree to let " 0 i18n.strlit! thegroup .. " pass so they aren't blown to smithereens." 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+		then 
+			loyaltyREV morale++all morale++ goodfx
+
+		cchar .perk@ "Pyromaniac" $= if 
+			($ "text-block.17447330281701267773" i18n.id! cname 0 i18n.arg! .. " sets fire to the police station anyway." 0 i18n.strlit! $) i18n.fmt +crtext
+			morale++ 
+		then 
+
+;
+
+cyoa-choice: t-cop-paranoid 
+	($ "text-block.13376080969876097357" i18n.id! cname 0 i18n.arg! .. " knew this would go awry and so prepared a plan in advance." 0 i18n.strlit! $) i18n.fmt cyoa-text! 
+	($ "text-block.12250467170598954470" i18n.id! cname 0 i18n.arg! .. " crashes through the walls of the police station with their car! Rubble flies everywhere! The car takes some damage." 0 i18n.strlit! $) i18n.fmt +crtext
+	sting-- -2 -3 rnd car-chassis+
+	($ "text-block.12274430271206438381" i18n.id! "The bandits are terrified and begin to flee! " 0 i18n.strlit! Thegroup .. " gets to pass for free!" 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext 
+	morale++all goodfx
+;
+
+cyoa-choice: t-cop-disguise 
+	($ "text-block.1918243770386485959" i18n.id! cname 0 i18n.arg! .. " insists that they were a cop too, just like they are!" 0 i18n.strlit! $) i18n.fmt cyoa-text! 
+	($ "text-block.11112742006410256541" i18n.id! "OH YEAH? PROVE IT THEN." 0 i18n.strlit! rbold $) i18n.fmt +crtext
+	
+		cwits+ cshooting+ and if 
+			($ "text-block.10952486343016137118" i18n.id! "Remembers reading a police training manual years ago. They shoot a couple of cans and accurately recite some of the manual!" 0 i18n.strlit! $) i18n.fmt +crtext 
+			($ "text-block.11003557504248370015" i18n.id! "SO YOU'RE A REAL HOTSHOT COP EH? GOOD ENOUGH. YOU CAN GO." 0 i18n.strlit! rbold $) i18n.fmt +crtext
+			($ "text-block.12397118562680301744" i18n.id! cname 0 i18n.arg! .. " can't believe that actually worked!" 0 i18n.strlit! $) i18n.fmt +crtext 
+			($ "text-block.9281592717399819175" i18n.id! "The bandits let the group go without fuss!" 0 i18n.strlit! $) i18n.fmt +crtext morale++all morale++ goodfx 
+		else 
+			witsroll shootingroll or if 
+				($ "text-block.7484505259843111101" i18n.id! "Doesn't actually know much about policing, and instead parrots random things from old TV shows." 0 i18n.strlit! $) i18n.fmt +crtext
+				($ "text-block.8669678014578076516" i18n.id! "YEAH SO IT'S REALLY IMPORTANT TO TURN THE SIRENS ON ALL THE TIME AND SAY 'OVER' REPEATEDLY. OVER." 0 i18n.strlit! pbold $) i18n.fmt +crtext
+				($ "text-block.11859238535905928383" i18n.id! "The cops pause and look at one another for a moment. Close enough!" 0 i18n.strlit! $) i18n.fmt +crtext
+				($ "text-block.9281592717399819175" i18n.id! "The bandits let the group go without fuss!" 0 i18n.strlit! $) i18n.fmt +crtext morale++all morale++ goodfx 
+			else 
+				($ "text-block.11114723116380770690" i18n.id! "Splurts random lines from old cop films that sound cool to say." 0 i18n.strlit! $) i18n.fmt +crtext
+				($ "text-block.17191789358960876089" i18n.id! "ARE YOU FEELING PLUCKY...DINK?" 0 i18n.strlit! pbold $) i18n.fmt +crtext
+				($ "text-block.15764487302527980959" i18n.id! "The cop bandits look confused at one another momentarily and then start blasting! The group is caught in a bad spot!" 0 i18n.strlit! $) i18n.fmt +crtext
+				ouch-- ouch--all badfx morale--all morale--
+			then 
+		then 
+
+;
+
+cyoa-choice: t-cop-grating 
+	($ "text-block.7222253868862582755" i18n.id! cname 0 i18n.arg! .. " screams " 0 i18n.strlit! "COOL IT!" 1 i18n.strlit! rbold .. " at the top of " 2 i18n.strlit! .. chis .. " lungs." 3 i18n.strlit! .. 1 i18n.arg! $) i18n.fmt cyoa-text! 
+			cool-it 3 > if 
+				($ "text-block.10405758157416556362" i18n.id! "OH, YOU MUST BE THE NEW CAPTAIN! WE DIDN'T RECOGNISE YOU. HERE, TAKE THIS!" 0 i18n.strlit! pbold $) i18n.fmt +crtext
+				($ "text-block.7241629358352621833" i18n.id! "The bandits deem that " 0 i18n.strlit! cname .. " will be their new captain! They hand over many weapons!" 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+				cooled-it goodfx witsattREV
+				
+				1 WEAPON_CHROMESHOTGUN trunk.weapon+
+				1 WEAPON_MP5 trunk.weapon+
+				($ "text-block.6696849290143628047" i18n.id! "CHROME SHOTGUN GET! MACHINEPISTOL GET!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+				morale2+ 
+				morale++all 
+			then; 
+		
+		($ "text-block.7202327937510457758" i18n.id! "The cops mistake this for some kind of super secret criminal dialect! This must be the most wanted criminal in history! They start blasting " 0 i18n.strlit! cname .. " straight away!" 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+		ouch-- ouch-- sting-- badfx morale--all morale--  
+		cool-it++  
+			
+;
+
+cyoa-choice: t-cop-calmshot
+	($ "text-block.15255837092014678266" i18n.id! cname 0 i18n.arg! .. " draws " 0 i18n.strlit! chis .. " firearms at blistering speed, trapping everybody in..." 1 i18n.strlit! .. 1 i18n.arg! $) i18n.fmt cyoa-text! 
+	($ "text-block.5573483944440726626" i18n.id! "THE GREAT (ONLY VAGUELY) MEXICAN SORT-OF-SITTING-ACTUALLY STANDOFF" 0 i18n.strlit! fbold $) i18n.fmt +crtext
+	($ "text-block.12089877795632070929" i18n.id! "For several hours, " 0 i18n.strlit! thegroup .. " and the bandits point guns at one another awkwardly with some noises." 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+	
+	composure-total team-count / >int 2 > if 
+	\ if the group is, on average, average-ly composed, 
+		($ "text-block.15873926696079945304" i18n.id! Thegroup 0 i18n.arg! .. " is so patient that the bandits become bored and retreat! " 0 i18n.strlit! Thegroup .. " passes the cop bandits for free!" 1 i18n.strlit! .. 1 i18n.arg! $) i18n.fmt +crtext
+		morale++all
+		morale++ 
+		
+	else 
+	
+		($ "text-block.11262868963532682613" i18n.id! Thegroup 0 i18n.arg! .. " becomes bored and starts blasting! A fight ensues, but " 0 i18n.strlit! thegroup .. " has the advantage!" 1 i18n.strlit! .. 1 i18n.arg! $) i18n.fmt +crtext 
+		sting--all
+		\ only a little bit of damage...almostttt meaningless 
+	
+	then 
+	
+	
+;
+
+: bandit-coptakestuff
+	trunk-bullet 0 > if trunk-bullet -1 * trunk-bullet+ then
+	trunk-rifle-shell 0 > if trunk-rifle-shell -1 * trunk-rifle-shell+ then
+	trunk-shotgun-shell 0 > if trunk-shotgun-shell -1 * trunk-shotgun-shell+ then
+	
+;
+
+cyoa-choice: t-cop-paytoll
+	($ "text-block.11709856501148112450" i18n.id! Thegroup 0 i18n.arg! .. " decides to play it safe. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " give" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " into the bandits' demands." 2 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	bandit-coptakestuff haggler-morale 
+	trunk.killer 
+	
+	\ ($ "text-block.8082543970306239566" i18n.id! "TRUNK WEAPONS LOST!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+;
+
+\ TODO: OTHER OPTIONS 
+
+\ THE COP BANDITS 
+cyoa: t-copbandits 
+	"cyoa-title.7472631583189104178" i18n.id! "DIRTY HAROLD 8: SHOOTING MORE CRIMINALS AGAIN" 0 i18n.strlit! i18n.id@ cyoa-title!
+	\ image-submarine-def
+	($ "text-block.10795981785262046812" i18n.id! Thegroup 0 i18n.arg! .. " comes across what seems to be a police station. As soon as they enter, cop bandits encircle them!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	($ "text-block.17927561466423953076" i18n.id! "They're all in shoddy stolen uniforms, positioned behind overturned tables with their revolvers ready." 0 i18n.strlit! $) i18n.fmt +crtext 
+	($ "text-block.1598533818004441653" i18n.id! "The bandit cops demand all your spare weapons and ammunition." 0 i18n.strlit! rbold $) i18n.fmt +crtext 
+	
+	most-ahole if
+		charchoice( "choice-block.18059747660936790524" i18n.id! " has a surprise..." 0 i18n.strlit! $) i18n.fmt ($ swap )choice: t-cop-ahole  
+	then
+	
+	most-paranoid team-count 1 > vehicle.which@ 0 > and and if 
+		charchoice( "choice-block.15171374511204597628" i18n.id! " knew there would be trouble!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: t-cop-paranoid 
+	then 
+	
+	most-grating if 
+		charchoice( "choice-block.2385591426922886418" i18n.id! " screams COOL IT" 0 i18n.strlit! copbanditcoolit $) i18n.fmt ($ swap )choice: t-cop-grating
+	then 
+	
+	roadtrip-has-firearm? if
+		smartest charchoice( "choice-block.8513059777742366223" i18n.id! " is DEFINITELY a cop!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: t-cop-disguise
+	then 
+	
+	calmshot-check if 
+		charchoice( "choice-block.14262577697120772158" i18n.id! ": MEXICAN STANDOFF" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: t-cop-calmshot 
+	then 
+	
+	choice( "choice-block.9933190436953017958" i18n.id! "Give up ammo and weapons" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: t-cop-paytoll 
+	bandit-fight
+	
+;
+
+
+: .pyroperson? args( chara ) 
+
+	<- chara .perk@ "Pyromaniac" $= 
+; 
+
+: ispyroperson? .pyroperson? ;
+: numpyroppl team-stack ' ispyroperson? stack-filter ;
+: pyroperson? numpyroppl 0 > ;
+
+
+cyoa-choice: t-pyro-paranoid
+	($ "text-block.6769375330851362819" i18n.id! cname 0 i18n.arg! .. " is always prepared for a fire! They brought an improvised fire extinguisher with them the moment they saw burnt buildings." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	
+	($ "text-block.9048070595462556961" i18n.id! "The bandits weapons are extinguished! " 0 i18n.strlit! cname .. " looks pleased. Somebody could've gotten SERIOUSLY hurt." 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+
+	($ "text-block.5646662361780910271" i18n.id! cname 0 i18n.arg! .. " extinguished their special campfire! The bandits attack, but at a disadvantage." 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	2 WEAPON_FIREEX trunk.weapon+ 
+	
+	goodfx
+	morale++ 
+	sting--all
+
+;
+
+cyoa-choice: t-pyro-ception
+	($ "text-block.5939605878110947057" i18n.id! Thegroup 0 i18n.arg! .. " recognises the bandits as fellow pyromaniacs!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	
+	($ "text-block.3633292552317534723" i18n.id! Thegroup 0 i18n.arg! .. " and the bandits get lost in a conversation about" 0 i18n.strlit! " arson, fire safety, and the advantages of kerosene as fuel." 1 i18n.strlit! pbold .. $) i18n.fmt +crtext
+
+	($ "text-block.5850235037907212627" i18n.id! "In the midst of this conversation, the bandits completely forget about robbing! They give the group an honorary molotov." 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	($ "text-block.8304896475038356581" i18n.id! "MOLOTOV GET!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+	
+	1 WEAPON_MOLOTOV trunk.weapon+ 
+	goodfx
+	
+	morale2+all 
+
+;
+
+cyoa-choice: t-pyro-angrystrong
+	($ "text-block.395915233105179656" i18n.id! "Out of nowhere, " 0 i18n.strlit! cname .. " runs up to a bandit and hurls him away like a bowling ball!" 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt cyoa-text!
+	
+	($ "text-block.7008772020697431758" i18n.id! "Then, as the bandits are still in shock, " 0 i18n.strlit! che .. " picks up another bandit and slams them down onto their back!" 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+
+	($ "text-block.8393476689219624566" i18n.id! "The bandits are terrified! They back away slowly from the carnage. " 0 i18n.strlit! Thegroup .. " gets to pass for free!" 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+	
+	goodfx
+	morale++all
+	morale++ 
+
+;
+
+
+0 value gourmand_number 
+0 value chara_gourmand
+
+: count_gourmands args( chara )
+	<- chara .trait@ "Gourmand" $= if
+			<- chara .party@ 1 = if 
+					<- chara .health@ 0 > if 
+						gourmand_number 1 + to gourmand_number
+					<- chara to chara_gourmand
+	then then then 
+;
+
+cyoa-choice: t-pyro-gourmand
+	($ "text-block.13564074333727460238" i18n.id! cname 0 i18n.arg! .. " produces something from their pocket, a vaguely shiny deep red pepper." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	
+	($ "text-block.15590936974343899524" i18n.id! "YOU WANNA SEE FIRE? CHECK THIS OUT." 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	
+	($ "text-block.15222584181959065709" i18n.id! cname 0 i18n.arg! .. " swallows the ENTIRE " 0 i18n.strlit! "GASTGANO DELUXE ULTRA CALIFORNIA REAPER!" 1 i18n.strlit! rainbold .. " They breathe fire in a rehearsed display!" 2 i18n.strlit! .. $) i18n.fmt +crtext
+
+	($ "text-block.6886423223959120623" i18n.id! "The bandits are extremely impressed! " 0 i18n.strlit! cname .. " however is upset to have used their special chilli." 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+	
+	morale-- 
+
+;
+
+cyoa-choice: t-pyro-coolit
+	($ "text-block.15947601737251862578" i18n.id! cname 0 i18n.arg! .. " yells " 0 i18n.strlit! "COOL IT!" 1 i18n.strlit! rbold .. " at the top of " 2 i18n.strlit! .. chis .. " lungs." 3 i18n.strlit! .. 1 i18n.arg! $) i18n.fmt cyoa-text! 
+			cool-it 3 > if 
+				($ "text-block.4017871043344116549" i18n.id! "COOL IT? I SUPPOSE YOU'RE RIGHT...WE'VE RUINED SO MUCH OF THIS TOWN." 0 i18n.strlit! rbold $) i18n.fmt +crtext
+				($ "text-block.15774355571604429808" i18n.id! "The bandits feel guilty for their trail of destruction! They resolve to make things right!" 0 i18n.strlit! $) i18n.fmt +crtext
+				cooled-it goodfx witsattREV
+			
+				4 10 rnd trunk-food+ 
+				20 40 rnd trunk-gas+ 
+				2 5 rnd trunk-medical+ 
+			
+				morale2+all
+			then; 
+		
+		($ "text-block.15289357236922350240" i18n.id! "This message is highly antithetical to the bandit's philosophy! They torch " 0 i18n.strlit! thegroup .. " in revenge!" 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+		ouch-- ouch-- badfx morale--all morale--  
+		cool-it++  
+;
+
+: bandit-pyrotakestuff
+	trunk-gas 0 > if trunk-gas -1 * trunk-gas+ then
+;
+
+cyoa-choice: t-pyrobandits-paytoll
+	($ "text-block.11709856501148112450" i18n.id! Thegroup 0 i18n.arg! .. " decides to play it safe. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " give" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " into the bandits' demands." 2 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	bandit-pyrotakestuff haggler-morale 
+	trunk.killer 
+	
+	\ ($ "text-block.8082543970306239566" i18n.id! "TRUNK WEAPONS LOST!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+;
+
+
+cyoa: t-pyrobandits 
+	"cyoa-title.6998257084847692882" i18n.id! "THROUGH THE FIRE AND FLAMES" 0 i18n.strlit! i18n.id@ cyoa-title!
+	\ image-submarine-def
+	($ "text-block.5690193495795317465" i18n.id! "When exploring a burnt down town, " 0 i18n.strlit! thegroup .. " is ambushed by a group of bandits!" 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt cyoa-text!
+	($ "text-block.5650473437977713158" i18n.id! "They're all wielding lit flamethrowers, torches, and tiny little cigarette lighters. One of them is quite literally just on fire." 0 i18n.strlit! $) i18n.fmt +crtext 
+	($ "text-block.5242561173210802137" i18n.id! "The bandits demand all your gas and spare weapons!" 0 i18n.strlit! rbold $) i18n.fmt +crtext 
+	
+	most-paranoid if 
+		charchoice( "choice-block.3577891063129347920" i18n.id! " is always prepared for a fire!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: t-pyro-paranoid 
+	then 
+
+	numpyroppl 0 > if 
+		choice( "choice-block.403469518128976734" i18n.id! "Greet your fellow pyromaniacs" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: t-pyro-ception 
+	then 
+	
+	most-angrystrong if
+		charchoice( "choice-block.15560539462555445316" i18n.id! ": SUPLEX!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: t-pyro-angrystrong
+	then
+	
+	' count_gourmands foreach-team-char
+	
+	gourmand_number 0 > if
+		chara_gourmand 
+		charchoice( "choice-block.1068301973996989639" i18n.id! ": JALAPENO BONANZA" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: t-pyro-gourmand
+	then 
+	\ "but numgourmands exists" yes i know. but im doing it this way coz i want
+	\ to actually pick a gourmand character for cname and such 
+	
+	most-grating if 
+		charchoice( "choice-block.5667645342105025791" i18n.id! ": COOL IT" 0 i18n.strlit! copbanditcoolit $) i18n.fmt ($ swap )choice: t-pyro-coolit 
+	then 
+	
+	choice( "choice-block.18344786347902550329" i18n.id! "Give up gas and weapons" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: t-pyrobandits-paytoll
+	
+	bandit-fight
+	
+;
+
+: random_mystery_weapon 
+	
+	
+	
+; 	
+
+cyoa-choice: t-mystery-food 
+	($ Thegroup .. " inserts " "8 food" rbold .. " into the specially designed receptacle." $) cyoa-text!
+	-8 trunk-food+ 
+	
+	($ "text-block.22728319813024079" i18n.id! "The weapon makes a variety of loud churning noises, emits sparks everywhere and stops suddenly." 0 i18n.strlit! $) i18n.fmt +crtext
+	($ "text-block.6806212337326904310" i18n.id! "A panel opens and a weapon flies out!" 0 i18n.strlit! $) i18n.fmt +crtext
+	
+	
+	
+;
+
+\ TODO: FINISH THIS 
+
+cyoa: t-mystery
+	"cyoa-title.13240107282687215411" i18n.id! "...WONDER WHO IT'S FROM?" 0 i18n.strlit! i18n.id@ cyoa-title!
+	\ image-submarine-def
+	($ "text-block.789054443443345612" i18n.id! "In the middle of an abandoned store, " 0 i18n.strlit! thegroup .. " comes across a huge metal box." 1 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt cyoa-text!
+	($ "text-block.4594806316600470140" i18n.id! "Nailed down. Metal exterior. Official DINKSCO branding. The full package." 0 i18n.strlit! $) i18n.fmt +crtext 
+	($ "text-block.3539386671617921213" i18n.id! "It seems to have some kind of food insertion system." 0 i18n.strlit! $) i18n.fmt +crtext
+	($ "text-block.3750474101251182913" i18n.id! "PRICE: 8 FOOD || WEAPON: ...PROBABLY" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+
+	trunk-food 7 > if 
+		choice( "choice-block.550978694047145485" i18n.id! "Deposit food - 8 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: t-mystery-food 
+	then 
+	
+;
+
+\ STOMACH cities rework to add more variety 
+
+\ WIP... for trachea, probably. 
+
+cyoa: sycacity_test1 
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest.df" $load-region
+		lot-draw
+;
+\ mix 4x2
+
+cyoa: sycacity_test2 
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest1.df" $load-region
+		lot-draw
+;
+
+\ ??? 
+
+cyoa: sycacity_test3 
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest2.df" $load-region
+		lot-draw
+;
+
+\ 4x3 apartments 
+
+cyoa: sycacity_test4 
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest3.df" $load-region
+		lot-draw
+;
+
+\ 4x3 apt narrow 
+
+cyoa: sycacity_test5 
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest4.df" $load-region
+		lot-draw
+;
+\ unused bigcity port 
+
+cyoa: sycacity_test6
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest5.df" $load-region
+		lot-draw
+;
+\ mix 3x4 
+
+cyoa: sycacity_test7
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest6.df" $load-region
+		lot-draw
+;
+\ mix 2xY, long, new 
+
+cyoa: sycacity_test8
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest7.df" $load-region
+		lot-draw
+;
+\ burb1-row 
+
+cyoa: sycacity_test9
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest8.df" $load-region
+		lot-draw
+;
+\ burb narrow 3x3 
+
+cyoa: sycacity_test10
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest9.df" $load-region
+		lot-draw
+;
+\ burb 2x4 vary 
+
+cyoa: sycacity_test11
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest10.df" $load-region
+		lot-draw
+;
+\ burb 3x2 vary 
+
+cyoa: sycacity_test12
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest11.df" $load-region
+		lot-draw
+;
+\ aparts 3x3 wide 
+
+cyoa: sycacity_test13
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest12.df" $load-region
+		lot-draw
+;
+\ ?
+
+cyoa: sycacity_test14
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest13.df" $load-region
+		lot-draw
+;
+\ burb vary 3x4
+
+cyoa: sycacity_test15
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest14.df" $load-region
+		lot-draw
+;
+\ mixed rnd 3x2 
+
+cyoa: sycacity_test16
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest15.df" $load-region
+		lot-draw
+;
+
+cyoa: sycacity_test17
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_citytest16.df" $load-region
+		lot-draw
+;
+\ mixed rnd 3x3
+
+cyoa: easysycacity_test
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_easycitytest.df" $load-region
+		lot-draw
+;
+\ EASY burb 3x3
+
+cyoa: easysycacity_test1
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_easycitytest1.df" $load-region
+		lot-draw
+;
+\ EASY burb 4x2
+
+cyoa: easysycacity_test2
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_easycitytest2.df" $load-region
+		lot-draw
+;
+\ EASY burb 3x2
+
+cyoa: easysycacity_test3
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	"events/stomach/syca_easycitytest3.df" $load-region
+		lot-draw
+;
+\ EASY burb 3x2
+
+} } 

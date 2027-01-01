@@ -1,0 +1,36 @@
+
+cyoa{ road{
+
+cyoa: clown-survived
+	"cyoa-title.14238892410205020431" i18n.id! "After the Circus" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someone choosechar
+	($ "text-block.11426239426028057342" i18n.id! Thegroup 0 i18n.arg! .. " escapes from the " 0 i18n.strlit! .. "CIRCUS OF DEATH!" 1 i18n.strlit! rbold .. "
+		The car outside was crushed by the clown stampede, and no longer starts. " 2 i18n.strlit! .. cname 1 i18n.arg! .. " checks one of the many clown cars now there, and it starts up.
+		Onward to Canada!" 3 i18n.strlit! $) i18n.fmt text!
+		CAR_CLOWN get-car
+;
+
+cyoa: clown-despair
+	bully choosechar cicon
+	solo if
+		"cyoa-title.11146408355655654588" i18n.id! "Stop Clowning Around" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.18032933384919716049" i18n.id! "With no one left to laugh at, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " is bored of driving around.
+		He abandons the car and starts hitchhiking, hoping to find a new group of people to play with." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	else
+		"cyoa-title.1783064461874289645" i18n.id! "Night of the Clown" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.12822895751647106874" i18n.id! Thegroup 0 i18n.arg! .. " is scavenging a house in an empty city. Sitting among the trash is extremely valuable loot! Just there for the taking!
+		" 0 i18n.strlit! .. cname 1 i18n.arg! .. " pulls out a little music box.
+		The box plays a tinny, eerie tune.
+		" 1 i18n.strlit! .. notcname 2 i18n.arg! .. " is about to yell at the clown to knock it off when they notice he is gone...
+		" 2 i18n.strlit! .. RED .. "A SENSE OF IMMENSE DREAD FILLS THE AIR." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+		2.8 18 20 rnd 2 siegecast // untouched
+		"events/siege/region/clown.df" $load-region
+		mission{ ' clown-survived to post-mission-cyoa }
+		choice( "choice-block.822284044839396887" i18n.id! "Circus music starts playing" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+	then
+	decruit-bad-silent-takeweapons sfx{ creepy } 
+;
+
+} }
+
+

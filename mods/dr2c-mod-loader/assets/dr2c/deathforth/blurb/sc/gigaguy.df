@@ -1,0 +1,51 @@
+	: GIGAGUY-oneline1 "colon-def.17150233328185478331" i18n.id! "pew pew pew pew pew" 0 i18n.strlit! ;
+	: GIGAGUY-oneline2 "colon-def.432116837530106359" i18n.id! "I love wearing tights!" 0 i18n.strlit! ;
+	: GIGAGUY-oneline3 "colon-def.7415563295006050365" i18n.id! "It's not costumed play! It's costumed business!" 0 i18n.strlit! ;
+	: GIGAGUY-oneline4 "colon-def.5046547653189722169" i18n.id! "If I could find some evil robots to fight, I could steal their powers." 0 i18n.strlit! ;
+	: GIGAGUY-oneline5 "colon-def.17511347715158464143" i18n.id! "voopvoopvoopvoopvoop BOOM" 0 i18n.strlit! ;
+	: GIGAGUY-oneline6 "colon-def.10381898100318260273" i18n.id! "I have a confession: I just make all the blaster noises with my mouth." 0 i18n.strlit! ;
+	: GIGAGUY-oneline7 "colon-def.941669502643305535" i18n.id! "I misplaced my robot dog." 0 i18n.strlit! ;
+	: GIGAGUY-oneline8 "colon-def.8400219883123208668" i18n.id! "Watch out for instant kill spike pits." 0 i18n.strlit! ;
+	: GIGAGUY-oneline9 "colon-def.4100785967370436352" i18n.id! "I can't carry anything because my tights don't have pockets." 0 i18n.strlit! ;
+	: GIGAGUY-oneline10 "colon-def.13094908318939475984" i18n.id! "If this was a robot apocalypse, I'd be king right now." 0 i18n.strlit! ;
+	: GIGAGUY-oneline11 "colon-def.16266680895722749912" i18n.id! "No more conventions to videogame cosplay at..." 0 i18n.strlit! ;
+	: GIGAGUY-oneline12 "colon-def.17541370797991149636" i18n.id! "I made this Giga Guster myself out of felt and some plastic." 0 i18n.strlit! ;
+	: GIGAGUY-oneline13 "colon-def.14800506295381531641" i18n.id! "I don't want to stain this costume any more than it is now." 0 i18n.strlit! ;
+	: GIGAGUY-oneline14 "colon-def.10682112614589225499" i18n.id! "Let's find DR DWIGHT so I can finally upgrade my dash." 0 i18n.strlit! ;
+	: GIGAGUY-oneline15 "colon-def.8649474722013446484" i18n.id! "Where the heck is the jump button?" 0 i18n.strlit! ;
+	: GIGAGUY-oneline16 "colon-def.11811708528407004796" i18n.id! "I'd feel more at ease if I could find an extra life." 0 i18n.strlit! ;
+
+	deck-new
+		card: GIGAGUY-oneline1
+		card: GIGAGUY-oneline2
+		card: GIGAGUY-oneline3
+		card: GIGAGUY-oneline4
+		card: GIGAGUY-oneline5
+		card: GIGAGUY-oneline6
+		card: GIGAGUY-oneline7
+		card: GIGAGUY-oneline8
+		card: GIGAGUY-oneline9
+		card: GIGAGUY-oneline10
+		card: GIGAGUY-oneline11
+		card: GIGAGUY-oneline12
+		card: GIGAGUY-oneline13
+		card: GIGAGUY-oneline14
+		card: GIGAGUY-oneline15
+		card: GIGAGUY-oneline16
+	constant GIGAGUY-ONELINERS
+	GIGAGUY-ONELINERS var gigaguy-oneliners
+	GIGAGUY-ONELINERS shuffles to gigaguy-oneliners
+
+: gigaguy-oneliner
+	gigaguy-oneliners depths 0= if GIGAGUY-ONELINERS shuffles to gigaguy-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	16 cards: gigaguy-oneliner
+
+	constant BLURB-GIGAGUY-DECK
+	BLURB-GIGAGUY-DECK var blurb-gigaguy-deck
+	BLURB-GIGAGUY-DECK shuffles to blurb-gigaguy-deck

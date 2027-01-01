@@ -1,0 +1,274 @@
+
+uses events/car/walkdecks/carfind1.df
+
+cyoa{ road{ 
+
+: usedlot-carget ($ "text-block.3023733860026251659" i18n.id! Thegroup 0 i18n.arg! .. " gets a new used car!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx ;
+cyoa-choice: usedlot-SUV image-suv usedlot-carget carinfo-SUV CAR_SUV get-car ;
+cyoa-choice: usedlot-muscle image-sports-car usedlot-carget carinfo-muscle CAR_MUSCLE2 get-car ;
+cyoa-choice: usedlot-hybrid image-hybrid-battery usedlot-carget carinfo-hybrid CAR_HYBRID2 get-car ;
+
+cyoa-choice: usedlot-van image-white-van usedlot-carget carinfo-van CAR_VAN get-car ;
+cyoa-choice: usedlot-grandpa image-car-lot usedlot-carget carinfo-grandpa CAR_GRANDPA get-car ;
+cyoa-choice: usedlot-little image-car-lot usedlot-carget carinfo-little CAR_BUG get-car ;
+
+cyoa: car1-usedlot
+	"cyoa-title.11345804009038017630" i18n.id! "Prices So Low They're Free" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.3293038845263994548" i18n.id! Thegroup 0 i18n.arg! .. " finds a used car lot that seems untouched by time, or at least not touched by looters.
+	" 0 i18n.strlit! .. gThey 1 i18n.arg! .. " find" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " a supply of gasoline, and a few working cars!" 2 i18n.strlit! $) i18n.fmt cyoa-text!
+		50 80 rnd trunk-gas+ image-car-lot
+		// Choices in events/car/walkdecks/carfind1.df
+		70 %chance if 		
+			choice( "choice-block.7868042622265210668" i18n.id! "Swap to SUV" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: usedlot-SUV
+		else
+			choice( "choice-block.13283507924987787373" i18n.id! "Swap to Muscle Car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: usedlot-muscle
+		then
+		70 %chance if 	
+			choice( "choice-block.10625778157659720348" i18n.id! "Swap to Tiny Car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: usedlot-little
+		else
+			choice( "choice-block.15343708442464350566" i18n.id! "Swap to Classic Car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: usedlot-grandpa
+		then
+		30 %chance if 
+			choice( "choice-block.17138226660313395762" i18n.id! "Swap to Electric Hybrid" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: usedlot-hybrid
+		else
+			choice( "choice-block.1881385631755048483" i18n.id! "Swap to Big Van" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: usedlot-van
+		then
+		choice( "choice-block.3640899513938900534" i18n.id! "Keep car, drive away" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;	
+
+: mechanic-armor?
+	mechanic-silentrepair
+	mechanic-diff 1 > if
+		3 car-armor+ ($ "text-block.15536748662015365281" i18n.id! "SUPER ARMOR UP!" 0 i18n.strlit! fbold $) i18n.fmt
+	else
+		mechanic-diff -1 > if
+			2 car-armor+ ($ "text-block.572844617034035934" i18n.id! "ARMOR UP!" 0 i18n.strlit! rbold $) i18n.fmt
+		else
+			1 car-armor+ ($ "text-block.12497349636725846526" i18n.id! "ARMOR sort of UP!" 0 i18n.strlit! rbold $) i18n.fmt
+		then
+	then
+	+cr +text
+;
+: mech-diff-1-morale mechanic-diff -1 > if morale2+all else morale++all then goodfx ;
+cyoa-choice: car1-garage-armor 
+	($ "text-block.5637608630635695364" i18n.id! cname 0 i18n.arg! .. " uses the scrap metal lying around to create some makeshift armor on the car. It takes a couple days." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	mechanic-diff 1 > if
+		($ "text-block.2287323875211411483" i18n.id! cHe 0 i18n.arg! .. " does amazing work! The car is practically a tank now!" 0 i18n.strlit! $) i18n.fmt
+	else
+		mechanic-diff -1 > if
+		($ "text-block.3387704762750196966" i18n.id! cHe 0 i18n.arg! .. " works efficiently. The car looks formidable!" 0 i18n.strlit! $) i18n.fmt
+		else
+		"It looks like the armor is about to fall off the car at any time."
+		then
+	then 
+	+cr +text mechanic-armor? chow_calc_anytime -2 * trunk-food+ mechanicREV mechanic++ 2 calendar-day+
+	mech-diff-1-morale heal-event sleep
+;
+
+: nocar-garage
+	30 50 rnd trunk-gas+ goodfx
+	"cyoa-text.13233483129070338361" i18n.id! "There's not a lot to do here without a car!" 0 i18n.strlit! i18n.id@ +crtext
+;
+
+cyoa: car1-garage
+	image-car-garage
+	"cyoa-title.13023485001143730811" i18n.id! "Armored Garage" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.1231304030495828972" i18n.id! Thegroup 0 i18n.arg! .. " finds a professional car garage. The sign says 'CAR PROZ'.
+	" 0 i18n.strlit! .. gThey 1 i18n.arg! .. " find" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " some gas and lots of scrap metal." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+		vehicle.which@ 0 = if nocar-garage then;
+		 "cyoa-text-append.14645939656800754352" i18n.id! " Just need time to tinker." 0 i18n.strlit! i18n.id@ +text
+		30 50 rnd trunk-gas+
+		// garage-choices are in carlogic.df, and do the standard ones
+		garage-choices
+		// Every garage can have a different special choice
+		trunk-food chow_calc_anytime > if
+			choice( "choice-block.15691370896135895635" i18n.id! "Repair and armor the car for 2 days" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car1-garage-armor 
+		then
+;	
+
+: mechanic-megatune?
+	mechanic-silentrepair
+	mechanic-diff 1 > if
+		10 car-megatune+ ($ "text-block.15417149285976951378" i18n.id! "ULTRA TUNE UP!" 0 i18n.strlit! fbold $) i18n.fmt
+		car-mpg 0.6 * to car-mpg
+	else
+		mechanic-diff -1 > if
+			6 car-megatune+ ($ "text-block.7782276543616264264" i18n.id! "SUPER TUNE UP!" 0 i18n.strlit! rbold $) i18n.fmt
+			car-mpg 0.8 * to car-mpg
+		else
+			2 car-megatune+ ($ "text-block.1515975205260755646" i18n.id! "TUNED UP?" 0 i18n.strlit! rbold $) i18n.fmt
+		then
+	then
+	+cr +text
+;
+
+cyoa-choice: car1-garage-megatune 
+	($ "text-block.15450878273502444363" i18n.id! cname 0 i18n.arg! .. " spends a few days in the garage. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " hopes on improving the car to its limits." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	mechanic-diff 1 > if
+		($ "text-block.3840924134347854677" i18n.id! cHe 0 i18n.arg! .. " does amazing work! The car is running BETTER than new!" 0 i18n.strlit! $) i18n.fmt
+	else
+		mechanic-diff -1 > if
+		($ "text-block.9486268034855739466" i18n.id! cHe 0 i18n.arg! .. " works efficiently. The car's life is extended, with better mileage!" 0 i18n.strlit! $) i18n.fmt
+		else
+		"It's hard to tell if the car's changed at all. Maybe it's better?"
+		then
+	then 
+	+cr +text mechanic-megatune? team-count -6 * trunk-food+ mechanicREV mechanic++ 3 calendar-day+
+	mech-diff-1-morale heal-event sleep
+;
+
+cyoa: car1-tunegarage
+	image-car-garage
+	"cyoa-title.261570970944236068" i18n.id! "Lonely Garage" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.18299441987616836086" i18n.id! Thegroup 0 i18n.arg! .. " finds an isolated car garage. The sign says 'MASTER TUNERZ'.
+	" 0 i18n.strlit! .. gThey 1 i18n.arg! .. " find" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " some gas and lots of spare parts in good condition." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+		vehicle.which@ 0 = if nocar-garage then;
+		30 50 rnd trunk-gas+
+		garage-choices
+		trunk-food team-count 6 * 1 - > if
+			choice( "choice-block.9462244634928466526" i18n.id! "Repair and fine-tune the car for 3 days" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car1-garage-megatune
+		then
+;	
+
+: mechanic-megaspeed?
+	mechanic-silentrepair
+		mechanic-diff -1 > if
+			1 ' car-speed +! ($ "text-block.8402700370004684725" i18n.id! "SPEED INCREASED!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		then
+;
+
+cyoa-choice: car1-garage-megaspeed
+	($ "text-block.13196436319659528321" i18n.id! cname 0 i18n.arg! .. " spends a few days in the garage. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " tries to figure out the weird parts." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		mechanic-diff -1 > if
+		($ "text-block.18049062136666864393" i18n.id! cHe 0 i18n.arg! .. " installs them. It was a ROCKET BOOSTER!" 0 i18n.strlit! $) i18n.fmt
+		else
+		"The parts remain a mystery and are left behind. The car gets some repairs."
+		then
+	+cr +text mechanic-megaspeed? chow_calc_anytime -3 * trunk-food+ mechanicREV mechanic++ 3 calendar-day+
+	mechanic-diff 1 > if morale3+all goodfx else mech-diff-1-morale then heal-event sleep
+;
+
+cyoa: car1-speedgarage
+	image-car-garage
+	"cyoa-title.8637201846806385206" i18n.id! "Shiny Garage" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.7216251198779275610" i18n.id! Thegroup 0 i18n.arg! .. " finds a still shiny car garage. The sign says 'CARLZ CUSTOMZ'.
+	" 0 i18n.strlit! .. gThey 1 i18n.arg! .. " find" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " some gas and some mysterious car parts." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+		vehicle.which@ 0 = if nocar-garage then;
+		30 50 rnd trunk-gas+
+		garage-choices
+		trunk-food chow_calc_anytime 3 * > if
+			choice( "choice-block.5295504549295413738" i18n.id! "Repair and attempt mod for 3 days" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car1-garage-megaspeed
+		then
+;	
+
+cyoa-choice: car1-floodroad-plow
+	($ "text-block.14507937406369454502" i18n.id! Thegroup 0 i18n.arg! .. " decides to take a chance and plow the car through the flooded road." 0 i18n.strlit! $) i18n.fmt cyoa-text! car-plowthrough	
+;
+cyoa-choice: car1-floodroad-jump
+	($ "text-block.12259533569623604756" i18n.id! Thegroup 0 i18n.arg! .. " spots a makeshift ramp and has the spectacularly dangerous idea to try to jump the flooded part of the road." 0 i18n.strlit! $) i18n.fmt cyoa-text! car-jump
+;
+cyoa: car1-floodroad
+	image-water-driving
+	"cyoa-title.4608264568689578959" i18n.id! "Washed Out Road" 0 i18n.strlit! i18n.id@ cyoa-title!
+	vehicle.which@ 0 = if 
+		($ "text-block.2838346825934519812" i18n.id! "The road ahead is flooded out. With no car, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " has to take a long detour on foot." 1 i18n.strlit! $) i18n.fmt text! 1 calendar-day+ +cr fullcamp
+	then;
+	($ "text-block.13946585593226081496" i18n.id! "The road ahead has been flooded out, but it looks like the car could maybe still get through it.
+	" 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " decides to:" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		// carlogic.df again
+		choice( "choice-block.6233200024941932066" i18n.id! "Take a detour" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car-detour
+		choice( "choice-block.6629557707790350609" i18n.id! "Plow through" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car1-floodroad-plow
+		angriest choosechar chumany? if
+			cchar charchoice( "choice-block.11731623213862002395" i18n.id! ": LET'S JUMP IT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car1-floodroad-jump
+		then
+;	
+
+cyoa-choice: car1-fallentree-plow
+	($ "text-block.16893928997402515280" i18n.id! Thegroup 0 i18n.arg! .. " thinks that it's just a tree, and the car is made out of metal. How tough could it be to run it over?" 0 i18n.strlit! $) i18n.fmt cyoa-text! car-plowthrough	
+;
+cyoa-choice: car1-fallentree-shoot
+	($ "text-block.16575725478830624592" i18n.id! Thegroup 0 i18n.arg! .. " decides to whip out the guns and fire at the dead tree." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	// car-shoot-check if
+	// Retooling this a bit later
+		"cyoa-text-append.4592440615180375136" i18n.id! "The plan somehow works! The tree is blown apart." 0 i18n.strlit! i18n.id@ +cr +text goodfx
+	(* else
+		($ "text-block.12917090064410830986" i18n.id! "That didn't work at all. " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " then tries to ram the car through the bullet-riddled tree." 1 i18n.strlit! $) i18n.fmt +cr +text car-plowthrough
+	then *)
+	car-shoot
+;
+: car1-fallentree-pop dup .morale-- 50 %chance if dup .strength-- else dup team-attacked then ;
+cyoa-choice: car1-fallentree-lift
+	choosehuman
+	($ "text-block.1988879383435765000" i18n.id! Thegroup 0 i18n.arg! .. " decides to try to pick up the tree." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	strength-total 10 > if
+		($ "text-block.16255445814886852897" i18n.id! Thegroup 0 i18n.arg! .. " moves the tree out of the road through pure strength!" 0 i18n.strlit! $) i18n.fmt +cr +text goodfx
+	else
+		strength-total 5 > if
+			($ "text-block.11572369095141625319" i18n.id! Thegroup 0 i18n.arg! .. " moves the tree out of the road through extreme effort.
+			" 0 i18n.strlit! .. cname 1 i18n.arg! .. " has something in their body pop!" 1 i18n.strlit! $) i18n.fmt +cr +text 
+				cchar team-attacked morale-- strength-- badfx
+		else
+			($ "text-block.9288129069536721612" i18n.id! Thegroup 0 i18n.arg! .. " fails to move the tree at all, but manages to injure " 0 i18n.strlit! .. ghim 1 i18n.arg! .. "self pretty bad. " 1 i18n.strlit! .. gThey 2 i18n.arg! .. " decide" 2 i18n.strlit! .. g1s 3 i18n.arg! .. " to try to ram the tree with the car." 3 i18n.strlit! $) i18n.fmt +cr +text
+			car-plowthrough ' car1-fallentree-pop foreach-team-char
+		then
+	then
+;
+cyoa: car1-fallentree
+	image-tree-in-road
+	"cyoa-title.17397285485010296288" i18n.id! "Tree in the Road" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.2820074612830426392" i18n.id! "The way ahead has a big tree lying across it. It looks like someone cut it down to block the road. It would take a group of strong people to move it safely!" 0 i18n.strlit! i18n.id@ text!
+	vehicle.which@ 0 = if 
+		($ "text-block.11179803550925792185" i18n.id! "With no car, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " just clambers over the downed tree." 1 i18n.strlit! $) i18n.fmt +crtext morale++all goodfx
+	then;
+	($ "text-block.15166747736936247210" i18n.id! Thegroup 0 i18n.arg! .. " decides to:" 0 i18n.strlit! $) i18n.fmt +crtext
+		// carlogic.df again
+		choice( "choice-block.6233200024941932066" i18n.id! "Take a detour" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car-detour
+		choice( "choice-block.6629557707790350609" i18n.id! "Plow through" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car1-fallentree-plow
+		choice( "choice-block.17988352790938005497" i18n.id! "Lift the tree" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car1-fallentree-lift
+		// Add an event for having a chainsaw?
+		car-shoot-check if
+			choice( "choice-block.5280361973024987465" i18n.id! "SHOOT IT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car1-fallentree-shoot
+		then
+;	
+
+cyoa-choice: car1-dashcode-mech
+	($ "text-block.10423510132267586184" i18n.id! cname 0 i18n.arg! .. " checks the car and finds the problem.
+	It was just a loose gas cap. Easy to fix!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		cmechanic- if mechanic++ then
+		mechanicREV goodfx 2 4 rnd car-tune+
+;
+cyoa-choice: car1-dashcode-punch
+	cpet? if
+		($ "text-block.10673525763161341339" i18n.id! cname 0 i18n.arg! .. " bites the hell out of the car, big time." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.14905233849686586701" i18n.id! cname 0 i18n.arg! .. " smashes the car with " 0 i18n.strlit! .. chis 1 i18n.arg! .. " fists." 1 i18n.strlit! $) i18n.fmt
+	then cyoa-text!	
+	"cyoa-text.17951285021743162144" i18n.id! "It relieves some stress, and the error light turns off!" 0 i18n.strlit! i18n.id@ +crtext
+		cchar .strength 4 < if strength++ then
+		morale++ strengthREV goodfx -1 car-chassis+
+;
+cyoa-choice: car1-dashcode-kick
+	($ "text-block.3386182382521398211" i18n.id! cname 0 i18n.arg! .. " steps outside of the car and just wails on it with " 0 i18n.strlit! .. chis 1 i18n.arg! .. " feet.
+	What a workout! The error light stays on, though." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		cchar .fitness 4 < if fitness++ then
+		morale++ fitnessREV goodfx -1 car-chassis+
+;
+
+: car1-dashcode-dtext "colon-def.134788781131640828" i18n.id! cpet? if "bites" 0 i18n.strlit! else "punches" 1 i18n.strlit! then i18n.id@ ;
+
+cyoa: car1-dashcode
+	vehicle.which@ 0 = if 
+		image-zombie-hoard-1
+		"cyoa-title.157409729169291151" i18n.id! "Hiking to Canada" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.12459866549886736605" i18n.id! Thegroup 0 i18n.arg! .. " lacks the protection of a car as they get close to Canada. " 0 i18n.strlit! .. gTheyare 1 i18n.arg! .. " attacked by a large horde out in the open. There is no place to hide and no time to fight." 1 i18n.strlit! $) i18n.fmt text! ouch--all bitefx
+	then;
+	image-check-engine
+	"cyoa-title.7390612748890905290" i18n.id! "SERVICE ENGINE SOON" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.14106219225005554179" i18n.id! "The car is running fine, but an error code shows up on the dashboard. " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " has no idea what's wrong, so " 1 i18n.strlit! .. gthey 1 i18n.arg! .. " pull" 2 i18n.strlit! .. g1s 2 i18n.arg! .. " over to see what is up." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+		choice( "choice-block.4730678160534584066" i18n.id! "Ignore it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		mechanicest charchoice( "choice-block.568009728320884019" i18n.id! " carefully inspects it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car1-dashcode-mech
+		strongest choosechar cchar charchoice( "choice-block.5770627180378389799" i18n.id! " " 0 i18n.strlit! .. car1-dashcode-dtext 0 i18n.arg! .. " it real hard" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: car1-dashcode-punch
+		fittest charchoice( "choice-block.17216095805153566262" i18n.id! " kicks it a lot" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car1-dashcode-kick
+;
+
+} }

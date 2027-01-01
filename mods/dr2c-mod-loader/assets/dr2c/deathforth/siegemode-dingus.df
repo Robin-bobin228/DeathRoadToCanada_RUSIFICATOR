@@ -1,0 +1,412 @@
+uses events/trade/shuffler.df
+uses recruitdecks.df
+uses car-logic.df
+cyoa{ road{
+}
+
+// Reward Common
+cyoa-choice: rewardevent-strength
+	"即使到了后末日时代，也还是能练出一身肌肉。" cyoa-text!
+	' .strengthREV foreach-team-char ' .strength++ foreach-team-char ' .strength++ foreach-team-char goodfx
+
+;
+cyoa-choice: rewardevent-fitness
+	"整天被丧尸追着跑，其实是很棒的锻炼方式。" cyoa-text!
+	' .fitnessREV foreach-team-char ' .fitness++ foreach-team-char ' .fitness++ foreach-team-char goodfx
+
+
+;
+cyoa-choice: rewardevent-shooting
+	"和这些丧尸打久了，瞄准也会变得更稳。" cyoa-text!
+	' .shootingREV foreach-team-char ' .shooting++ foreach-team-char ' .shooting++ foreach-team-char goodfx
+
+;
+cyoa-choice: rewardevent-mechanical
+	"这些破车可不会自己变得更完好。" cyoa-text!
+	' .mechanicREV foreach-team-char ' .mechanic++ ' .mechanic++ foreach-team-char goodfx
+
+;
+cyoa-choice: rewardevent-medical
+	"面对丧尸时代的急救，熟能生巧。" cyoa-text!
+	' .medicalREV foreach-team-char ' .medical++ ' .medical++ foreach-team-char goodfx
+	road{ road-trip-days } 1.2 * >int 1 + LOOT_MEDICAL trunk.loot+
+
+;
+
+cyoa-choice: rewardevent-strength-max
+($ cname .. " 的武器运用变得非常娴熟！	" .. cname .. " 现在充满了干劲！" rbold $) cyoa-text!
+
+	"力量上限提高了！" rbold +crtext
+	+1 STAT_STRENGTH .bonus+
+	' .strength++
+;
+
+cyoa-choice: rewardevent-shooting-max
+($ cname .. " 的射击丧尸本领大幅提高！	" .. cname .. " 现在充满了干劲！" rbold $) cyoa-text!
+
+	"射击上限提高了！" rbold +crtext
+	+1 STAT_SHOOTING .bonus+
+	' .shooting++
+;
+
+cyoa-choice: rewardevent-fitness-max
+($ cname .. " 的耐力大幅提升！	" .. cname .. " 现在充满了干劲！" rbold $) cyoa-text!
+
+	"体能上限提高了！" rbold +crtext
+	+1 STAT_FITNESS .bonus+
+	' .fitness++
+;
+
+cyoa-bridge: rewardevent-shooting-max-bridge
+	($ "该由谁来处理？" $) cyoa-text! goodfx
+	($ "选择一人" $) +crtext
+	' rewardevent-shooting-max cyoa-team-choice
+;
+
+cyoa-bridge: rewardevent-strength-max-bridge
+	($ "该由谁来处理？" $) cyoa-text! goodfx
+	($ "选择一人" $) +crtext
+	' rewardevent-strength-max cyoa-team-choice
+;
+
+cyoa-bridge: rewardevent-fitness-max-bridge
+	($ "该由谁来处理？" $) cyoa-text! goodfx
+	($ "选择一人" $) +crtext
+	' rewardevent-fitness-max cyoa-team-choice
+;
+
+
+cyoa-choice: rewardevent-speed
+($ cname .. " 变得特别会跑了！	" .. cname .. " 现在会永久跑得更快！" rbold $) cyoa-text!
+dexterity++ goodfx
+ ;
+
+ cyoa-choice: rewardevent-vitality
+($ cname .. " 的防御本领大幅提升！	" .. cname .. " 的生命值现在获得了永久提升！" rbold $) cyoa-text!
+vitality++ goodfx
+ ;
+
+ cyoa-bridge: rewardevent-vitality-bridge
+	($ "该由谁来处理？" $) cyoa-text! goodfx
+	($ "选择一人" $) +crtext
+	' rewardevent-vitality cyoa-team-choice
+;
+
+cyoa-bridge: rewardevent-speed-bridge
+	($ "该由谁来处理？" $) cyoa-text! goodfx
+	($ "选择一人" $) +crtext
+	' rewardevent-speed cyoa-team-choice
+;
+
+: hazreward1 choice( "力量" )choice: rewardevent-strength ;
+: hazreward2 choice( "体能" )choice: rewardevent-fitness ;
+: hazreward3 choice( "射击" )choice: rewardevent-shooting ;
+: hazreward4 choice( "机械" )choice: rewardevent-mechanical ;
+: hazreward5 choice( "医疗" )choice: rewardevent-medical ;
+
+: hazreward6 cchar charchoice( "奔跑速度更快" )choice: rewardevent-speed-bridge ;
+: hazreward7 cchar charchoice( "生命上限 +1" )choice: rewardevent-vitality-bridge ;
+
+: hazreward8 cchar charchoice( "体能上限 +1" )choice: rewardevent-fitness-max-bridge ;
+: hazreward9 cchar charchoice( "力量上限 +1" )choice: rewardevent-strength-max-bridge ;
+: hazreward10 cchar charchoice( "射击上限 +1" )choice: rewardevent-shooting-max-bridge ;
+
+
+0 var hazard-reward-deck-rare-max
+	deck-new
+	card: hazreward8
+	card: hazreward9
+	card: hazreward10
+constant HAZARD-REWARD-RARE-MAX
+HAZARD-REWARD-RARE-MAX shuffles to hazard-reward-deck-rare-max
+
+: hazard-reward-draw-rare-max hazard-reward-deck-rare-max drawcard ;
+: hazard-reward-shuffle-rare-max
+	hazard-reward-deck-rare-max depths 0= if HAZARD-REWARD-RARE-MAX shuffles to hazard-reward-deck-rare-max then
+	drawcard
+;
+
+0 var hazard-reward-deck-rare
+	deck-new
+	card: hazreward7
+	card: hazreward6
+constant HAZARD-REWARD-RARE
+HAZARD-REWARD-RARE shuffles to hazard-reward-deck-rare
+
+: hazard-reward-draw-rare hazard-reward-deck-rare drawcard ;
+: hazard-reward-shuffle-rare
+	hazard-reward-deck-rare depths 0= if HAZARD-REWARD-RARE shuffles to hazard-reward-deck-rare then
+	drawcard
+;
+
+0 var hazard-reward-deck
+	deck-new
+	card: hazreward1
+	card: hazreward2
+	card: hazreward3
+	card: hazreward4
+	card: hazreward5
+constant HAZARD-REWARD
+HAZARD-REWARD shuffles to hazard-reward-deck
+
+: hazard-reward-draw hazard-reward-deck drawcard ;
+: hazard-reward-shuffle
+	hazard-reward-deck depths 0= if HAZARD-REWARD shuffles to hazard-reward-deck then
+	drawcard
+;
+
+// Reward
+
+cyoa-choice: food-mode
+	"只要没被吃掉，每一天都是很好的老师。" cyoa-text!
+	road{ road-trip-days } 2.5 * >int 1 + LOOT_FOOD trunk.loot+
+	team-count 2 * trunk-food+
+
+;
+
+cyoa-choice: gas-mode
+	"只要没被吃掉，每一天都是很好的老师。" cyoa-text!
+	road{ road-trip-days } 8 * >int 1 + LOOT_GAS trunk.loot+
+	50 trunk-gas+
+
+;
+
+cyoa-choice: shotgun-mode
+	"只要没被吃掉，每一天都是很好的老师。" cyoa-text!
+	road{ road-trip-days } 8 * >int 1 + LOOT_SHOTGUN_SHELL trunk.loot+
+	20 trunk-shotgun-shell+
+;
+
+cyoa-choice: rifle-mode
+	"只要没被吃掉，每一天都是很好的老师。" cyoa-text!
+	road{ road-trip-days } 5 * >int 1 + LOOT_RIFLE_SHELL trunk.loot+
+	10 trunk-rifle-shell+
+;
+
+cyoa-choice: bullet-mode
+	"只要没被吃掉，每一天都是很好的老师。" cyoa-text!
+	road{ road-trip-days } 10 * >int 1 + LOOT_BULLET trunk.loot+
+	40 trunk-bullet+
+;
+
+cyoa-bridge: recruit-stranger
+	ricon
+	($ " 好。 " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一人以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa-bridge: rare-recruit
+road{ rarecharacter-check }
+;
+
+cyoa-choice: stranger-mode
+    char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .
+	"只要没被吃掉，每一天都是很好的老师。" cyoa-text!
+	choice( "招募她" )choice: recruit-stranger
+	choice( "先别管她" )choice
+
+;
+
+// Explore
+
+cyoa-choice: explore-ok
+
+	35 %chance if
+	($ " 你的队伍去那里探索。不幸的是，一只丧尸袭击了 " .. cname .. "。" $) cyoa-text!
+		bitefx sting--
+	else
+	($ " 你的队伍去那里探索。幸运的是，这里没有丧尸。" $) cyoa-text!
+	goodfx
+	then
+	team-count trunk-medical+
+	6 trunk-food+
+	35 trunk-bullet+
+	50 %chance if
+	18 trunk-rifle-shell+
+	else
+	25 trunk-shotgun-shell+
+	then
+;
+
+cyoa-bridge: explore-ok-bridge
+	($ "谁能来做这件事？" $) cyoa-text! goodfx
+	($ "选择一人" $) +crtext
+	' explore-ok cyoa-team-choice
+;
+
+
+cyoa-choice: explore-choice
+	"你的队伍发现了一座尚未探索过的城市。
+	虽然很安静，但也让人毛骨悚然。" cyoa-text!
+	choice( "在这里探索" )choice: explore-ok-bridge
+	choice( "避开它" )choice
+
+;
+
+: shotgun-shell choice( "霰弹枪子弹" )choice: shotgun-mode ;
+: rifle-shell choice( "步枪弹药" )choice: rifle-mode ;
+: bullet choice( "手枪子弹" )choice: bullet-mode ;
+
+0 var mode-reward-deck
+	deck-new
+	card: shotgun-shell
+	card: rifle-shell
+	card: bullet
+constant MODE-REWARD
+MODE-REWARD shuffles to mode-reward-deck
+
+: mode-reward-draw mode-reward-deck drawcard ;
+: mode-reward-shuffle
+	mode-reward-deck depths 0= if MODE-REWARD shuffles to mode-reward-deck then
+	drawcard
+;
+
+// Reward
+
+cyoa: rewardevent-mode
+    cchar
+	"死亡之路上的一线希望" cyoa-title!
+	($ Thegroup .. " 挺过那场险境后深受鼓舞！
+	" .. gThey .. " 感觉自己" .. g1s .. " 正逐渐掌握这一切……" $) cyoa-text!
+
+	choice( "食物" )choice: food-mode
+
+	 50 %chance if
+	choice( "汽油" )choice: gas-mode
+	 else
+80 %chance if
+	choice( "陌生人" )choice: stranger-mode
+else
+	choice( "稀有角色" )choice: rare-recruit
+then
+     then
+
+     // hazard-reward-shuffle-rare-max
+
+road{ road-trip-days } 10 > if
+           road{ road-trip-days } 15 > if
+           20 %chance if
+           hazard-reward-shuffle-rare
+	// hazard-reward-shuffle-rare-max
+	       else
+	40 %chance if
+	hazard-reward-shuffle-rare
+	else
+	hazard-reward-shuffle
+	then
+	       then
+           else
+
+	40 %chance if
+	hazard-reward-shuffle-rare
+	else
+	hazard-reward-shuffle
+	then
+	       then
+
+else
+	hazard-reward-shuffle
+
+
+then
+
+
+	mode-reward-shuffle
+
+;
+
+}
+
+events{
+road{
+
+: rewardevent-mode
+	cyoa{ rewardevent-mode }
+;
+
+: explore-mode
+	cyoa{ explore-choice }
+;
+
+deck-new
+		card: siege1-dirtroadeasy
+		card: siege1-openhouseeasy
+		card: siege1-cabineasy
+		card: siege2-beach
+	constant MODE-DECK
+	MODE-DECK var easymode-deck
+
+	MODE-DECK shuffles to easymode-deck
+
+: easymodeevent
+	easymode-deck depths 0= if MODE-DECK shuffles to easymode-deck then
+	drawcard ;
+
+: siege1-cabinorhouse
+	50 %chance if siege1-openhouse else siege1-cabin then
+;
+
+
+
+deck-new
+		card: siege1-cabinorhouse
+		card: siege2-mall
+		card: siege2-yall
+		card: siege2-road
+		card: siege2-block
+		card: siege2-houses
+		card: siege2-beach
+	constant NORMAL-DECK
+	NORMAL-DECK var normal-deck
+
+	NORMAL-DECK shuffles to normal-deck
+
+: hardmodeevent
+	normal-deck	depths 0= if NORMAL-DECK shuffles to normal-deck then
+	drawcard ;
+
+deck-new
+		card: rewardevent-mode
+		card: easymodeevent
+		card: explore-mode
+	constant SIEGEDAY-DECK
+
+deck-new
+		card: rewardevent-mode
+		card: hardmodeevent
+	constant SIEGEDAY-DECK-HARD
+
+deck-new
+		card: rewardevent-mode
+		card: easymodeevent
+		card: tradeevent-special
+	constant SIEGEDAY-DECK-SPECIAL
+
+deck-new
+		card: rewardevent-mode
+		card: hardmodeevent
+		card: hardmodeevent
+		card: tradeevent-special
+	constant SIEGEDAY-DECK-HARD-SPECIAL
+
+deck-new
+		card: rewardevent-mode
+		card: easymodeevent
+		card: tradeevent
+	constant SIEGEDAY-DECK-NORMAL
+
+deck-new
+		card: rewardevent-mode
+		card: hardmodeevent
+		card: tradeevent
+		card: explore-mode
+	constant SIEGEDAY-DECK-HARD-NORMAL
+
+}
+}

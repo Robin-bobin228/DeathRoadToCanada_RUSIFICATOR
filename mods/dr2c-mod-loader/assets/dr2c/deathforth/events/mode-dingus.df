@@ -1,0 +1,504 @@
+uses car-logic.df
+
+particles_base_id 0x 3b + constant GET_IN_ICON
+particles_base_id 0x 3c + constant GET_OUT_ICON
+
+cyoa{ road{ regiondef{
+
+: dingus-default-cyoa args( me )
+    <- me player .insideof? 0= if
+		<- me player .enter
+		GET_OUT_ICON <- me .action_icon!
+        30 <- me .repeating_timer
+	then;
+;
+
+: .dingus-cyoa-default ( thing -- ) args( me )
+    GET_IN_ICON <- me .action_icon!
+    ' dingus-default-cyoa <- me .cyoa!
+;
+
+: dingus-out player .inside_id@ #thing player .leave ;
+
+: 13diffscalar road{ 1.3 to diff-scalar } ;
+: 15diffscalar road{ 1.5 to diff-scalar } ;
+: 16diffscalar road{ 1.6 to diff-scalar } ;
+: 2diffscalar road{ 2 to diff-scalar } ;
+: 3diffscalar road{ 3 to diff-scalar } ;
+: 4diffscalar road{ 4 to diff-scalar } ;
+: 10diffscalar road{ 10 to diff-scalar } ;
+
+: ezbandit road{ 1 to easybandit-mode } ;
+: specialmode road{ 1 to specialchar-mode } ;
+: familiarmode road{ 1 to familiar-mode } ;
+
+: quick-dingus
+	road{ 9 to nearcanada-day }
+	3diffscalar
+	goodfx
+;
+
+: short-dingus
+	road{ 9 to nearcanada-day }
+	ezbandit
+	goodfx
+;
+
+: marathon-dingus
+	road{ 30 to nearcanada-day }
+	15diffscalar
+	goodfx
+;
+
+: d-dingus
+	13diffscalar
+	goodfx
+;
+
+
+: s-dingus
+	specialmode
+	ezbandit
+	goodfx
+;
+
+: f-dingus
+	familiarmode
+	ezbandit
+	goodfx
+;
+
+: specialex-dingus
+	specialmode
+	16diffscalar
+	goodfx
+;
+
+: fex-dingus
+	familiarmode
+	16diffscalar
+	goodfx
+;
+
+: shoot-dingus
+ 1 to shoot-mode
+ 9 to nearcanada-day
+ goodfx
+;
+
+: zun-dingus
+ 1 to zun-mode
+ 9 to nearcanada-day
+ goodfx
+;
+
+: siege-dingus
+ 1 to siege-mode
+ 15 to nearcanada-day
+ 13diffscalar
+ goodfx
+;
+
+: touhou-dingus
+ 1 to touhou-mode
+ 15 to nearcanada-day
+ goodfx
+;
+
+: hard-dingus
+	12 to nearcanada-day
+	1 to canada-mode
+	2diffscalar
+	goodfx
+;
+
+: magic-dingus
+	12 to nearcanada-day
+	1 to magic-mode
+	10diffscalar
+	goodfx
+;
+
+: general-dingus
+ 0 to shoot-mode
+ 0 to zun-mode
+ 0 to touhou-mode
+ 0 to canada-mode
+ 15 to nearcanada-day
+ 1 to easybandit-mode
+ goodfx
+;
+
+
+: long-dingus
+	25 to nearcanada-day
+	1 to easybandit-mode
+	goodfx
+;
+
+: endless-dingus
+	1000 to nearcanada-day
+	15diffscalar
+	goodfx
+;
+
+: diff-add
+  road{ diff-scalar ++ }
+  goodfx
+;
+
+: diff-minus 
+  road{ diff-scalar -- }
+  goodfx
+;
+
+: day-add
+  road{ nearcanada-day ++ }
+  goodfx
+;
+
+: day-minus 
+  road{ nearcanada-day -- }
+  goodfx
+;
+
+: dingus-menu-setup-3 args( me )
+	menustart
+   ' shoot-dingus "无近战攻击模式" menuadd
+   ' touhou-dingus "东方角色模式" menuadd
+   ' siege-dingus "围城模式" menuadd
+   ' hard-dingus "困难模式" menuadd
+   ' magic-dingus "魔法模式" menuadd
+   // ' diff-add "ENHANCE THE DIFFCULTY" menuadd
+   // ' diff-minus "SUNTRACT THE DIFFCULTY" menuadd
+   // ' day-add "ENHANCE THE DAY TO CANADA" menuadd
+   // ' day-minus "SUNTRACT THE DAY TO CANADA" menuadd
+   ' dingus-out "离开" menuadd
+;
+   
+: dingus-menu-setup-2 args( me )
+	menustart
+   ' specialex-dingus "特殊角色模式 EX" menuadd 
+   ' fex-dingus "老友模式 EX" menuadd
+   ' endless-dingus "无尽模式" menuadd
+   ' long-dingus "长途旅行模式" menuadd
+   ' dingus-out "离开" menuadd
+;
+
+: dingus-menu-setup args( me )
+	menustart
+	' quick-dingus "速死模式" menuadd
+	' marathon-dingus "马拉松模式" menuadd
+	' d-dingus "更致命模式" menuadd
+	' s-dingus "特殊角色模式" menuadd
+	' f-dingus "普通老友模式" menuadd
+	' short-dingus "短途旅行模式" menuadd
+	' general-dingus "普通模式" menuadd
+	' dingus-out "离开" menuadd
+;
+
+: mv-break
+	0 vehicle.which!
+	0 mv!
+;
+
+: dingus-break args( me )
+	mv@ <- me if mv-break then
+;
+
+: dingus-event args( me eventid )
+	<- eventid THING_EVENT_BREAK = if <- me dingus-break then;
+	<- eventid THING_EVENT_TIMER <> if then;
+
+	<- me .anim.extra@ if then;
+
+	<- me player .insideof? 0= if
+		0 <- me .anim.state!
+		<- me .dingus-cyoa-default
+	then;
+
+	<- me .retrigger_timer
+
+	1 <- me .repeating_timer
+
+	<- me .cyoa@ if
+		<- me dingus-menu-setup
+		0 <- me .cyoa!
+	then
+
+	<- me .vel.x@ 1 > if then;
+
+	// Car was started, do a bit of an engine rev
+	<- me .anim.substate@ if 
+		<- me .stun@ if 2 <- me .anim.counter@ + <- me .anim.counter! then
+		<- me .anim.counter@ 0= if 0 <- me .anim.substate! then;
+	then;
+
+	menurun
+;
+
+: dingus-event-2 args( me eventid )
+	<- eventid THING_EVENT_BREAK = if <- me dingus-break then;
+	<- eventid THING_EVENT_TIMER <> if then;
+
+	<- me .anim.extra@ if then;
+
+	<- me player .insideof? 0= if
+		0 <- me .anim.state!
+		<- me .dingus-cyoa-default
+	then;
+
+	<- me .retrigger_timer
+
+	1 <- me .repeating_timer
+
+	<- me .cyoa@ if
+		<- me dingus-menu-setup-2
+		0 <- me .cyoa!
+	then
+
+	<- me .vel.x@ 1 > if then;
+
+	// Car was started, do a bit of an engine rev
+	<- me .anim.substate@ if 
+		<- me .stun@ if 2 <- me .anim.counter@ + <- me .anim.counter! then
+		<- me .anim.counter@ 0= if 0 <- me .anim.substate! then;
+	then;
+
+	menurun
+;
+
+: dingus-event-3 args( me eventid )
+	<- eventid THING_EVENT_BREAK = if <- me dingus-break then;
+	<- eventid THING_EVENT_TIMER <> if then;
+
+	<- me .anim.extra@ if then;
+
+	<- me player .insideof? 0= if
+		0 <- me .anim.state!
+		<- me .dingus-cyoa-default
+	then;
+
+	<- me .retrigger_timer
+
+	1 <- me .repeating_timer
+
+	<- me .cyoa@ if
+		<- me dingus-menu-setup-3
+		0 <- me .cyoa!
+	then
+
+	<- me .vel.x@ 1 > if then;
+
+	// Car was started, do a bit of an engine rev
+	<- me .anim.substate@ if 
+		<- me .stun@ if 2 <- me .anim.counter@ + <- me .anim.counter! then
+		<- me .anim.counter@ 0= if 0 <- me .anim.substate! then;
+	then;
+
+	menurun
+;
+
+: .start-events
+	' dingus-event over .events!
+	30 over .repeating_timer
+	drop
+;
+
+: .start-events-2
+	' dingus-event-2 over .events!
+	30 over .repeating_timer
+	drop
+;
+
+: .start-events-3
+	' dingus-event-3 over .events!
+	30 over .repeating_timer
+	drop
+;
+
+: .as-current-machine args( dingus )
+	<- dingus .car-which use-cartype
+	<- dingus .car-variant vehicle.variant!
+
+	<- dingus .chassis@ to car-chassis
+	<- dingus .chassis_max@ to car-max-chassis
+	<- dingus .engine@ to car-engine  
+	<- dingus .engine_max@ to car-max-engine
+	<- dingus .armour@ to car-armor
+	<- dingus .armour_max@ to car-max-armor
+	<- dingus .carspeed@ to car-speed
+	<- dingus .carspeed_max@ to car-max-speed
+	<- dingus .mpg@ to car-mpg
+	<- dingus .repair@ to car-repair
+
+	<- dingus .start-events
+
+	<- dingus mv!
+;
+
+: .as-current-machine-2 args( dingus )
+	<- dingus .car-which use-cartype
+	<- dingus .car-variant vehicle.variant!
+
+	<- dingus .chassis@ to car-chassis
+	<- dingus .chassis_max@ to car-max-chassis
+	<- dingus .engine@ to car-engine  
+	<- dingus .engine_max@ to car-max-engine
+	<- dingus .armour@ to car-armor
+	<- dingus .armour_max@ to car-max-armor
+	<- dingus .carspeed@ to car-speed
+	<- dingus .carspeed_max@ to car-max-speed
+	<- dingus .mpg@ to car-mpg
+	<- dingus .repair@ to car-repair
+
+	<- dingus .start-events-2
+
+	<- dingus mv!
+;
+
+: .as-current-machine-3 args( dingus )
+	<- dingus .car-which use-cartype
+	<- dingus .car-variant vehicle.variant!
+
+	<- dingus .chassis@ to car-chassis
+	<- dingus .chassis_max@ to car-max-chassis
+	<- dingus .engine@ to car-engine  
+	<- dingus .engine_max@ to car-max-engine
+	<- dingus .armour@ to car-armor
+	<- dingus .armour_max@ to car-max-armor
+	<- dingus .carspeed@ to car-speed
+	<- dingus .carspeed_max@ to car-max-speed
+	<- dingus .mpg@ to car-mpg
+	<- dingus .repair@ to car-repair
+
+	<- dingus .start-events-3
+
+	<- dingus mv!
+;
+
+
+: get-into-machine
+    interactee .as-current-machine
+    interactee .dingus-cyoa-default
+	interactee player .enter
+;
+
+: get-into-machine-2
+    interactee .as-current-machine-2
+    interactee .dingus-cyoa-default
+	interactee player .enter
+;
+
+: get-into-machine-3
+    interactee .as-current-machine-3
+    interactee .dingus-cyoa-default
+	interactee player .enter
+;
+
+cyoa-choice: get-in-it
+
+	($ "载入中。" $) +text
+	get-into-machine
+;
+
+cyoa: machine-dingus
+	"模式混合器 1！" cyoa-title!
+		($ "天哪。" $) cyoa-text!
+		    choice( "调试" )choice: get-in-it
+			choice( "先别管它" )choice
+;
+
+cyoa-choice: get-in-it-2
+
+	($ "载入中。" $) +text
+	get-into-machine-2
+;
+
+cyoa: machine-dingus-2
+	"模式混合器 2！" cyoa-title!
+		($ "天哪。" $) cyoa-text!
+		    choice( "调试" )choice: get-in-it-2
+			choice( "先别管它" )choice
+;
+
+cyoa-choice: get-in-it-3
+
+	($ "载入中。" $) +text
+	get-into-machine-3
+;
+
+cyoa: machine-dingus-3
+	"模式混合器 3！" cyoa-title!
+		($ "天哪。" $) cyoa-text!
+		    choice( "调试" )choice: get-in-it-3
+			choice( "先别管它" )choice
+;
+
+} } }
+
+map{ regiondef{
+
+: dingus-machine spawn special_objects32_base_id 0x 8 + lt .spriteid! bbox immovable nohit
+cyoa{ ' machine-dingus cyoa! }
+;
+
+: dingus-machine-2 spawn special_objects32_base_id 0x 8 + lt .spriteid! bbox immovable nohit
+cyoa{ ' machine-dingus-2 cyoa! }
+;
+
+: dingus-machine-3 spawn special_objects32_base_id 0x 8 + lt .spriteid! bbox immovable nohit
+cyoa{ ' machine-dingus-3 cyoa! }
+;
+
+} }
+
+
+// 特殊
+
+cyoa{
+
+}
+map{ roomgen{
+	
+: idk-events args( me eventid ) 
+    
+	<- eventid THING_EVENT_TIMER <> if then;
+	 <- me -5 swap .vel.y!
+    <- me .pos particle{ new pos!
+		special_objects32_base_id 0x 98 + <- me .anim.state@ + spriteid!
+		<- me .anim.state@ not <- me .anim.state!
+		5 ticks!
+		0.3 clr.a!
+		0.5 clr.r!
+		0.5 clr.g!
+		1 clr.b!
+		0 global_colour!
+	}
+
+	// blink PLAY <ALIEN>
+	<- me .anim.substate@ 1+ dup <- me .anim.substate!
+	4 & if
+	    <- me 5 swap .vel.y!
+		<- me .pos particle{ new pos!
+			special_objects32_base_id 0x 9a + <- me .anim.substate@ 3 >> 1 & + spriteid!
+			5 ticks!
+            
+			<- me .anim.substate@ 45 * angle-colour rgb!
+
+			0 global_colour!
+		}
+	then
+	
+	5 <- me .timer!
+;
+
+: text-idk
+	spawn
+	street_tiles_base_id 7 + lt .spriteid!
+	 30 health! bbox
+	' idk-events events!
+	5 lt .timer!
+;
+	
+} }

@@ -1,0 +1,392 @@
+cyoa{ road{
+
+cyoa-bridge: recruit1-yes
+	ricon team-count 3 > if
+	($ "text-block.7448900386206234573" i18n.id! "YOU GOT LIKE A BILLION PEOPLE.
+	GO AWAY.
+	" 0 i18n.strlit! pbold .. "You'll have to clear a spot if you want this annoying person." 1 i18n.strlit! $) i18n.fmt cyoa-text!	badfx recruit-replace?
+	then;
+	recruitee character# cyoa-char-icon!
+	($ "text-block.12574660771043137986" i18n.id! "FINE, whatever!
+	" 0 i18n.strlit! pbold .. "The door opens and " 1 i18n.strlit! .. rname 0 i18n.arg! .. " comes out." 2 i18n.strlit! $) i18n.fmt cyoa-text! 2 300 tone
+		recruited recruitee .attitudeREV recruitee .witsREV judgerecruit
+;
+cyoa-choice: recruit1-no 
+	($ "text-block.8729028329442091632" i18n.id! "YOU ARE AN ESPECIALLY HUGE DINK.
+	YOU DINK.
+	" 0 i18n.strlit! pbold .. cname 0 i18n.arg! .. " is infuriated and smashes on the door for awhile. " 1 i18n.strlit! .. Thegroup 1 i18n.arg! .. " ends up leaving shortly after." 2 i18n.strlit! $) i18n.fmt cyoa-text! badfx temperREV temper-- attitudeREV attitude--
+;
+cyoa-bridge: recruit1-coolit
+	cpet? if
+		($ "text-block.6857937590527270127" i18n.id! cname 0 i18n.arg! .. " farts on the locked door." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.2491090776134517182" i18n.id! cname 0 i18n.arg! .. " tells the voice to " 0 i18n.strlit! .. "COOL IT." 1 i18n.strlit! pbold $) i18n.fmt
+	then cyoa-text!
+	cool-it-7 if
+		($ "text-block.2165638103266572824" i18n.id! "HHHHHHEH! YOU'RE ALRIGHT! " 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		team-count 3 > if
+			($ "text-block.9679360759949219325" i18n.id! "YOU HAVE TOO MANY PEOPLE, THOUGH.
+			" 0 i18n.strlit! rbold .. "The door stays shut unless you get rid of someone." 1 i18n.strlit! $) i18n.fmt +crtext badfx
+			recruit-replace?
+		else
+			($ "text-block.4019407306238132456" i18n.id! "OK, I'M IN!
+			" 0 i18n.strlit! rbold .. "The door opens and " 1 i18n.strlit! .. rname 0 i18n.arg! .. " comes out." 2 i18n.strlit! $) i18n.fmt +text goodfx
+			recruited recruitee .attitudeREV recruitee .witsREV
+		then
+	else cool-it++
+		($ "text-block.3016043890311193739" i18n.id! "SAY IT, DON'T SPRAY IT!
+		I HATE ANNOYING PEOPLE!
+		" 0 i18n.strlit! rbold .. "The voice refuses to open the door, and " 1 i18n.strlit! .. thegroup 0 i18n.arg! .. " ends up leaving." 2 i18n.strlit! $) i18n.fmt badfx +crtext
+	then attitudeREV witsREV
+;
+
+cyoa: recruit1
+	"cyoa-title.8201933193875052056" i18n.id! "The Dinkdoor: Door of Dinks" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	0 1 rnd recruitee .attitude!
+	0 1 rnd recruitee .wits!
+	WEAPON_OTAKU recruitee .weapona!
+	ricon
+	($ "text-block.8383091139446411736" i18n.id! Thegroup 0 i18n.arg! .. " comes across a house by the road. It's locked.
+	While trying to smash the door down, a voice calls out:
+	" 0 i18n.strlit! .. "HEY LEAVE MY DOOR ALONE YOU DINKS" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.17105786935631891427" i18n.id! "Try to Recruit" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit1-yes
+		someone charchoice( "choice-block.1620564893693531556" i18n.id! ": I'M NOT A DINK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit1-no
+		most-grating if 
+			charchoice( "choice-block.13474774569891178816" i18n.id! " tells voice to COOL IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: recruit1-coolit
+		then
+;
+
+cyoa-choice: recruit2-yes
+	ricon
+	team-count 3 > if
+		($ "text-block.933053654317336523" i18n.id! rname 0 i18n.arg! .. " says that there are too many people in your car already, and that " 0 i18n.strlit! .. rhe 1 i18n.arg! .. "'ll be fine staying put for awhile longer.
+		Ditch someone to make room:" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		recruit-replace?
+	then;
+	($ "text-block.15055666293596880964" i18n.id! "Sure, I'll join! I was running out of food, anyway.
+	" 0 i18n.strlit! pbold .. rname 0 i18n.arg! .. " is now part of the team!
+	" 1 i18n.strlit! .. rname 1 i18n.arg! .. " brings along some food supplies! Bonus!
+	Onward to Canada!" 2 i18n.strlit! $) i18n.fmt cyoa-text! 2 300 tone
+	6 LOOT_FOOD trunk.loot+ recruitee .recruit recruitee .temperREV recruitee .witsREV
+	gstats{ ugnome-extraZP 2 > if 1 zombop+! then }
+	judgerecruit
+;
+
+cyoa-choice: recruit2-rob
+	solo if
+	($ "text-block.14048205430252165861" i18n.id! cname 0 i18n.arg! .. " robs " 0 i18n.strlit! .. rname 1 i18n.arg! .. ".
+	This is probably why your group has just one person in it." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	else
+	($ "text-block.11170004514991149125" i18n.id! cname 0 i18n.arg! .. " convinces the group to rob " 0 i18n.strlit! .. rname 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	cchar ' .morale-- foreach-team-char-except
+	cchar ' .loyalty-- foreach-team-char-except
+	then
+	6 LOOT_FOOD trunk.loot+ loyaltyREV badfx
+;
+cyoa-choice: recruit2-coolit
+	cpet? if
+		($ "text-block.9239399320603540580" i18n.id! cname 0 i18n.arg! .. " farts. It echoes in the grocery store." 0 i18n.strlit! pbold $) i18n.fmt
+	else
+		($ "text-block.2487034291047645441" i18n.id! cname 0 i18n.arg! .. " tells " 0 i18n.strlit! .. rname 1 i18n.arg! .. " to " 1 i18n.strlit! .. "COOL IT." 2 i18n.strlit! pbold $) i18n.fmt
+	then cyoa-text!
+	cool-it-7 if
+		($ "text-block.2039041864326384177" i18n.id! rHe 0 i18n.arg! .. " is impressed by this devil-may-care attitude!" 0 i18n.strlit! $) i18n.fmt +crtext
+		team-count 3 > if
+			($ "text-block.13209086628979197135" i18n.id! "Here, take a bunch of food I had stored up!
+			" 0 i18n.strlit! pbold .. "The team goes on their way with the food." 1 i18n.strlit! $) i18n.fmt +crtext goodfx 15 trunk-food+
+		else
+			($ "text-block.11167892407687646870" i18n.id! "Let me come with you! I have a bunch of food!" 0 i18n.strlit! pbold $) i18n.fmt +crtext goodfx
+			recruited recruitee .temperREV recruitee .witsREV 15 trunk-food+
+			most-paranoid if recruitee .attitudeREV then
+		then
+	else cool-it++
+		($ "text-block.7085870113102894288" i18n.id! rname 0 i18n.arg! .. " is mostly just confused by this.
+		" 0 i18n.strlit! .. "What? I wasn't doing anything...
+		" 1 i18n.strlit! pbold .. " Wow! What a nerd! " 2 i18n.strlit! .. Thegroup 1 i18n.arg! .. " leaves " 3 i18n.strlit! .. rhim 2 i18n.arg! .. "." 4 i18n.strlit! $) i18n.fmt badfx +crtext
+	then attitudeREV witsREV
+;
+
+cyoa: recruit2
+	"cyoa-title.2073575972003334021" i18n.id! "Grocery Squatter" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	5 6 rnd recruitee .composure!
+	5 6 rnd recruitee .wits!
+	3 4 rnd recruitee .morale!
+	50 %chance if 0 1 else 5 6 then rnd recruitee .attitude!
+	WEAPON_FRYING recruitee .weapona!
+	ricon
+	($ "text-block.9514802677622468265" i18n.id! Thegroup 0 i18n.arg! .. " is about to break into a small, fortified grocery store, but then finds " 0 i18n.strlit! .. rname 1 i18n.arg! .. " already living inside!
+	" 1 i18n.strlit! .. rHe 2 i18n.arg! .. " seems like a calm, clever person." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.10138113720704770239" i18n.id! "Ask " 0 i18n.strlit! .. rname 0 i18n.arg! .. " to join" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit2-yes
+		choice( "choice-block.17138274821660846374" i18n.id! "Leave " 0 i18n.strlit! .. rname 0 i18n.arg! .. " alone" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+		weaselest-pass if
+			weaselest charchoice( "choice-block.6205015713858586039" i18n.id! ": Let's rob this dingus!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit2-rob
+		then
+		most-grating if 
+			charchoice( "choice-block.12611070120796283599" i18n.id! " tells " 0 i18n.strlit! .. rname 0 i18n.arg! .. " to COOL IT" 1 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: recruit2-coolit
+		then
+;
+
+cyoa: recruit3
+	"cyoa-title.3640415378973022736" i18n.id! "Kinda Pushy" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	recruitee character# cyoa-char-icon!
+	0 1 rnd recruitee .composure!
+	5 6 rnd recruitee .attitude!
+	4 5 rnd recruitee .morale!
+	4 recruitee 50 %chance if .strength! else .shooting! then
+	WEAPON_BASEBALL recruitee .weapona!
+	($ "text-block.3184321366976621741" i18n.id! Thegroup 0 i18n.arg! .. " finds another traveller by the roadside, named " 0 i18n.strlit! .. rname 1 i18n.arg! .. ".
+	" 1 i18n.strlit! .. rHe 2 i18n.arg! .. " insists on joining the group, immediately. " 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	solo if
+		($ "text-block.6114207979944197858" i18n.id! thegroup 0 i18n.arg! .. " considers the benefits of " 0 i18n.strlit! .. ghis 1 i18n.arg! .. " LONE WOLF strategy so far. Should " 1 i18n.strlit! .. gthey 2 i18n.arg! .. " recruit " 2 i18n.strlit! .. rname 3 i18n.arg! .. "?" 3 i18n.strlit! $) i18n.fmt +crtext
+		recruit-yesno
+	then;
+	team-count 4 < if
+		($ "text-block.16945519276975659429" i18n.id! Thegroup 0 i18n.arg! .. " isn't even given a choice.
+		" 0 i18n.strlit! .. rname 1 i18n.arg! .. " joins the party! Onward to Canada?" 1 i18n.strlit! $) i18n.fmt +text
+		recruitee .recruit recruitee .attitudeREV recruitee .temperREV
+		gstats{ ugnome-extraZP 2 > if 1 zombop+! then }
+		judgerecruit
+	then;
+		"cyoa-text-append.9410393477509608640" i18n.id! "The car is already full! Someone will have to be kicked out of the group to make room:" 0 i18n.strlit! i18n.id@ +text
+		recruit-replace?
+;
+
+// Possible stat bonus recruit events
+
+: recruit-intro
+	char-gen to recruitee ricon
+	($ "text-block.15157759319563375232" i18n.id! Thegroup 0 i18n.arg! .. " finds a new person, " 0 i18n.strlit! .. rname 1 i18n.arg! .. ".
+	" 1 i18n.strlit! .. rHe 2 i18n.arg! .. " is alone, and wants to join the team!" 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+;
+
+: recruit-confirm
+	choosechar
+	($ cname .. 
+	1 5 rnd case
+		1 of " vouches for this claim." endof
+		2 of " trusts this based on " .. chis .. " experience." endof
+		3 of " thinks that " .. rhe .. " is telling the truth." endof
+		4 of " has a good feeling about this person." endof
+		5 of " has a gut feeling that this is the truth." endof
+	endcase
+	$) +crtext recruitee
+;
+
+: recruit-scoff
+	choosechar
+	($ cname .. 
+	1 6 rnd case
+		1 of " seriously doubts this." endof
+		2 of " rolls " .. chis .. " eyes at this obvious lie." endof
+		3 of " thinks that " .. rhe .. " is lying." endof
+		4 of " has a very bad feeling about this person." endof
+		5 of " has a gut feeling that this is a lie." endof
+		6 of " knows that something is off about " .. rname .. "." endof
+	endcase
+	$) +crtext recruitee .loyaltyREV recruitee
+;
+
+: recruit-strength-flavor
+	1 6 rnd case
+		1 of " flexes in a dramatic way to prove it." endof
+		2 of " talks about a past life as a lumberjack." endof
+		3 of " talks about a former life as a bodybuilder." endof
+		4 of " boasts about being a former 'caged pit deathmatch' fighter." endof
+		5 of " bends a spoon, very aggressively." endof
+		6 of " flexes and grunts HARD, beads of sweat forming on forehead." endof
+	endcase
+;
+
+: recruit-fitness-flavor
+	1 6 rnd case
+		1 of " reveals that " .. rhe .. " was a track star in college." endof
+		2 of " does a clumsy half-cartwheel. Maybe it's an off day for " .. rhim .. "?" endof
+		3 of " shows off an elaborate stretching routine to prove it." endof
+		4 of " jogs in place for a bit. It looks ok? There's little to no wheezing..." endof
+		5 of " does a quick little dance. Then " .. rname .. " stops, saying to recruit " .. rhim .. " for more." endof
+		6 of " boasts about how " .. rhe .. " used to be an olympic athlete." endof
+	endcase
+;
+
+: recruit-shooting-flavor
+	1 6 rnd case
+		1 of " talks about " .. rhis .. " favorite guns, though it's worrying that " .. rhe .. " pronounces 'guns' wrong." endof
+		2 of " talks about a past life as a police officer. 'Not just any cop, a supercop'." endof
+		3 of " talks about all " .. rhis .. " shooting trophies and trophies for best guns." endof
+		4 of " refuses to prove " .. rhe .. "'s a good shot because " .. rhis .. " finger hurts right now. Suspicious." endof
+		5 of " twirls a pistol around, before accidentally dropping and breaking it." endof
+		6 of " shoots a rubber band off " .. rhis .. " finger to show off " .. rhis .. " aim, but misses." endof
+	endcase
+;
+
+: recruit-medical-flavor
+	1 6 rnd case
+		1 of " spouts a bunch of medicalish jargon. Seems plausible?" endof
+		2 of " is evasive when asked what " .. rhis .. " practice was." endof
+		3 of " nearly admits that " .. rhe .. " wasn't a 'doctor-doctor', but catches " .. rhim .. "self." endof
+		4 of " talks about " .. rhis .. " long career in healthcare." endof
+		5 of " says that " .. rhe .. " never had a degree, but learned a lot 'on the streets'." endof
+		6 of " twirls a scalpel around like an expert, but then drops it into a storm drain." endof
+	endcase
+;
+
+: recruit-mechanical-flavor
+	1 6 rnd case
+		1 of " discusses car repair, but its hard to tell if " .. rhe .. "'s bluffing or not." endof
+		2 of " talks about how " .. rhe .. " used to own a repair shop." endof
+		3 of " says " .. rhe .. " used to be an engineer, but is evasive about what kind." endof
+		4 of " drones on about " .. rhis .. " lifelong passion for cars." endof
+		5 of " promises that if something breaks, " .. rhe .. " can fix it!" endof
+		6 of " smells like car oil, but maybe that's just poor hygiene." endof
+	endcase
+;
+
+: recruit-highstat 80 %chance if 4 else 5 then recruitee ;
+: recruit-liestat 0 1 rnd recruitee .loyalty! 0 2 rnd recruitee ;
+		
+
+cyoa: recruit-strength
+	"cyoa-title.4816961440744109305" i18n.id! "Strong Stranger" 0 i18n.strlit! i18n.id@ cyoa-title!
+	recruit-intro
+	WEAPON_SLEDGE recruitee .weapona!
+	($ "text-block.12194192980131677000" i18n.id! rname 0 i18n.arg! .. " claims to be really strong. " 0 i18n.strlit! .. rHe 1 i18n.arg! .. recruit-strength-flavor 2 i18n.arg! $) i18n.fmt +crtext
+	60 %chance if
+		recruit-highstat .strength!
+		strongest-pass if strongest recruit-confirm .strengthREV strengthREV
+		else
+			most-paranoid if recruit-confirm .strengthREV witsREV attitudeREV then 
+		then
+	else
+		recruit-liestat .strength!
+		strongest-pass if strongest recruit-scoff .strengthREV strengthREV
+		else
+			most-paranoid if recruit-scoff .strengthREV witsREV attitudeREV then
+		then
+	then
+	recruit-yesno
+;
+
+cyoa: recruit-fitness
+	"cyoa-title.10506447431427326101" i18n.id! "Recruitment of the Fittest" 0 i18n.strlit! i18n.id@ cyoa-title!
+	recruit-intro
+	WEAPON_HOCKEY recruitee .weapona!
+	($ "text-block.14185729800448263368" i18n.id! rname 0 i18n.arg! .. " claims to be physically fit. " 0 i18n.strlit! .. rHe 1 i18n.arg! .. recruit-fitness-flavor 2 i18n.arg! $) i18n.fmt +crtext
+	60 %chance if
+		recruit-highstat .fitness!
+		fittest-pass if fittest recruit-confirm .fitnessREV fitnessREV
+		else
+			most-paranoid if recruit-confirm .fitnessREV witsREV attitudeREV then 
+		then
+	else
+		recruit-liestat .fitness!
+		fittest-pass if fittest recruit-scoff .fitnessREV fitnessREV
+		else
+			most-paranoid if recruit-scoff .fitnessREV witsREV attitudeREV then
+		then
+	then
+	recruit-yesno
+;
+cyoa: recruit-shooting
+	"cyoa-title.8399506758217131797" i18n.id! "A New Gun in Town" 0 i18n.strlit! i18n.id@ cyoa-title!
+	recruit-intro
+	WEAPON_PISTOL recruitee .weapona!
+	($ "text-block.3105425329378551557" i18n.id! rname 0 i18n.arg! .. " claims to be a great shot with a gun. " 0 i18n.strlit! .. rHe 1 i18n.arg! .. recruit-shooting-flavor 2 i18n.arg! $) i18n.fmt +crtext
+	60 %chance if
+		recruit-highstat .shooting!
+		shootest-pass if shootest recruit-confirm .shootingREV shootingREV
+		else
+			most-paranoid if recruit-confirm .shootingREV witsREV attitudeREV then 
+		then
+	else
+		recruit-liestat .shooting!
+		shootest-pass if shootest recruit-scoff .shootingREV shootingREV
+		else
+			most-paranoid if recruit-scoff .shootingREV witsREV attitudeREV then
+		then
+	then
+	
+	recruit-yesno
+;
+cyoa: recruit-medical
+	"cyoa-title.8675715309081558562" i18n.id! "Medical Assistance" 0 i18n.strlit! i18n.id@ cyoa-title!
+	recruit-intro
+	WEAPON_MACHETE1 recruitee .weapona!
+	($ "text-block.8177038605637977405" i18n.id! rname 0 i18n.arg! .. " claims to be experienced in medical matters. " 0 i18n.strlit! .. rHe 1 i18n.arg! .. recruit-medical-flavor 2 i18n.arg! $) i18n.fmt +crtext
+	60 %chance if
+		recruit-highstat .medical!
+		medicalest-pass if medicalest recruit-confirm .medicalREV medicalREV
+		else
+			most-paranoid if recruit-confirm .medicalREV witsREV attitudeREV then 
+		then
+	else
+		recruit-liestat .medical!
+		medicalest-pass if medicalest recruit-scoff .medicalREV medicalREV
+		else
+			most-paranoid if recruit-scoff .medicalREV witsREV attitudeREV then
+		then
+	then	
+	
+	recruit-yesno
+;
+cyoa: recruit-mechanical
+	"cyoa-title.7898238661504659094" i18n.id! "Mechanic Service" 0 i18n.strlit! i18n.id@ cyoa-title!
+	recruit-intro
+	WEAPON_WRENCH recruitee .weapona!
+	($ "text-block.1755616906596921702" i18n.id! rname 0 i18n.arg! .. " claims to be great at fixing cars and machinery. " 0 i18n.strlit! .. rHe 1 i18n.arg! .. recruit-mechanical-flavor 2 i18n.arg! $) i18n.fmt +crtext
+	60 %chance if
+		recruit-highstat .mechanical!
+		mechanicest-pass if mechanicest recruit-confirm .mechanicREV mechanicREV
+		else
+			most-paranoid if recruit-confirm .mechanicREV witsREV attitudeREV then 
+		then
+	else
+		recruit-liestat .mechanical!
+		mechanicest-pass if mechanicest recruit-scoff .mechanicREV mechanicREV
+		else
+			most-paranoid if recruit-scoff .mechanicREV witsREV attitudeREV then
+		then
+	then
+	recruit-yesno
+;
+
+cyoa: recruit-dog-feed
+	ricon trunk-food 2 < if
+		"There wasn't enough food to spare for the dog.
+		It runs away when approached."  cyoa-text! badfx
+	then;
+	($ "text-block.4388206803088560868" i18n.id! Thegroup 0 i18n.arg! .. " lures " 0 i18n.strlit! .. rname 1 i18n.arg! .. " over with food. " 1 i18n.strlit! .. rHe 2 i18n.arg! .. " knows a good source of meals when " 2 i18n.strlit! .. rhe 3 i18n.arg! .. " sees it, and decides to stick around. " 3 i18n.strlit! $) i18n.fmt cyoa-text! 2 300 tone
+	-2 trunk-food+
+	team-count 3 > if
+		($ "text-block.8345139547037135924" i18n.id! "The group is full. Who would you like to replace to make room for " 0 i18n.strlit! .. rname 0 i18n.arg! .. "?" 1 i18n.strlit! $) i18n.fmt +crtext
+			' recruit-replace cyoa-team-choice
+			choice( "choice-block.13258562917499374677" i18n.id! "Leave " 0 i18n.strlit! .. rname 0 i18n.arg! .. " behind" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then;
+		recruited
+;
+
+cyoa: recruit-dog
+	"cyoa-title.8406083981933849174" i18n.id! "Dog Recruitment" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee ricon
+	recruitee .doggify
+	($ "text-block.11076639646883629006" i18n.id! "There is a dog wandering nearby. It's keeping its distance, but watching " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " with guarded interest.
+	It's become rare to see a dog that trusts people." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone foodamt
+		choice( "choice-block.7073588342847352261" i18n.id! "Recruit dog - 2 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit-dog-feed
+		choice( "choice-block.7681487505486485211" i18n.id! "Leave the dog alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: recruit-dogpal
+	"cyoa-title.5996852604117420395" i18n.id! "Dog Magnet!" 0 i18n.strlit! i18n.id@ cyoa-title!
+	choosedogpal
+	char-gen to recruitee ricon
+	recruitee .doggify
+	($ "text-block.4059388021353941894" i18n.id! cname 0 i18n.arg! .. " is a lightning rod, but for dogs!
+	A dog approaches " 0 i18n.strlit! .. thegroup-him 1 i18n.arg! .. " out of nowhere. It seems eager to join up!" 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		recruit-yesno
+;
+
+} }
+
+

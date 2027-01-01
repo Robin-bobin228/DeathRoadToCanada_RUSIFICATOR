@@ -1,0 +1,627 @@
+// Gnome Costs
+
+10 constant GNOMECOST_1
+20 constant GNOMECOST_2
+30 constant GNOMECOST_3
+50 constant GNOMECOST_5
+
+gstats{
+
+: gnome-unlocktally
+// 0
+//	trait-specialist 0 > if 1 else 0 then +
+;
+
+// Increase this number as more unlocks are added
+: gnome-unlockcalc
+	28 ugnome-unlocks -
+;
+
+: gnome-remaining
+	gnome-unlockcalc 0 > if ($ "text-block.2754416928836492769" i18n.id! " UNLOCKS LEFT: " 0 i18n.strlit! pbold .. gnome-unlockcalc 0 i18n.arg! $) i18n.fmt +text then
+;
+
+: gnome-stockleft
+	gnome-unlockcalc
+;
+
+}
+
+: gnome-buy! args( name cost ) 
+	($ "text-block.16851988533729175894" i18n.id! "YOU UNLOCKED: " 0 i18n.strlit! .. <- name pbold 0 i18n.arg! $) i18n.fmt text!
+	gstats{ ' ugnome-unlocks ++ }
+	<- cost zp-buy!	goodfx
+;
+
+: gnome-confirm! args( name cost handler exit )
+	<- name cyoa-title!
+	// ($ "text-block.217815717796880467" i18n.id! <- name 0 i18n.arg! .. ": " 0 i18n.strlit! $) i18n.fmt text!
+	choice( "choice-block.10335699275911193696" i18n.id! "BACK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice <- exit cyoa-choice-handler!
+	gstats{ zombo-point } <- cost 1 - > if
+		choice( "choice-block.10432368168161035135" i18n.id! "Unlock " 0 i18n.strlit! .. <- name pbold 0 i18n.arg! .. "! - " 1 i18n.strlit! .. <- cost 1 i18n.arg! .. " ZP" 2 i18n.strlit! pbold $) i18n.fmt ($ swap )choice <- handler cyoa-choice-handler!
+	then 
+		($ "text-block.1177480170936854600" i18n.id! "Costs " 0 i18n.strlit! .. <- cost 0 i18n.arg! .. " ZP to unlock!" 1 i18n.strlit! $) i18n.fmt rbold +crtext zptally
+;
+
+(*
+cyoa: ugnome--buy
+	gstats{ to ugnome- }
+	ugnome- gnome-buy!
+	"cyoa-title.3021839725951415992" i18n.id! "" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.9322716791471645439" i18n.id! "" 0 i18n.strlit! i18n.id@ +crtext ;
+cyoa-blank: ugnome--view
+	"cyoa-text.11982634920398145919" i18n.id! "" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.15252082081531989334" i18n.id! "Increases your maximum ZP to 15!
+	" 0 i18n.strlit! .. "NOTE:" 1 i18n.strlit! pbold .. " You can unlock this for free by winning the game in any mode." 2 i18n.strlit! $) i18n.fmt +crtext
+	ugnome- ' ugnome--buy ' gnomeback gnome-confirm! ;
+*)
+
+: gnomewallet-say
+	"cyoa-text.11583826939378160737" i18n.id! "I MADE YOU A LITTLE WALLET
+	THAT WILL LET YOU HOLD MORE ZOMBO POINTS
+	IT'S MORE OF A COINPURSE" 0 i18n.strlit! i18n.id@ pbold text!
+;
+: gnomewallet-buysay
+	"cyoa-title.15223797860045461917" i18n.id! "MAXIMUM ZOMBO POINT INCREASE!" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.2648748931586047926" i18n.id! "Zombo Point Cap Increased!" 0 i18n.strlit! i18n.id@ +crtext
+;
+	
+: ugnome-max1 "Max ZP Increase (15)" GNOMECOST_1 ;
+: ugnome-max2 "Max ZP Increase (20)" 15 ;
+: ugnome-max3 "Max ZP Increase (30)" GNOMECOST_2 ;
+: ugnome-max5 "Max ZP Increase (50)" GNOMECOST_3 ;
+: ugnome-maxC "Cheevos to Max ZP" GNOMECOST_5 ;
+: ugnome-toilet1 "Toilet Upgrade I" GNOMECOST_1 ;
+: ugnome-toilet2 "Toilet Upgrade II" GNOMECOST_2 ;
+: ugnome-toilet3 "Toilet Upgrade III" GNOMECOST_3 ;
+: ugnome-toilet4 "Toilet Upgrade ULTIMATE" GNOMECOST_5 ;
+: ugnome-trader1 "Trader Camp Gnome" GNOMECOST_1 ;
+: ugnome-trader2 "Trader Gnome Upgrade" GNOMECOST_2 ;
+: ugnome-trader3 "Trader Gnome ULTIMATE" GNOMECOST_3 ;
+: ugnome-extraZP1 "Extra ZP I" 5 ;
+: ugnome-extraZP2 "Extra ZP II" GNOMECOST_1 ;
+: ugnome-extraZP3 "Extra ZP III" 15 ;
+: ugnome-extraZP4 "Extra ZP ULTIMATE" GNOMECOST_2 ;
+: ugnome-raretrader1 "More Rare Traders I" GNOMECOST_1 ;
+: ugnome-raretrader2 "More Rare Traders II" GNOMECOST_2 ;
+: ugnome-raretrader3 "More Rare Traders III" GNOMECOST_3 ;
+: ugnome-raretrader4 "More Rare Traders MAX" GNOMECOST_5 ;
+: ugnome-rarelocs1 "Rare Finder I" GNOMECOST_2 ;
+: ugnome-rarelocs2 "Rare Finder II" GNOMECOST_3 ;
+: ugnome-rarelocs3 "Rare Finder III" GNOMECOST_5 ;
+: ugnome-rarelocs4 "Rare Finder ULTIMATE" GNOMECOST_5 ;
+: ugnome-jerkstore1 "Challenge Hut" GNOMECOST_3 ;
+
+: ugnome-max6 "Max ZP Increase (75)" GNOMECOST_5 ;
+: ugnome-max7 "Max ZP Increase (99)" 75 ;
+: ugnome-tnomemax1 "DOUBLE TNOMEY" 75 ;
+: ugnome-tnomemax2 "TRIPLE TNOMEY" 99 ;
+	
+cyoa: ugnome-ZPmax1-buy
+	gstats{ 15 to ZOMBOP_CAP }
+	ugnome-max1 gnome-buy!
+	gnomewallet-buysay ;
+cyoa-blank: ugnome-ZPmax1
+	gnomewallet-say
+	($ "text-block.15252082081531989334" i18n.id! "Increases your maximum ZP to 15!
+	" 0 i18n.strlit! .. "NOTE:" 1 i18n.strlit! pbold .. " You can unlock this for free by winning the game in any mode." 2 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-max1 ' ugnome-ZPmax1-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-ZPmax2-buy
+	gstats{ 20 to ZOMBOP_CAP }
+	ugnome-max2 gnome-buy!
+	gnomewallet-buysay ;
+cyoa-blank: ugnome-ZPmax2
+	gnomewallet-say
+	($ "text-block.12001728390478269679" i18n.id! "Increases your maximum ZP to 20!
+	" 0 i18n.strlit! .. "NOTE:" 1 i18n.strlit! pbold .. " You can unlock this for free by winning the game in Deadlier Road mode!" 2 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-max2 ' ugnome-ZPmax2-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-ZPmax3-buy
+	gstats{ 30 to ZOMBOP_CAP }
+	ugnome-max3 gnome-buy!
+	gnomewallet-buysay ;
+cyoa-blank: ugnome-ZPmax3
+	"cyoa-text.1947544406260569903" i18n.id! "I MADE YOU A BIGGER WALLET
+	THAT WILL LET YOU HOLD MORE ZOMBO POINTS
+	IT'S NEARLY A PURSE" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.17923100608845923409" i18n.id! "Increases your maximum ZP to 30! The most expensive Trait or Perk is well under 30 points, but Unomey caters to a more upscale clientele." 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-max3 ' ugnome-ZPmax3-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-ZPmax5-buy
+	gstats{ 50 to ZOMBOP_CAP }
+	ugnome-max5 gnome-buy!
+	gnomewallet-buysay ;
+cyoa-blank: ugnome-ZPmax5
+	"cyoa-text.2188846195197158330" i18n.id! "YOU SEEMED TO LIKE THE LAST PURSE I MADE YOU
+	SO HERE'S A BETTER PURSE
+	VERY FASHIONABLE" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.1182254527075788978" i18n.id! "Increases your maximum ZP to 50! This lets you buy Unomey's more expensive unlocks." 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-max5 ' ugnome-ZPmax5-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-ZPmax6-buy
+	gstats{ 75 to ZOMBOP_CAP }
+	ugnome-max6 gnome-buy!
+	gnomewallet-buysay ;
+cyoa-blank: ugnome-ZPmax6
+	"cyoa-text.5189029057647112530" i18n.id! "A NEW BREAKTHROUGH
+	BUT IS THE PERFECT PURSE REALLY POSSIBLE?
+	MAYBE IN SOME SHINING FUTURE" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.13364592908734279347" i18n.id! "Increases your maximum ZP to 75! This lets you hoard even more points!" 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-max6 ' ugnome-ZPmax6-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-ZPmax7-buy
+	gstats{ 99 to ZOMBOP_CAP }
+	ugnome-max7 gnome-buy!
+	gnomewallet-buysay ;
+cyoa-blank: ugnome-ZPmax7
+	"cyoa-text.14831543231042527181" i18n.id! "THEY SAID IT COULD NOT BE DONE
+	THE ULTIMATE PURSE
+	IT'S A TINY PURSE THAT GOES ON THE LAST ONE" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.12373737099681103066" i18n.id! "Increases your maximum ZP to 99! The final ZP upgrade!" 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-max7 ' ugnome-ZPmax7-buy ' gnomeback gnome-confirm! ;
+
+cyoa: ugnome-toilet1-buy
+	gstats{ 1 to ugnome-toilet }
+	ugnome-toilet1 gnome-buy!
+	"cyoa-title.18432247957363188822" i18n.id! "TOILET POWER INCREASED!" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.7718949631967849580" i18n.id! "Toilets may now have 2 gas!" 0 i18n.strlit! i18n.id@ +crtext ;
+cyoa-blank: ugnome-toilet1-view
+	"cyoa-text.7411688685030231933" i18n.id! "I HEARD HUMANS WERE OBSESSED WITH TOILETS" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.11511352213721677814" i18n.id! "Unomey gives you a look of pure disgust.
+	Upgrades toilets. Now they'll have 2 gas instead of 1. Maybe it adds up?" 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-toilet1 ' ugnome-toilet1-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-toilet2-buy
+	gstats{ 2 to ugnome-toilet }
+	ugnome-toilet2 gnome-buy!
+	"cyoa-title.2468824873796941139" i18n.id! "ENVIRONMENTAL STORYTELLING" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.16431688591599760595" i18n.id! "Toilets may now have 2 bullets!
+	Famous game designer Ken Levine calls this " 0 i18n.strlit! .. "environmental storytelling" 1 i18n.strlit! pbold .. ".
+	Every toilet with bullets in it tells a story." 2 i18n.strlit! $) i18n.fmt +crtext ;
+cyoa-blank: ugnome-toilet2-view
+	"cyoa-text.11511514812102130484" i18n.id! "WOW LOOK AT YOU GO WITH THE TOILET UPGRADES" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.6535535973006633124" i18n.id! "Unomey scrunches up his nose in an even more exaggerated look of disgust.
+	Toilets can contain 2 bullets. Every little bit helps." 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-toilet2 ' ugnome-toilet2-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-toilet3-buy
+	gstats{ 3 to ugnome-toilet }
+	ugnome-toilet3 gnome-buy!
+	"cyoa-title.13645864301515843990" i18n.id! "TOILET SKELETONS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.18260937129325019762" i18n.id! "Toilets may now have rare and mysterious toilet loot!
+	This may include skeletons, which elevates the quality of " 0 i18n.strlit! .. "Toilet-Based Environmental Storytelling" 1 i18n.strlit! pbold .. " even further.
+	Toilets will also now have a higher loot chance!" 2 i18n.strlit! $) i18n.fmt +crtext ;
+cyoa-blank: ugnome-toilet3-view
+	"cyoa-text.1380612564081167768" i18n.id! "DISGUSTING" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.10570845513875436648" i18n.id! "Unomey just has a look of blank contempt towards you at this point.
+	Toilets may rarely contain something mysterious. Toilets also will get a 30% chance to contain toilet loot, up from the default 20%" 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-toilet3 ' ugnome-toilet3-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-toilet4-buy
+	gstats{ 4 to ugnome-toilet }
+	ugnome-toilet4 gnome-buy!
+	"cyoa-title.10978554322259389227" i18n.id! "HEAVEN'S TOILET: THE ULTIMATE TOILET" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.3278870990368269750" i18n.id! "Toilets have ascended to their final form!" 0 i18n.strlit! i18n.id@ fbold +crtext
+	($ "text-block.16641802520886623259" i18n.id! "Toilet Genies now occur every 50 opened toilets!
+	Death Road to Canada represents the ULTIMATE in " 0 i18n.strlit! .. "Toilet-Based Interactive Fiction!" 1 i18n.strlit! pbold .. " Enjoy!" 2 i18n.strlit! $) i18n.fmt +crtext ;
+cyoa-blank: ugnome-toilet4-view
+	"cyoa-text.1700990141798635412" i18n.id! "SO DO HUMANS WORSHIP THE TOILETS OR WHAT
+	IS OPENING THEM A RITUAL?
+	WHAT IS WRONG WITH YOU" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.12643016892881761628" i18n.id! "With this final toilet upgrade, you only need to open 50 toilets to summon the Toilet Genie, instead of 100!
+	" 0 i18n.strlit! .. "NOTE:" 1 i18n.strlit! pbold .. " I'm being serious." 2 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-toilet4 ' ugnome-toilet4-buy ' gnomeback gnome-confirm! ;
+		
+cyoa: ugnome-trader1-buy
+	gstats{ 1 to ugnome-trader }
+	ugnome-trader1 gnome-buy!
+	"cyoa-title.18420455721585077847" i18n.id! "TNOMEY THE TRADE GNOME UNLOCKED" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.3824568757166043759" i18n.id! "Unlock 20 Zombo Point options by upgrading him!" 0 i18n.strlit! i18n.id@ +crtext ;
+cyoa-blank: ugnome-trader1-view
+	"cyoa-text.6075193616676009504" i18n.id! "MY PAL TNOMEY WILL GIVE YOU A GOOD DEAL
+	HE'LL START LOITERING AROUND TRADER CAMPS!" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.11797055494732283181" i18n.id! "Lets you buy a little bit of extra supplies from Tnomey, the Trade Gnome. He takes ZP as currency, and you may buy one thing from him per game. Besides supplies, he may also sell an extra recruit!" 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-trader1 ' ugnome-trader1-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-trader2-buy
+	gstats{ 2 to ugnome-trader }
+	ugnome-trader2 gnome-buy!
+	"cyoa-title.17265321706906041457" i18n.id! "TNOMEY THE TRADE GNOME UPGRADED" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.336821176088813903" i18n.id! "Unlock a 30 ZP tier of items in his final upgrade!" 0 i18n.strlit! i18n.id@ +crtext ;
+cyoa-blank: ugnome-trader2-view
+	"cyoa-text.3926658075012454867" i18n.id! "HOW DOES HE SELL THESE RODENTS?
+	HE HAS THEM ALL STUFFED INTO A SACK" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.15997022734608462530" i18n.id! "This will upgrade the Trade Gnome to carry items worth 20 ZP. This will be an extra option in every shop, in addition to his 10 ZP item. He may sell cheap weapons and battle rodents!" 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-trader2 ' ugnome-trader2-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-trader3-buy
+	gstats{ 3 to ugnome-trader }
+	ugnome-trader3 gnome-buy!
+	"cyoa-title.1932572813988701019" i18n.id! "ULTIMATE TRADE GNOME DELUXE ULTRA" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.16437685869669194843" i18n.id! "Tnomey has reached his ultimate form!" 0 i18n.strlit! i18n.id@ fbold +crtext ;
+cyoa-blank: ugnome-trader3-view
+	"cyoa-text.5116823386950136056" i18n.id! "SOMEONE'S A BIG SPENDER
+	WITH A NOSE FOR GNOMISH DEALS
+	IT'S YOUUUUU" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.16593868138413227012" i18n.id! "This will upgrade the Trade Gnome to also carry items worth 30 ZP. He may sell some new weapons and random rare characters!" 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-trader3 ' ugnome-trader3-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-extraZP1-buy
+	gstats{ 1 to ugnome-extraZP }
+	ugnome-extraZP1 gnome-buy!
+	"cyoa-title.12517948817316169070" i18n.id! "HERO OF THE ZOMBOCALYPSE" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.17179166373490738219" i18n.id! "You now get 1 ZP for every successful rescue!" 0 i18n.strlit! i18n.id@ +crtext ;
+cyoa-blank: ugnome-extraZP1-view
+	"cyoa-text.17512606726945859324" i18n.id! "WHEN YOU RESCUE SOMEONE
+	YOU SHOULD PROBABLY SHAKE THEM DOWN
+	FOR THEIR SWEET ZOMBO POINTS" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.9516114747481789143" i18n.id! "Get 1 ZP every time you rescue a person or dog!
+	" 0 i18n.strlit! .. "NOTE:" 1 i18n.strlit! pbold .. " For normal rescues only, rare rescues don't count." 2 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-extraZP1 ' ugnome-extraZP1-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-extraZP2-buy
+	gstats{ 2 to ugnome-extraZP }
+	ugnome-extraZP2 gnome-buy!
+	"cyoa-title.73973536198102259" i18n.id! "BUYER REWARDS PROGRAM" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.8536676208642221721" i18n.id! "You now get 1 ZP for each sale to the weapons buyers!" 0 i18n.strlit! i18n.id@ +crtext ;
+cyoa-blank: ugnome-extraZP2-view
+	"cyoa-text.11997793919953599806" i18n.id! "I HAVE A SPECIAL DEAL WITH THE WEAPON BUYERS
+	SO THEY AND TNOMEY CAN BOTH RIP YOU OFF BETTER
+	IT IS WHAT GNOMES CALL A WIN-WIN" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.9403965452044280003" i18n.id! "Get 1 ZP every time you sell an item to the weapons buyers!" 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-extraZP2 ' ugnome-extraZP2-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-extraZP3-buy
+	gstats{ 3 to ugnome-extraZP }
+	ugnome-extraZP3 gnome-buy!
+	"cyoa-title.9451804327905883863" i18n.id! "MAKING NEW FRIENDS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.17950890086880782617" i18n.id! "You now get 1 ZP for each time you get a new recruit!" 0 i18n.strlit! i18n.id@ +crtext ;
+cyoa-blank: ugnome-extraZP3-view
+	"cyoa-text.16164323302950029278" i18n.id! "ZOMBO POINTS FLOW THROUGH ALL LIFE
+	THEY ARE EXACTLY LIKE MIDI-CHLORIANS
+	GNOMES LOVE THE STAR WARS PREQUELS" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.4428131613319417530" i18n.id! "Get 1 ZP every time you recruit someone or something!" 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-extraZP3 ' ugnome-extraZP3-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-extraZP4-buy
+	gstats{ 4 to ugnome-extraZP }
+	ugnome-extraZP4 gnome-buy!
+	"cyoa-title.4807562755079851459" i18n.id! "MAKING NEW SKELETONS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.12269808707531991446" i18n.id! "You now get 1 ZP for each time an ally dies!" 0 i18n.strlit! i18n.id@ +crtext 
+	"cyoa-text.13178125748640170575" i18n.id! "THE ULTIMATE ZP GENERATOR" 0 i18n.strlit! i18n.id@ fbold +crtext ;
+cyoa-blank: ugnome-extraZP4-view
+	"cyoa-text.8226616331400164596" i18n.id! "I COULD START GIVING YOU A ZOMBO POINT
+	WHENEVER SOMEONE ON YOUR TEAM GETS KILLED
+	THIS SEEMS LIKE A PRETTY GOOD IDEA" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.16822303385272015209" i18n.id! "Get 1 ZP every time an ally dies!" 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-extraZP4 ' ugnome-extraZP4-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-raretrader1-buy
+	gstats{ 1 to ugnome-raretrader }
+	ugnome-raretrader1 gnome-buy!
+	"cyoa-title.10625334267517571833" i18n.id! "WEIRDER TRADERS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.4946309755953259064" i18n.id! "Rare Trader chance increased!
+	The chance has gone from 1/30 to 1/27!" 0 i18n.strlit! i18n.id@ +crtext ;
+cyoa-blank: ugnome-raretrader1-view
+	"cyoa-text.6091427647795192075" i18n.id! "IN TRADER CAMPS
+	SOMETIMES A REAL WEIRDO CAN SHOW UP
+	RARE TRADERS HAVE RARE DEALS" 0 i18n.strlit! i18n.id@ pbold text!
+	"cyoa-text.652087401735556471" i18n.id! "Normal chance of a Rare Trader is 1/30
+	This will increase the chance to 1/27!" 0 i18n.strlit! i18n.id@ +crtext
+	ugnome-raretrader1 ' ugnome-raretrader1-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-raretrader2-buy
+	gstats{ 2 to ugnome-raretrader }
+	ugnome-raretrader2 gnome-buy!
+	"cyoa-title.5868838788745265485" i18n.id! "EVEN WEIRDER TRADERS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.6159572775892631060" i18n.id! "Rare Trader chance increased!
+	The chance has gone from 1/27 to 1/24!" 0 i18n.strlit! i18n.id@ +crtext ;
+cyoa-blank: ugnome-raretrader2-view
+	"cyoa-text.8150959899748252857" i18n.id! "THERE ARE MANY RARE TRADERS
+	I HAVE SEEN A WITCH ONCE ALSO A WIZARD
+	SOME CAN BE RECRUITED FOR A BRIBE" 0 i18n.strlit! i18n.id@ pbold text!
+	"cyoa-text.652799562596245461" i18n.id! "Rare Traders chance will increase to 1/24!" 0 i18n.strlit! i18n.id@ +crtext
+	ugnome-raretrader2 ' ugnome-raretrader2-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-raretrader3-buy
+	gstats{ 3 to ugnome-raretrader }
+	ugnome-raretrader3 gnome-buy!
+	"cyoa-title.10406542023867299969" i18n.id! "MORE WEIRDERER TRADERS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.8473383755080677915" i18n.id! "Rare Trader chance increased!
+	The chance has gone from 1/24 to 1/21!" 0 i18n.strlit! i18n.id@ +crtext ;
+cyoa-blank: ugnome-raretrader3-view
+	"cyoa-text.10352925009917284364" i18n.id! "I'M PASSING OUT LOTS OF FLYERS
+	I DREW THEM WITH COLORED PENCILS
+	THIS WILL BRING THE BEST TRADERS IN" 0 i18n.strlit! i18n.id@ pbold text!
+	"cyoa-text.13879193926046060003" i18n.id! "Rare Traders chance will increase to 1/21!" 0 i18n.strlit! i18n.id@ +crtext
+	ugnome-raretrader3 ' ugnome-raretrader3-buy ' gnomeback gnome-confirm! ;
+
+cyoa: ugnome-raretrader4-buy
+	gstats{ 4 to ugnome-raretrader }
+	ugnome-raretrader4 gnome-buy!
+	"cyoa-title.10834055453491896821" i18n.id! "MOST WEIRDEST TRADERS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.3543024413893171648" i18n.id! "Rare Trader chance increased!
+	The chance has gone from 1/21 to 1/18!" 0 i18n.strlit! i18n.id@ +crtext
+	"cyoa-text.9223106421024968457" i18n.id! "You now have a higher chance of finding more than one Rare Trader per game!" 0 i18n.strlit! i18n.id@ fbold +crtext ;
+cyoa-blank: ugnome-raretrader4-view
+	"cyoa-text.9161059097562878019" i18n.id! "I CAN HIRE A GNOMISH SIGN SPINNER
+	LOTS MORE WEIRD TRADERS WILL SHOW UP
+	IT HEIGHTENS THE SHOPPING EXPERIENCE!" 0 i18n.strlit! i18n.id@ pbold text!
+	"cyoa-text.8740369820329673381" i18n.id! "Rare Traders chance will increase to 1/18!" 0 i18n.strlit! i18n.id@ +crtext
+	ugnome-raretrader4 ' ugnome-raretrader4-buy ' gnomeback gnome-confirm! ;
+
+cyoa: ugnome-rarelocs1-buy
+	gstats{ 1 to ugnome-rarelocs }
+	ugnome-rarelocs1 gnome-buy!
+	"cyoa-title.1595387782447007846" i18n.id! "EXOTIC LOCALES" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.13817105064701379854" i18n.id! "Chance of Rare Locations has increased from roughly 3/55 to 4/55!
+	You may also now find up to 4 Rare Locations in one game, up from 3!" 0 i18n.strlit! i18n.id@ +crtext ;
+cyoa-blank: ugnome-rarelocs1-view
+	"cyoa-text.11873306967107806679" i18n.id! "I'M SELLING THESE SPECIAL MAPS
+	I DREW THEM WITH COLORED PENCILS" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.17271513727954692218" i18n.id! "Chance of Rare Locations will slightly increase! You may also find one extra Rare Location in a game!
+	" 0 i18n.strlit! .. "NOTE:" 1 i18n.strlit! pbold .. " Rare Locations can be identified by their flashing text." 2 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-rarelocs1 ' ugnome-rarelocs1-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-rarelocs2-buy
+	gstats{ 2 to ugnome-rarelocs }
+	ugnome-rarelocs2 gnome-buy!
+	"cyoa-title.9309259155811198171" i18n.id! "STRANGE DAYS ON THE DEATH ROAD" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.8785359582383261638" i18n.id! "Chance of Rare Events has increased from roughly 2/55 to 3/55!
+	You may also now find up to 3 Rare Events in one game, up from 2!" 0 i18n.strlit! i18n.id@ +crtext ;
+cyoa-blank: ugnome-rarelocs2-view
+	"cyoa-text.9814233132561021698" i18n.id! "ALL SORTS OF NONSENSE CAN HAPPEN ON THE ROAD
+	YOU SHOULD JUST ROLL WITH IT" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.4418521420829231537" i18n.id! "Chance of Rare Road Events will slightly increase!
+	You may also find an extra Rare Event in a game!" 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-rarelocs2 ' ugnome-rarelocs2-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-rarelocs3-buy
+	gstats{ 3 to ugnome-rarelocs }
+	ugnome-rarelocs3 gnome-buy!
+	"cyoa-title.6758594525466086895" i18n.id! "LOCATION, LOCATION, LOCATION" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.12876785303243173403" i18n.id! "Chance of Rare Locations has increased from roughly 4/55 to 5/55!
+	You may also now find up to 5 Rare Locations in one game, up from 4!" 0 i18n.strlit! i18n.id@ +crtext ;
+cyoa-blank: ugnome-rarelocs3-view
+	"cyoa-text.422754873558245927" i18n.id! "I'M SELLING DELUXE TOUR GUIDES NOW
+	THEY'RE THE OLD ONES
+	BUT I PUT STICKERS ON THEM" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.9601350939504590185" i18n.id! "Chance of Rare Locations will slightly increase! You may also find one extra Rare Location in a game!" 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-rarelocs3 ' ugnome-rarelocs3-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-rarelocs4-buy
+	gstats{ 4 to ugnome-rarelocs }
+	ugnome-rarelocs4 gnome-buy!
+	"cyoa-title.6769254845710167291" i18n.id! "A VERY WEIRD JOURNEY" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.7636767892595105939" i18n.id! "Chance of Rare Events has increased from roughly 3/55 to 4/55!
+	You may also now find up to 4 Rare Events in one game, up from 3!" 0 i18n.strlit! i18n.id@ +crtext ;
+cyoa-blank: ugnome-rarelocs4-view
+	"cyoa-text.11792228891070183265" i18n.id! "WEIRD AND WONDROUS EVENTS CAN HAPPEN
+	IF YOU BELIEVE IN THE POWER OF FRIENDSHIP" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.10947959701294481187" i18n.id! "Chance of Rare Road Events will increase further!
+	You may also find another extra Rare Event in a game!" 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-rarelocs4 ' ugnome-rarelocs4-buy ' gnomeback gnome-confirm! ;
+
+cyoa: ugnome-jerkstore1-buy
+	gstats{ 1 to ugnome-jerkstore }
+	ugnome-jerkstore1 gnome-buy!
+	"cyoa-title.5969076791891364378" i18n.id! "A CHALLENGING HUT" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.9625494109902765911" i18n.id! "You've unlocked a new building, where you can see new challenges and unlock cosmetic features!" 0 i18n.strlit! i18n.id@ +crtext ;
+cyoa-blank: ugnome-jerkstore1-view
+	"cyoa-text.6380670230246176318" i18n.id! "A MAGICAL HUT OF CHALLENGES
+	ALSO CONTAINS A *VERY* SPECIAL STORE" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.12334761002579152199" i18n.id! "Unlocks a new building where you can view special challenges!
+	Beating these challenges can unlock new cosmetic features!" 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-jerkstore1 ' ugnome-jerkstore1-buy ' gnomeback gnome-confirm! ;
+		
+cyoa: ugnome-tnomemax1-buy
+	gstats{ 1 to ugnome-tnomemax }
+	ugnome-tnomemax1 gnome-buy!
+	"cyoa-title.3641287137237367084" i18n.id! "DOUBLE TNOMEY" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.14659028223051193933" i18n.id! "You can now buy from Tnomey twice per game!" 0 i18n.strlit! i18n.id@ fbold +crtext ;
+cyoa-blank: ugnome-tnomemax1-view
+	"cyoa-text.3663110598375317885" i18n.id! "IF YOU LOVE TNOMEY SO MUCH
+	WHY DON'T YOU GET
+	DOUBLE THE TNOMEYS??" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.5586081529400708523" i18n.id! "Buy from Tnomey the Trade Gnome up to twice per game, instead of just once!" 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-tnomemax1 ' ugnome-tnomemax1-buy ' gnomeback gnome-confirm! ;
+	
+cyoa: ugnome-tnomemax2-buy
+	gstats{ 2 to ugnome-tnomemax }
+	ugnome-tnomemax2 gnome-buy!
+	"cyoa-title.2632626218271172120" i18n.id! "TRIPLE TNOMEY" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.12470050541098259997" i18n.id! "You can buy from Tnomey up to three times per game!" 0 i18n.strlit! i18n.id@ fbold +crtext ;
+cyoa-blank: ugnome-tnomemax2-view
+	"cyoa-text.16253086459920279824" i18n.id! "TRIPLE THE VALUES
+	TRIPLE THE WHOLESOME WHIMSY
+	TRIPLE THE TNOMEYS" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.4161559954184809469" i18n.id! "Buy from Tnomey the Trade Gnome up to three times per game! Burn that ZP!" 0 i18n.strlit! $) i18n.fmt +crtext
+	ugnome-tnomemax2 ' ugnome-tnomemax2-buy ' gnomeback gnome-confirm! ;
+	
+		
+cyoa: unlockgnome gstats{
+	"cyoa-title.14045236723125911827" i18n.id! "UNOMEY THE UNLOCK GNOME" 0 i18n.strlit! i18n.id@ cyoa-title!
+	
+	ugnome-found 1 < if
+		1 to ugnome-found save
+		"cyoa-text.10673653324176452815" i18n.id! "I'M UNOMEY, THE UNLOCK GNOME
+		YOU FOUND ME!
+		I'LL SELL YOU UNLOCKS FROM NOW ON
+		GET OUT OF MY HOUSE YOU NERD!" 0 i18n.strlit! i18n.id@ text!
+	else
+	
+		"cyoa-text.1275212015879416655" i18n.id! "HELLO I'M UNOMEY
+		DON'T YOU KNOW ME?" 0 i18n.strlit! i18n.id@ text!
+		
+		ugnome-unlocks 2 > if
+			"cyoa-text.6187648249588769194" i18n.id! "UNLOCKS ARE A BIG PART
+			OF GNOME SOCIETY!
+			WHOEVER HAS THE MOST UNLOCKS IS KING" 0 i18n.strlit! i18n.id@ text!
+		then
+		
+		gnome-stockleft 18 < if
+			"cyoa-text.3201705468914089139" i18n.id! "GNOMES INVENTED UNLOCKS!
+			WE CALL THEM 'UNCKS' FOR SHORT
+			IT SAVES A LOT OF TIME TO CALL THEM THIS" 0 i18n.strlit! i18n.id@ text!
+		then
+				
+		gnome-stockleft 14 < if
+			"cyoa-text.1006817449282519483" i18n.id! "MORE UNLOCKS
+			MORE PROBLEMS
+			-- GNOMISH PROVERB" 0 i18n.strlit! i18n.id@ text!
+		then
+		
+		gnome-stockleft 10 < if
+			"cyoa-text.16419541248176614291" i18n.id! "NO ONE CAN GET ENOUGH
+			OF THESE UNCKS
+			'UNCKS' MEANS UNLOCKS" 0 i18n.strlit! i18n.id@ text!
+		then
+		
+		gnome-stockleft 7 < if
+			"cyoa-text.15544453541083874321" i18n.id! "I HOPE YOU ENJOYED THESE UNCKS
+			AS MUCH AS I ENJOYED STANDING HERE
+			FOR DAYS" 0 i18n.strlit! i18n.id@ text!
+		then
+		
+		gnome-stockleft 4 < if
+			"cyoa-text.18320196520377230868" i18n.id! "I'M RUNNING OUT OF STUFF FOR NOW!
+			I WILL HAVE A LOT MORE THINGS LATER
+			MAYBE EVEN ANOTHER TOILET FOR YOU" 0 i18n.strlit! i18n.id@ text!
+		then
+		
+		gnome-stockleft 1 < if
+			"cyoa-text.8336711506199681965" i18n.id! "I'M OUT OF UNLOCKS!
+			CHECK BACK NEXT UPDATE
+			I'LL HAVE MORE, MAYBE!" 0 i18n.strlit! i18n.id@ text!
+		then
+				
+	then
+		
+	// 15 ugnome-unlocks total
+	// plus 7 added in Eyeball
+	// now 24 total
+	// NERVE: Now 28
+	
+	+cr zptally gnome-remaining
+	choice( "choice-block.10539100986242646526" i18n.id! "Leave this thing be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	
+	// Upgrade series for rare events and flashing locations
+	
+	// Upgrade series for reducing normal traders versus rare, 4 upgrades with 3 less per upgrade
+		
+	ugnome-extraZP 1 < if
+		ugnome-extraZP1 ' ugnome-extraZP1-view perk-view!
+	then
+	ugnome-extraZP 1 = if
+		ugnome-extraZP2 ' ugnome-extraZP2-view perk-view!
+	then
+	ZOMBOP_CAP 15 < if 
+		ugnome-max1 ' ugnome-ZPmax1 perk-view!
+	then
+	ugnome-trader 1 < if
+		ugnome-trader1 ' ugnome-trader1-view perk-view!
+	then
+	ugnome-raretrader 1 < if
+		ugnome-raretrader1 ' ugnome-raretrader1-view perk-view!
+	then
+	ugnome-toilet 1 < if
+		ugnome-toilet1 ' ugnome-toilet1-view perk-view!
+	then
+	
+	ugnome-extraZP 2 = if
+		ugnome-extraZP3 ' ugnome-extraZP3-view perk-view!
+	then
+	ZOMBOP_CAP 20 < ZOMBOP_CAP 10 > and if
+		ugnome-max2 ' ugnome-ZPmax2 perk-view!
+	then
+	
+	ugnome-trader 1 = if
+		ugnome-trader2 ' ugnome-trader2-view perk-view!
+	then
+	ugnome-extraZP 3 = if
+		ugnome-extraZP4 ' ugnome-extraZP4-view perk-view!
+	then
+	ugnome-rarelocs 1 < if
+		ugnome-rarelocs1 ' ugnome-rarelocs1-view perk-view!
+	then
+	ugnome-raretrader 1 = if
+		ugnome-raretrader2 ' ugnome-raretrader2-view perk-view!
+	then
+	ZOMBOP_CAP 30 < ZOMBOP_CAP 15 > and if
+		ugnome-max3 ' ugnome-ZPmax3 perk-view!
+	then
+
+	// hat trader
+	ugnome-toilet 1 = if
+		ugnome-toilet2 ' ugnome-toilet2-view perk-view!
+	then
+	
+	ugnome-trader 2 = if
+		ugnome-trader3 ' ugnome-trader3-view perk-view!
+	then
+	ugnome-rarelocs 1 = if
+		ugnome-rarelocs2 ' ugnome-rarelocs2-view perk-view!
+	then
+	ugnome-raretrader 2 = if
+		ugnome-raretrader3 ' ugnome-raretrader3-view perk-view!
+	then
+
+	ZOMBOP_CAP 50 < ZOMBOP_CAP 20 > and if
+		ugnome-max5 ' ugnome-ZPmax5 perk-view!
+	then
+	ugnome-jerkstore 1 < if
+		ugnome-jerkstore1 ' ugnome-jerkstore1-view perk-view!
+	then
+	ugnome-toilet 2 = if
+		ugnome-toilet3 ' ugnome-toilet3-view perk-view!
+	then
+	
+	// unlock challenge hut
+	// max zp CHEEVO - The cheevo based one
+	// jerk store II - Finish Construction
+	ugnome-rarelocs 2 = if
+		ugnome-rarelocs3 ' ugnome-rarelocs3-view perk-view!
+	then
+	ugnome-raretrader 3 = if
+		ugnome-raretrader4 ' ugnome-raretrader4-view perk-view!
+	then
+	ugnome-toilet 3 = if
+		ugnome-toilet4 ' ugnome-toilet4-view perk-view!
+	then
+	ugnome-rarelocs 3 = if
+		ugnome-rarelocs4 ' ugnome-rarelocs4-view perk-view!
+	then
+	
+// NERVE Update
+	
+	ZOMBOP_CAP 75 < ZOMBOP_CAP 45 > and if
+		ugnome-max6 ' ugnome-ZPmax6 perk-view!
+	then
+	
+	ugnome-tnomemax 0 = if
+		ugnome-tnomemax1 ' ugnome-tnomemax1-view perk-view!
+	then
+	
+	ZOMBOP_CAP 99 < ZOMBOP_CAP 70 > and if
+		ugnome-max7 ' ugnome-ZPmax7 perk-view!
+	then
+	
+	ugnome-tnomemax 1 = if
+		ugnome-tnomemax2 ' ugnome-tnomemax2-view perk-view!
+	then
+	
+	// jerk store ULTIMATE - Add some extras
+	// Gnomey House Upgrade - When everything else is bought
+
+
+	(*
+	SOMETHING 1 < if
+		ugnome-max1 ' ugnome-ZPmax1 perk-view!
+	then
+	*)
+	
+} ;
+	
+' unlockgnome to gnomeback
+

@@ -1,0 +1,1084 @@
+cyoa{ road{ regiondef{
+: isgourmand? .trait@ "Gourmand" $= ;
+: numgourmandfilt args( chara ) <- chara isgourmand? ;
+: numgourmands team-stack ' numgourmandfilt stack-filter nip ;
+: gourmandcheck
+	checkchar isgourmand?
+;
+
+: petfilt args( chara ) <- chara ispet? ;
+: numpets team-stack ' petfilt stack-filter nip ;
+
+cyoa-choice: freaking
+($ Thegroup .. " ?????????????????????????????" $) cyoa-text!
+ car-lost
+ ' .morale-- foreach-team-char
+ bandit-ammomed2
+
+;
+
+: dismantle-result args( @ )
+		($ <- @ .colourname .. " ????????????" $) +crtext
+		<- @ .mechanicREV 
+	<- @ .mechanic++
+	<- @ .morale-- 
+	
+	-2 -3 rnd car-chassis+
+
+;
+
+: dismantle-result-died args( @ )
+		($ <- @ .colourname .. " ????????????" $) +crtext
+
+;
+
+: dismantle-result-good args( @ )
+		($ <- @ .colourname .. " ????? 3 ???????????????????" $) +crtext
+		3 WEAPON_PIPEBOMB trunk.weapon+
+		<- @ .mechanicREV 
+		<- @ .morale++
+	<- @ .mechanical < 6 if
+	<- @ .mechanic++
+	then
+	
+
+;
+
+: mechanic-enough? cchar .mechanical ;
+
+cyoa-choice: bomb-dismantle
+ mechanic-enough? 4 > if
+ ($ cname .. " ????????????
+??????? " .. cname .. " ?????" $) cyoa-text! goodfx 
+
+cchar dismantle-result-good
+
+' .morale++ foreach-team-char
+
+ else
+     mechanic-enough? 1 > if
+        20 %chance if
+ ($ cname .. " ????????????
+??????? " .. cname .. " ?????" $) cyoa-text! goodfx 
+
+cchar dismantle-result-good
+
+' .morale++ foreach-team-char
+
+        else
+ ($ "?????? " .. cname .. " ????????????????????" .. cname .. " ????????????????????" $) cyoa-text! bitefx 
+ 
+ alive? if 
+ cchar dismantle-result
+ else
+ cchar dismantle-result-died
+ then
+ 
+ bandit-ammomed2
+ ouch--all
+        then
+     else
+ ($ "?????? " .. cname .. " ????????????????????" .. cname .. " ????????????????????" $) cyoa-text! bitefx 
+ 
+ alive? if 
+ cchar dismantle-result
+ else
+ cchar dismantle-result-died
+ then
+ 
+ bandit-ammomed2
+ ouch--all
+     then
+ then
+
+
+;
+
+cyoa-bridge: bomb-dismantle-choose
+    image-bullet-bag
+	($ "?????????" $) cyoa-text!
+	($ "???????????" $) +crtext
+	' bomb-dismantle cyoa-team-choice
+;
+
+cyoa-choice: coolit-bomb
+solo if
+cpet? if
+		($ cname .. " ????????" $)
+	else
+		($ cname .. " ??????" .. " ??????" pbold $)
+	then cyoa-text!
+else
+cpet? if
+		($ Thegroup .. " ? " .. cname .. " ???????
+		" .. cname .. " ????????" $)
+	else
+		($ Thegroup .. " ? " .. cname .. " ???????
+		" .. cname .. " ??????" .. " ??????" pbold $)
+	then  cyoa-text!
+then
+
+
+	
+	cool-it-7 if
+		($ "??????????????????????????????????" $)
+		+crtext morale3+all cooled-it goodfx 
+		10 trunk-food+
+		3 WEAPON_PIPEBOMB trunk.weapon+
+	else 
+	cool-it++
+	cpet? if
+	($ "?????????????????????? " .. thegroup .. "?" $) 
+	    else
+		($ "???????????????????????? " .. thegroup .. "?" $) 
+		then
+		+crtext bitefx morale2-all car-lost bandit-ammomed2
+		ouch--
+		-2 car-chassis+
+		75 %chance if
+		ouch--all
+		car-boom
+		then
+	then witsattREV 
+;
+
+cyoa-choice: hide-bomb
+image-bullet-bag
+($ cname .. " ???????????????????????????" $) cyoa-text!
+goodfx
+' .morale++ foreach-team-char
+-1 car-chassis+
+witsattREV
+
+;
+
+cyoa-choice: throw-bomb 
+image-bullet-bag
+($ cname .. " ???????????????????????????????????????" $) cyoa-text!
+goodfx
+' .morale++ foreach-team-char
+-1 car-chassis+
+witsattREV
+;
+
+
+cyoa-choice: eat-bomb
+($ cname .. " ?????????????" $) cyoa-text!
+	65 %chance if
+	"?????????????" text! 
+	goodfx
+	($ cname .. " ??????????????? " .. che .. " ?? " .. "?????" pbold .. "?" $) +crtext 
+	cchar morale3+
+	cchar .vitality@ 6 < if 
+		1.5 cchar .scale.body.x!
+		cchar .vitality++ -1 STAT_DEXTERITY cchar .bonus+
+	then
+	else
+	"???????????" text! 
+	bitefx
+	ouch--
+	ouch--
+	ouch--
+	ouch--
+	alive? if
+	($ cname .. " ?????????? " .. che .. " ??????" $) +crtext 
+	($ "????????????" $) +crtext 
+	else
+	($ cname .. " ?????????" $) +crtext 
+	then
+	
+	then
+	
+;
+
+
+
+cyoa-bridge: eat-bomb-bridge
+image-bullet-bag
+' gourmandcheck pick-team-char 0= if false then; pickchar true if choosechar then
+cicon
+($ "???????" .. cname .. " ?????" $) cyoa-text!
+cchar charchoice( " ???????" )choice: eat-bomb
+cchar charchoice( " ????????" )choice: eat-bomb
+cchar charchoice( " ???????" )choice: eat-bomb
+;
+
+cyoa-choice: pee
+($ "???????" .. cname .. " ?????????????????????????" .. solo not if " ?????" then .. "?" $) cyoa-text!
+goodfx
+' .morale++ foreach-team-char
+;
+cyoa-bridge: pee-bridge
+' petcheck pick-team-char 0= if false then; pickchar true if choosechar then
+cicon
+($ cname .. " ???????" $) +crtext 
+cchar charchoice( " ????????" )choice: pee
+cchar charchoice( " ????????" )choice: pee
+cchar charchoice( " ????????" )choice: pee
+
+;
+
+cyoa: bomb-in-car
+	image-bullet-bag
+	"???" cyoa-title!
+	($ "???????????????????
+	? " .. thegroup .. " ????????? " .. thegroup .. " ???????????
+	? " .. thegroup .. " ????????????
+	?????????????????????" $) cyoa-text!
+	
+	    
+	    numpets 0 > if
+	    choice( "?????" )choice: pee-bridge
+	    then
+		
+	    most-grating if 
+			charchoice( "?????????" fcoolit )choice: coolit-bomb
+		then
+		
+		most-paranoid if
+			solo if charchoice( "?????????" )choice: hide-bomb
+			else charchoice( "???????" )choice: throw-bomb
+			then
+		then
+		
+		numgourmands 0 > if
+			choice( "?????" )choice: eat-bomb-bridge
+		then
+		
+		
+	    choice( "????" )choice: bomb-dismantle-choose
+	
+		choice( "????" )choice: freaking
+;
+
+
+// Free food
+
+cyoa-blank: food-give-go
+	"????? 50?" rainbold text!
+	goodfx 50 trunk-food+
+;
+
+cyoa: food-give
+	"?????" cyoa-title! iicon
+	"????" bbold text!
+	gstats{ trunk-food } 1000 < if 
+		choice( "?????" )choice: food-give-go
+	else
+		"?????????? 1000 ????" bbold
+	then +crtext
+	choice( "????" )choice
+;
+
+// Free SHELL
+
+cyoa-blank: sshell-give-go
+	"????? 500?" rainbold text!
+	goodfx 500 trunk-shotgun-shell+ 
+;
+
+cyoa-blank: rshell-give-go
+	"????? 500?" rainbold text!
+	goodfx 500 trunk-rifle-shell+ 
+;
+
+cyoa-blank: bshell-give-go
+	"????? 500?" rainbold text!
+	goodfx 500 trunk-bullet+ 
+;
+
+cyoa: shell-give
+	"?????" cyoa-title! iicon
+	"????" bbold text!
+	choice( "????" )choice
+	choice( "????" )choice: sshell-give-go
+	choice( "????" )choice: bshell-give-go
+	choice( "?????" )choice: rshell-give-go
+;
+
+// Morale
+
+cyoa-blank: morale-go
+	"?????" rainbold text! morale++all
+;
+
+cyoa-blank: shovel-go
+	"????????" rainbold text!
+	shovel onplayer -16 lt .pos.z! lt .pos.y@ 16 + lt .pos.y!
+;
+
+cyoa-blank: pickaxe-go
+	"????????" rainbold text!
+	broom onplayer -16 lt .pos.z! lt .pos.y@ 16 + lt .pos.y!
+;
+
+cyoa: morale-give
+	"??????" cyoa-title! iicon
+	"????" bbold text!
+	choice( "????" )choice
+	choice( "????" )choice: shovel-go
+	choice( "????" )choice: pickaxe-go
+	choice( "????" )choice: morale-go
+;
+
+// Helper 
+
+0 value decrease
+
+
+
+cyoa-bridge: decrease-strength
+($ "???" $) cyoa-text! badfx
+	($ "" .. cname .. " ???????????" $) +crtext
+            strength--
+;
+
+cyoa-bridge: decrease-shooting
+($ "???" $) cyoa-text! badfx
+	($ "" .. cname .. " ???????????" $) +crtext
+            shooting--
+;
+
+cyoa-bridge: decrease-fitness
+($ "???" $) cyoa-text! badfx
+	($ "" .. cname .. " ???????????" $) +crtext
+            fitness--
+;
+cyoa-bridge: up-strength
+($ "???" $) cyoa-text! goodfx
+	($ "" .. cname .. " ??????" $) +crtext
+            strength++
+;
+
+cyoa-bridge: up-shooting
+($ "???" $) cyoa-text! goodfx
+	($ "" .. cname .. " ??????" $) +crtext
+            shooting++
+;
+
+cyoa-bridge: up-fitness
+($ "???" $) cyoa-text! goodfx
+	($ "" .. cname .. " ??????" $) +crtext
+            fitness++
+;
+
+
+
+cyoa-bridge: g-self
+    decrease 1 = if
+    ($ "???" $) cyoa-text!
+    ' decrease-strength cyoa-team-choice
+	else
+	($ "???" $) cyoa-text! goodfx
+	($ "??????" $) +crtext
+	' up-strength cyoa-team-choice
+	then
+;
+
+
+cyoa-bridge: strong-all
+    decrease 1 = if
+    ($ "???" $) cyoa-text!
+	' .strength-- foreach-team-char
+	else
+	($ "???" $) cyoa-text! goodfx
+	' .strength++ foreach-team-char
+	then
+;
+
+cyoa-bridge: s-self
+    decrease 1 = if
+    ($ "???" $) cyoa-text!
+	' decrease-shooting cyoa-team-choice
+	else
+	($ "???" $) cyoa-text! goodfx
+	($ "??????" $) +crtext
+	' up-shooting cyoa-team-choice
+	then
+;
+
+cyoa-bridge: shot-all
+    decrease 1 = if
+    ($ "???" $) cyoa-text!
+	' .shooting-- foreach-team-char
+	else
+	($ "???" $) cyoa-text! goodfx
+	' .shooting++ foreach-team-char
+	then
+;
+
+cyoa-bridge: f-self
+    decrease 1 = if
+    ($ "???" $) cyoa-text!
+	' decrease-fitness cyoa-team-choice
+	else
+	($ "???" $) cyoa-text! goodfx
+	($ "??????" $) +crtext
+	' up-fitness cyoa-team-choice
+	then
+;
+
+cyoa-bridge: fit-all
+    
+    decrease 1 = if
+    ($ "???" $) cyoa-text!
+	' .fitness-- foreach-team-char
+	else
+	($ "???" $) cyoa-text! goodfx
+	' .fitness++ foreach-team-char
+	then
+;
+
+cyoa-bridge: strength-go
+    someicon
+	($ "???" $) cyoa-title! iicon
+	($ "???????????" $) rainbold text!
+	choice( "????" )choice: g-self
+	choice( "??" )choice: strong-all
+;
+
+cyoa-bridge: shooting-go
+    someicon
+	($ "???" $) cyoa-title! iicon
+	($ "???????????" $) rainbold text!
+	choice( "????" )choice: s-self
+	choice( "??" )choice: shot-all
+;
+
+cyoa-bridge: fitness-go
+    someicon
+	($ "???" $) cyoa-title! iicon
+	($ "???????????" $) rainbold text!
+	choice( "????" )choice: f-self
+	choice( "??" )choice: fit-all
+;
+
+cyoa-bridge: set-off
+     "????????" rainbold text!
+     1 to decrease
+;
+
+cyoa-bridge: set-on
+    "????????" rainbold text!
+     0 to decrease
+;
+
+cyoa-bridge: set-1
+    ($ "???????????" $) rainbold text!
+	decrease 0 = if
+	choice( "?????????" )choice: set-off
+	else
+	choice( "?????????" )choice: set-on
+	then
+	choice( "??" )choice
+;
+
+cyoa: property-give
+	"???" cyoa-title!
+	decrease 0 = if
+	"????????" bbold text!
+	else
+	"????????" bbold text!
+	then
+	bigreveal
+	choice( "??" )choice: set-1
+	choice( "??" )choice: shooting-go
+	choice( "??" )choice: strength-go
+	choice( "??" )choice: fitness-go
+;
+
+// Special helper
+
+// page1
+
+0 value ssdecrease
+0 value other-page
+0 value special-page
+
+cyoa-bridge: decrease-loyalty
+($ "???" $) cyoa-text! badfx
+	($ "" .. cname .. " ???????????" $) +crtext
+            loyalty--
+;
+
+cyoa-bridge: decrease-attitude
+($ "???" $) cyoa-text! badfx
+	($ "" .. cname .. " ???????????" $) +crtext
+            attitude--
+;
+
+cyoa-bridge: decrease-wits
+($ "???" $) cyoa-text! badfx
+	($ "" .. cname .. " ???????????" $) +crtext
+            wits--
+;
+cyoa-bridge: up-wits
+($ "???" $) cyoa-text! goodfx
+	($ "" .. cname .. " ??????" $) +crtext
+            wits++
+;
+
+cyoa-bridge: up-attitude
+($ "???" $) cyoa-text! goodfx
+	($ "" .. cname .. " ??????" $) +crtext
+            attitude++
+;
+
+cyoa-bridge: up-loyalty
+($ "???" $) cyoa-text! goodfx
+	($ "" .. cname .. " ??????" $) +crtext
+            loyalty++
+;
+
+cyoa-bridge: loyalty-self
+    ssdecrease 1 = if
+    ($ "???" $) cyoa-text!
+	' decrease-loyalty cyoa-team-choice
+	else
+	($ "???" $) cyoa-text! goodfx
+	($ "??????" $) +crtext
+	' up-loyalty cyoa-team-choice
+	then
+;
+
+cyoa-bridge: loyalty-all
+    ssdecrease 1 = if
+    ($ "???" $) cyoa-text!
+	' .loyalty-- foreach-team-char
+	else
+	($ "???" $) cyoa-text! goodfx
+	' .loyalty++ foreach-team-char
+	then
+;
+
+cyoa-bridge: attitude-self
+    ssdecrease 1 = if
+    ($ "???" $) cyoa-text!
+	' decrease-attitude cyoa-team-choice
+	else
+	($ "???" $) cyoa-text! goodfx
+	($ "??????" $) +crtext
+	' up-attitude cyoa-team-choice
+	then
+;
+
+cyoa-bridge: attitude-all
+    
+    ssdecrease 1 = if
+    ($ "???" $) cyoa-text!
+	' .attitude-- foreach-team-char
+	else
+	($ "???" $) cyoa-text! goodfx
+	' .attitude++ foreach-team-char
+	then
+;
+
+cyoa-bridge: wits-self
+    ssdecrease 1 = if
+    ($ "???" $) cyoa-text!
+	' decrease-wits cyoa-team-choice
+	else
+	($ "???" $) cyoa-text! goodfx
+	($ "??????" $) +crtext
+	' up-wits cyoa-team-choice
+	then
+;
+
+cyoa-bridge: wits-all
+    ssdecrease 1 = if
+    ($ "???" $) cyoa-text!
+	' .wits-- foreach-team-char
+	else
+	($ "???" $) cyoa-text! goodfx
+	' .wits++ foreach-team-char
+	then
+;
+
+cyoa-bridge: loyalty-go
+    someicon
+	($ "???" $) cyoa-title! iicon
+	($ "???????????" $) rainbold text!
+	choice( "Pick Someone" )choice: loyalty-self
+	choice( "Eveyone" )choice: loyalty-all
+;
+
+cyoa-bridge: wits-go
+    someicon
+	($ "???" $) cyoa-title! iicon
+	($ "???????????" $) rainbold text!
+	choice( "Pick Someone" )choice: wits-self
+	choice( "Eveyone" )choice: wits-all
+;
+
+cyoa-bridge: attitude-go
+    someicon
+	($ "???" $) cyoa-title! iicon
+	($ "???????????" $) rainbold text!
+	choice( "Pick Someone" )choice: attitude-self
+	choice( "Eveyone" )choice: attitude-all
+;
+
+// page 2
+
+cyoa-bridge: decrease-mechanical
+($ "???" $) cyoa-text! badfx
+	($ "" .. cname .. " ???????????" $) +crtext
+            mechanic--
+;
+
+cyoa-bridge: decrease-composure
+($ "???" $) cyoa-text! badfx
+	($ "" .. cname .. " ???????????" $) +crtext
+            temper--
+;
+
+cyoa-bridge: decrease-medical
+($ "???" $) cyoa-text! badfx
+	($ "" .. cname .. " ???????????" $) +crtext
+            medical--
+;
+cyoa-bridge: up-medical
+($ "???" $) cyoa-text! goodfx
+	($ "" .. cname .. " ??????" $) +crtext
+            medical++
+;
+
+cyoa-bridge: up-composure
+($ "???" $) cyoa-text! goodfx
+	($ "" .. cname .. " ??????" $) +crtext
+            temper++
+;
+
+cyoa-bridge: up-mechanical
+($ "???" $) cyoa-text! goodfx
+	($ "" .. cname .. " ??????" $) +crtext
+            mechanic++
+;
+
+cyoa-bridge: mechanical-self
+    ssdecrease 1 = if
+    ($ "???" $) cyoa-text!
+	' decrease-mechanical cyoa-team-choice
+	else
+	($ "???" $) cyoa-text! goodfx
+	($ "??????" $) +crtext
+	' up-mechanical cyoa-team-choice
+	then
+;
+
+cyoa-bridge: mechanical-all
+    ssdecrease 1 = if
+    ($ "???" $) cyoa-text!
+	' .mechanic-- foreach-team-char
+	else
+	($ "???" $) cyoa-text! goodfx
+	' .mechanic++ foreach-team-char
+	then
+;
+
+cyoa-bridge: medical-self
+    ssdecrease 1 = if
+    ($ "???" $) cyoa-text!
+	' decrease-medical cyoa-team-choice
+	else
+	($ "???" $) cyoa-text! goodfx
+	($ "??????" $) +crtext
+	' up-medical cyoa-team-choice
+	then
+;
+
+cyoa-bridge: medical-all
+    
+    ssdecrease 1 = if
+    ($ "???" $) cyoa-text!
+	' .medical-- foreach-team-char
+	else
+	($ "???" $) cyoa-text! goodfx
+	' .medical++ foreach-team-char
+	then
+;
+
+cyoa-bridge: composure-self
+    ssdecrease 1 = if
+    ($ "???" $) cyoa-text!
+	' decrease-composure cyoa-team-choice
+	else
+	($ "???" $) cyoa-text! goodfx
+	($ "??????" $) +crtext
+	' up-composure cyoa-team-choice
+	then
+;
+
+cyoa-bridge: composure-all
+    ssdecrease 1 = if
+    ($ "???" $) cyoa-text!
+	' .temper-- foreach-team-char
+	else
+	($ "???" $) cyoa-text! goodfx
+	' .temper++ foreach-team-char
+	then
+;
+
+cyoa-bridge: composure-go
+    someicon
+	($ "???" $) cyoa-title! iicon
+	($ "???????????" $) rainbold text!
+	choice( "Pick Someone" )choice: composure-self
+	choice( "Eveyone" )choice: composure-all
+;
+
+cyoa-bridge: mechanical-go
+    someicon
+	($ "???" $) cyoa-title! iicon
+	($ "???????????" $) rainbold text!
+	choice( "Pick Someone" )choice: mechanical-self
+	choice( "Eveyone" )choice: mechanical-all
+;
+
+cyoa-bridge: medical-go
+    someicon
+	($ "???" $) cyoa-title! iicon
+	($ "???????????" $) rainbold text!
+	choice( "Pick Someone" )choice: medical-self
+	choice( "Eveyone" )choice: medical-all
+;
+
+// Page 3
+
+cyoa-bridge: up-dexterity
+($ "???" $) cyoa-text! goodfx
+	($ "" .. cname .. " ??????" $) +crtext
+            dexterity++
+;
+
+cyoa-bridge: up-vitality
+($ "???" $) cyoa-text! goodfx
+	($ "" .. cname .. " ??????" $) +crtext
+            vitality++
+;
+
+cyoa-bridge: dexterity-self
+	($ "???" $) cyoa-text! goodfx
+	($ "??????" $) +crtext
+	' up-dexterity cyoa-team-choice
+;
+
+cyoa-bridge: dexterity-all
+	($ "???" $) cyoa-text! goodfx
+	' .dexterity++ foreach-team-char
+;
+
+cyoa-bridge: vitality-self
+	($ "???" $) cyoa-text! goodfx
+	($ "??????" $) +crtext
+	' up-vitality cyoa-team-choice
+;
+
+cyoa-bridge: vitality-all
+	($ "???" $) cyoa-text! goodfx
+	' .vitality++ foreach-team-char
+;
+
+cyoa-bridge: dexterity-go
+    someicon
+	($ "???" $) cyoa-title! iicon
+	($ "???????????" $) rainbold text!
+	choice( "Pick Someone" )choice: dexterity-self
+	choice( "Eveyone" )choice: dexterity-all
+;
+
+cyoa-bridge: vitality-go
+    someicon
+	($ "???" $) cyoa-title! iicon
+	($ "???????????" $) rainbold text!
+	choice( "Pick Someone" )choice: vitality-self
+	choice( "Eveyone" )choice: vitality-all
+;
+
+// Set
+
+cyoa-bridge: page-1
+    "The page 2!" rainbold text!
+     1 to other-page
+     0 to special-page
+     
+;
+
+cyoa-bridge: page-last
+    "The page 3!" rainbold text!
+     1 to special-page
+     0 to other-page
+;
+
+cyoa-bridge: page-general
+    "General page!" rainbold text!
+     0 to other-page
+     0 to special-page
+     
+;
+
+cyoa-bridge: special-set-off
+     "????????" rainbold text!
+     1 to ssdecrease
+;
+
+cyoa-bridge: special-set-on
+    "????????" rainbold text!
+     0 to ssdecrease
+;
+
+cyoa-bridge: set-special
+    ($ "???????????" $) rainbold text!
+    special-page 0 = if
+    other-page 0 = if
+	choice( "Page 3" )choice: page-last
+	choice( "Page 2" )choice: page-1
+	then
+	then
+	
+	
+	other-page 1 = if
+	choice( "Page 1" )choice: page-general
+	else
+	special-page 1 = if
+	choice( "Page 1" )choice: page-general
+	then
+	then
+	
+	special-page 0 = if
+	other-page 1 = if
+	choice( "Page 3" )choice: page-last
+	then
+	then
+	
+	special-page 1 = if
+	choice( "Page 2" )choice: page-1
+	then
+  
+	ssdecrease 0 = if
+	choice( "Decrease skills mode" )choice: special-set-off
+	choice( "??" )choice
+	else
+	choice( "Increase skills mode" )choice: special-set-on
+	choice( "??" )choice
+	then
+	
+;
+
+cyoa: special-property-give
+	"???" cyoa-title!
+	bigreveal
+	ssdecrease 0 = if
+	"????????" bbold text!
+	else
+	"????????" bbold text!
+	then
+	special-page 0 = if
+	other-page 1 = if
+	"Total 3 page. It's page 2 now." bbold text!
+	then
+	then
+	
+	special-page 0 = if
+	other-page 0 = if
+	"Total 3 page. It's page 1 now." bbold text!
+	then
+	else
+	other-page 0 = if
+	special-page 1 = if
+	"Total 3 page. It's page 3 now. Tip: You cannot decrease the dexterity or vitality." bbold text!
+	then
+	else
+	"Total 3 page. It's page 2 now." bbold text!
+	then
+	then
+	ssdecrease 0 = if
+	special-page 1 = if
+	choice( "Dexterity" )choice: dexterity-go
+	choice( "Vitality" )choice: vitality-go
+	choice( "Setting" )choice: set-special
+	then
+	else
+	ssdecrease 1 = if
+	special-page 1 = if
+	"Can't decrease the vitality or dexterity. Please change the mode." bbold text!
+	choice( "Setting" )choice: set-special
+	then
+	then
+	then
+	special-page 0 = if
+	other-page 0 = if
+	choice( "Attitude" )choice: attitude-go
+	choice( "Wits" )choice: wits-go
+	choice( "Loyalty" )choice: loyalty-go
+	choice( "Setting" )choice: set-special
+	else
+	choice( "Mechanical" )choice: mechanical-go
+	choice( "Medical" )choice: medical-go
+	choice( "Composure" )choice: composure-go
+	choice( "Setting" )choice: set-special
+	then
+	then
+;
+
+// Effect
+
+// statmod{ pchar .soundsleep }
+
+cyoa-blank: soundsleep-go
+	"Done!" rainbold text!
+	statmod{ pchar .soundsleep }
+;
+
+cyoa-blank: explorer-go
+	"Done!" rainbold text!
+	statmod{ pchar .explorer }
+;
+
+cyoa-blank: reset-skill
+	"Reset" rainbold text!
+	statmod{ pchar .unexplorer }
+	statmod{ pchar .unsoundsleep }
+;
+
+cyoa: soundexplorer-give
+	"???" cyoa-title! iicon
+	"LIVE SKILLS" bbold text!
+	choice( "????" )choice
+	choice( "Sound Sleep" )choice: soundsleep-go
+	choice( "Explorer" )choice: explorer-go
+	choice( "Reset" )choice: reset-skill
+;
+
+// diffculty
+0 value diff-switch
+
+defer repeat-diff
+
+cyoa: 0.1diff
+diff-switch 0 = if
+road{ 0.1 ' diff-scalar +! }
+else
+road{ -0.1 ' diff-scalar +! }
+then
+
+repeat-diff
+;
+
+cyoa: 0.5diff
+diff-switch 0 = if
+road{ 0.5 ' diff-scalar +! }
+else
+road{ -0.5 ' diff-scalar +! }
+then
+repeat-diff
+;
+
+cyoa: diff-decrease
+1 to diff-switch
+repeat-diff
+;
+
+cyoa: diff-increase
+0 to diff-switch
+repeat-diff
+;
+
+cyoa: difficulty-setting
+	"DIFFICULTY!" cyoa-title! iicon
+	
+	($ "DIFFICULTY: " .. road{ diff-scalar } .. "" $) +crtext
+	
+	diff-switch 0 = if
+	
+	choice( "+0.5" )choice: 0.5diff
+	choice( "+0.1" )choice: 0.1diff
+	choice( "Decrease mode" )choice: diff-decrease
+	choice( "????" )choice
+	else
+	choice( "-0.5" )choice: 0.5diff
+	choice( "-0.1" )choice: 0.1diff
+	choice( "Increase mode" )choice: diff-increase
+	choice( "????" )choice
+	then
+;
+
+last to repeat-diff
+
+} } }
+
+map{ regiondef{
+
+: food-give
+	nomove-npc 
+	40 lt .character@ .specialtype!
+	
+	' trader-event lt .events!
+	1 lt .timer!
+	' food-give lt .cyoa!
+;
+
+: shell-give
+	nomove-npc 
+	51 lt .character@ .specialtype!
+	
+	' trader-event lt .events!
+	1 lt .timer!
+	' shell-give lt .cyoa!
+;
+
+: morale-give
+	nomove-npc 
+	52 lt .character@ .specialtype!
+	
+	' trader-event lt .events!
+	1 lt .timer!
+	' morale-give lt .cyoa!
+;
+
+: skill-give
+	nomove-npc 
+	211 lt .character@ .specialtype!
+	
+	' trader-event lt .events!
+	1 lt .timer!
+	' property-give lt .cyoa!
+;
+
+: skill2-give
+	nomove-npc 
+	210 lt .character@ .specialtype!
+	
+	' trader-event lt .events!
+	1 lt .timer!
+	' special-property-give lt .cyoa!
+;
+
+: skill3-give
+	nomove-npc 
+	8 lt .character@ .specialtype!
+	
+	' trader-event lt .events!
+	1 lt .timer!
+	' soundexplorer-give lt .cyoa!
+;
+
+: diff-set
+	nomove-npc 
+	90 lt .character@ .specialtype!
+	
+	' trader-event lt .events!
+	1 lt .timer!
+	' difficulty-setting lt .cyoa!
+;
+
+: event-test
+	nomove-npc 
+	92 lt .character@ .specialtype!
+	
+	' trader-event lt .events!
+	1 lt .timer!
+	' bomb-in-car lt .cyoa!
+;
+
+} }

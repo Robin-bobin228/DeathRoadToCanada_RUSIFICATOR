@@ -1,0 +1,146 @@
+: loyal-anxiety
+blurbslot 0= if
+	"嗯，反正我哪儿也不去。" blurbsay
+then
+;
+
+: loyal-oneline1 "我们应该尽力帮助所有人。你永远不知道谁会需要帮助！" ;
+: loyal-oneline2 "大家都只是为了活下去。我们何必雪上加霜呢？" ;
+: loyal-oneline3 "末世归末世，美国还是咱们的国家！" ;
+: loyal-oneline4 "美-国！" ;
+: loyal-oneline5 "不知道我家乡现在怎么样了？" ;
+: loyal-oneline6 "没问题，伙计！" ;
+: loyal-oneline7 "记得跟咱的车说声谢谢。" ;
+: loyal-oneline8 "想来根能量棒吗？" ;
+: loyal-oneline9 "要是能帮帮那些僵尸就好了……" ;
+: loyal-oneline21 "你觉得会有解药吗？" ;
+: loyal-oneline10 "我们应该搞辆更大的车，这样就能救更多的人。" ;
+: loyal-oneline11 "我会一直陪在你身边的！大概吧。" ;
+: loyal-oneline12 "你可以跟我倾诉的，你知道。" ;
+: loyal-oneline13 "需要什么就说一声，好吗？" ;
+: loyal-oneline14 "我会到达加拿大的……为了你。" ;
+: loyal-oneline15 "等这一切结束，哪天一起看部烂片吧？" ;
+: loyal-oneline16 "也许我们可以开车绕开僵尸？" ;
+: loyal-oneline17 "再坚持一下就好了。" ;
+: loyal-oneline18 "如果可以，我真想为这些流浪者开一个很大的避难所。" ;
+: loyal-oneline19 "如果有人受伤，我可以帮忙看看。" ;
+: loyal-oneline20 "你觉得僵尸会感觉到疼吗？" ;
+: loyal-oneline22 "有一次我摸了一只棕熊。然后差点就被撕碎了……" ;
+
+	deck-new
+		card: loyal-oneline1
+		card: loyal-oneline2
+		card: loyal-oneline3
+		card: loyal-oneline4
+		card: loyal-oneline5
+		card: loyal-oneline6
+		card: loyal-oneline7
+		card: loyal-oneline8
+		card: loyal-oneline9
+		card: loyal-oneline10
+		card: loyal-oneline11
+		card: loyal-oneline12
+		card: loyal-oneline13
+		card: loyal-oneline14
+		card: loyal-oneline15
+		card: loyal-oneline16
+		card: loyal-oneline17
+		card: loyal-oneline18
+		card: loyal-oneline19
+		card: loyal-oneline20
+		card: loyal-oneline21
+		card: loyal-oneline22
+
+	constant LOYAL-ONELINERS
+	LOYAL-ONELINERS var loyal-oneliners
+
+: loyal-oneliner
+	loyal-oneliners depths 0= if LOYAL-ONELINERS shuffles to loyal-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+: loyal-question
+	blurbslot 0= if
+		"你中不中？" blurbsay
+	else
+		blurbslot 2 < if
+			cwits- if
+				"没当过中间派，我从来都是支持左的。" blurbsay
+				STAT_MORALE 1st-char .stat++
+			then;
+			cloyalty- if
+				"我们正处在末世当中。" blurbsay
+				"你觉得呢？" blurbsay
+				STAT_MORALE 1st-char .stat--
+			else
+				"勉强撑着吧，我想。" blurbsay
+			then
+		then
+	then
+;
+
+: cure-possible
+2nd-char choosechar
+	blurbslot 0= if
+		"就算你变成僵尸，我也不会离开你的。" blurbsay
+	else
+		blurbslot 2 < if
+			cwits- if
+				"耶！我们可以一起当僵尸了！" blurbsay
+				STAT_MORALE 1st-char .stat--
+			else
+				"哦。谢谢，那挺好的。" blurbsay
+				STAT_MORALE me .stat++
+				STAT_MORALE 1st-char .stat++
+		then then
+	then
+;
+
+: evenbigger-party
+	2nd-char choosechar
+	blurbslot 0= if
+		"我们应该集结一支军队杀到加拿大去！" blurbsay
+	else
+		blurbslot 2 < if
+			cloyalty- if
+				($ "对呀，" .. 1st-char .name@ .. "！那边有那么多可抢劫的家伙！" $) blurbsay
+				STAT_MORALE me .stat--
+			else
+				"那当然！谁拦得住我们？" blurbsay
+				STAT_MORALE me .stat++
+			then
+		then
+	then
+;
+
+
+: loyal-robbing
+2nd-char choosechar
+	blurbslot 0= if
+		"如果我们有多余的补给，就应该去帮助别人。" blurbsay
+	else
+		blurbslot 2 < if
+			cloyalty+ cwits- or if
+				"对的对的！友情的力量就是如此！" blurbsay
+				STAT_MORALE me .stat++
+				STAT_MORALE 1st-char .stat++
+			else
+				"算了吧，现在这世道人人都得自求多福！" blurbsay
+				STAT_MORALE 1st-char .stat--
+			then
+		then
+	then
+;
+
+	deck-new
+		card: cure-possible
+		card: evenbigger-party
+		card: loyal-question
+		card: loyal-robbing
+		card: loyal-anxiety
+		22 cards: loyal-oneliner
+
+	constant BLURB-DECK-LOYAL
+	BLURB-DECK-LOYAL var blurb-deck-loyal

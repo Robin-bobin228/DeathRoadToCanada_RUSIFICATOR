@@ -1,0 +1,76 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+cyoa{ road{
+
+: mason-missing 1 5 rnd case
+	1 of " must have wandered off." endof
+	2 of " vanished off the face of the earth." endof
+	3 of " probably is fine." endof
+	4 of " most likely gave up." endof
+	5 of "'ll probably turn up." endof
+endcase ;
+
+: mason-sad
+	($ "text-block.7952117037716693338" i18n.id! "Too sad to continue, he wanders off to the nearest abandoned summer park and sulks for years until more people show up." 0 i18n.strlit! $) i18n.fmt +cr +text badfx
+		decruit-bad-silent
+;
+: mason-kill
+	notcchar to victim
+	($ "text-block.10371276366870327140" i18n.id! "Also, " 0 i18n.strlit! .. vname 0 i18n.arg! .. " is missing. " 1 i18n.strlit! .. victim xHe 1 i18n.arg! .. mason-missing 2 i18n.arg! .. "
+	" 2 i18n.strlit! .. vname 3 i18n.arg! .. " has left the team!" 3 i18n.strlit! $) i18n.fmt +cr +text badfx
+		victim .weapons-to-trunk TEAM_STATUS_DIED victim .decruit morale2+ deadtally
+;
+
+cyoa: mason-alive
+	char-gen to recruitee "???" recruitee .name! 4 recruitee .morale! recruitee .masonify
+	ricon 2 3 rnd to mason-countdown 1 to mason-curse someone choosechar
+		($ "text-block.1922868300217501552" i18n.id! "Your friend is back, alive and well! You thought he was a goner, but no, he's right there in the car! You're so lucky!" 0 i18n.strlit! $) i18n.fmt text!
+	team-count 0 > if
+		($ "text-block.11869831188996211117" i18n.id! "Also, looks like " 0 i18n.strlit! .. cname 0 i18n.arg! .. " is gone from the team. " 1 i18n.strlit! .. cHe 1 i18n.arg! .. mason-missing 2 i18n.arg! $) i18n.fmt +crtext
+		cchar .kill
+	then
+		recruitee .strengthREV recruitee .fitnessREV recruited goodfx
+;
+
+cyoa: mason-camp
+	sc-camper choosechar cicon
+	"cyoa-title.14388825284385185595" i18n.id! "Memories of Camp Bloodkill" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.1157134606217763932" i18n.id! "While camping for the night, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " has a lot of fond memories about his last time at summer camp!" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	mason-kill +cr fullcamp
+;
+
+cyoa: mason-timeup
+	stpick-mason if choosechar cicon else ($ "text-block.12873603543677928678" i18n.id! "Mason Snoorhes" 0 i18n.strlit! pbold .. " was going to get up to some " 1 i18n.strlit! .. "WACKY ANTICS" 2 i18n.strlit! fbold .. " but it looks like he was the one to disappear, for a change." 3 i18n.strlit! $) i18n.fmt text! exit then
+	solo if 
+		"cyoa-title.3441877768612408272" i18n.id! "The Ultimate Genki" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.7756342856027541578" i18n.id! cname 0 i18n.arg! .. " feels all alone in the world.
+		But he can't let it get him down! If he keeps on going, he knows that he'll meet new friends!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		morale++
+	else
+	notcchar to victim
+	"cyoa-title.4792351439610108310" i18n.id! "At least someone has a positive outlook" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.9178204137282617113" i18n.id! cname 0 i18n.arg! .. " suddenly seems to get a big boost in morale!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		mason-kill
+	then
+	3 4 rnd to mason-countdown
+;
+
+cyoa: mason-despair
+	bully choosechar
+	cicon
+	solo if 
+		"cyoa-title.4170689517853651106" i18n.id! "Return to Camp Bloodkill 2: The Return" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.17647191834620429427" i18n.id! cname 0 i18n.arg! .. " feels really lonely without his friends." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		mason-sad
+	then;
+	"cyoa-title.10770093552651312438" i18n.id! "He's just really optimistic" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.9598329285611039613" i18n.id! cname 0 i18n.arg! .. " is feeling really down in the dumps but then suddenly feels better!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		mason-kill
+;
+
+} }
+
+

@@ -1,0 +1,73 @@
+
+cyoa{
+
+: npc-fairy-go 
+	($ "text-block.8678317526919290950" i18n.id! cname 0 i18n.arg! .. " grants " 0 i18n.strlit! .. pname 1 i18n.arg! .. "'s wish!" 1 i18n.strlit! $) i18n.fmt text! goodfx clear-cyoa
+;
+
+cyoa-choice: npc-fairy-food
+	npc-fairy-go
+	($ "text-block.14325140153335004714" i18n.id! "This is what's considered wealth now, right?" 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	($ "text-block.13088100329629625072" i18n.id! "She conjures up a bunch of food for " 0 i18n.strlit! .. pname 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt +crtext
+	20 add-food deleteme
+;
+
+cyoa-bridge: npc-fairy-recruit
+	cchar to recruitee npc-fairy-go
+	($ "text-block.14956235298739616654" i18n.id! "She cracks her knuckles then conjures up a baseball bat." 0 i18n.strlit! $) i18n.fmt +crtext
+	($ "text-block.13455989650840975202" i18n.id! "Sure, I'll be your friend!" 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	0.25 cchar .ai.wander_chance! 0 nearest .unseen! WEAPON_FAIRYBAT cchar .weapona!
+	recruitee .shootingREV recruitee .strengthREV recruitee .fitnessREV recruitee .medicalREV
+	recruit-yesno
+;
+
+cyoa-choice: npc-fairy-vit
+	npc-fairy-go
+	($ "text-block.15638327401643775705" i18n.id! "Live a long and happy life!" 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	pchar .vitality++ pchar .health++ deleteme
+;
+
+cyoa: npc-fairy
+	"cyoa-title.2482881437609641967" i18n.id! "Queen of the Fairies" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cicon
+	($ "text-block.18102314556656088500" i18n.id! "You found the Queen of the Fairies! She offers to grant " 0 i18n.strlit! .. pname 0 i18n.arg! .. " a wish!" 1 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.969435226003592836" i18n.id! "Don't make a wish yet" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.12129571682642388543" i18n.id! "Wealth" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: npc-fairy-food
+		choice( "choice-block.12009824635503891875" i18n.id! "Health" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: npc-fairy-vit
+		choice( "choice-block.547528332688765367" i18n.id! "True Friendship" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: npc-fairy-recruit
+		
+;
+
+}
+
+: .fairy args( char )
+	13 <- char .specialtype!
+	"Fairy Queen" <- char .name!
+	5 <- char .shooting!
+	4 <- char .strength!
+	6 <- char .fitness!
+	1 <- char .female!
+	0 <- char .loyalty!
+	4 <- char .medical!
+	"is the Queen of all Fae Folk." <- char .job!
+	<- char cyoa{ ' npc-fairy cyoa! } drop
+	
+;
+
+locdef{
+		
+location
+		tags: fairy
+		max-rooms: 2
+		entry-tags: trashed
+		script: set-theme-house
+		pre-script: set-theme-house
+		
+		room-choice: trashed
+			room-weight: 10
+			room-count: 2
+			room-script: nad
+			room-post-script: still-npc .fairy
+			filter-only
+			
+}

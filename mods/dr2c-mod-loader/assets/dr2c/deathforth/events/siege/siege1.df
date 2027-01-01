@@ -1,0 +1,155 @@
+cyoa{ road{
+
+cyoa: siege1-farm
+	"cyoa-title.15310390336175217129" i18n.id! "Stash in the Woods" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.15219377969573849185" i18n.id! cname 0 i18n.arg! .. " is driving through the forest at night. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " takes a wrong turn and hits the end of the road. Nearby to the north, " 1 i18n.strlit! .. che 2 i18n.arg! .. " can barely see the shape of a cabin." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.4 1 frnd 20 22 frnd 2 zforecast
+	"events/exterior/region/cabin1-night.df" $load-region
+		choice( "choice-block.18308908871974394006" i18n.id! "Investigate cabin" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: siege1-openhouse
+	"cyoa-title.13781222292397053327" i18n.id! "House Siege" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.15731860844401463609" i18n.id! Thegroup 0 i18n.arg! .. " is surpised by a large horde of zombies while scavenging. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " run" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " into a house for shelter and to plan " 2 i18n.strlit! .. ghis 3 i18n.arg! .. " next move." 3 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone	
+		1.8 ( 1.3 ) 9 16 rnd 1 siegecast
+		"events/siege/region/midopen1.df" $load-region
+		choice( "choice-block.8691834358159581173" i18n.id! "Try to Survive" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+cyoa: siege1-openhouseeasy
+	"cyoa-title.1465312587247495093" i18n.id! "Trapped in House" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.11235304343923092048" i18n.id! Thegroup 0 i18n.arg! .. " is about to explore a small house when " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " notice" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " that a horde is creeping nearby. " 2 i18n.strlit! .. Thegroup 3 i18n.arg! .. " will have to hold " 3 i18n.strlit! .. ghis 4 i18n.arg! .. " ground for a bit before " 4 i18n.strlit! .. gthey 5 i18n.arg! .. " can escape." 5 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone	
+		1.5 ( 1 ) 9 16 rnd 1 siegecast
+		"events/siege/region/midopen1.df" $load-region
+		choice( "choice-block.8691834358159581173" i18n.id! "Try to Survive" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+cyoa: siege1-gas
+	"cyoa-title.16288803563128655201" i18n.id! "Gas Station Siege" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.419125411003766533" i18n.id! Thegroup 0 i18n.arg! .. " spots a gas station that looks fairly untouched. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " notice" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " a horde close to the station. Checking it for loot would mean getting stuck there for awhile." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone	
+		1.6 ( 1 ) 9 16 rnd 1 siegecast
+		"events/siege/region/gasbar.df" $load-region
+		choice( "choice-block.14028722535569282842" i18n.id! "Fight the Siege" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: siege1-cabin
+	image-old-house
+	"cyoa-title.14230516104734077391" i18n.id! "Cabin Siege" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.4232372518192625640" i18n.id! Thegroup 0 i18n.arg! .. " gets surrounded by an approaching horde. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " seek shelter in a nearby cabin." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone	
+		2 ( 1.2 ) 1 7 rnd 1 siegecast
+		"events/siege/region/cabin.df" $load-region
+		choice( "choice-block.8691834358159581173" i18n.id! "Try to Survive" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+cyoa: siege1-cabineasy
+	image-old-house
+	"cyoa-title.2681089432704449908" i18n.id! "1 Hour Cabin Vacation" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.8181677153420787223" i18n.id! Thegroup 0 i18n.arg! .. " gets confused when driving through a forest. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " stop" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " at a cabin to figure out where " 2 i18n.strlit! .. gtheyare 3 i18n.arg! .. ", but get" 3 i18n.strlit! .. g1s 4 i18n.arg! .. " trapped by a roaming horde." 4 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone	
+		1.4 ( 1 ) 6 14 rnd 1 siegecast
+		"events/siege/region/cabin-easy.df" $load-region
+		choice( "choice-block.8691834358159581173" i18n.id! "Try to Survive" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+cyoa: siege1-rescuecabin
+	image-cabin-in-woods
+	"cyoa-title.15876259839708848824" i18n.id! "Camper in Distress" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.9823806297800298726" i18n.id! "Driving along a rural road, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " hears gunfire coming from a cabin in the distance. The forest near the cabin ripples with the movement of an unseen horde." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	2.3 ( 1.2 ) 7 20 rnd 1 siegecast
+	"events/siege/region/rescuecabin.df" $load-region
+		choice( "choice-block.7979182082418282779" i18n.id! "Attempt Rescue!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: siege1-rescuegas
+	"cyoa-title.4428787823178454051" i18n.id! "Gassy Rescue" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.17496647334591569031" i18n.id! Thegroup 0 i18n.arg! .. " is driving past a horde before it turns ugly, when " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " see a gas station. Someone is trapped inside." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	2.5 ( 1.2 ) 9 20 rnd 1 siegecast
+	"events/siege/region/rescuegas.df" $load-region
+		choice( "choice-block.7979182082418282779" i18n.id! "Attempt Rescue!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: siege1-rescuerest
+	"cyoa-title.1300203206236906341" i18n.id! "Roadside Rescue" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13206312609706090787" i18n.id! Thegroup 0 i18n.arg! .. " sees a person fleeing into a rest stop, with a horde pursuing them. This person could still be saved!" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	2.5 ( 1.2 ) 9 20 rnd 1 siegecast
+	"events/siege/region/rescuerest.df" $load-region
+		choice( "choice-block.7979182082418282779" i18n.id! "Attempt Rescue!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: siege1-dirtroadeasy
+	"cyoa-title.2985242503920655530" i18n.id! "Stuck in a Ditch" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.8547968603557506397" i18n.id! "The car gets stuck in the ditch near a crappy dirt road. " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " is close to getting the car out when a roaming horde draws near. Now " 1 i18n.strlit! .. gthey 1 i18n.arg! .. " must distract the zombies from getting too close." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.8 ( 1.1, then 2 ) 9 20 rnd 0.3 + 0.7 siegecast
+	"events/siege/region/road-dirt.df" $load-region
+		choice( "choice-block.8691834358159581173" i18n.id! "Try to Survive" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+// Endgame Canada sieges
+
+cyoa: canada-siege2
+	"cyoa-title.16176835622899231094" i18n.id! "Final Siege on the Death Road" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.2843699125572937862" i18n.id! "Nearly at the border to Canada, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " is surrounded by seemingly endless undead. To survive, " 1 i18n.strlit! .. gthey 1 i18n.arg! .. " must face one last siege. " 2 i18n.strlit! .. "This is the final siege, but not the last battle!" 3 i18n.strlit! rbold $) i18n.fmt cyoa-text! basic-tone heal-event
+	2.1 12 14 rnd 3 siegecast // prev 2.3, 2.6 and 2 hours ... 2.3 at 2x difficulty still gives NO HOPE
+	// At 0.8 siegediff scale, need 2.9 diff for NO HOPE ... at 0.9 need 2.546 so 2.6
+	"events/siege/region/midopen1.df" $load-region
+		choice( "choice-block.1414004340263548783" i18n.id! "ALL OR NOTHING!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+cyoa: canada-siege1
+	"cyoa-title.11344315859501505006" i18n.id! "The Rough Morning" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.11248875742720080849" i18n.id! Thegroup 0 i18n.arg! .. " leaves camp and is attacked by a gigantic wall of undead. " 0 i18n.strlit! .. gTheyare 1 i18n.arg! .. " forced to prepare for an all out battle. " 1 i18n.strlit! .. "This is just the first siege of today!" 2 i18n.strlit! rbold $) i18n.fmt cyoa-text! basic-tone heal-event
+	3 7 8 rnd 1 siegecast // prev 2, and 3 hours
+	"events/siege/region/midopen1.df" $load-region
+		choice( "choice-block.11423508249979208036" i18n.id! "Survive it!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+cyoa: canada-city
+	"cyoa-title.15384665254266611495" i18n.id! "City of Crushed Hopes" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.16126742765365147935" i18n.id! "After that huge siege, " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " was able to advance north towards the Canadian border. On the way is a city filled with swarms of undead and the bleached bones of others who almost made it." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	2.7 10 12 rnd 0 zforecast // formerly 3.5 diff
+	"events/city/building-pick-test-region-canada.df" $load-region
+		choice( "choice-block.5857305545069727044" i18n.id! "Scavenge for ammo" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		choice( "choice-block.6856234664395016343" i18n.id! "Pass it by" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: canada-deathcity
+	"cyoa-title.15384665254266611495" i18n.id! "City of Crushed Hopes" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.2843699125572937862" i18n.id! "Nearly at the border to Canada, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " is surrounded by seemingly endless undead. To survive, " 1 i18n.strlit! .. gthey 1 i18n.arg! .. " must face one last siege. " 2 i18n.strlit! .. "This is the final siege, but not the last battle!" 3 i18n.strlit! rbold $) i18n.fmt cyoa-text! basic-tone heal-event
+	2.3 12 14 rnd 4 siegecast // Tried 2.7 also and 2.4
+	"events/finale/deathcity.df" $load-region
+		choice( "choice-block.2003956737687037389" i18n.id! "ALL OR NOTHING!" 0 i18n.strlit! rbold $) i18n.fmt ($ swap )choice: premission
+;
+
+: precanada-cabin
+	2.2 13 19 rnd 0.5 + 1.5 siegecast // prev 2.5, 1.5 ... normal: 2 prev 1.2
+	"events/siege/region/cabin.df" $load-region
+	choice( "choice-block.15172456642907846708" i18n.id! "Seek shelter in Cabin" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+: precanada-openhouse
+	2.2 14 20 rnd 0.5 + 1.5 siegecast // prev 2.4, 2.7, 1.7 ... normal: 1.8 prev 1.3
+	"events/siege/region/midopen1.df" $load-region
+	choice( "choice-block.17402377566312488170" i18n.id! "Hide out in House" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+: precanada-picker
+	0 stack
+		' precanada-cabin shove
+		' precanada-openhouse shove
+	shuffles pops nip execute
+;
+
+cyoa: precanada-siege
+	"cyoa-title.3610238469611341162" i18n.id! "Close to the Border" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.1161232785953268171" i18n.id! "Giant armies of undead perpetually lurch around the Canadian border, unable to cross. " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " gets caught up in a lesser swarm before " 1 i18n.strlit! .. gthey 1 i18n.arg! .. " can find a safe camp." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		precanada-picker
+;
+
+} }
+
+
+

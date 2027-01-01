@@ -1,0 +1,55 @@
+cyoa{ road{ 
+
+(*
+------------------------------------------------------------------------------------------------------------------------
+	001 -"And Then a Sasquatch" - Don Thacker
+	The group comes across bigfoot himself. 
+	Will they drive on, investigate or WRESTLE HIM?
+------------------------------------------------------------------------------------------------------------------------
+*)
+
+// Sasquatch aint real
+	cyoa-choice: don-common-sasquatch-aintreal
+	($ "text-block.15487208473416023582" i18n.id! Thegroup 0 i18n.arg! .. " speeds on. " 0 i18n.strlit! .. cname 1 i18n.arg! .. " really wanted to believe, but tells " 1 i18n.strlit! .. chim 2 i18n.arg! .. "self to " 2 i18n.strlit! .. "COOL IT" 3 i18n.strlit! pbold .. "." 4 i18n.strlit! $) i18n.fmt cyoa-text! morale-- cool-it++ badfx
+	most-grating if choosechar
+	($ "text-block.3061247970363088473" i18n.id! cname 0 i18n.arg! .. " rubs it in by saying " 0 i18n.strlit! .. "COOL IT" 1 i18n.strlit! pbold .. " a second time." 2 i18n.strlit! $) i18n.fmt +crtext cool-it++
+	then
+;
+
+// Investigate the sasquatch
+	cyoa-choice: don-common-sasquatch-investigate
+	($ "text-block.13009352452069080047" i18n.id! Thegroup 0 i18n.arg! .. " turns the car around to investigate. " 0 i18n.strlit! .. Thegroup 1 i18n.arg! .. " finds only a single large footprint where the sasquatch was alledged to be.
+		" 1 i18n.strlit! .. cname 2 i18n.arg! .. " snaps an " 2 i18n.strlit! .. "instant photo" 3 i18n.strlit! rbold .. ". " 4 i18n.strlit! .. cHe 3 i18n.arg! .. " wants to believe." 5 i18n.strlit! $) i18n.fmt cyoa-text! morale2+ goodfx
+;
+
+// Beat the sasquatch at a wrestling match
+: don-common-sasquatch-beat
+	notsolo if ($ "text-block.15175890470136894743" i18n.id! Thegroup 0 i18n.arg! .. " applauds " 0 i18n.strlit! .. cname 1 i18n.arg! .. "'s victory. " 1 i18n.strlit! $) i18n.fmt +crtext then goodfx morale2+all
+;
+
+// Challange the sasquatch to wrestle
+cyoa-choice: don-common-sasquatch-wrestle
+	($ "text-block.13474191046676047863" i18n.id! cname 0 i18n.arg! .. " leaps from the car and locks arms with the sasquatch. " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		cstrength+ if
+			($ "text-block.13326269245125768202" i18n.id! "The sasquatch is no match for " 0 i18n.strlit! .. chim 0 i18n.arg! .. ", and submits easily." 1 i18n.strlit! $) i18n.fmt +text don-common-sasquatch-beat
+		then;
+		strengthroll if
+			($ "text-block.9680209351324484767" i18n.id! "After what seems like hours of " 0 i18n.strlit! .. "the wrastle" 1 i18n.strlit! rbold .. ", the sasquatch finally submits." 2 i18n.strlit! $) i18n.fmt +text 
+			don-common-sasquatch-beat fitnessREV fitness++
+		else
+			($ "text-block.4511149691108320051" i18n.id! cHe 0 i18n.arg! .. " is put immediately into an arm bar. This sasquatch knows Judo. " 0 i18n.strlit! .. cname 1 i18n.arg! .. " is forced to submit to the greater opponent." 1 i18n.strlit! $) i18n.fmt +text badfx morale--
+		then strengthREV strength++
+;
+
+// The group sees a sasquatch
+cyoa: don-common-sasquatch
+	image-sasquatch
+	"cyoa-title.6842414233402114298" i18n.id! "And Then a Sasquatch" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someone choosechar
+	($ "text-block.15361661332047263055" i18n.id! cname 0 i18n.arg! .. " sees a sasquatch on the side of the road, minding its own damn business." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.4673119545429867823" i18n.id! "Bigfoot ain't real" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-sasquatch-aintreal
+		choice( "choice-block.13485108139306833090" i18n.id! "Turn around and investigate" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-sasquatch-investigate
+		strongest charchoice( "choice-block.9991020528276461491" i18n.id! " tries to wrestle it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-sasquatch-wrestle
+;
+
+} }

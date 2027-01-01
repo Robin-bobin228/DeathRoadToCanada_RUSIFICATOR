@@ -1,0 +1,285 @@
+
+// Various LIVER Events
+
+
+
+cyoa{ road{ 
+
+// Military Bunker
+
+cyoa: liver-mbunker
+	"cyoa-title.8979093792592565206" i18n.id! "Ruined Military Depot" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.16511071739277851233" i18n.id! Thegroup 0 i18n.arg! .. " drives through the remains of a military depot. Everything is burnt and collapsed into rubble, with the exception of an isolated concrete bunker.
+	" 0 i18n.strlit! .. "WARNING: EXTRA SPICY CENTER!" 1 i18n.strlit! fbold $) i18n.fmt cyoa-text! basic-tone
+	2.4 12 16 rnd 0 zforecast // former 3.5, 2.4
+	"events/rareloc/region/mdepot.df" $load-region
+		choice( "choice-block.10462399759923641229" i18n.id! "Check it out" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+;
+
+cyoa-bridge: stamp-efudd-recruit
+	ricon
+	"cyoa-title.4510303240099269263" i18n.id! "THE CLIMACTIC STAMP BATTLE" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"[STAND NAME] NUGS Chungus   [STAND MASTER] E*FUDD" bbold cyoa-text!
+	"cyoa-text.13955681131858953822" i18n.id! "DESTRUCTIVE POWER: S+   SPEED: C   RANGE: A
+	DURABILITY: S+   PRECISION: A   POTENTIAL: S" 0 i18n.strlit! i18n.id@ pbold +crtext goodfx
+	team-count 3 > if
+		"cyoa-text.15350884452126772193" i18n.id! "This man's body and hat already take up way too much room! Who should leave?" 0 i18n.strlit! i18n.id@ +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: stamp-efudd-event
+	50 to stampuser-countdown
+	"cyoa-title.1546761974342467993" i18n.id! "Unfathomable Power" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	recruitee .efuddify ricon
+	3 recruitee .morale!
+	($ "text-block.4817713206845500538" i18n.id! Thegroup 0 i18n.arg! .. " sees yet another extremely buff man walking by the side of the road. This one seems even more buff than the others, though maybe it's just due to the enormous hat.
+	" 0 i18n.strlit! .. pname 1 i18n.arg! .. " takes one look and knows he is a 'Stamp User'. " 1 i18n.strlit! .. pname 2 i18n.arg! .. " frowns intensely." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	"cyoa-text.258958776239011027" i18n.id! "YES, IT'S ME! E*FUDD!" 0 i18n.strlit! i18n.id@ pbold +crtext
+	"cyoa-text.7228770647838282054" i18n.id! "TRANSLATORS NOTE: WE HAD TO CHANGE E*FUDD'S STAMP NAME TO AVOID COPYRIGHT ISSUES, DESPITE THIS BEING AN ILLEGAL BOOTLEG TRANSLATION ANYWAY" 0 i18n.strlit! i18n.id@ rbold +crtext
+		choice( "choice-block.4642834985627246869" i18n.id! "Recruit him! Do it!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: stamp-efudd-recruit
+		choice( "choice-block.3161017035678790288" i18n.id! "Don't recruit him, making a terrible mistake" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa-bridge: stamp-ziggy-recruit
+	ricon
+	"cyoa-title.12085682540077565110" i18n.id! "INTRODUCED IN SECOND HALF OF THE ANIME" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"[STAND NAME] GIANT-DAWG   [STAND MASTER] Ziggy (the Dog)" bbold cyoa-text!
+	"cyoa-text.4512690846546013673" i18n.id! "DESTRUCTIVE POWER: C   SPEED: B   RANGE: B
+	DURABILITY: B   PRECISION: B   POTENTIAL: A" 0 i18n.strlit! i18n.id@ pbold +crtext goodfx
+	team-count 3 > if
+		"cyoa-text.10652821571795796972" i18n.id! "There's too many people, and this dog needs stretching room! Who should leave?" 0 i18n.strlit! i18n.id@ +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: stamp-ziggy-event
+	30 to stampuser-countdown
+	"cyoa-title.12607714911147494745" i18n.id! "Is this dog... a Stamp User????!" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	recruitee .ziggify ricon
+	3 recruitee .morale!
+	($ "text-block.13729387930188324314" i18n.id! Thegroup 0 i18n.arg! .. " sees a dog walking down the road.
+	It's subtle at first, but on closer inspection the dog is also extremely buff and has nice cheekbones. It's probably a 'Stamp User', whatever that is. It's still a mystery, really." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	"cyoa-text.17037848718133365921" i18n.id! "SFX: [MENACING]" 0 i18n.strlit! i18n.id@ pbold +crtext
+	"cyoa-text.14149972653394850528" i18n.id! "TRANSLATORS NOTE: PLEASE DONATE SO I CAN CONTINUE MY TRANSLATIONS AND ALSO BUY A NEW MALL KATANA" 0 i18n.strlit! i18n.id@ rbold +crtext
+		choice( "choice-block.13672882528300533303" i18n.id! "Recruit the dog!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: stamp-ziggy-recruit
+		choice( "choice-block.7421284493565187300" i18n.id! "Leave him be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa-bridge: stamp-hheck-recruit
+	ricon
+	"cyoa-title.4145661073171086700" i18n.id! "JUST LIKE IN MY PART 3 ANIMES" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"[STAND NAME] ProPAIN   [STAND MASTER] Henk Heck" bbold cyoa-text!
+	"cyoa-text.1012716489302242379" i18n.id! "DESTRUCTIVE POWER: A   SPEED: D   RANGE: B
+	DURABILITY: D   PRECISION: C   POTENTIAL: B" 0 i18n.strlit! i18n.id@ pbold +crtext goodfx
+	team-count 3 > if
+		"cyoa-text.810182826527662843" i18n.id! "There's no room in the car for this hard working man! Who should leave?" 0 i18n.strlit! i18n.id@ +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: stamp-hheck-event
+	10 to stampuser-countdown
+	"cyoa-title.17455473911873972062" i18n.id! "ProPAIN and ProPAIN Accessories" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee
+	recruitee .hheckify	ricon
+	3 recruitee .morale!
+	($ "text-block.16241239341252761465" i18n.id! Thegroup 0 i18n.arg! .. " sees another extremely buff man walking by the side of the road. He is carrying a propane tank.
+	This man also claims to be a 'Stamp User', though " 0 i18n.strlit! .. pname 1 i18n.arg! .. " still has no idea what this means and also interrupts any explanation." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	"cyoa-text.5497955599518644815" i18n.id! "BWAAAAAAAAAAH!" 0 i18n.strlit! i18n.id@ pbold +crtext
+	"cyoa-text.1134660330905796937" i18n.id! "TRANSLATORS NOTE: IN THE ORIGINAL JAPANESE, THIS WAS 'EHHHHHHHHH???!!!'" 0 i18n.strlit! i18n.id@ rbold +crtext
+		choice( "choice-block.15820580337253450053" i18n.id! "Recruit him!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: stamp-hheck-recruit
+		choice( "choice-block.7421284493565187300" i18n.id! "Leave him be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+// Blank
+(*
+cyoa-choice: LIVER--
+
+;
+
+cyoa: LIVER-
+	"cyoa-title.7610740842974171016" i18n.id! " " 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.15801628374258362215" i18n.id! " " 0 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.210545438009727287" i18n.id! " " 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.210545438009727287" i18n.id! " " 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+*)
+
+: roadstandcheck
+	stampuser-countdown 49 > if then;
+	stampuser-countdown 38 > if 
+		' stamp-efudd-event stack-road-action
+	then;
+	stampuser-countdown 29 > if then;
+	stampuser-countdown 15 > if 
+		' stamp-ziggy-event stack-road-action
+	then;
+	stampuser-countdown 9 > if then;
+	stampuser-countdown 3 > if
+		' stamp-hheck-event stack-road-action
+	then;
+;
+
+} }
+
+cyoa{ regiondef{
+
+// Tribute
+
+: rom-bye ($ "text-block.3974804950884274298" i18n.id! "Good luck out there. I think you can make it." 0 i18n.strlit! pbold $) i18n.fmt +crtext clear-cyoa goodfx ;
+
+cyoa-choice: trade-tribute-weapons
+	"cyoa-text.12046298161611350273" i18n.id! "He gives you a very genre-savvy loadout of weapons." 0 i18n.strlit! i18n.id@ cyoa-text!
+	20 add-shell 20 add-gas
+	machete2 drop southofcyoa drop
+	dshotgun drop southofcyoa drop
+	chainsaw drop southofcyoa drop
+	rom-bye
+;
+
+cyoa-choice: trade-tribute-advice
+	"cyoa-text.17146576816565454444" i18n.id! "A little bit of advice can go a long way." 0 i18n.strlit! i18n.id@ cyoa-text!
+	' .strength++ foreach-team-char
+	' .fitness++ foreach-team-char
+	' .shooting++ foreach-team-char
+	rom-bye
+;
+
+cyoa: trade-rare-tribute
+	"cyoa-title.14610778148384123131" i18n.id! "Humble Assistance" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.6000915654320429314" i18n.id! "You meet an older man who seems to radiate kindness. " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " talks to him for awhile, about nothing in particular. It's a pleasant conversation." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	morale++all
+	($ "text-block.11374809967167895980" i18n.id! "Well, I think I'll help you out a little bit." 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	"He gives you a small gift before you leave:"
+	basic-tone +cr
+		choice( "choice-block.10371825536711600228" i18n.id! "A few decent weapons" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-tribute-weapons
+		choice( "choice-block.5412978775402704032" i18n.id! "Some good advice" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-tribute-advice
+;
+
+} }
+
+0 value the-rom
+
+cyoa{
+
+cyoa: rom-dead
+	the-rom choosechar cicon
+	"cyoa-title.8620228703157291362" i18n.id! "YOU'VE REALLY DONE IT NOW" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.3931067097575175755" i18n.id! "With this character's death, the thread of prophecy is severed. Restore a saved game to restore the weave of fate, or persist in the doomed world you have created." 0 i18n.strlit! rbold .. "
+
+	Just kidding about the saved game part. " 1 i18n.strlit! .. "YOU LOSE!
+	YOU LOSE!
+	YOU DINGUS!" 2 i18n.strlit! fbold $) i18n.fmt text!
+	sfx{ creepy }
+	clear-streak delete-the-game
+	mission{ killtally }
+	choice( "choice-block.11009930640172744365" i18n.id! "UH WOOPS" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: quit-to-title
+	choice( "choice-block.9985075256820161006" i18n.id! "DANG IT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: quit-to-title
+;
+
+}
+
+: rom-main-events args( chara eventid )
+
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+
+	// Thing events
+	( teid )
+
+	THING_EVENT_DIED ?( <- chara to the-rom cyoa{ rom-dead } );
+
+;
+
+: .romify args( chara )
+	111 <- chara .specialtype!
+	99 <- chara .vitality!
+	99 <- chara .health!
+	"Director" <- chara .name!
+	"is a legend, and the reason that this game even exists. That and everything in this entire genre." <- chara .job!
+	100 STAT_FITNESS <- chara .bonus!
+	100 STAT_SHOOTING <- chara .bonus!
+	100 STAT_STRENGTH <- chara .bonus!
+	WEAPON_MASTERKUNG  <- chara .weapon_default!
+	' rom-main-events <- chara .main_events!
+;
+
+: .deltaify args( chara )
+	<- chara .doggify
+	<- chara statmod{ .superdog }
+	3 <- chara .shooting!
+	6 <- chara .composure!
+	"DELTA" <- chara .name!
+	3 STAT_SHOOTING <- chara .bonus!
+	
+	2 <- chara .carrying.slot_count!
+	<- chara .yesswap
+	
+	"is a supersoldier trained by the US Government to reach combat potentials that can exceed normal humans/dogs." <- chara .job!
+;
+
+(* road{
+
+// Just used the simpler shortrare.df method instead
+
+	: CHARBRO-oneline1 "colon-def.15105280447302883679" i18n.id! "GOOD GRIEF!" 0 i18n.strlit! ;
+	: CHARBRO-oneline2 "colon-def.8478292999693465863" i18n.id! "GOOD GRIEF!" 0 i18n.strlit! ;
+	: CHARBRO-oneline3 "colon-def.4262969927678275730" i18n.id! "GOOD GRIEF!" 0 i18n.strlit! ;
+	: CHARBRO-oneline4 "colon-def.6888891952124479638" i18n.id! "YARE YARE DAZE" 0 i18n.strlit! ;
+	: CHARBRO-oneline5 "colon-def.15797855311977715853" i18n.id! "YARE YARE DAZE" 0 i18n.strlit! ;
+	: CHARBRO-oneline6 "colon-def.14270890731342263170" i18n.id! "YARE YARE DAZE" 0 i18n.strlit! ;
+	: CHARBRO-oneline7 "colon-def.14635840402781834693" i18n.id! "GOOD GRIEF! 'Translator's Note: This loosely means YARE YARE DAZE" 0 i18n.strlit! ;
+	: CHARBRO-oneline8 "colon-def.10562537635498512188" i18n.id! "I feel like trying to open every wall for secret doors." 0 i18n.strlit! ;
+	: CHARBRO-oneline9 "colon-def.17662505856401591448" i18n.id! "Needs more radioactive barrels..." 0 i18n.strlit! ;
+	: CHARBRO-oneline10 "colon-def.13966321730828404439" i18n.id! "This three gun limit sucks." 0 i18n.strlit! ;
+	: CHARBRO-oneline11 "colon-def.412512147462796081" i18n.id! "Back in the day I could carry nine guns at once!" 0 i18n.strlit! ;
+	: CHARBRO-oneline12 "colon-def.1361084470794883504" i18n.id! "I get more plasms ammo by cramming batteries and gum wrappers into my gun." 0 i18n.strlit! ;
+	: CHARBRO-oneline13 "colon-def.17537371125995131022" i18n.id! "I have a ton of these chainsaws, I throw one away after each use." 0 i18n.strlit! ;
+	: CHARBRO-oneline14 "colon-def.1527320962316124841" i18n.id! "I switched to disposable eco-friendly space chainsaws. No gas!" 0 i18n.strlit! ;
+	: CHARBRO-oneline15 "colon-def.12969848822935984074" i18n.id! "I'm going to apologize in advance for accidentally blowing myself up." 0 i18n.strlit! ;
+	: CHARBRO-oneline16 "colon-def.11533561116014319766" i18n.id! "I want all of the ammo!" 0 i18n.strlit! ;
+
+	deck-new
+		card: CHARBRO-oneline1
+		card: CHARBRO-oneline2
+		card: CHARBRO-oneline3
+		card: CHARBRO-oneline4
+		card: CHARBRO-oneline5
+		card: CHARBRO-oneline6
+		card: CHARBRO-oneline7
+		card: CHARBRO-oneline8
+		card: CHARBRO-oneline9
+		card: CHARBRO-oneline10
+		card: CHARBRO-oneline11
+		card: CHARBRO-oneline12
+		card: CHARBRO-oneline13
+		card: CHARBRO-oneline14
+		card: CHARBRO-oneline15
+		card: CHARBRO-oneline16
+	constant CHARBRO-ONELINERS
+	CHARBRO-ONELINERS var charbro-oneliners
+	CHARBRO-ONELINERS shuffles to charbro-oneliners
+
+: CHARBRO-oneliner
+	charbro-oneliners depths 0= if CHARBRO-ONELINERS shuffles to charbro-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	16 cards: charbro-oneliner
+
+	constant BLURB-CHARBRO-DECK
+	BLURB-CHARBRO-DECK var blurb-charbro-deck
+	BLURB-CHARBRO-DECK shuffles to blurb-charbro-deck
+	
+} *)
+
+// LIVER testing words
+// : livert 40 trunk-food+ "events/trade/trader-camp-region-special6.df" $load-region to-mission ;
+// : liver1 "events/rareloc/region/mdepot.df" $load-region to-mission ;
+// : liver2 "events/trade/trader-camp-region-special1.df" $load-region to-mission ;

@@ -1,0 +1,274 @@
+uses paul/region-layout.df
+
+"../deathforth/rooms/duodenum.txt" $load-rooms
+
+locdef{
+
+location: traderlab
+		max-rooms: 1
+		entry-tags: traderlab-entry
+		pre-script: set-theme-bunker
+		script: set-theme-bunker
+		post-script: 
+		
+		room-choice: traderlab-entry
+			room-weight: 10
+			room-count: 1
+			room-script: ndx 
+			room-post-script:
+			filter-only
+
+}
+
+cyoa{
+
+0 value tradelab-bluebot-sold
+
+cyoa-choice: tradelab-bluebot-sale
+	iicon ($ "text-block.1705312756671996725" i18n.id! pname 0 i18n.arg! .. " buys a " 0 i18n.strlit! .. "BLUE ROBIT" 1 i18n.strlit! bbold .. "!
+	Throw it on the ground and it will help you until it runs out of batteries." 2 i18n.strlit! $) i18n.fmt text!
+	goodfx 1 WEAPON_BLUEROBOT trunk.weapon+ -3 trunk-food+ ' tradelab-bluebot-sold ++
+	tradelab-bluebot-sold 1 > if clear-cyoa then
+;
+
+cyoa-choice: tradelab-redbot-sale
+	iicon ($ "text-block.6972206571431361332" i18n.id! pname 0 i18n.arg! .. " buys a " 0 i18n.strlit! .. "RED ROBIT" 1 i18n.strlit! rbold .. "!
+	Throw it on the ground and it will help you until it runs out of batteries." 2 i18n.strlit! $) i18n.fmt text!
+	goodfx 1 WEAPON_REDROBOT trunk.weapon+ -6 trunk-food+ clear-cyoa
+;
+
+cyoa: tradelab-bluebot
+	iicon "cyoa-title.17406509326168008439" i18n.id! "Helpful Robot" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.2792068942118253229" i18n.id! "It's a helpful robot!
+	For its off time, it's programmed with a sales pitch." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.10769949561501700909" i18n.id! "1. BEEP 2. HONK
+	3. I AM SELLING ROBITS
+	4. UP TO TWO ROBITS" 0 i18n.strlit! i18n.id@ bbold +crtext
+	choice( "choice-block.6011953104317210164" i18n.id! "No sale!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food 2 > tradelab-bluebot-sold 2 < and if
+		choice( "choice-block.4992866081064008281" i18n.id! "Buy Blue Robot - 3 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: tradelab-bluebot-sale
+	else
+		"cyoa-text.11988447462757319166" i18n.id! "It wants 3 food for one." 0 i18n.strlit! i18n.id@ +crtext
+	then
+;
+
+cyoa: tradelab-redbot
+	iicon "cyoa-title.4981410036162487542" i18n.id! "Menacing Robot" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.12115892672995798699" i18n.id! "This robot seems intense.
+	Its claws look menacing. It must be a guard." 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.13390253712469413609" i18n.id! "1. BEEP 2. HONK
+	3. I AM SELLING A ROBIT
+	4. MAXIMUM OVERPOWER" 0 i18n.strlit! i18n.id@ rbold +crtext
+	choice( "choice-block.1010474074046700173" i18n.id! "Get away from me" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food 5 > if
+		choice( "choice-block.6248357150950448276" i18n.id! "Buy Red Robot - 6 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: tradelab-redbot-sale
+	else
+		"cyoa-text.846607669590244019" i18n.id! "It wants 6 food." 0 i18n.strlit! i18n.id@ +crtext
+	then
+;
+
+0 value labsci-doodad
+0 value labsci-mazer
+
+cyoa-choice: tradelab-mazer-sale
+	iicon ($ "text-block.14040751254366432685" i18n.id! pname 0 i18n.arg! .. " buys a " 0 i18n.strlit! .. "MAZER PISTOL" 1 i18n.strlit! rainbold .. "!
+	" 2 i18n.strlit! .. "Someone with better aim than me could really use this efficently.
+	The piercing potential is immense due to the power of " 3 i18n.strlit! pbold .. "Mazer Energy!" 4 i18n.strlit! fbold $) i18n.fmt text!
+	goodfx 200 WEAPON_MAZER trunk.weapon+ -12 trunk-food+ ' labsci-mazer ++
+;
+
+cyoa-choice: tradelab-doodad-sale
+	iicon ($ "text-block.11808969798052649970" i18n.id! pname 0 i18n.arg! .. " buys a " 0 i18n.strlit! .. "SCIENCY DOODAD" 1 i18n.strlit! rainbold .. "!
+	" 2 i18n.strlit! .. "This can teleport you short distances.
+	It has 5 shots. Don't lose count, I forgot to build a useful display for it. The display on it now doesn't mean anything, it just blinks at random." 3 i18n.strlit! pbold $) i18n.fmt text!
+	goodfx 5 WEAPON_DOODAD trunk.weapon+ -5 trunk-food+ ' labsci-doodad ++
+;
+
+cyoa-bridge: tradelab-recruit
+	ricon 4 recruitee .morale! clear-cyoa 0.25 recruitee .ai.wander_chance! 0 nearest .unseen!
+	20 recruit-yes-food "cyoa-text.16710939199779058068" i18n.id! "I'm ready to zap things! I brought my solar recharger." 0 i18n.strlit! i18n.id@ pbold +crtext 
+	recruitee .mechanicREV recruitee .witsREV recruitee .shootingREV
+;
+
+cyoa-bridge: tradelab-recruit-warn
+	"cyoa-text.10384361464019059619" i18n.id! "Sure, I can join you. I'm getting bored here, I need to do some research out in the field.
+	Finish buying anything you want before you recruit me! It's not that I don't trust you, but after I join I'm locking all my weapons to my fingerprint ID.
+	Just in case I die mysteriously." 0 i18n.strlit! i18n.id@ pbold text!
+		choice( "choice-block.4229111727990543820" i18n.id! "Recruit her later" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.3499699911984253312" i18n.id! "Recruit her! - 20 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: tradelab-recruit
+;
+
+cyoa: tradelab-scichat
+	"cyoa-title.11938381654936813025" i18n.id! "The Science of Shopping" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	"cyoa-text.9082902167178265540" i18n.id! "All trading you do here will go towards the advancement of science!" 0 i18n.strlit! i18n.id@ pbold text!
+		trunk-food 5 < if
+			"cyoa-text.13830179558277486856" i18n.id! "The scientist takes pity on your lack of food. She gives you a free teleporter, slightly used. 2 shots remaining!" 0 i18n.strlit! i18n.id@ +crtext clear-cyoa 2 WEAPON_DOODAD trunk.weapon+
+		then;
+		choice( "choice-block.14049887380538947950" i18n.id! "Leave her for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		trunk-food 4 > labsci-doodad 1 < and if
+			choice( "choice-block.10977127875513713603" i18n.id! "Buy Teleporter - 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: tradelab-doodad-sale
+		then
+		trunk-food 11 > labsci-mazer 1 < and if
+			choice( "choice-block.4777259022348241935" i18n.id! "Buy Mazer Pistol - 12 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: tradelab-mazer-sale
+		then
+		trunk-food 19 > if
+			labsci-doodad 1 < labsci-mazer 1 < and if
+				choice( "choice-block.109877145711152967" i18n.id! "Recruit her to team - 20 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: tradelab-recruit-warn
+			else
+				choice( "choice-block.14471164871484331466" i18n.id! "Recruit her to team! - 20 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: tradelab-recruit
+			then
+		then
+;
+
+}
+
+roomgen{
+
+: tradelab-bots 
+	still-npc .redbotify 2 movey cyoa{ ' tradelab-redbot cyoa! }
+	regiondef{ ' trader-event lt .events! 1 lt .timer! }
+	still-npc .bluebotify -0.5 movey cyoa{ ' tradelab-bluebot cyoa! }
+	regiondef{ ' trader-event lt .events! 1 lt .timer! }
+;
+: tradelab-scientist still-npc .madscify 
+	cyoa{ ' tradelab-scichat cyoa! } 
+	regiondef{ ' trader-event lt .events! 1 lt .timer! }
+;
+
+}
+
+map{ regiondef{
+
+trade-camp-reset
+
+: bldg tanchor!
+	"traderlab" $picklocid addloc prefab{ 7 bunker } 
+;
+
+0 value bfx
+0 value bfy
+0 value snx
+0 value sny
+
+: river tile@
+	dup LAYER_FLOOR particles32_base_id 0x 10 + .lspriteid!
+	dup LAYER_FLOOR 0 0 .tile_layer.off!
+	dup LAYER_FLOOR 0 .tile_layer.flipx!
+
+	dup LAYER_FLOORTOP particles32_base_id 0x 11 + .lspriteid!
+	dup LAYER_FLOORTOP 0 0 .tile_layer.off!
+	dup LAYER_FLOORTOP 0 .tile_layer.flipx!
+
+	TILE_BLOCK over .id!
+	drop
+;
+
+: riveredge
+	2dup river
+	tile@ LAYER_FLOORTOP particles32_base_id 0x 12 + .lspriteid!
+;
+
+: cliff 2dup blocked tile@
+	dup LAYER_FLOORTOP 0 .tile_layer.flipx!
+	LAYER_FLOORTOP street_tiles_base_id 0x a9 + 0 3 rnd + .lspriteid!
+;
+
+: cliffedge 2dup blocked tile@
+	dup LAYER_FLOORTOP 0 .tile_layer.flipx!
+	LAYER_FLOORTOP street_tiles_base_id 0x ba + 0 3 rnd + .lspriteid!
+;
+
+: bank 2dup tile@ args( x y t )
+	<- t LAYER_WALLSIDE street_tiles_base_id 0x 99 + 0 3 rnd + .lspriteid!
+	<- t LAYER_FLOORTOP particles32_base_id 0x 12 + .lspriteid!
+	<- x <- y riveredge
+;
+
+: bushy >r tile@
+	// dup LAYER_WALLSIDE rnd5050 .tile_layer.flipx!
+	dup LAYER_WALLSIDE street_tiles_base_id 0x 89 + 0 3 rnd + .lspriteid!
+	LAYER_WALLSIDE 0 r> .tile_layer.off!
+;
+
+' plotgrass >defer ft
+
+: pt
+	xyp.xy ft // Plot the current floor by default
+
+	xyp.i char G = if ' plotgrass to ft xyp.xy ft then;
+	xyp.i char x = if ' plotgravel to ft then;
+	xyp.i char ^ = if xyp.xy river then;
+	xyp.i char v = if xyp.xy riveredge then;
+	xyp.i char \ = if xyp.xy cliff then;
+	xyp.i char / = if xyp.xy cliffedge xyp.xy -4 -5 rnd bushy then;
+	xyp.i char | = if xyp.xy bank then;
+	xyp.i char o = if xyp.xy -8 -7 rnd bushy then;
+	xyp.i char $ = if xyp.xy grassedge then;
+	xyp.i char W = if trader-weapon-buyer then;
+
+	xyp.i char t = if pictable1 lt-here 8 rdrift then;		
+	xyp.i char @ = if xyp.xy bldg then;
+	xyp.i char T = if traderhere then;
+	xyp.i char Z = if tnomey-spawn then;
+;
+
+"G........................
+.........................
+.........................
+.........................
+...t.................t...
+.........................
+.........................
+/////////////////////////
+\\\\\\\\\\\\\\\\\\\\\\\\\
+|||||||||||||||||||||||||
+^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^
+ooooooooooooooooooooooooo
+.........................
+.........................
+....W...Z.@.........T....
+........................x
+$$$$$$$$$$$$$$$$$$$$$$$$$
+.........................
+.........................
+.........................
+.........................
+.........................
+........................."
+constant maplayout
+
+: plotmap
+	0 -1 maplayout xyplot: pt
+;
+
+: site-setup
+	1 no_time!
+	7 14 rnd o'clock
+
+	' plotgrass to ft
+
+	30 %chance if 0 0.5 frnd weather! -1 2 frnd wind_force! else -1 1 frnd wind_force! then
+
+	plotmap
+	mission{ no-edge-spawns }
+
+	// Put char and chars in middle of map
+	9 %mv-up
+	24 %chars-up
+;
+
+region: specialcamp-1
+	w: maplayout layoutw
+	h: maplayout layouth
+
+	trade-mode
+
+	post-script: site-setup
+
+} }

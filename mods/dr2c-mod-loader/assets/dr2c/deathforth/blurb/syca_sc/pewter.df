@@ -1,0 +1,61 @@
+	: PEWTER-oneline1 "colon-def.11376065305650009618" i18n.id! "Hehehe...I probably shouldn't have done that." 0 i18n.strlit! ;
+	: PEWTER-oneline2 "colon-def.3714450064817467086" i18n.id! "Hey guys, remember when this wasn't my fault?" 0 i18n.strlit! ;
+	: PEWTER-oneline3 "colon-def.16930011715028310723" i18n.id! "Ow. Ow. Still ow." 0 i18n.strlit! ;
+	: PEWTER-oneline4 "colon-def.13378683433747990679" i18n.id! "This is worse than that time I fought a chicken." 0 i18n.strlit! ;
+	: PEWTER-oneline5 "colon-def.5787821382244399274" i18n.id! "Don't worry. I've got a thing. I dunno what it is yet." 0 i18n.strlit! ;
+	: PEWTER-oneline6 "colon-def.1736900171962354469" i18n.id! "I don't wanna alarm anybody, but I'm doing my best." 0 i18n.strlit! ;
+	: PEWTER-oneline7 "colon-def.2637188915105002428" i18n.id! "Alright, nobody freak out. I already did." 0 i18n.strlit! ;
+	: PEWTER-oneline8 "colon-def.16817419533141601343" i18n.id! "I HATE YOU BEES, I HATE YOU BEES, I HATE YOU..." 0 i18n.strlit! ;
+	: PEWTER-oneline9 "colon-def.7402236069563129139" i18n.id! "I've got a whole CARTON OF CIGARETTES!" 0 i18n.strlit! ;
+	: PEWTER-oneline10 "colon-def.7030780676114098249" i18n.id! "WELLLLLLLP 'BOUT TIME FOR ME TO BE HITTIN' THE OLD DUSTY TRAIL..." 0 i18n.strlit! ;
+	: PEWTER-oneline11 "colon-def.17085395994405099383" i18n.id! "I can't believe we're goin' to Canada!" 0 i18n.strlit! ;
+	: PEWTER-oneline12 "colon-def.8493160875378892043" i18n.id! "My alphabits have a mysterious message. It says ooooooooo." 0 i18n.strlit! ;
+	: PEWTER-oneline13 "colon-def.3958761053146251404" i18n.id! "ROADHOUSE." 0 i18n.strlit! ;
+	: PEWTER-oneline14 "colon-def.2215868135301907883" i18n.id! "When you poop in your dreams... You poop for real." 0 i18n.strlit! ;
+	: PEWTER-oneline15 "colon-def.7884342307809136488" i18n.id! "Yeah I'm a DINGUS. A real DINK. Whaddya mean I can't say that?" 0 i18n.strlit! ;
+	: PEWTER-oneline16 "colon-def.14902018551927968787" i18n.id! "This is worse than that one time I went to Canada." 0 i18n.strlit! ;
+	: PEWTER-oneline17 "colon-def.10753730223374854435" i18n.id! "I bet...5 dollars that J*e is still in a wheelchair." 0 i18n.strlit! ;
+	: PEWTER-oneline18 "colon-def.7379255499854649033" i18n.id! "You know what really grinds my gears?" 0 i18n.strlit! ;
+	: PEWTER-oneline19 "colon-def.7082328868477402513" i18n.id! "Do you, or do you not know about the bird?" 0 i18n.strlit! ;
+	: PEWTER-oneline20 "colon-def.10646583287348800950" i18n.id! "This is like that time I was on daytime TV." 0 i18n.strlit! ;
+	: PEWTER-oneline21 "colon-def.10809580007508767321" i18n.id! "Hehehehehehehehe." 0 i18n.strlit! ;
+
+	deck-new
+		card: PEWTER-oneline1
+		card: PEWTER-oneline2
+		card: PEWTER-oneline3
+		card: PEWTER-oneline4
+		card: PEWTER-oneline5
+		card: PEWTER-oneline6
+		card: PEWTER-oneline7
+		card: PEWTER-oneline8
+		card: PEWTER-oneline9
+		card: PEWTER-oneline10
+		card: PEWTER-oneline11
+		card: PEWTER-oneline12
+		card: PEWTER-oneline13
+		card: PEWTER-oneline14
+		card: PEWTER-oneline15
+		card: PEWTER-oneline16
+		card: PEWTER-oneline17
+		card: PEWTER-oneline18
+		card: PEWTER-oneline19
+		card: PEWTER-oneline20
+		card: PEWTER-oneline21
+	constant PEWTER-ONELINERS
+	PEWTER-ONELINERS var PEWTER-oneliners
+	PEWTER-ONELINERS shuffles to PEWTER-oneliners
+
+: PEWTER-oneliner
+	PEWTER-oneliners depths 0= if PEWTER-ONELINERS shuffles to PEWTER-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	21 cards: PEWTER-oneliner
+
+	constant BLURB-PEWTER-DECK
+	BLURB-PEWTER-DECK var blurb-PEWTER-deck
+	BLURB-PEWTER-DECK shuffles to blurb-PEWTER-deck

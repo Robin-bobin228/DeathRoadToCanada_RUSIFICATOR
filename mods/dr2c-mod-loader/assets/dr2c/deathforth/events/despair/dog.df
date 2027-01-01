@@ -1,0 +1,65 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+// Covers dogs but also other pets. Non-dog pets are rare enough where they really don't need their own despair events.
+
+cyoa{ road{
+
+cyoa: dog-lost
+	"cyoa-title.8857533246030081567" i18n.id! "Lost to Despair" 0 i18n.strlit! i18n.id@ cyoa-title!
+	despair-start!
+	($ "text-block.827608449620702479" i18n.id! cname 0 i18n.arg! .. " has lost all faith in " 0 i18n.strlit! .. chis 1 i18n.arg! .. " pack. " 1 i18n.strlit! .. cHe 2 i18n.arg! .. " sits down and simply refuses to continue on the journey." 2 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+		
+	notsolo ccat? and if
+		notcchar to victim
+		($ "text-block.15687675701408219826" i18n.id! cname 0 i18n.arg! .. " decides to maul " 0 i18n.strlit! .. vname 1 i18n.arg! .. " real quick before giving up. " 1 i18n.strlit! .. "One for the road." 2 i18n.strlit! rbold $) i18n.fmt +crtext
+		victim .ouch2- bitefx
+	then
+	
+	decruit-bad-silent-takeweapons
+;
+	
+cyoa: dog-attack
+	despair-start-victim!
+	($ "text-block.9687351612114553918" i18n.id! cDogcat 0 i18n.arg! .. " Attack" 0 i18n.strlit! $) i18n.fmt cyoa-title!
+	($ "text-block.398506738224688732" i18n.id! cname 0 i18n.arg! .. " snaps, seemingly out of nowhere, and mauls " 0 i18n.strlit! .. vname 1 i18n.arg! .. " in a flurry of " 1 i18n.strlit! .. csnarlhiss 2 i18n.arg! .. "ing and " 2 i18n.strlit! .. cteethclaws 3 i18n.arg! .. "." 3 i18n.strlit! $) i18n.fmt cyoa-text! 
+	cdog? if 
+		victim .ouch2- 
+	else 
+		ccat? if
+			victim .kill
+		else
+			victim .ouch-- 
+		then
+	then bitefx
+	ccat? if
+		($ "text-block.2941793334122025731" i18n.id! "The " 0 i18n.strlit! .. cdogcat 0 i18n.arg! .. " doesn't seem guilty about this murder. In fact, " 1 i18n.strlit! .. che 1 i18n.arg! .. " seems very pleased with " 2 i18n.strlit! .. chim 2 i18n.arg! .. "self.
+		" 3 i18n.strlit! $) i18n.fmt +crtext
+		morale4+
+	else	
+		($ "text-block.7219847097906798134" i18n.id! "Realizing what " 0 i18n.strlit! .. che 0 i18n.arg! .. " did, the " 1 i18n.strlit! .. cdogcat 1 i18n.arg! .. " flees and never returns." 2 i18n.strlit! $) i18n.fmt +crtext
+		decruit-bad-silent-takeweapons
+	then	
+;
+
+cyoa: dog-tantrum
+	despair-start!
+	($ "text-block.16334557280270327713" i18n.id! cDogcat 0 i18n.arg! .. " Tantrum" 0 i18n.strlit! $) i18n.fmt cyoa-title!
+	($ "text-block.17857163200150810605" i18n.id! cname 0 i18n.arg! .. " throws a huge tantrum. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " snorts and leaps around in one place. After finishing by ripping up some grass and peeing defiantly, " 1 i18n.strlit! .. che 2 i18n.arg! .. " feels a little better." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	morale++
+	notsolo if
+		ccat? if
+			($ "text-block.16678120348124293501" i18n.id! "During the tantrum, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " took the opportunity to maim " 1 i18n.strlit! .. everyone 1 i18n.arg! .. "." 2 i18n.strlit! $) i18n.fmt +crtext
+			cchar ' .sting-- foreach-team-char-except bitefx
+		else
+			($ "text-block.9589672321638708435" i18n.id! "These antics were amusing to watch." 0 i18n.strlit! $) i18n.fmt +crtext
+			cchar ' .morale++ foreach-team-char-except
+		then
+	then
+;
+
+} }
+
+

@@ -1,0 +1,98 @@
+cyoa{ road{
+
+cyoa: cart-despair
+	bully choosechar cicon
+	"cyoa-title.15530211288280905866" i18n.id! "Where am I?" 0 i18n.strlit! i18n.id@ cyoa-title! badfx
+	($ "text-block.2323290391079625045" i18n.id! cname 0 i18n.arg! .. " loses a complete sense of direction, having no idea where " 0 i18n.strlit! .. che 1 i18n.arg! .. " is." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	solo if
+		($ "text-block.17508202068735855425" i18n.id! cHe 0 i18n.arg! .. " wanders off into uncharted territory on her maps, not even bothering to mark it. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " was never seen again." 1 i18n.strlit! $) i18n.fmt +crtext
+	else
+		regiondef{ cartmap-bought } if
+			"cyoa-text.5215228065232429478" i18n.id! "You don't deserve this, I'm taking it back!" 0 i18n.strlit! i18n.id@ pbold +crtext
+			($ "text-block.7450264712550463794" i18n.id! cHe 0 i18n.arg! .. " angrily swipes the map " 0 i18n.strlit! .. thegroup 1 i18n.arg! .. " bought from " 1 i18n.strlit! .. chim 2 i18n.arg! .. " and stomps off!" 2 i18n.strlit! $) i18n.fmt +crtext
+			regiondef{ 0 to cartmap-bought }
+		else
+			($ "text-block.9495789510434657636" i18n.id! cHe 0 i18n.arg! .. " tells " 0 i18n.strlit! .. theothers 1 i18n.arg! .. " that she is charting another map, and wanders off into a random direction.
+			After many hours, it's clear " 1 i18n.strlit! .. che 2 i18n.arg! .. " has no intention of coming back." 2 i18n.strlit! $) i18n.fmt +crtext
+		then
+	then
+	($ "text-block.5722120206732733819" i18n.id! cname 0 i18n.arg! .. " has left the team." 0 i18n.strlit! $) i18n.fmt +crtext decruit-bad-silent-takeweapons
+;
+
+// 0 value brck-countdown <- value in events/trade/camp-recruit.df
+
+cyoa-bridge: brck-mon-recruit
+	THEBRCKMON #character to recruitee ricon
+	"cyoa-title.17058891660904622458" i18n.id! "Pukeymon?" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.3879428689363344623" i18n.id! "Woah! " 0 i18n.strlit! .. rname 0 i18n.arg! .. " managed to survive. Nice!
+	Its owner may be dead, but it seems like it wants to stick around anyway.
+	What should " 1 i18n.strlit! .. thegroup 1 i18n.arg! .. " do?" 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	recruit-yesno
+;
+
+// :noname THEBRCKMON dup if choosechar brck-mon-recruit else drop then ; last to get-brckmon
+:noname
+	THEBRCKMON 0?; // valid char id?
+	THEBRCKMON #character .brckmon? 0?; // is it the pukeymon?
+	// THEBRCKMON #character choosechar brck-mon-recruit
+	brck-mon-recruit
+; last to get-brckmon
+
+cyoa: brck-timeup
+	4 6 rnd to brck-countdown
+	stpick-brck if choosechar else ($ "text-block.13630316791913438207" i18n.id! "Looks like " 0 i18n.strlit! .. "Brick" 1 i18n.strlit! fbold .. " disappeared! How odd." 2 i18n.strlit! $) i18n.fmt text! exit then
+	"cyoa-title.18443546958748003586" i18n.id! "Huh? Something's happening..." 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.6765515549268323739" i18n.id! "Congratulations! " 0 i18n.strlit! fbold .. cname 0 i18n.arg! .. "'s Pukeymon evolved! It looks stronger than before." 1 i18n.strlit! $) i18n.fmt text! goodfx
+	cchar .charm@ 0= if
+		char-gen to recruitee 127 recruitee .specialtype! ricon
+		1 cchar .charm!
+	else
+		cchar .charm@ 2 < if
+			char-gen to recruitee 128 recruitee .specialtype! ricon
+			2 cchar .charm!
+		else
+			"cyoa-text.540134888969739479" i18n.id! "It makes a low growl, ready to fight!" 0 i18n.strlit! i18n.id@ +crtext
+		then
+	then
+	morale++
+	cchar charchoice( "choice-block.13988390054933736739" i18n.id! ": Alright!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: brck-despair
+	bully choosechar cicon
+	"cyoa-title.14128842352612764331" i18n.id! "Whiting Out" 0 i18n.strlit! i18n.id@ cyoa-title! badfx
+	($ "text-block.18038523534766370434" i18n.id! cname 0 i18n.arg! .. " doesn't seem satisfied with how " 0 i18n.strlit! .. chis 1 i18n.arg! .. " training of " 1 i18n.strlit! .. chis 2 i18n.arg! .. " Pukeymon is going." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	solo if
+		($ "text-block.10841139988770667776" i18n.id! cHe 0 i18n.arg! .. " withdraws it back into its Pukeyball, and wanders off somewhere, never to be seen again." 0 i18n.strlit! $) i18n.fmt
+	else
+		"I'm sorry guys, but my buddy and I need to part ways now. I'm sure we'll meet again down the road!" pbold
+	then +crtext
+	($ "text-block.5722120206732733819" i18n.id! cname 0 i18n.arg! .. " has left the team." 0 i18n.strlit! $) i18n.fmt +crtext decruit-bad-silent-takeweapons
+;
+
+cyoa: johnny-despair
+	bully choosechar cicon
+	"THAT'S ENOUGH" rbold cyoa-title!
+	($ "text-block.6955515429601158525" i18n.id! cname 0 i18n.arg! .. " explodes in a fit of rage, unable to control " 0 i18n.strlit! .. chim 1 i18n.arg! .. "self and see any reason." 1 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	solo if
+		($ "text-block.938465653638280737" i18n.id! cHe 0 i18n.arg! .. " runs off guns blazing, attracting a horde, never to be seen again." 0 i18n.strlit! $) i18n.fmt +crtext
+	else
+		($ "text-block.4834056548904160282" i18n.id! cHe 0 i18n.arg! .. " swears profusely at " 0 i18n.strlit! .. theothers 1 i18n.arg! .. " before stomping off. This is a family friendly game, so we won't be writing what " 1 i18n.strlit! .. che 2 i18n.arg! .. " said." 2 i18n.strlit! $) i18n.fmt +crtext
+		cchar ' .morale2- foreach-team-char-except
+	then
+	($ "text-block.5722120206732733819" i18n.id! cname 0 i18n.arg! .. " has left the team." 0 i18n.strlit! $) i18n.fmt +crtext decruit-bad-silent-takeweapons
+;
+
+cyoa: arq-despair
+	bully choosechar cicon
+	"cyoa-title.3143239617018974978" i18n.id! "Not cool, man" 0 i18n.strlit! i18n.id@ cyoa-title! badfx
+	($ "text-block.16082029005204154970" i18n.id! cname 0 i18n.arg! .. " feels upset with " 0 i18n.strlit! .. chim 1 i18n.arg! .. "self. Not to mention, " 1 i18n.strlit! .. che 2 i18n.arg! .. " hasn't had a good bite to eat." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	($ "text-block.16335058472850623629" i18n.id! cHe 0 i18n.arg! .. " decides the best course of action is to return to the house " 0 i18n.strlit! .. che 1 i18n.arg! .. " was standing in when " 1 i18n.strlit! .. che 2 i18n.arg! .. " was recruited into the team." 2 i18n.strlit! $) i18n.fmt +crtext
+	solo if
+		($ "text-block.13397802899611235966" i18n.id! cHe 0 i18n.arg! .. " turns the car around and finds " 0 i18n.strlit! .. chis 1 i18n.arg! .. " home once again!" 1 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.8862487671810468326" i18n.id! cHe 0 i18n.arg! .. " starts walking back until " 0 i18n.strlit! .. theothers 1 i18n.arg! .. " see " 1 i18n.strlit! .. chim 2 i18n.arg! .. " disappear into the horizon." 2 i18n.strlit! $) i18n.fmt
+	then +crtext
+	($ "text-block.5722120206732733819" i18n.id! cname 0 i18n.arg! .. " has left the team." 0 i18n.strlit! $) i18n.fmt +crtext decruit-bad-silent-takeweapons
+;
+} }

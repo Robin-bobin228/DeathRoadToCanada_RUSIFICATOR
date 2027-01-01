@@ -1,0 +1,161 @@
+uses cyoa.df
+
+cyoa{
+	
+	: make-it-snappy 1 cyoa-fade! 1 cyoa-clickspeed! ;
+
+	: load-slotinfo
+		3 array to slotinfo
+		0 to slotcount
+		3 for
+			3 i - #slot-info-name $sread if
+				slotinfo 3 i - rot poke drop
+				' slotcount ++
+			then
+		next
+	;
+
+	: start-the-actual-game-here
+		"NEW SAVE" slot-info-name $swrite
+		"($ skull .. skull .. skull .. skull $) print" slot-data-name $swrite
+		gogo
+		MAIN_EVENT_NEW main-post-event
+	;
+
+	: continue-the-saved-game-here
+		gogo
+		MAIN_EVENT_DO_LOAD main-post-event
+	;
+
+	cyoa-choice: new-gamestart
+		choicenum saveslot!
+		to-gamestart-setup
+	;
+
+	cyoa-choice: cont-saveslot
+		choicenum saveslot!
+		cyoa-start
+		"cyoa-title.1331851926543157866" i18n.id! "- CONTINUE GAME -" 0 i18n.strlit! i18n.id@ cyoa-title!
+		"cyoa-text.383561149245692065" i18n.id! "THE HORROR CONTINUES..." 0 i18n.strlit! i18n.id@ cyoa-text!
+		choice( "choice-block.9875351045213997339" i18n.id! "YIKES" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: continue-the-saved-game-here
+	;
+
+	defer select-new
+
+	cyoa-choice: delete-slot make-it-snappy
+		skull cyoa-title!
+		"cyoa-text.13562809881617968374" i18n.id! "DELETED" 0 i18n.strlit! i18n.id@ cyoa-text!
+		delete-the-game
+		sfx{ bite } 10 0.75 rumble-gui
+		choice( "choice-block.11421031966273966699" i18n.id! "OK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: select-new
+	;
+
+// TODO: SLOT HEAD
+	cyoa-choice: new-delete-game
+		choicenum saveslot!
+		cyoa-start make-it-snappy
+		"cyoa-title.13388483001468980719" i18n.id! "- DELETE GAME -" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.8220372840865755294" i18n.id! "DELETE old saved game '" 0 i18n.strlit! .. slotinfo saveslot peek nip 0 i18n.arg! .. "'?" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		choice( "choice-block.17945810586434619122" i18n.id! "NO" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: select-new thumbdownicon
+		choice( "choice-block.17360702882969621629" i18n.id! "YES" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: delete-slot thumbupicon
+	;
+
+	: slotchoices-new 0 args( slot )
+		load-slotinfo
+		3 for
+			3 i - -> slot
+			choice( "choice-block.14990573932876973176" i18n.id! "empty" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: new-gamestart circleicon
+			<- slot slot? if
+				slotinfo <- slot peek cyoa-choice-text! drop
+				icons16_id ICON_UP + cyoa-choice-iconid!
+				ballicon
+				' new-delete-game cyoa-choice-handler!
+			then
+			<- slot cyoa-choice-num!
+		next
+	;
+
+	: slotchoices-cont 0 args( slot )
+		load-slotinfo
+		3 for
+			3 i - -> slot
+			<- slot slot? if
+				choice( "choice-block.12257415016607790188" i18n.id! "..." 0 i18n.strlit! $) i18n.fmt ($ swap )choice: cont-saveslot circleicon
+				slotinfo <- slot peek cyoa-choice-text! drop
+				<- slot cyoa-choice-num!
+				ballicon
+			then
+		next
+	;
+
+	defer select-start // forward reference
+
+	cyoa: select-new-game make-it-snappy
+		"cyoa-title.18233833574682065782" i18n.id! "- NEW GAME -" 0 i18n.strlit! i18n.id@ cyoa-title!
+		"cyoa-text.14083902666610383334" i18n.id! "Choose game slot:" 0 i18n.strlit! i18n.id@ cyoa-text!
+		slotchoices-new
+		choice( "choice-block.10335699275911193696" i18n.id! "BACK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: select-start backicon cyoa-choice-esc-default
+	;
+
+	last to select-new
+
+	cyoa: select-cont-game make-it-snappy
+		"cyoa-title.1331851926543157866" i18n.id! "- CONTINUE GAME -" 0 i18n.strlit! i18n.id@ cyoa-title!
+		"cyoa-text.14083902666610383334" i18n.id! "Choose game slot:" 0 i18n.strlit! i18n.id@ cyoa-text!
+		slotchoices-cont
+		choice( "choice-block.10335699275911193696" i18n.id! "BACK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: select-start backicon cyoa-choice-esc-default
+	;
+
+	cyoa-choice: select-create-char
+		to-new-char-maker
+	;
+
+	: do-char-maker
+		select-start // Have to re-call this CYOA state for C-side char maker to return to
+		to-new-char-maker
+	;
+
+	cyoa: select-cyoa make-it-snappy
+		load-slotinfo
+
+		// Make sure we can delete the game after zombotown or tutorial. Shouldn't really be done like this...
+		filesave{ ' delete-game } to delete-the-game
+
+		"cyoa-title.14559536775080937538" i18n.id! "- SELECT -" 0 i18n.strlit! i18n.id@ cyoa-title!
+		"cyoa-text.10489013067125837616" i18n.id! "Choose game option:" 0 i18n.strlit! i18n.id@ cyoa-text!
+		slotcount if
+			choice( "choice-block.7661322666735625690" i18n.id! "Continue Game" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: select-cont-game
+		then
+		choice( "choice-block.7355093254157178300" i18n.id! "New Game" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: select-new-game
+
+		// TODO: unlock?
+		choice( "choice-block.16811352532108902390" i18n.id! "Custom Characters" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: do-char-maker
+		// choice( "choice-block.16811352532108902390" i18n.id! "Custom Characters" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: select-create-char
+
+		choice( "choice-block.10335699275911193696" i18n.id! "BACK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice backicon cyoa-choice-esc-default
+	;
+
+	// TEMP: FOR QUICK GAME START
+(*
+	cyoa: quick-start-game
+		"cyoa-title.18233833574682065782" i18n.id! "- NEW GAME -" 0 i18n.strlit! i18n.id@ cyoa-title!
+		"cyoa-text.7988612256839776874" i18n.id! "THE HORROR BEGINS..." 0 i18n.strlit! i18n.id@ cyoa-text!
+		choice( "choice-block.4286737477023081101" i18n.id! "OH, DANG" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: start-the-actual-game-here
+	;
+*)
+	: select-boot
+		gstats{ load }
+		gamedef{ modedefs }
+
+		gstats{ tutorial-done } if select-cyoa then;
+
+		' noop to delete-the-game
+
+		0 saveslot! MAIN_EVENT_NEW main-post-event "events/tutorial.df" $load-region to-mission
+	;
+
+	last to select-start
+
+	last to main-event-do-select
+}
+

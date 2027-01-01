@@ -1,0 +1,37 @@
+	: ZUN-oneline1 "Beer beer beer!" ;
+	: ZUN-oneline2 "i need more beer!" ;
+	: ZUN-oneline3 "the more beer i have,the better fight skills i have!" ;
+	: ZUN-oneline4 "Beer." ;
+	: ZUN-oneline5 "where's my glass of beer?" ;
+	: ZUN-oneline6 "I have a confession: I drank to much beer." ;
+	: ZUN-oneline7 "I think the smell of the beer prevent zombies from finding me!" ;
+	: ZUN-oneline8 "Who saw my beer." ;
+	: ZUN-oneline9 "I can't imagine if i don't have beer." ;
+
+	deck-new
+		card: ZUN-oneline1
+		card: ZUN-oneline2
+		card: ZUN-oneline3
+		card: ZUN-oneline4
+		card: ZUN-oneline5
+		card: ZUN-oneline6
+		card: ZUN-oneline7
+		card: ZUN-oneline8
+		card: ZUN-oneline9
+	constant ZUN-ONELINERS
+	ZUN-ONELINERS var zun-oneliners
+	ZUN-ONELINERS shuffles to zun-oneliners
+
+: zun-oneliner
+	zun-oneliners depths 0= if ZUN-ONELINERS shuffles to zun-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	9 cards: zun-oneliner
+
+	constant BLURB-ZUN-DECK
+	BLURB-ZUN-DECK var blurb-zun-deck
+	BLURB-ZUN-DECK shuffles to blurb-zun-deck

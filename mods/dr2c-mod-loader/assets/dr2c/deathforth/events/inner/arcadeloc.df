@@ -1,0 +1,145 @@
+		
+cyoa{		
+
+cyoa-choice: arcade-vidcon2
+	($ "text-block.14774989897584046082" i18n.id! cname 0 i18n.arg! .. " starts taking the arcade machine apart to see how it runs.
+	After some quick rooting around, " 0 i18n.strlit! .. che 1 i18n.arg! .. " figures out the reason.
+	It turns out all these old arcade machines are gas powered! " 1 i18n.strlit! .. cname 2 i18n.arg! .. " carefully drains the gas out of its compartment." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	goodfx 40 70 rnd LOOT_GAS spawnloot clear-cyoa
+;
+
+: arcade-names
+	1 6 rnd case
+		1 of "DEATH ROAD TO CANADA" endof
+		2 of "DEATH SPLATTERS" endof
+		3 of "TOUCH OF DEATH" endof
+		4 of "POLYBIUS" endof
+		5 of "DEATHSPLOSIONAL" endof
+		6 of "U*L*T*R*A*D*E*A*T*H" endof
+	endcase
+;
+		
+cyoa-choice: arcade-vidcon1
+	($ "text-block.8266500682244947116" i18n.id! cname 0 i18n.arg! .. " plays an old arcade game named " 0 i18n.strlit! .. arcade-names fbold 1 i18n.arg! .. " and really gets into it.
+	Like all video games ever made, playing it increases your skills with guns. The critics were right.
+	Before " 1 i18n.strlit! .. cname 2 i18n.arg! .. " knew it, 2 hours had passed." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+		shootingREV shooting++ morale++ goodfx
+		clear-cyoa
+		o'clock@ 2 + o'clock 
+		team-nearby? not if	
+			($ "text-block.13131076591071953787" i18n.id! "There was no one around to defend " 0 i18n.strlit! .. pname 0 i18n.arg! .. " during this, so " 1 i18n.strlit! .. phe 1 i18n.arg! .. " had to fend off zombies while playing. Watch out!" 2 i18n.strlit! $) i18n.fmt +crtext
+			7 13 rnd roomgen{ .zombspawn }
+		then
+;
+
+cyoa: arcade-vidcon
+	"cyoa-title.4067805113513788838" i18n.id! "Arcade Break" 0 i18n.strlit! i18n.id@ cyoa-title!
+	picon!
+	"cyoa-text.5922914013895286247" i18n.id! "This arcade machine seems to be working! It's not very clear how it can run without electricity." 0 i18n.strlit! i18n.id@ cyoa-text!
+	chumany? not if
+		($ "text-block.7654671524205350066" i18n.id! pname 0 i18n.arg! .. " stares at the arcade machine in confusion. What seperates people from animals is mostly that animals don't play video games. At least, for the most part." 0 i18n.strlit! $) i18n.fmt +crtext
+	then; 
+	team-nearby? not if
+		($ "text-block.14076238149951254319" i18n.id! "With no one trustworthy nearby to watch out for zombies, playing it could be dangerous." 0 i18n.strlit! $) i18n.fmt +crtext
+	else
+		($ "text-block.10500545948758730879" i18n.id! pname 0 i18n.arg! .. " considers taking a videogame break while " 0 i18n.strlit! .. phe 1 i18n.arg! .. " is guarded." 1 i18n.strlit! $) i18n.fmt +crtext
+	then
+		pchar charchoice( "choice-block.4057884601684553532" i18n.id! " plays the arcade game" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: arcade-vidcon1
+		cmechanic+ if
+			pchar charchoice( "choice-block.9436538520241920832" i18n.id! " dismantles the arcade machine" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: arcade-vidcon2
+		then
+	choice( "choice-block.11070205079144097281" i18n.id! "Leave it for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+}
+			
+map{ roomgen{
+	
+: gachapon
+	spawn special_objects32_base_id 0x 5
+	+ lt .spriteid! rndflip
+	25 health! bbox openable swolebolt- as-metal
+;
+: gachaempty gachapon opened ;
+	
+: arcademachine
+	spawn special_objects32_base_id 0x 8 + lt .spriteid!
+	30 health! bbox swolebolt+ as-metal
+;
+: gasarcademachine
+	spawn special_objects32_base_id 0x 27 + lt .spriteid!
+	 30 health! bbox swolebolt+ as-metal
+;
+
+
+: arcade-events args( me eventid )
+	<- eventid THING_EVENT_TIMER <> if then;
+
+	// CRT scanlines
+	<- me .pos particle{ new pos!
+		special_objects32_base_id 0x 98 + <- me .anim.state@ + spriteid!
+		<- me .anim.state@ not <- me .anim.state!
+		5 ticks!
+		0.3 clr.a!
+		0.5 clr.r!
+		0.5 clr.g!
+		1 clr.b!
+		0 global_colour!
+	}
+
+	// blink PLAY <ALIEN>
+	<- me .anim.substate@ 1+ dup <- me .anim.substate!
+	4 & if
+		<- me .pos particle{ new pos!
+			special_objects32_base_id 0x 9a + <- me .anim.substate@ 3 >> 1 & + spriteid!
+			5 ticks!
+
+			<- me .anim.substate@ 45 * angle-colour rgb!
+
+			0 global_colour!
+		}
+	then
+
+	5 <- me .timer!
+;
+
+: arcade-on
+	gasarcademachine cyoa{ ' arcade-vidcon cyoa! }
+	' arcade-events events!
+	5 lt .timer!
+;
+
+: smallarcade
+	spawn special_objects32_base_id 0x c + lt .spriteid!
+	15 health! bbox 5bolt as-metal
+;
+
+: clawmachine
+	spawn special_objects32_base_id 0x d 
+	80 %chance if 1 + then
+	+ lt .spriteid! rndflip
+	15 health! bbox 4bolt as-metal
+;
+	
+} }
+
+locdef{ 
+		
+location: arcade
+		max-rooms: 2
+		entry-tags: arcade
+		script: set-theme-arcade
+
+		room-choice: arcade-play
+			room-weight: 10
+			room-count: 1
+			room-script: 
+			room-post-script: 10diff %zombs map{ room-garbage }
+			filter-only		
+
+		room-choice: restroom
+			room-weight: 10
+			room-count: 1
+			room-script: floor-bath
+			
+}

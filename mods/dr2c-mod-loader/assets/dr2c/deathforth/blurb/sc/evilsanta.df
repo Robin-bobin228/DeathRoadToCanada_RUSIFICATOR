@@ -1,0 +1,64 @@
+
+: evilsanta-hohoho
+	blurbslot 0= if // Conversation starter, then everyone in party responds
+		"blurbsay.15366337084919402252" i18n.id! "HO HO HO HO HO HO HO HO HO HO HO HO HO HO HO HO HO HO HO HO HO HO HO HO HO HO HO" 0 i18n.strlit! fbold i18n.id@ blurbsay
+	else
+		rnd5050 if
+			blurbslot 2 < if ($ "text-block.14829717010734268840" i18n.id! "GET OUT OF MY HEAD!" 0 i18n.strlit! $) i18n.fmt blurbsay
+			STAT_MORALE me .stat--
+			then
+		then
+	then
+;
+
+: evilsanta-christmas
+	blurbslot 0= if
+		($ "text-block.2798510052343542489" i18n.id! ICON_SKULL textclr$ 0 i18n.arg! .. me .name@ 1 i18n.arg! .. " screams something unintelligible about Christmas." 0 i18n.strlit! .. 0 textclr$ 2 i18n.arg! $) i18n.fmt blurbevent
+	else
+		blurbslot 3 < if
+			STAT_MORALE me .stat--
+		then
+	then
+;
+
+	: ESANTA-oneline1 "colon-def.16106905257368138752" i18n.id! "I WILL JUDGE WHO HAS BEEN NAUGHTY AND WHO HAS BEEN NICE" 0 i18n.strlit! ;
+	: ESANTA-oneline2 "colon-def.9070732135763808394" i18n.id! "HO HO HO" 0 i18n.strlit! ;
+	: ESANTA-oneline3 "colon-def.5761214329189497871" i18n.id! "HO HO HO, HO HO HO" 0 i18n.strlit! ;
+	: ESANTA-oneline4 "colon-def.18082767097499014186" i18n.id! "I WILL DEEM WHO HAS BEEN NICE AND WHO HAS BEEN NAUGHTY" 0 i18n.strlit! ;
+	: ESANTA-oneline5 "colon-def.17745397678644488261" i18n.id! "YOU'LL PUT YER EYE OUT KID" 0 i18n.strlit! ;
+	: ESANTA-oneline6 "colon-def.5817317422618150931" i18n.id! "THE NICE HAVE BEEN PURGED FROM THIS EARTH AND ONLY THE NAUGHTY REMAIN" 0 i18n.strlit! ;
+	: ESANTA-oneline7 "colon-def.805973754696153333" i18n.id! "THE NAUGHTY WALK THE EARTH AND ONLY I CAN STOP THEM" 0 i18n.strlit! ;
+	: ESANTA-oneline8 "colon-def.2882948619015747838" i18n.id! "MAY THE NAUGHTY BE SCOURGED FROM THIS BLIGHTED LAND" 0 i18n.strlit! ;
+	: ESANTA-oneline9 "colon-def.16114503241819373145" i18n.id! "I AM THE JUDGE OF MANKIND AND ONE DAY, ONLY I SHALL REMAIN ON THIS EARTH" 0 i18n.strlit! ;
+	: ESANTA-oneline10 "colon-def.1126685469833645364" i18n.id! "I LIKE MILK AND COOKIES" 0 i18n.strlit! ;
+
+	deck-new
+		card: ESANTA-oneline1
+		card: ESANTA-oneline2
+		card: ESANTA-oneline3
+		card: ESANTA-oneline4
+		card: ESANTA-oneline5
+		card: ESANTA-oneline6
+		card: ESANTA-oneline7
+		card: ESANTA-oneline8
+		card: ESANTA-oneline9
+		card: ESANTA-oneline10
+	constant EVILSANTA-ONELINERS
+	EVILSANTA-ONELINERS var evilsanta-oneliners
+	EVILSANTA-ONELINERS shuffles to evilsanta-oneliners
+
+: evilsanta-oneliner
+	evilsanta-oneliners depths 0= if EVILSANTA-ONELINERS shuffles to evilsanta-oneliners then
+	blurbslot 0= if
+		drawcard fbold blurbsay
+	then
+;
+
+	deck-new
+		2 cards: evilsanta-hohoho
+		card: evilsanta-christmas
+	10 cards: evilsanta-oneliner
+
+	constant BLURB-EVILSANTA-DECK
+	BLURB-EVILSANTA-DECK var blurb-evilsanta-deck
+	BLURB-EVILSANTA-DECK shuffles to blurb-evilsanta-deck

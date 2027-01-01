@@ -1,0 +1,53 @@
+	: HNK-oneline1 "colon-def.3291237511872979866" i18n.id! "Another day, another can of food." 0 i18n.strlit! ;
+	: HNK-oneline2 "colon-def.4221093051763800822" i18n.id! "Ready to start the mission." 0 i18n.strlit! ;
+	: HNK-oneline3 "colon-def.6975209846348680217" i18n.id! "Delta team more like Smell-ta team." 0 i18n.strlit! ;
+	: HNK-oneline4 "colon-def.1680277989235938189" i18n.id! "The Death can't die. I'm referring to myself. That's my nickname." 0 i18n.strlit! ;
+	: HNK-oneline5 "colon-def.4351449356600209701" i18n.id! "G-Virus more like B-Virus (stands for butt)." 0 i18n.strlit! ;
+	: HNK-oneline6 "colon-def.15574590502499722244" i18n.id! "I can't tell you what my mission is! It's a secret!" 0 i18n.strlit! ;
+	: HNK-oneline7 "colon-def.5602690202048757124" i18n.id! "Maybe I can say what my secret mission is once I'm in Canada." 0 i18n.strlit! ;
+	: HNK-oneline8 "colon-def.17159625066038155654" i18n.id! "Let's move out!" 0 i18n.strlit! ;
+	: HNK-oneline9 "colon-def.10588077332850867907" i18n.id! "We should come up with a legit sounding team name." 0 i18n.strlit! ;
+	: HNK-oneline10 "colon-def.5578918916851254458" i18n.id! "Let's call ourselves Epsilon Team. That sounds good." 0 i18n.strlit! ;
+	: HNK-oneline11 "colon-def.10770968805388813199" i18n.id! "I promise I won't betray you." 0 i18n.strlit! ;
+	: HNK-oneline12 "colon-def.10259282194687346097" i18n.id! "I'm usually the last one left standing." 0 i18n.strlit! ;
+	: HNK-oneline13 "colon-def.1976758108618635556" i18n.id! "I like to think of myself as a team player." 0 i18n.strlit! ;
+	: HNK-oneline14 "colon-def.2926152856944598653" i18n.id! "There aren't even any special zombies. This should be easy." 0 i18n.strlit! ;
+	: HNK-oneline15 "colon-def.7312204915849128845" i18n.id! "I have never failed a mission." 0 i18n.strlit! ;
+	: HNK-oneline16 ($ "text-block.17538017053286658824" i18n.id! "This is " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. ", over. *kkkkrrrrrrrtzzzzzz*" 1 i18n.strlit! $) i18n.fmt ;
+	: HNK-oneline17 ($ "text-block.17551667336971631383" i18n.id! 1st-char .name@ 0 i18n.arg! .. " is an acronym. I forget what it stands for." 0 i18n.strlit! $) i18n.fmt ;
+
+	deck-new
+		card: HNK-oneline1
+		card: HNK-oneline2
+		card: HNK-oneline3
+		card: HNK-oneline4
+		card: HNK-oneline5
+		card: HNK-oneline6
+		card: HNK-oneline7
+		card: HNK-oneline8
+		card: HNK-oneline9
+		card: HNK-oneline10
+		card: HNK-oneline11
+		card: HNK-oneline12
+		card: HNK-oneline13
+		card: HNK-oneline14
+		card: HNK-oneline15
+		card: HNK-oneline16
+		card: HNK-oneline17
+	constant HNK-ONELINERS
+	HNK-ONELINERS var hnk-oneliners
+	HNK-ONELINERS shuffles to hnk-oneliners
+
+: hnk-oneliner
+	hnk-oneliners depths 0= if HNK-ONELINERS shuffles to hnk-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	16 cards: hnk-oneliner
+
+	constant BLURB-HNK-DECK
+	BLURB-HNK-DECK var blurb-hnk-deck
+	BLURB-HNK-DECK shuffles to blurb-hnk-deck

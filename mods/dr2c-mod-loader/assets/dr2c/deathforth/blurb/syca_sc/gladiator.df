@@ -1,0 +1,60 @@
+: GLADIATOR-oneline1 "我真该一路跳到加拿大去的！" ;
+: GLADIATOR-oneline2 "我能换挡吗？" ;
+: GLADIATOR-oneline3 "有蛋白质吗？我的膝盖疼得要命。" ;
+: GLADIATOR-oneline4 "有时候我会摆姿势拍海报，就当犒劳自己。" ;
+: GLADIATOR-oneline5 "要是哪天需要锚——我包了！" ;
+: GLADIATOR-oneline6 "看来我是这辆车的船长了……" ;
+: GLADIATOR-oneline7 "豆子能帮我跳得更高。别问为什么。" ;
+: GLADIATOR-oneline8 "有兴趣来个半吨重的锚吗？没有？好吧。" ;
+: GLADIATOR-oneline9 "有冻火腿吗？" ;
+: GLADIATOR-oneline10 "要不是拖着这个锚，我早就是奥运选手了。" ;
+: GLADIATOR-oneline11 "我什么都打过，从海蛇到你老爸。" ;
+: GLADIATOR-oneline12 "是鸟？是飞机？不，是我！" ;
+: GLADIATOR-oneline13 "只要我一直跳过僵尸……" ;
+: GLADIATOR-oneline14 "等我学会一边扛车一边跳，末日就结束了。" ;
+: GLADIATOR-oneline15 "我做的法式咸派也很棒。" ;
+: GLADIATOR-oneline16 "经历过海啸吗？没有？好吧。" ;
+: GLADIATOR-oneline17 "没什么比把僵尸碾成细浆更爽的了。" ;
+: GLADIATOR-oneline18 "至少有了我的锚，再也没人偷得了我们的车了。" ;
+: GLADIATOR-oneline19 "路过僵尸的时候别忘了竖中指！" ;
+: GLADIATOR-oneline20 "我把僵尸打成蛋白霜！" ;
+: GLADIATOR-oneline21 "哦，离开尘世束缚……去揍僵尸的脸！" ;
+	deck-new
+		card: GLADIATOR-oneline1
+		card: GLADIATOR-oneline2
+		card: GLADIATOR-oneline3
+		card: GLADIATOR-oneline4
+		card: GLADIATOR-oneline5
+		card: GLADIATOR-oneline6
+		card: GLADIATOR-oneline7
+		card: GLADIATOR-oneline8
+		card: GLADIATOR-oneline9
+		card: GLADIATOR-oneline10
+		card: GLADIATOR-oneline11
+		card: GLADIATOR-oneline12
+		card: GLADIATOR-oneline13
+		card: GLADIATOR-oneline14
+		card: GLADIATOR-oneline15
+		card: GLADIATOR-oneline16
+		card: GLADIATOR-oneline17
+		card: GLADIATOR-oneline18
+		card: GLADIATOR-oneline19
+		card: GLADIATOR-oneline20
+		card: GLADIATOR-oneline21
+	constant GLADIATOR-ONELINERS
+	GLADIATOR-ONELINERS var GLADIATOR-oneliners
+	GLADIATOR-ONELINERS shuffles to GLADIATOR-oneliners
+
+: GLADIATOR-oneliner
+	GLADIATOR-oneliners depths 0= if GLADIATOR-ONELINERS shuffles to GLADIATOR-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	21 cards: GLADIATOR-oneliner
+
+	constant BLURB-GLADIATOR-DECK
+	BLURB-GLADIATOR-DECK var blurb-GLADIATOR-deck
+	BLURB-GLADIATOR-DECK shuffles to blurb-GLADIATOR-deck

@@ -1,0 +1,227 @@
+
+// EXAMPLE 2 - KING ZOMBIE
+
+(*
+@ A CYOA that says "YOU SEE KING ZOMBIE". Provides these choices:
+	+ BRIBE WITH 5 FOOD
+		- Only shows up as a choice if you have five food. Removes 5 food from your inventory.
+
+	+ CALL HIM A DINGUS
+		+ Picks biggest ahole = largest aggression and lowest loyalty, with each point under 3 being a +
+			+ Checks that the biggest ahole qualifies as ahole? or the CYOA option doesn't show up
+			+ Doesn't matter if the person's aggression and loyalty is revealed or not
+		+ KING ZOMBIE IS SHOCKED BY name's INSULT AND FLEES
+			+ The chosen person's aggression and loyalty is revealed if it wasn't already
+
+	+ [CHOICENAME] CHARMS HIM
+		+ Picks whoever in the group has the highest combined revealed charm and wits for the CHOICENAME, shows it in the CYOA button before you pick it.
+		+ If charm>4 wit>4, says KING ZOMBIE IS VERY CHARMED and give a morale
+		+ Otherwise do a roll to see if you pass, charm + wits. CHOICENAME CHARMS KING ZOMBIE, CHOICENAME FAILS TO CHARM KING ZOMBIE.
+			+ Success: Do nothing. Failure: Remove a morale from NAME.
+
+	@ TELL KING ZOMBIE TO 'COOL IT'
+			+ COOL IT takes an average of everyone's violence
+			+ If under 3, KING ZOMBIE THINKS YOU HAVE A POINT everyone gains a morale
+			+ If over or equal to 3, KING ZOMBIE FLIPS OUT and everyone loses a point of health
+				+ NAME DIES or NAME AND NAME (AND NAME etc) DIES if their health goes to 0
+	- FLIP OUT ABOUT IT
+		- Picks person in your group with lowest morale.
+			- If under 3, [NAME] FLIPS OUT AND KING ZOMBIE TELLS HIM TO COOL IT
+			- If over 2, UH NO ONE WANTS TO FLIP OUT
+
+	- Picks four out of 5 of the above choices, at random, except
+		- The ahole calls him a dingus one always shows up if it's available
+		- Food bribe always shows up if it's available
+*)
+
+road{
+
+: choice( cyoa-add-choice ($ ;
+: )choice $) cyoa-choice-text! ;
+
+: )choice: postpone )choice (') postpone cyoa-choice-handler! ; immediate
+
+: biggest-ahole ' aholecheck pick-team-char ( -- false | chara true ) // variable results!
+	ahole? 0= if false then;
+	pickchar true
+;
+
+: saddest ' sadcheck pick-team-char ;
+
+: #ahole #character 0 swap 2dup .composure! .loyalty! ;
+
+: #charmr #character STAT_CHARM over .reveal STAT_WITS swap .reveal ;
+
+
+// INSULT IT
+: kz-flee
+	cyoa-good-dialog
+
+	($ "text-block.8426819818198018442" i18n.id! "KING ZOMBIE is utterly shocked by " 0 i18n.strlit! .. choicecharname 0 i18n.arg! .. "'s insult, and flees." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+
+	STAT_TEMPERAMENT choicechar .reveal
+	STAT_LOYALTY choicechar .reveal
+ ;
+
+: try-dingus-choice
+
+	biggest-ahole not if exit then
+
+	// character on stack here
+
+	choice(
+		over .name@ .. " calls it a DINGUS"
+	)choice: kz-flee
+
+	choosechar
+;
+
+
+// FEED IT
+
+: foodbribe
+	cyoa-good-dialog
+		"cyoa-text.1375981015366186511" i18n.id! "KING ZOMBIE begrudgingly accepts SNACKS, and with a vacant look, it shuffles off." 0 i18n.strlit! i18n.id@ cyoa-text!
+		-5 LOOT_FOOD trunk.loot+
+;
+
+: trunk-food LOOT_FOOD trunk.loot@ ;
+
+: try-food-choice 
+	trunk-food 5 < if exit then
+	choice( "choice-block.1779113533698997953" i18n.id! "Bribe with SNACKS" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: foodbribe
+;
+
+
+// CHARM IT
+
+: charmwits-sum dup .charm@ swap .wits@ + ;
+
+: charmwits-revealed?
+	STAT_CHARM over .knownstat@ not if drop false exit then
+	STAT_WITS swap .knownstat@ not if drop false exit then
+	true
+;
+
+
+: charmwits-check checkchar
+	// Don't even match if charm info isn't revealed
+	checkchar charmwits-revealed? if false exit then
+
+	// Now compare the current pick and the check
+	charmwits-sum pickchar charmwits-sum > if true else false then
+;
+
+: bigcharm? dup .wits@ 4 > swap .charm@ 4 > and ;
+
+: charm-it
+	choicechar bigcharm? if
+		cyoa-good-dialog
+		($ "text-block.17867693579990316095" i18n.id! "KING ZOMBIE is very charmed to meet " 0 i18n.strlit! .. choicechar .name@ 0 i18n.arg! .. ". Blushing, it shuffles away." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		STAT_MORALE choicechar .stat++
+		exit
+	then
+
+	choicechar charmwits-sum 4 skillcheck?
+
+	if
+		cyoa-good-dialog
+		($ "text-block.121665562307392895" i18n.id! choicechar .name@ 0 i18n.arg! .. " charms KING ZOMBIE, who then simply freezes like a statue. What a peculiar effect." 0 i18n.strlit! $) i18n.fmt
+		cyoa-text!
+	then;
+
+	cyoa-bad-dialog
+	($ "text-block.7975560717082964595" i18n.id! choicechar .name@ 0 i18n.arg! .. " fails to charm KING ZOMBIE. Feeling awkward after the exchange, KING ZOMBIE quickly disappers around a corner." 0 i18n.strlit! $) i18n.fmt
+	cyoa-text!
+	STAT_MORALE choicechar .stat-- 
+;
+
+: try-charm-choice 
+
+	' charmwits-check pick-team-char
+
+	// Make sure picked char has revealed stats
+	charmwits-revealed? not if exit then
+
+	choice( "choice-block.10968711372270202748" i18n.id! pickchar .name@ 0 i18n.arg! .. " tries to CHARM it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: charm-it
+
+	pickchar choosechar
+;
+
+: sum-temperaments ( sum char -- sum ) .temperament@ + ;
+
+: cool-average 0 ' sum-temperaments foreach-team-char
+	dup team-count / swap
+	"TOTAL TEMPERAMENT " type type " average " type dup type cr ;
+
+: textclr$ 0x f0 + $chr ;
+
+(*
+: team-attacked
+	dup hit'n'die? if
+		($ "text-block.14597148172258836911" i18n.id! ICON_SKULL textclr$ 0 i18n.arg! .. over .name@ 1 i18n.arg! .. " is KILLED!" 0 i18n.strlit! .. 0 textclr$ 2 i18n.arg! $) i18n.fmt blurbevent blurbskullicon
+		sfx{ creepy 30 fx .delay! }
+	else
+		($ "text-block.1866347522104163060" i18n.id! ICON_DOWN textclr$ 0 i18n.arg! .. over .name@ 1 i18n.arg! .. " is HURT!" 0 i18n.strlit! .. 0 textclr$ 2 i18n.arg! $) i18n.fmt blurbevent ICON_DOWN blurbicon
+	then
+	blurbchar blurb-last-to-cyoa
+;
+*)
+
+: kz-cool-it
+	cool-average 3 > // GOOD temperament is higher
+	if
+		cyoa-good-dialog
+		($ "text-block.8688051331596394009" i18n.id! "KING ZOMBIE ponders your wisdom, and feels that you have a point." 0 i18n.strlit! .. " Enlightened, it shuffles away." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		' .morale++ foreach-team-char
+	then;
+
+	cyoa-bite-dialog
+	"KING ZOMBIE is enraged by your hypocrisy and FLIPS THE HELL OUT. You are attacked!"
+	cyoa-text!
+	' team-attacked foreach-team-char
+;
+
+
+// COOL IT
+: try-coolit-choice
+	choice( "choice-block.6960523783300230786" i18n.id! "COOL IT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: kz-cool-it
+;
+
+: kz-flip-out
+	saddest dup .morale@ 3 <
+	if
+		cyoa-good-dialog
+		($ "text-block.4483820491241915418" i18n.id! swap .name@ " starts flipping out about this whole situation... until KING ZOMBIE raises its decrepit hand and, nonchalantly, croaks 'COOL IT'." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	then;
+
+	cyoa-bad-dialog
+	"Nobody really wants to flip out about this. Everyone stays quiet."
+	cyoa-text!
+;
+
+: try-flipout-choice
+	choice( "choice-block.13388637768105524653" i18n.id! "FLIP OUT about it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: kz-flip-out
+;
+
+: collect-choices
+	try-food-choice
+	try-dingus-choice
+	try-charm-choice
+	try-coolit-choice
+	try-flipout-choice
+;
+
+: kzombi
+	cyoa-new
+		"cyoa-title.10057678869501125876" i18n.id! "ENCOUNTER" 0 i18n.strlit! i18n.id@ cyoa-title!
+		 1 to cyoaicon cyoaicon // The image in the CYOA dialog
+
+		"cyoa-text.1696571550989211180" i18n.id! "You see KING ZOMBIE." 0 i18n.strlit! i18n.id@ cyoa-text!
+
+		collect-choices
+;
+
+// ' kzombi 3 hotkey!
+
+}

@@ -1,0 +1,95 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+cyoa{ road{
+
+cyoa: loss-lost
+	"cyoa-title.8857533246030081567" i18n.id! "Lost to Despair" 0 i18n.strlit! i18n.id@ cyoa-title!
+	despair-start!
+	($ "text-block.10434778521783158179" i18n.id! cname 0 i18n.arg! .. " has lost all hope, and refuses to keep going. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " wanders off to an unknown fate." 1 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	($ "text-block.12865734692427961942" i18n.id! "What a nerd! Who needs " 0 i18n.strlit! .. chim 0 i18n.arg! .. ", anyway?" 1 i18n.strlit! $) i18n.fmt +crtext
+		decruit-bad-silent-takeweapons morale++all
+;
+	
+cyoa: loss-hustle
+	despair-start!
+	"cyoa-title.9517807928613574397" i18n.id! "Everyone Needs to Hustle" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.7550120235411677152" i18n.id! cname 0 i18n.arg! .. " says that " 0 i18n.strlit! .. "SOMEONE" 1 i18n.strlit! rbold .. " in the group isn't pulling their weight, and demands that they be kicked out.
+	Who should leave the group?" 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		' victim-kick bully cyoa-team-choice-except
+		bully charchoice( "choice-block.2791566268179370921" i18n.id! "" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bully-all-kick 
+;
+
+cyoa-choice: loss-obliv
+	($ "text-block.6150291950694964112" i18n.id! cname 0 i18n.arg! .. " ignores " 0 i18n.strlit! .. bname 1 i18n.arg! .. ". It turns out that " 1 i18n.strlit! .. che 2 i18n.arg! .. " didn't hear " 2 i18n.strlit! .. bhim 3 i18n.arg! .. ".
+	" 3 i18n.strlit! .. bname 4 i18n.arg! .. " fumes at this!" 4 i18n.strlit! $) i18n.fmt cyoa-text!
+		bully .morale-- badfx
+;
+
+cyoa: loss-ultimatum
+	despair-start-victim!
+	"cyoa-title.6942968503769905521" i18n.id! "Ultimatum" 0 i18n.strlit! i18n.id@ cyoa-title!
+	team-count 2 > if
+		($ "text-block.14759457458468097538" i18n.id! cname 0 i18n.arg! .. " demands that either " 0 i18n.strlit! .. vname 1 i18n.arg! .. " leaves, or " 1 i18n.strlit! .. cname 2 i18n.arg! .. " does." 2 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.13202471152836045102" i18n.id! cname 0 i18n.arg! .. " demands that " 0 i18n.strlit! .. vname 1 i18n.arg! .. " leaves. " 1 i18n.strlit! .. cname 2 i18n.arg! .. " says that " 2 i18n.strlit! .. che 3 i18n.arg! .. " will take the car and supplies and continue on to Canada." 3 i18n.strlit! $) i18n.fmt
+	then cyoa-text! basic-tone
+		victim charchoice( "choice-block.5984279412246308465" i18n.id! " gets kicked out" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: victim-kick
+		bully charchoice( "choice-block.5984279412246308465" i18n.id! " gets kicked out" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: bully-kick
+		bully-charm?
+		bully-sprayit?
+		victim oblivious? if
+			victim charchoice( "choice-block.4213519457858423165" i18n.id! " doesn't hear " 0 i18n.strlit! .. bname 0 i18n.arg! $) i18n.fmt ($ swap )choice: loss-obliv
+		then			
+;
+
+: sneak-everyone "colon-def.13169614186024137248" i18n.id! team-count 2 < if notcname else "everyone" 0 i18n.strlit! then i18n.id@ ;
+
+cyoa: loss-quietly
+	despair-start-victim!
+	"cyoa-title.10278280606365846149" i18n.id! "Quietly Disappearing" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.318058369007068597" i18n.id! cname 0 i18n.arg! .. " sneaks off when " 0 i18n.strlit! .. everyone 1 i18n.arg! .. " is busy.
+	" 1 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	cloyalty- if 
+		($ "text-block.2222417669116046878" i18n.id! bHe 0 i18n.arg! .. " is a true weasel who steals the keys for the car, intending to take everything for " 0 i18n.strlit! .. bhim 1 i18n.arg! .. "self." 1 i18n.strlit! $) i18n.fmt +text
+	else
+		cloyalty+ if
+			($ "text-block.4382104897846644333" i18n.id! bHe 0 i18n.arg! .. " leaves, taking nothing, not even " 0 i18n.strlit! .. chis 1 i18n.arg! .. " personal supplies." 1 i18n.strlit! $) i18n.fmt +text 
+			// Formerly: ($ "text-block.11074799675972715477" i18n.id! bHe 0 i18n.arg! .. " leaves taking only what " 0 i18n.strlit! .. che 1 i18n.arg! .. " was carrying." 1 i18n.strlit! $) i18n.fmt +text 
+			loyaltyREV decruit-bad-silent-takeweapons
+			($ "text-block.6430716745886026444" i18n.id! "There is a note left behind, wishing " 0 i18n.strlit! .. sneak-everyone 0 i18n.arg! .. " luck!" 1 i18n.strlit! $) i18n.fmt +crtext +cr morale++all
+			exit
+		else
+			($ "text-block.4370000261546701485" i18n.id! bHe 0 i18n.arg! .. " steals as much food as possible before leaving. " 0 i18n.strlit! $) i18n.fmt +text
+		then
+	then loyaltyREV decruit-bad-silent
+	
+		most-paranoid if choosechar
+		//	cloyalty+ if exit then
+			($ "text-block.15242648414394192983" i18n.id! "However, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " sensed something was off and followed " 1 i18n.strlit! .. bname 1 i18n.arg! .. ". " 2 i18n.strlit! $) i18n.fmt +crtext 
+			
+			bully .loyalty low if
+				($ "text-block.14846241475371941610" i18n.id! "The traitor was prevented from stealing the car and everything in it. " 0 i18n.strlit! .. bHe 0 i18n.arg! .. " flees." 1 i18n.strlit! $) i18n.fmt
+			else
+				"The thief was surprised, and ended up dropping the food while running away." 
+			then +text +cr witsattREV goodfx morale++all
+		then;
+		
+	cloyalty- if
+		($ "text-block.12941137563773964767" i18n.id! bHe 0 i18n.arg! .. " drives off with most of the supplies." 0 i18n.strlit! rbold $) i18n.fmt +crtext car-stolen trunk.killer bandit-gas bandit-food bandit-med bandit-ammo2 morale3-all
+	else
+		trunk-food 0 = if
+			($ "text-block.17837316997687531120" i18n.id! "Too bad for " 0 i18n.strlit! .. bname 0 i18n.arg! .. " that there wasn't any food, anyway." 1 i18n.strlit! $) i18n.fmt +crtext victim .morale++ badfx
+		then;
+		trunk-food 20 < if
+			($ "text-block.14393766295646033737" i18n.id! "What little the group had was stolen." 0 i18n.strlit! $) i18n.fmt +crtext eat-all badfx
+		then;
+		($ "text-block.10938527875790782811" i18n.id! "The thief took all " 0 i18n.strlit! .. bhe 0 i18n.arg! .. " could carry." 1 i18n.strlit! $) i18n.fmt +crtext -20 LOOT_FOOD trunk.loot+
+	then badfx
+;
+
+} }
+
+

@@ -1,0 +1,185 @@
+cyoa{ road{ 
+
+(*
+------------------------------------------------------------------------------------------------------------------------
+	004 - "The Unsummoned" - Don Thacker
+	One of the group becomes posessed by the demon HEKTATRIUS. He wants PIZZA and SMOKES.
+	That's cool, right? I mean he sounds pretty rad.
+------------------------------------------------------------------------------------------------------------------------
+*)
+
+// The group kicks the character TO THE CURB
+cyoa-choice: don-common-demon-offload
+	victim to cchar
+	($ "text-block.11529471646708706573" i18n.id! notcname 0 i18n.arg! .. " kicks " 0 i18n.strlit! .. vname 1 i18n.arg! .. " out through the passenger door.
+	As " 1 i18n.strlit! .. vhe 2 i18n.arg! .. " falls, " 2 i18n.strlit! .. vhe 3 i18n.arg! .. " explodes into a swarm of tiny black bats." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+	victim .kill
+	morale--all
+;
+
+: don-common-demonify
+	victim .morale-- 
+	0 victim .tint.skin.g!
+	0 victim .tint.skin.b!
+	victim .strength++ victim .fitness++
+	victim statmod{ .fireproof }
+	victim ispet? if 
+		0 victim .pet! victim statmod{ .undog } 0 3 rnd victim .bodytype! 73 victim .specialhead!
+		WEAPON_FIERCE victim .weapon_default!
+	else
+		victim .weapons-to-trunk
+		WEAPON_DEVILFORK victim .weapona!
+		1 victim .weapon_nodropa!
+	then
+;
+
+cyoa-choice: don-common-demon-pizza-refuse
+// Victim was necessary to carry the character selected at the start all the way to here. Otherwise the intermediary cyoa: would have cleared it. Could have also gotten around this using the vortex-003 example of not using cyoa: and using cyoa-start instead, but it would have been really clumsy and prone to breaking.
+	($ "text-block.3520520049616887347" i18n.id! "UGH, WELL, THANKS ANYWAY I GUESS.
+	" 0 i18n.strlit! rbold .. "The demon releases " 1 i18n.strlit! .. vname 0 i18n.arg! .. ", who is changed by the experience." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	don-common-demonify sfx{ creepy }
+;
+
+: don-common-demon-pizzaboost dup .strength++ dup .fitness++ dup .morale-- ;
+
+cyoa-choice: don-common-demon-pizza2
+	($ "text-block.14037829371993022526" i18n.id! "THANKS FOR THE SOOOUUUUUUUUL.
+	" 0 i18n.strlit! rbold .. "All the survivors are infused with demonic power." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	cchar .kill
+	cchar ' don-common-demon-pizzaboost foreach-team-char-except
+;
+
+cyoa-bridge: don-common-demon-pizza2-4
+	someicon
+	"cyoa-text.2423283688291995473" i18n.id! "Who should be sacrificed to HEKATRIUS?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' don-common-demon-pizza2 cyoa-team-choice
+;
+
+cyoa: don-common-demon-pizza
+
+image-demon
+solo if
+	soloer choosechar
+	($ "text-block.4321627859135304638" i18n.id! "THANKS A BUNCH, DINGUS.
+	" 0 i18n.strlit! rbold .. "The demon blasts " 1 i18n.strlit! .. cname 0 i18n.arg! .. " with spooky powers, then vanishes!" 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	cchar to victim
+	don-common-demonify sfx{ creepy }
+else
+	($ "text-block.2257491436496805386" i18n.id! "The chips were pizza flavored. GOOD ENOUGH." 0 i18n.strlit! .. " HEKATRIUS" 1 i18n.strlit! rbold .. " asks for a soul to wash it down with.
+	" 2 i18n.strlit! .. "WHO WILL BE SACRIFICED?" 3 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+	team-count 3 > if
+		' don-common-demon-pizza2 2 #cyoa-team-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-demon-pizza2-4
+	else
+		' don-common-demon-pizza2 3 #cyoa-team-choice
+	then
+	choice( "choice-block.4289830158085300518" i18n.id! "Uh, sacrifice no one." 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-demon-pizza-refuse	
+then
+	-1 trunk-food+
+;	
+
+
+cyoa-choice: don-common-demon-facepunch
+	
+	($ "text-block.15612511539790789421" i18n.id! "CURSE YOU HUMAN! CURSE YOU!
+	" 0 i18n.strlit! pbold .. "HEKATRIUS" 1 i18n.strlit! rbold .. " vanishes. " 2 i18n.strlit! .. cname 0 i18n.arg! .. " feels pretty good about this." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+		($ "text-block.3443063343550206231" i18n.id! "What a miracle punch!" 0 i18n.strlit! $) i18n.fmt +crtext
+		morale2+ strengthREV strength++ temperREV goodfx
+
+;	
+
+cyoa-choice: don-common-demon-freakout
+	// the group freaks out, causing the demon to freak out - you all freak out together
+	// the demon leaves and you have essentially lost a person for nothing
+	// maybe don't freak out next time
+	
+	($ "text-block.14045933076861700284" i18n.id! Thegroup 0 i18n.arg! .. " freaks out!" 0 i18n.strlit! rbold $) i18n.fmt text!
+	notsolo if
+		($ "text-block.352004729744208013" i18n.id! "HEKATRIUS" 0 i18n.strlit! rbold .. " freaks out for awhile! He then morphs back into " 1 i18n.strlit! .. vname 0 i18n.arg! .. ", who then explodes!" 2 i18n.strlit! $) i18n.fmt +crtext
+		victim .kill
+	else
+		($ "text-block.17070972813875152206" i18n.id! "HEKATRIUS" 0 i18n.strlit! rbold .. " freaks out for awhile, then vanishes into a poof of smoke! It's very traumatizing!" 1 i18n.strlit! $) i18n.fmt +crtext
+		morale--
+	then badfx
+;	
+
+cyoa-choice: don-common-isabelle-oath 
+	
+	-20 fade_to 1 1 0 fade_clr 20 fade_count!
+	sfx{ thump 2 scale! 0.5 pitch! 350 r! 600 d! 40 a! } 
+	
+	($ "text-block.16371718856830815742" i18n.id! "WH--WHAT'S HAPPENING? NOOOO! NOOO! DO YOU KNOW HOW MUCH I PAID FOR THIS SUUIIIIIIII-
+	" 0 i18n.strlit! pbold .. "HEKATRIUS THE STINKY" 1 i18n.strlit! rbold .. " is vanquished by Isabelle's oath. Balance is restored to the universe! " 2 i18n.strlit! .. cname 0 i18n.arg! .. " is relieved that this ended quickly." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+		($ "text-block.12111616145165848020" i18n.id! YELLOW "''BEGONE, FOUL CRETIN!''" 0 i18n.strlit! .. 0 i18n.arg! $) i18n.fmt +crtext
+		morale2+
+;	
+
+
+	
+: don-common-demon-angrypunch 
+	most-angrystrong if
+		choice( "choice-block.17428339501265571360" i18n.id! "Punch his face" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-demon-facepunch
+	then
+;	
+
+: don-common-demon-choiceblock
+		trunk-food 0 > if
+			choice( "choice-block.335272705493339644" i18n.id! "Offer him a bag of chips - 1 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-demon-pizza	
+		then
+		choice( "choice-block.7866734187881053496" i18n.id! "Freak out" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-demon-freakout
+;
+
+: don-common-demon-transmutetext
+	($ "text-block.3263585666142685011" i18n.id! cname 0 i18n.arg! .. "'s eyes roll back and " 0 i18n.strlit! .. che 1 i18n.arg! .. " starts to convulse! " 1 i18n.strlit! .. cHe 2 i18n.arg! .. " shakes and screams in arcane tongues." 2 i18n.strlit! $) i18n.fmt +crtext
+	($ "text-block.12389307518754304549" i18n.id! "In " 0 i18n.strlit! .. vname 0 i18n.arg! .. "'s place now sits " 1 i18n.strlit! .. "THE DEMON HEKATRIUS" 2 i18n.strlit! rbold .. ". He asks if you have pizza. He could really use a hot slice." 3 i18n.strlit! $) i18n.fmt +crtext
+	
+	don-common-demon-choiceblock
+;	
+	
+
+
+0 value paladins
+0 value isabelle 
+
+: count_paladins args( chara )
+	<- chara .specialtype@ 144 = if
+			<- chara .party@ 1 = if 
+					<- chara .health@ 0 > if 
+						paladins 1 + to paladins
+					<- chara to isabelle
+	then then then 
+;
+	
+	
+// Enter HEKTATRIUS
+cyoa: don-common-demon
+	"cyoa-title.13335566579610396962" i18n.id! "The Unsummoned" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.11363866595039618664" i18n.id! Thegroup 0 i18n.arg! .. " notices a foul smell coming from the floorboards. Sulfur. Rotting mutton. Candy corn." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone 
+	($ "text-block.4123075360489315552" i18n.id! "A flash of light and the sound of a " 0 i18n.strlit! .. "thousand whales exploding" 1 i18n.strlit! pbold .. " fills the car." 2 i18n.strlit! $) i18n.fmt +crtext
+	
+	' count_paladins foreach-team-char
+	
+	paladins 0 > if
+		isabelle 
+		charchoice( "choice-block.2209528640578618166" i18n.id! ": SMITE THE FIEND" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-isabelle-oath 
+	then 
+	
+	solo if // alone
+		image-demon
+		soloer choosechar
+		($ "text-block.16850286559655072617" i18n.id! "The smoke clears to reveal " 0 i18n.strlit! .. "THE DEMON HEKATRIUS" 1 i18n.strlit! rbold .. "." 2 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.16879717674476435933" i18n.id! "He asks if you have pizza. He could use a hot slice." 0 i18n.strlit! $) i18n.fmt +crtext	
+		don-common-demon-angrypunch 
+		don-common-demon-choiceblock
+		
+	else // not alone
+		someicon
+		cchar to victim 
+		// added cchar to victim here so it's really easy to keep track of who turned into a demon. This lets me use victim and vname up above, instead of having to constantly keep track of cname.
+			don-common-demon-transmutetext
+	then
+
+	
+;
+
+} }

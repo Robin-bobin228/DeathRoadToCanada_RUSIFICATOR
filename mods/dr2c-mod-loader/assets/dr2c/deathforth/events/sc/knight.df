@@ -1,0 +1,35 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+cyoa{ road{
+
+cyoa: knight-timeup
+	53 stpick if choosechar cicon else ($ "text-block.8270396564050860624" i18n.id! "Looks like" 0 i18n.strlit! .. "the knight" 1 i18n.strlit! pbold .. " won't get to continue her quest." 2 i18n.strlit! $) i18n.fmt text! exit then
+	"cyoa-title.11289965100567989524" i18n.id! "Path of the Knight" 0 i18n.strlit! i18n.id@ cyoa-title!
+	solo if 
+		($ "text-block.10886110982719116919" i18n.id! "The knight" 0 i18n.strlit! pbold .. " is close to her destination, so she exits the car to continue on her sacred quest.
+		Her questing continues, but there's no one left for the Canada quest." 1 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+	else
+	($ "text-block.16058845698986616216" i18n.id! "The knight" 0 i18n.strlit! pbold .. " asks to be let out of the car.
+	" 1 i18n.strlit! .. "It's time for me to resume my quest!" 2 i18n.strlit! pbold .. "
+	In thanks, she gives " 3 i18n.strlit! .. thegroup 0 i18n.arg! .. " her spare sword!
+	" 4 i18n.strlit! .. "Knight's Sword" 5 i18n.strlit! pbold .. " obtained!" 6 i18n.strlit! $) i18n.fmt cyoa-text! goodfx 1 WEAPON_KNIGHT trunk.weapon+
+	then
+	decruit-good-silent
+	// TEAM_STATUS_GOOD_LEFT cchar .decruit
+;
+
+cyoa: knight-despair
+	bully choosechar cicon
+	"cyoa-title.13702426365536468039" i18n.id! "Well my FEELINGS aren't in plate armor" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.9406570365965778586" i18n.id! cname 0 i18n.arg! .. " decides she doesn't need any more of this crap.
+	" 0 i18n.strlit! .. "This car is CURSED! I should have just found another horse!" 1 i18n.strlit! pbold .. "
+	She storms off angry, armor clanking." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	decruit-bad
+;
+
+} }
+
+

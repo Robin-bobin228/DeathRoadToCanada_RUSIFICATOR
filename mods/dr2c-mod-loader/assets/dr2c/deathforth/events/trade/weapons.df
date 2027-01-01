@@ -1,0 +1,1244 @@
+cyoa{ regiondef{
+
+// Army Surplus
+
+0 value army-1
+0 value army-2
+0 value army-3
+0 value army-4
+0 value army-5
+0 value army-6
+0 value army-7
+
+cyoa-choice: trade-army-1
+	($ "text-block.14742162468003076302" i18n.id! Thegroup 0 i18n.arg! .. " drops some food into the dumpster slot and a grenade comes out. This could cause a lot of damage!
+	" 0 i18n.strlit! .. "Wait, was the pin still on?" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_GRENADE trunk.weapon+ -4 trunk-food+ picon ' army-1 ++
+;
+
+cyoa-choice: trade-army-2
+	($ "text-block.15623946048014971405" i18n.id! Thegroup 0 i18n.arg! .. " drops some food into the dumpster and a bunch of grenades plop out, one at a time. These can come in handy!
+	" 0 i18n.strlit! .. "Please don't drop any of those back into here." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	3 WEAPON_GRENADE trunk.weapon+ -12 trunk-food+ picon ' army-2 ++
+;
+
+cyoa-choice: trade-army-3
+	($ "text-block.12707204196670882280" i18n.id! Thegroup 0 i18n.arg! .. " drops a lot of food into the dumpster. Someone pushes an uzi back out! It can spray out bullets at an incredible speed! Watch out, even a skilled shooter will have trouble with the recoil.
+	" 0 i18n.strlit! .. "Have fun! Also please go away." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_UZI trunk.weapon+ -15 trunk-food+ picon ' army-3 ++
+;
+
+cyoa-choice: trade-army-4
+	($ "text-block.12129934888048574919" i18n.id! Thegroup 0 i18n.arg! .. " feeds a very large amount of food into the dumpster. There's a pause, then someone pushes an assault rifle out! This could really help the trip!
+	" 0 i18n.strlit! .. "Thanks for all the food! Good luck out there!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_AK47 trunk.weapon+ -25 trunk-food+ picon ' army-4 ++
+;
+
+cyoa-choice: trade-army-5
+	($ "text-block.5984832889638229142" i18n.id! Thegroup 0 i18n.arg! .. " feeds a very large amount of food into the slot. There's a pause, then someone in the dumpster starts pushing a dozen grenades back through.
+	" 0 i18n.strlit! .. "Be really careful with these!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	12 WEAPON_GRENADE trunk.weapon+ -40 trunk-food+ picon ' army-5 ++
+;
+
+cyoa-choice: trade-army-6
+	($ "text-block.867573304356812962" i18n.id! Thegroup 0 i18n.arg! .. " feeds a massive amount of food into the slot. Someone on the other side strains to push a flamethrower out of the dumpster.
+	" 0 i18n.strlit! .. "Light them up!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_FLAMETHROWER trunk.weapon+ -50 trunk-food+ picon ' army-6 ++
+;
+
+cyoa-choice: trade-army-7
+	($ "text-block.18172995972843958916" i18n.id! Thegroup 0 i18n.arg! .. " slowly feeds a car-load of food into the dumpster. Scraping noises are heard and then a minigun barrel is pushed through from the darkness. The frame of the slot is warped due to the size of the minigun as it's jammed through.
+	" 0 i18n.strlit! .. "Thanks so much! I can hide in here for months now!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_MINIGUN trunk.weapon+ -75 trunk-food+ picon ' army-7 ++
+;
+
+cyoa: trade-army
+	"cyoa-title.10666490182744475639" i18n.id! "Army Surplus Fortress" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.12664529293752283900" i18n.id! Thegroup 0 i18n.arg! .. " finds a dumpster. It's locked tight, with a slot in the side. There are weapon names and prices scrawled near the hole.
+	" 0 i18n.strlit! .. "Just drop the food in here!" 1 i18n.strlit! pbold .. " says a tiny voice in the dumpster." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone foodamt
+	choice( "choice-block.12315263286175444109" i18n.id! "Leave it alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc 
+	trunk-food 5 < if
+		($ "text-block.12161972386856260901" i18n.id! "This isn't enough food for the dumpster person!" 0 i18n.strlit! $) i18n.fmt +crtext badfx // clear-cyoa
+	else
+		trunk-food 74 > army-7 1 < and if
+			choice( "choice-block.16544219122735696493" i18n.id! "Minigun for 75 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-army-7
+		then
+		trunk-food 49 > army-6 1 < and if
+			choice( "choice-block.3903103934632556614" i18n.id! "Flamethrower for 50 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-army-6
+		then
+		trunk-food 39 > army-5 1 < and if
+			choice( "choice-block.9958999870759044300" i18n.id! "12 grenades for 40 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-army-5
+		then
+		trunk-food 24 > army-4 1 < and if
+			choice( "choice-block.3713947707126775467" i18n.id! "Assault Rifle for 25 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-army-4
+		then
+		trunk-food 14 > army-3 1 < and if
+			choice( "choice-block.976044097956206114" i18n.id! "Uzi for 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-army-3
+		then
+		trunk-food 11 > army-2 1 < and if
+			choice( "choice-block.9889800572774059273" i18n.id! "3 grenades for 12 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-army-2
+		then
+		trunk-food 3 > army-1 1 < and if
+			choice( "choice-block.16737714510601361051" i18n.id! "1 grenade for 4 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-army-1
+		then
+	then
+;
+
+// Shotgun seller
+
+0 value shotgun-1
+0 value shotgun-2
+0 value shotgun-3
+0 value shotgun-4
+
+cyoa-choice: trade-shotgun-coolit
+	cpet? if
+		($ "text-block.6276164345000451332" i18n.id! cname 0 i18n.arg! .. " farts right in front of the shotgun guy." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.4398751191290327719" i18n.id! cname 0 i18n.arg! .. " tells the shotgun guy to " 0 i18n.strlit! .. "COOL IT." 1 i18n.strlit! pbold $) i18n.fmt
+	then cyoa-text!
+	cool-it-7 if
+		($ "text-block.2846952630509394960" i18n.id! "This causes him some sort of emotional crisis.
+		" 0 i18n.strlit! .. "You're right! What am I even doing with my life?!" 1 i18n.strlit! pbold .. "
+		He gives " 2 i18n.strlit! .. cname 0 i18n.arg! .. " his " 3 i18n.strlit! .. "prized autoshotgun." 4 i18n.strlit! rbold $) i18n.fmt +crtext goodfx
+		1 WEAPON_AUTOSHOT trunk.weapon+
+		// used to also give a shotgun, a rifled slug shotgun, and the BIG DAWG. Too much. Busting down the value of mega coolit to about 40-50 food or so instead of like 150.
+		// Busted it down even further, to just giving an autoshotgun.
+		cooled-it clear-cyoa
+	else cool-it++
+		($ "text-block.10154602776025419322" i18n.id! "The peddler is really annoyed by this.
+		" 0 i18n.strlit! .. "I'm trying to make a living here!" 1 i18n.strlit! pbold .. "
+		He then starts blasting his shotguns into the air menacingly, forcing " 2 i18n.strlit! .. thegroup 0 i18n.arg! .. " to flee!" 3 i18n.strlit! $) i18n.fmt badfx +crtext quitmission
+	then attitudeREV witsREV
+;
+
+cyoa-choice: trade-shotgun-4
+	($ "text-block.16104488701594858291" i18n.id! Thegroup 0 i18n.arg! .. " buys the " 0 i18n.strlit! .. "DOUBLE BARREL SHOTGUN!" 1 i18n.strlit! rbold .. " A true connoisseur's shotgun. This busts out giant sprays of buckshot, but is a little tough to handle." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx ' shotgun-4 ++
+	1 WEAPON_DSHOTGUN trunk.weapon+ -12 trunk-food+ picon charm-shotgun-shell
+;
+
+cyoa-choice: trade-shotgun-3
+	($ "text-block.2952902475291517009" i18n.id! Thegroup 0 i18n.arg! .. " buys a rifled slug shotgun. It fires a heavy, solid slug instead of buckshot. A skilled shooter could destroy a solid line of zombies with each shot!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx ' shotgun-3 ++
+	1 WEAPON_SLUG trunk.weapon+ -25 trunk-food+ picon charm-shotgun-shell
+;
+
+cyoa-choice: trade-shotgun-2
+	($ "text-block.2685645515242059215" i18n.id! Thegroup 0 i18n.arg! .. " buys an automatic shotgun. This weapon fires way faster than a normal shotgun, devastating the hordes!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx ' shotgun-2 ++
+	1 WEAPON_AUTOSHOT trunk.weapon+ -30 trunk-food+ picon charm-shotgun-shell
+;
+
+cyoa-choice: trade-shotgun-1
+	($ "text-block.17885265187224108904" i18n.id! Thegroup 0 i18n.arg! .. " buys a shotgun. The peddler throws in some shells for free!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_SHOTGUN trunk.weapon+ -7 trunk-food+ 15 trunk-shotgun-shell+ picon charmhalf-shotgun-shell
+	 ' shotgun-1 ++
+;
+
+cyoa: trade-shotgun
+	"cyoa-title.7497659376535328675" i18n.id! "Shotgun Peddler" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.4150535571988135195" i18n.id! "This man is carrying several shotguns, most of them lashed to his back. He is booming out a simple yet effective sales pitch:
+	" 0 i18n.strlit! .. "SHOTGUNS FOR SALE! SHOTGUNS FOR SAAAALE!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone foodamt
+	choice( "choice-block.5415468117468191322" i18n.id! "Leave him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc 
+	most-grating if 
+		charchoice( "choice-block.14360044878693312697" i18n.id! " tells him to COOL IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: trade-shotgun-coolit
+	then
+	trunk-food 5 < if
+		($ "text-block.4563744765535705714" i18n.id! "This isn't enough food! Out of pity, he gives " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " some free shotgun shells." 1 i18n.strlit! $) i18n.fmt +crtext goodfx 5 trunk-shotgun-shell+ clear-cyoa
+	else
+		trunk-food 24 > shotgun-3 1 < and if
+			choice( "choice-block.14637705497671572503" i18n.id! "Slug Shotgun for 25 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-shotgun-3
+		then
+		trunk-food 29 > shotgun-2 1 < and if
+			choice( "choice-block.7560338474257300640" i18n.id! "Autoshotty for 30 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-shotgun-2
+		then
+		trunk-food 11 > shotgun-4 2 < and if
+			choice( "choice-block.17137595342434688674" i18n.id! "Double Barrel Shotgun for 12 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-shotgun-4
+		then
+		(* trunk-food 14 > if
+			choice( "choice-block.7863621609820766643" i18n.id! "75 shells for 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-shotgun-shell-15
+		then *)
+		trunk-food 6 > shotgun-1 3 < and if
+			choice( "choice-block.16660734217208625660" i18n.id! "Shotgun for 7 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-shotgun-1
+		then
+		(* trunk-food 9 > if
+			choice( "choice-block.13064510491299731211" i18n.id! "50 shells for 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-shotgun-shell-10
+		then
+		trunk-food 4 > if
+			choice( "choice-block.7474633731345369756" i18n.id! "25 shells for 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-shotgun-shell-5
+		then *)
+
+	then
+;
+
+// Rifle Collector
+
+0 value rifle-1
+0 value rifle-2
+0 value rifle-3
+0 value rifle-4
+0 value rifle-moar
+
+cyoa-choice: trade-rifle-coolit
+	cpet? if
+		($ "text-block.14691845016254723218" i18n.id! cname 0 i18n.arg! .. " takes a look at the collection and then rolls " 0 i18n.strlit! .. chis 1 i18n.arg! .. " eyes." 1 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.740041534785361039" i18n.id! cname 0 i18n.arg! .. " tells the friendly woman to " 0 i18n.strlit! .. "COOL IT." 1 i18n.strlit! pbold $) i18n.fmt
+	then cyoa-text!
+	cool-it-7 if
+		($ "text-block.18428444851171828836" i18n.id! "She nods in agreement.
+		" 0 i18n.strlit! .. "Yeah, I think my collection is getting too big. Mind just taking this off my hands?" 1 i18n.strlit! pbold .. "
+		The collector gives " 2 i18n.strlit! .. cname 0 i18n.arg! .. " an " 3 i18n.strlit! .. "assault rifle." 4 i18n.strlit! rbold $) i18n.fmt goodfx
+		1 WEAPON_AK47 trunk.weapon+ cooled-it clear-cyoa
+	else cool-it++
+		($ "text-block.5320176392544126699" i18n.id! "The rifle collector seems hurt by this.
+		" 0 i18n.strlit! .. "I... I am cool..." 1 i18n.strlit! pbold .. "
+		She tells " 2 i18n.strlit! .. thegroup 0 i18n.arg! .. " to leave the trading camp before she brings out her minigun." 3 i18n.strlit! $) i18n.fmt badfx quitmission
+	then +crtext attitudeREV witsREV
+;
+
+cyoa-choice: trade-rifle-4
+	($ "text-block.14907358384343511807" i18n.id! Thegroup 0 i18n.arg! .. " buys the " 0 i18n.strlit! .. "MINIGUN" 1 i18n.strlit! rbold .. ". The collector seems glad to sell it.
+	" 2 i18n.strlit! .. "Well, technically it's not a rifle! And I couldn't figure out how to hang it on my wall, so..." 3 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_MINIGUN trunk.weapon+ -65 trunk-food+ picon charm-rifle-shell ' rifle-4 ++
+;
+
+cyoa-choice: trade-rifle-3
+	($ "text-block.17744706455789266210" i18n.id! Thegroup 0 i18n.arg! .. " buys a high powered hunting rifle. The collector gives you a great price on it, as she already has several.
+	" 0 i18n.strlit! .. "The great thing about hunting rifles is that one shot can splat a lot of zombies. My record is 7 in one shot!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_HUNTING trunk.weapon+ -15 trunk-food+ picon charm-rifle-shell ' rifle-3 ++
+;
+
+cyoa-choice: trade-rifle-2
+	($ "text-block.7567547782240637281" i18n.id! Thegroup 0 i18n.arg! .. " buys an assault rifle. Nearly as powerful as a cowboy rifle per shot, and it fires much faster.
+	" 0 i18n.strlit! .. "I prefer the single shot rifles, personally. Automatics use up too much ammo and don't pierce as well." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_AK47 trunk.weapon+ -25 trunk-food+ picon charm-rifle-shell ' rifle-2 ++
+;
+
+cyoa-choice: trade-rifle-1
+	($ "text-block.9721816536473058981" i18n.id! Thegroup 0 i18n.arg! .. " buys a cowboy rifle. The collector throws in some ammo for free, along with a second rifle!
+	" 0 i18n.strlit! .. "Cowboy rifles are great for beginners. Easy to handle, fun to shoot. I find tons of these, so take two!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	2 WEAPON_RIFLE trunk.weapon+ -10 trunk-food+ 20 trunk-rifle-shell+ picon charmhalf-rifle-shell ' rifle-1 ++
+;
+
+cyoa-choice: trade-rifle-moar
+	($ "text-block.17935729029340948772" i18n.id! Thegroup 0 i18n.arg! .. " buys the M.O.A.R: Mother Of All Rifles. The pinnacle of slow-shot firearms, the M.O.A.R penetrates columns of zombies or cars with ease.
+	" 0 i18n.strlit! .. "This beauty was banned in 58 countries, for good reason. You could really hurt somebody with this thing...this is a weapon for a REAL marksman." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_MOARGUN trunk.weapon+ -32 trunk-food+ picon charm-rifle-shell ' rifle-moar ++
+;
+
+cyoa: trade-rifle
+	"cyoa-title.17725275722848090950" i18n.id! "Rifle Collector" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.4452782511602782844" i18n.id! Thegroup 0 i18n.arg! .. " talks to a meek looking woman. She invites you to check out her collection of rifles.
+	" 0 i18n.strlit! .. "I've found so many that I'm looking to sell some!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone foodamt
+	choice( "choice-block.6127308071529468625" i18n.id! "Leave her" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc 
+	most-grating if 
+		charchoice( "choice-block.14043331825815846092" i18n.id! " tells her to COOL IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: trade-rifle-coolit
+	then
+	trunk-food 10 < if
+		($ "text-block.14703653049342123886" i18n.id! "This isn't enough food to buy any! To be friendly, the collector gives " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " some free rifle ammo." 1 i18n.strlit! $) i18n.fmt +crtext goodfx 10 trunk-rifle-shell+ clear-cyoa
+	else
+		trunk-food 64 > rifle-4 1 < and if
+			choice( "choice-block.451121198516764433" i18n.id! "Minigun for 65 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rifle-4
+		then
+		trunk-food 31 > rifle-moar 1 < and if 
+			choice( "choice-block.8877999493108687853" i18n.id! "M.O.A.R Gun for 32 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rifle-moar 
+		then 
+		trunk-food 24 > rifle-2 1 < and if
+			choice( "choice-block.3713947707126775467" i18n.id! "Assault Rifle for 25 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rifle-2
+		then
+		trunk-food 14 > rifle-3 1 < and if
+			choice( "choice-block.3738560763289349943" i18n.id! "Hunting Rifle for 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rifle-3
+		then
+		(* trunk-food 14 > if
+			choice( "choice-block.5433498711384247300" i18n.id! "90 rifle ammo for 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rifle-shell-15
+		then *)
+		trunk-food 9 > rifle-1 3 < and if
+			choice( "choice-block.10292832284698932938" i18n.id! "Cowboy Rifle for 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rifle-1
+		then
+		(* trunk-food 9 > if
+			choice( "choice-block.4901338194376118788" i18n.id! "60 rifle ammo for 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rifle-shell-10
+		then
+		trunk-food 4 > if
+			choice( "choice-block.16819044329498456914" i18n.id! "30 rifle ammo for 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-rifle-shell-5
+		then *)
+	then
+;
+
+// Weapon Fanatic
+
+0 value fanatic-1
+0 value fanatic-2
+0 value fanatic-3
+0 value fanatic-4
+0 value fanatic-5
+0 value fanatic-6
+
+cyoa-choice: trade-fanatic-coolit
+	cpet? if
+		($ "text-block.9971084248722035960" i18n.id! cname 0 i18n.arg! .. " says the phrase " 0 i18n.strlit! .. "COOL IT" 1 i18n.strlit! pbold .. " by farting! Amazing!" 2 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.16728513895127211117" i18n.id! cname 0 i18n.arg! .. " tells the fanatical woman to " 0 i18n.strlit! .. "COOL IT." 1 i18n.strlit! pbold $) i18n.fmt
+	then cyoa-text!
+	cool-it-7 if
+		($ "text-block.7977584084753081914" i18n.id! "She's delighted by this, somehow.
+		" 0 i18n.strlit! .. "WHOA!...WHOAAAAAAA!" 1 i18n.strlit! rbold .. "
+		The trader gives " 2 i18n.strlit! .. cname 0 i18n.arg! .. " 7 molotovs and a " 3 i18n.strlit! .. "free chainsaw." 4 i18n.strlit! rbold $) i18n.fmt goodfx +crtext
+		1 WEAPON_CHAINSAW trunk.weapon+ 7 WEAPON_MOLOTOV trunk.weapon+ cooled-it clear-cyoa
+	else cool-it++
+		($ "text-block.9659040025700803232" i18n.id! "The weapons trader is infuriated by this.
+		" 0 i18n.strlit! .. "COOL IT? COOL IT??! LOSERS COOL IT!!
+		" 1 i18n.strlit! rbold .. Thegroup 0 i18n.arg! .. " realizes that this was a pretty bad idea! The trader revs up her chainsaw!" 2 i18n.strlit! $) i18n.fmt +crtext bitefx rob-megafail trade-flee
+	then attitudeREV witsREV
+;
+
+cyoa-choice: trade-fanatic-1
+	($ "text-block.10927397317384001552" i18n.id! Thegroup 0 i18n.arg! .. " buys a couple of molotov cocktails.
+	" 0 i18n.strlit! .. "A little fire can go a long way!" 1 i18n.strlit! rbold $) i18n.fmt cyoa-text! goodfx
+	2 WEAPON_MOLOTOV trunk.weapon+ -5 trunk-food+ picon charm-gas ' fanatic-1 ++
+;
+cyoa-choice: trade-fanatic-2
+	($ "text-block.12787859136789284313" i18n.id! Thegroup 0 i18n.arg! .. " buys five molotov cocktails.
+	" 0 i18n.strlit! .. "When in doubt, burn it all down!!" 1 i18n.strlit! rbold $) i18n.fmt cyoa-text! goodfx
+	5 WEAPON_MOLOTOV trunk.weapon+ -10 trunk-food+ picon charm-gas ' fanatic-2 ++
+;
+cyoa-choice: trade-fanatic-4
+	($ "text-block.3483299553712867626" i18n.id! Thegroup 0 i18n.arg! .. " buys eight molotov cocktails.
+	" 0 i18n.strlit! .. "Don't use them all in one place!" 1 i18n.strlit! rbold $) i18n.fmt cyoa-text! goodfx
+	8 WEAPON_MOLOTOV trunk.weapon+ -15 trunk-food+ picon charm-gas ' fanatic-4 ++
+;
+cyoa-choice: trade-fanatic-3
+	($ "text-block.14225871404952884809" i18n.id! Thegroup 0 i18n.arg! .. " buys a parking meter? It's very heavy.
+	" 0 i18n.strlit! .. "We ripped this out of the ground! That's how we can pass the savings on to you!" 1 i18n.strlit! rbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_PARKING trunk.weapon+ -10 trunk-food+ picon ' fanatic-3 ++
+;
+cyoa-choice: trade-fanatic-5
+	($ "text-block.6899446715942565655" i18n.id! Thegroup 0 i18n.arg! .. " buys a chainsaw! It converts spare gas into zombie destruction.
+	" 0 i18n.strlit! .. "Hahaha! PERFECT! Rip them all apart!" 1 i18n.strlit! rbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_CHAINSAW trunk.weapon+ -20 trunk-food+ picon charm-gas ' fanatic-5 ++
+;
+cyoa-choice: trade-fanatic-6
+	($ "text-block.4686489181550617450" i18n.id! Thegroup 0 i18n.arg! .. " buys a flamethrower! Try not to shoot your team members with it.
+	" 0 i18n.strlit! .. "Aaaaaaa! Looks GREAT on you!!" 1 i18n.strlit! rbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_FLAMETHROWER trunk.weapon+ -40 trunk-food+ picon charm-gas ' fanatic-6 ++
+;
+
+// chainsaw 40 - flamethrower 100 - molotovs 2 5 10 for 5 10 20 - 15 parking meter
+cyoa: trade-fanatic
+	"cyoa-title.9088555510445465596" i18n.id! "Carnage Weapons" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.655698826274442075" i18n.id! "A particularly intense looking woman offers to sell you a spare weapon. " 0 i18n.strlit! .. "I only carry the BEST stuff!
+	" 1 i18n.strlit! rbold .. "She starts her chainsaw and revs it a few times to emphasize this." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone foodamt
+	choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc 
+	most-grating if 
+		charchoice( "choice-block.14043331825815846092" i18n.id! " tells her to COOL IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: trade-fanatic-coolit
+	then
+	trunk-food 5 < if
+		($ "text-block.17649699548092906727" i18n.id! "This isn't enough food to buy anything! The trader gives a free molotov to " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. ", just to promote zombie destruction." 1 i18n.strlit! $) i18n.fmt +crtext goodfx 1 WEAPON_MOLOTOV trunk.weapon+ clear-cyoa
+	else
+		trunk-food 39 > fanatic-6 1 < and if
+			choice( "choice-block.4579602821671867490" i18n.id! "Flamethrower for 40 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-fanatic-6
+		then
+		trunk-food 19 > fanatic-5 1 < and if
+			choice( "choice-block.18069439024918143193" i18n.id! "Chainsaw for 20 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-fanatic-5
+		then
+		trunk-food 14 > fanatic-4 1 < and if
+			choice( "choice-block.18348590725349480871" i18n.id! "8 molotovs for 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-fanatic-4
+		then
+		trunk-food 9 > fanatic-3 1 < and if
+			choice( "choice-block.10113535781689657400" i18n.id! "Parking meter for 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-fanatic-3
+		then
+		trunk-food 9 > fanatic-2 1 < and if
+			choice( "choice-block.8684709003182983626" i18n.id! "5 molotovs for 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-fanatic-2
+		then
+		trunk-food 4 > fanatic-1 1 < and if
+			choice( "choice-block.1943475381664237466" i18n.id! "2 molotovs for 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-fanatic-1
+		then
+	then
+;
+
+// Blade Master
+
+0 value blade-claymore
+0 value blade-knight
+0 value blade-machete
+0 value blade-katana
+
+cyoa-choice: trade-blade-rob 
+	
+		($ "text-block.16387687762788396215" i18n.id! "The Blade Master manages to fight off " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " using his considerable sword knowledge and mall katanas. " 1 i18n.strlit! .. cname 1 i18n.arg! .. " nabs a sturdy machete." 2 i18n.strlit! $) i18n.fmt cyoa-text! bitefx rob-fail 1 WEAPON_MACHETE2 trunk.weapon+
+		aholeREV trade-flee
+;
+cyoa-choice: trade-blade-coolit
+	cpet? if
+		($ "text-block.7087283091874718395" i18n.id! cname 0 i18n.arg! .. " starts gnawing on one of the Blade Master's scabbards, in spite." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.425072866079673381" i18n.id! cname 0 i18n.arg! .. " tells the Blade Master to " 0 i18n.strlit! .. "COOL IT." 1 i18n.strlit! pbold $) i18n.fmt
+	then cyoa-text!
+	cool-it-7 if
+		($ "text-block.4546802920696597500" i18n.id! "He becomes filled with self-doubt.
+		" 0 i18n.strlit! .. "My life is a lie! I'm going to give up this sword stuff and start collecting flamethrowers." 1 i18n.strlit! pbold .. "
+		The former Blade Master gives " 2 i18n.strlit! .. cname 0 i18n.arg! .. " one of his best weapons, a " 3 i18n.strlit! .. "Knight's Sword." 4 i18n.strlit! rbold $) i18n.fmt goodfx
+		1 WEAPON_KNIGHT trunk.weapon+ cooled-it clear-cyoa
+	else cool-it++
+		($ "text-block.7198793993504628468" i18n.id! "The Blade Master ignores this.
+		He starts talking about how cool swords are and never stops. " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " is forced to sneak out of the trading camp during his endless raving." 1 i18n.strlit! $) i18n.fmt badfx quitmission
+	then +crtext attitudeREV witsREV
+;
+
+cyoa-choice: trade-blade-4
+	($ "text-block.11456687261939079906" i18n.id! Thegroup 0 i18n.arg! .. " buys the " 0 i18n.strlit! .. "MIGHTY CLAYMORE" 1 i18n.strlit! rbold .. ". The claymore is slow and hard to handle, but extremely powerful. It can chop 4 zombies at once!" 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_CLAYMORE trunk.weapon+ -35 trunk-food+ someicon ' blade-claymore ++
+;
+
+cyoa-choice: trade-blade-3
+	($ "text-block.17735914176251491415" i18n.id! Thegroup 0 i18n.arg! .. " buys the type of sword a knight in the middle ages would use. This will make a great weapon! It can easily hit two zombies in one swing." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_KNIGHT trunk.weapon+ -20 trunk-food+ someicon ' blade-knight ++
+;
+
+cyoa-choice: trade-blade-2
+	($ "text-block.1320515768660886285" i18n.id! Thegroup 0 i18n.arg! .. " buys a very strong yet light machete. It's sturdy enough to chop down trees with, so it won't break with 'road trip usage'." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_MACHETE2 trunk.weapon+ -12 trunk-food+ someicon ' blade-machete ++
+;
+
+cyoa-choice: trade-blade-1
+	($ "text-block.8248866921410762435" i18n.id! Thegroup 0 i18n.arg! .. " buys a katana of the type you'd get at a mall. It looks like it might break at any moment. What a rip off." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_OTAKU trunk.weapon+ -5 trunk-food+ someicon ' blade-katana ++
+;
+
+cyoa: trade-blade
+	"cyoa-title.1567632186442430175" i18n.id! "Blade Master" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.8299239270754349567" i18n.id! Thegroup 0 i18n.arg! .. " meets a man who is carrying many swords. They clank around as he moves.
+	" 0 i18n.strlit! .. "One day I'll make the finest zombie slicing sword ever seen! I just have to figure out how to make swords first. I'll sell you some I found!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone foodamt
+	choice( "choice-block.5415468117468191322" i18n.id! "Leave him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc 
+	most-ahole if
+		charchoice( "choice-block.10575399518556290955" i18n.id! " robs the trader" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-blade-rob
+	then
+	most-grating if 
+		charchoice( "choice-block.14360044878693312697" i18n.id! " tells him to COOL IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: trade-blade-coolit
+	then
+	trunk-food 5 < if
+		($ "text-block.10519079333057981119" i18n.id! "This isn't enough food to buy anything! As consolation the trader gives " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " a butcher's cleaver." 1 i18n.strlit! $) i18n.fmt +crtext goodfx 1 WEAPON_CLEAVER trunk.weapon+ clear-cyoa
+	else
+		trunk-food 34 > blade-claymore 1 < and if
+			choice( "choice-block.14426349206084149846" i18n.id! "Mighty Claymore for 35 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-blade-4
+		then
+		trunk-food 19 > blade-knight 1 < and if
+			choice( "choice-block.12508646225187422863" i18n.id! "Knight's Sword for 20 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-blade-3
+		then
+		trunk-food 11 > blade-machete 1 < and if
+			choice( "choice-block.7667646390042542779" i18n.id! "Sturdy Machete for 12 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-blade-2
+		then
+		trunk-food 4 > blade-katana 3 < and if
+			choice( "choice-block.9978127841379366886" i18n.id! "Cheap Katana for 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-blade-1
+		then
+	then
+;
+
+// Axe Merchant
+
+0 value axe-medieval
+0 value axe-guitar
+0 value axe-fireaxe
+0 value axe-hatchet
+
+cyoa-choice: trade-axe-rob 
+	40 %chance if
+		($ "text-block.2479770238698800787" i18n.id! cname 0 i18n.arg! .. " robs the axe merchant, who stands there without responding at all. " 0 i18n.strlit! .. cname 1 i18n.arg! .. " takes the medieval axe but gets creeped out. " 1 i18n.strlit! $) i18n.fmt cyoa-text! 0.4 1100 tone
+		notsolo if
+			($ "text-block.4121389945270666426" i18n.id! Theothersare 0 i18n.arg! .. " also creeped out." 0 i18n.strlit! $) i18n.fmt +text
+		then morale3-all 1 WEAPON_MEDIEVAL trunk.weapon+
+	else
+		($ "text-block.1925288894543378416" i18n.id! "The axe merchant moves way too fast. In a flash, it is holding a huge medieval axe in one robed hand. " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " is far too terrified to continue the robbery attempt." 1 i18n.strlit! $) i18n.fmt cyoa-text! morale3-all
+	then aholeREV badfx trade-flee
+;
+cyoa-choice: trade-axe-coolit
+	cpet? if
+		($ "text-block.275885825512917625" i18n.id! cname 0 i18n.arg! .. " rips an especially loud fart." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.8910806382062711064" i18n.id! cname 0 i18n.arg! .. " tells the axe merchant to " 0 i18n.strlit! .. "COOL IT." 1 i18n.strlit! pbold $) i18n.fmt
+	then cyoa-text!
+	cool-it++
+	($ "text-block.18152001365531023931" i18n.id! "The axe merchant doesn't seem to react.
+	" 0 i18n.strlit! .. "....." 1 i18n.strlit! rbold .. "
+	" 2 i18n.strlit! .. cname 0 i18n.arg! .. " has no idea if " 3 i18n.strlit! .. che 1 i18n.arg! .. " was heard or not." 4 i18n.strlit! $) i18n.fmt 
+	+crtext attitudeREV witsREV 0.3 600 tone
+	($ "text-block.1254516157091849228" i18n.id! Thegroup 0 i18n.arg! .. " feels so uneasy that " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " leave" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " the trading camp as soon as possible." 2 i18n.strlit! $) i18n.fmt +crtext quitmission badfx
+;
+
+cyoa-choice: trade-axe-4
+	($ "text-block.5292036429815770599" i18n.id! Thegroup 0 i18n.arg! .. " buys the " 0 i18n.strlit! .. "MEDIEVAL AXE" 1 i18n.strlit! rbold .. ". This thing is really heavy and slow. It can hit many zombies in an area! Give it to someone strong and fit." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_MEDIEVAL trunk.weapon+ -20 trunk-food+ picon ' axe-medieval ++
+;
+
+cyoa-choice: trade-axe-3
+	($ "text-block.15525480398058239116" i18n.id! Thegroup 0 i18n.arg! .. " buys an axe-shaped guitar. This would make a stylish weapon." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_GUITAR trunk.weapon+ -10 trunk-food+ picon ' axe-guitar ++
+;
+
+cyoa-choice: trade-axe-2
+	($ "text-block.10637810787873940792" i18n.id! Thegroup 0 i18n.arg! .. " buys a fire axe. It's called this because it was what firefighters used to chop up zombies." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_FIRE trunk.weapon+ -6 trunk-food+ picon ' axe-fireaxe ++
+;
+
+cyoa-choice: trade-axe-1
+	($ "text-block.18415837375563479317" i18n.id! Thegroup 0 i18n.arg! .. " buys a hatchet. It's the tiniest little axe." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_HATCHET trunk.weapon+ -3 trunk-food+ picon ' axe-hatchet ++
+;
+
+cyoa: trade-axe
+	"cyoa-title.5816020622617266916" i18n.id! "Axe Merchant" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.5214413916417461836" i18n.id! Thegroup 0 i18n.arg! .. " meets a strange and menacing figure. He or she is wearing a mask and a robe.
+	" 0 i18n.strlit! .. "I sell axes... Just axes..." 1 i18n.strlit! rbold $) i18n.fmt cyoa-text! foodamt
+	choice( "choice-block.1494288074487808911" i18n.id! "Leave it be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+	most-ahole if
+		charchoice( "choice-block.3739487805884671296" i18n.id! " robs the merchant" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-axe-rob
+	then
+	most-grating if 
+		charchoice( "choice-block.4038335995681752487" i18n.id! " tells it to COOL IT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-axe-coolit
+	then
+	trunk-food 3 < if
+		($ "text-block.2479427648731970031" i18n.id! "This isn't enough food to buy anything! As consolation the merchant gives " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " a hockey stick, which I guess is axe shaped." 1 i18n.strlit! $) i18n.fmt +crtext goodfx 1 WEAPON_HOCKEY trunk.weapon+ clear-cyoa
+	else 0.3 600 tone
+		trunk-food 19 > axe-medieval 1 < and if
+			choice( "choice-block.1531014096949663679" i18n.id! "Medieval Axe for 20 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-axe-4
+		then
+		trunk-food 9 > axe-guitar 1 < and if
+			choice( "choice-block.14827294525046981275" i18n.id! "Electric Guitar for 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-axe-3
+		then
+		trunk-food 5 > axe-fireaxe 2 < and if
+			choice( "choice-block.7562570839842099157" i18n.id! "Fire Axe for 6 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-axe-2
+		then
+		trunk-food 2 > axe-hatchet 2 < and if
+			choice( "choice-block.13288379026515872215" i18n.id! "Hatchet for 3 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-axe-1
+		then
+	then
+;
+
+// General Firearms, with ability to unlock a secret super shop
+
+0 value firearms-flame
+0 value firearms-assault
+0 value firearms-autoshot
+0 value firearms-uzi
+0 value firearms-goodstuff
+0 value firearms-shotgun
+0 value firearms-cowboy
+0 value firearms-revolver
+
+cyoa-choice: trade-firearms-80
+	($ "text-block.9196630667529893513" i18n.id! Thegroup 0 i18n.arg! .. " buys a flamethrower. The trader doesn't say where they got it. Try not to set yourself on fire with this!" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_FLAMETHROWER trunk.weapon+ -35 trunk-food+ charm-gas ' firearms-flame ++ ' firearms-goodstuff ++
+;
+
+cyoa-choice: trade-firearms-40
+	($ "text-block.14587479638252487214" i18n.id! Thegroup 0 i18n.arg! .. " buys an automatic shotgun. NOW we're talking! You're set until you run out of shells for it." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_AUTOSHOT trunk.weapon+ -25 trunk-food+ charm-shotgun-shell ' firearms-autoshot ++ ' firearms-goodstuff ++
+;
+
+cyoa-choice: trade-firearms-30
+	($ "text-block.12985877313662364022" i18n.id! Thegroup 0 i18n.arg! .. " buys an assault rifle. Whoever uses this needs a lot of shooting skill to handle it right!" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_AK47 trunk.weapon+ -20 trunk-food+ charm-rifle-shell ' firearms-assault ++ ' firearms-goodstuff ++
+;
+
+cyoa-choice: trade-firearms-20
+	($ "text-block.4556331336050688012" i18n.id! Thegroup 0 i18n.arg! .. " buys an uzi. Great for spraying bullets EVERYWHERE. Even someone great with guns will have problems handling this." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_UZI trunk.weapon+ -12 trunk-food+ charm-bullet ' firearms-uzi ++ ' firearms-goodstuff ++
+;
+
+cyoa: trade-firearms-mega 
+
+	($ "text-block.10020319408894365093" i18n.id! "The trader decides to show " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " THE GOOD STUFF." 1 i18n.strlit! $) i18n.fmt cyoa-text! goodfx foodamt
+	choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+	trunk-food 34 > firearms-flame 1 < and if
+		choice( "choice-block.11609943793409485238" i18n.id! "Flamethrower for 35 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-firearms-80
+	then
+	trunk-food 24 > firearms-autoshot 1 < and if
+		choice( "choice-block.12353246542503909332" i18n.id! "Auto-Shotgun for 25 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-firearms-40
+	then
+	trunk-food 19 > firearms-assault 1 < and if
+		choice( "choice-block.7299724689011933344" i18n.id! "Assault Rifle for 20 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-firearms-30
+	then
+	trunk-food 11 > firearms-uzi 1 < and if
+		choice( "choice-block.10784009989610110450" i18n.id! "Uzi for 12 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-firearms-20
+	then
+;
+
+cyoa-choice: trade-firearms-15
+	($ "text-block.17114089318349398600" i18n.id! Thegroup 0 i18n.arg! .. " buys a shotgun. What a classic choice! This weapon is good in the hands of nearly anyone." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_SHOTGUN trunk.weapon+ -5 trunk-food+ charmhalf-shotgun-shell ' firearms-shotgun ++
+;
+
+cyoa-choice: trade-firearms-10
+	($ "text-block.15901075543063275251" i18n.id! Thegroup 0 i18n.arg! .. " buys a cowboy rifle. Just like the cowboys used. Someone with good shooting skill could really make this work." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_RIFLE trunk.weapon+ -5 trunk-food+ charmhalf-rifle-shell ' firearms-cowboy ++
+;
+
+cyoa-choice: trade-firearms-5
+	($ "text-block.1459818050915209313" i18n.id! Thegroup 0 i18n.arg! .. " buys a revolver. In the right hands, this could let someone using cheap bullets do a lot of zombie damage." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_DOLT trunk.weapon+ -5 trunk-food+ charmhalf-bullet ' firearms-revolver ++
+;
+
+cyoa-choice: trade-firearms-1
+	($ "text-block.3991881639442187010" i18n.id! Thegroup 0 i18n.arg! .. " buys a pistol. It was very cheap, but this is the same type one can find anywhere." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_PISTOL trunk.weapon+ -1 trunk-food+
+;
+
+cyoa: trade-firearms
+	"cyoa-title.5090211615868829559" i18n.id! "Mobile Gun Show" 0 i18n.strlit! i18n.id@ cyoa-title! picon
+	($ "text-block.6997372844915394002" i18n.id! Thegroup 0 i18n.arg! .. " finds a man selling a bunch of firearms. He's holding a minigun that has a scope, a laser sight, and a flashlight attached to it.
+	However, his selection seems like pretty common stuff." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone foodamt
+	choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+	shootest-pass trunk-food 11 > firearms-goodstuff 4 < and and if
+		shootest charchoice( "choice-block.16154437649373440368" i18n.id! " demands to see the good stuff" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-firearms-mega
+	then
+	trunk-food 1 < if
+		($ "text-block.6151210368585652691" i18n.id! "Sadly, this isn't enough food for trading." 0 i18n.strlit! $) i18n.fmt +cr +text
+	else
+		trunk-food 4 > firearms-shotgun 1 < and if
+			choice( "choice-block.3107612767839013339" i18n.id! "Shotgun for 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-firearms-15
+		then
+		trunk-food 4 > firearms-cowboy 1 < and if
+			choice( "choice-block.5799352771688379336" i18n.id! "Cowboy Rifle for 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-firearms-10
+		then
+		trunk-food 4 > firearms-revolver 1 < and if
+			choice( "choice-block.350396008783080902" i18n.id! "Revolver for 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-firearms-5
+		then
+		choice( "choice-block.17171292812906738720" i18n.id! "Pistol for 1 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-firearms-1
+
+	then
+;
+
+// Pipebomb dude
+
+0 value pipebomb-8
+0 value pipebomb-5
+0 value pipebomb-2
+
+cyoa-choice: trade-pipebomb-rob 
+	($ "text-block.15457046194191072135" i18n.id! "At the first glimmer of trouble, the trader opens his coat to reveal that he's covered in pipebombs. In a quick motion, he lights a fuse on one of them.
+	" 0 i18n.strlit! .. cname 0 i18n.arg! .. " is right next to him, and has just barely enough time to deeply regret the whole robbery thing." 1 i18n.strlit! $) i18n.fmt cyoa-text! bitefx
+		rob-megafail aholeREV trade-flee
+;
+cyoa-choice: trade-pipebomb-coolit
+	cpet? if
+		($ "text-block.705769787566834758" i18n.id! cname 0 i18n.arg! .. " farts really loud at the pipebomb guy." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.531224750562574519" i18n.id! cname 0 i18n.arg! .. " tells the pipebomb guy to " 0 i18n.strlit! .. "COOL IT." 1 i18n.strlit! pbold $) i18n.fmt
+	then cyoa-text!
+	cool-it-7 if
+		($ "text-block.16129733160228862556" i18n.id! "He interprets this as " 0 i18n.strlit! .. cname 0 i18n.arg! .. " playing hardball with the trade.
+		" 1 i18n.strlit! .. "NO! TAKE MY BOMBS! FREE SAMPLES!" 2 i18n.strlit! pbold .. "
+		He gives " 3 i18n.strlit! .. chim 1 i18n.arg! .. " 20 pipebombs! That's a massive amount!" 4 i18n.strlit! $) i18n.fmt goodfx
+		20 WEAPON_PIPEBOMB trunk.weapon+ cooled-it clear-cyoa
+	else cool-it++
+		($ "text-block.16774702353288756466" i18n.id! "YOU COOL IT! YOU COOL IT!!" 0 i18n.strlit! pbold .. "
+		The mood gets pretty tense with the guy selling explosives, so " 1 i18n.strlit! .. thegroup 0 i18n.arg! .. " has to leave the trader camp." 2 i18n.strlit! $) i18n.fmt badfx quitmission
+	then +crtext attitudeREV witsREV
+;
+: charm-pipebomb
+	most-charming if
+		choosechar ($ "text-block.5584948791654882562" i18n.id! " The trader gives " 0 i18n.strlit! .. cname 0 i18n.arg! .. " an extra pipebomb in an extremely awkward attempt at either flirting or friendliness. It's hard to say for sure." 1 i18n.strlit! $) i18n.fmt +cr +text 1 WEAPON_PIPEBOMB trunk.weapon+ cicon
+	then
+;
+cyoa-choice: trade-pipebomb-20
+	($ "text-block.18407010383419445910" i18n.id! Thegroup 0 i18n.arg! .. " buys 8 pipebombs." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	8 WEAPON_PIPEBOMB trunk.weapon+ -15 trunk-food+ picon charm-pipebomb ' pipebomb-8 ++
+;
+
+cyoa-choice: trade-pipebomb-10
+	($ "text-block.6504920034084821979" i18n.id! Thegroup 0 i18n.arg! .. " buys 5 pipebombs." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	5 WEAPON_PIPEBOMB trunk.weapon+ -10 trunk-food+ picon charm-pipebomb ' pipebomb-5 ++
+;
+
+cyoa-choice: trade-pipebomb-5
+	($ "text-block.13488546908749686112" i18n.id! Thegroup 0 i18n.arg! .. " buys 2 pipebombs." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	2 WEAPON_PIPEBOMB trunk.weapon+ -5 trunk-food+  picon 50 %chance if charm-pipebomb then ' pipebomb-2 ++
+;
+
+cyoa: trade-pipebomb
+	"cyoa-title.7551167483611599041" i18n.id! "Pipebomb Supplier" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13705561853474256137" i18n.id! Thegroup 0 i18n.arg! .. " finds a twitchy man selling homemade bombs. He's wearing a bulky coat with lumps bulging out from underneath.
+	" 0 i18n.strlit! .. "BUY MY BOMBS!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone foodamt
+	choice( "choice-block.10125792447676435086" i18n.id! "Back away slowly" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+	most-ahole if
+		charchoice( "choice-block.10575399518556290955" i18n.id! " robs the trader" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-pipebomb-rob
+	then
+	most-grating if 
+		charchoice( "choice-block.14360044878693312697" i18n.id! " tells him to COOL IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: trade-pipebomb-coolit
+	then
+	trunk-food 5 < if
+		($ "text-block.7044409819297079800" i18n.id! "Sadly, this isn't enough food for trading, though he does give away a free pipebomb!" 0 i18n.strlit! $) i18n.fmt +cr +text
+		1 WEAPON_PIPEBOMB trunk.weapon+ clear-cyoa
+	else
+		trunk-food 14 > pipebomb-8 1 < and if
+			choice( "choice-block.10146351793094800946" i18n.id! "8 pipebombs for 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-pipebomb-20
+		then
+		trunk-food 9 > pipebomb-5 1 < and if
+			choice( "choice-block.3616999622240294926" i18n.id! "5 pipebombs for 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-pipebomb-10
+		then
+		trunk-food 4 > pipebomb-2 1 < and if
+			choice( "choice-block.16263129725657545806" i18n.id! "2 pipebombs for 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-pipebomb-5
+		then
+	then
+;
+
+// Anime merchant
+
+0 value anime-1
+0 value anime-2
+0 value anime-3
+0 value anime-4
+
+cyoa-choice: trade-anime-rob 
+	70 %chance if
+		($ "text-block.3154842707211037916" i18n.id! cname 0 i18n.arg! .. " robs the trader of some swords and shuriken, but smashes some perfectly usable animes in the process. " 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		notsolo if
+			($ "text-block.10810798326829308377" i18n.id! Theothersare 0 i18n.arg! .. " dragged into it." 0 i18n.strlit! $) i18n.fmt +text
+		then
+		5 WEAPON_SHURIKEN trunk.weapon+ 4 WEAPON_OTAKU trunk.weapon+ rob-guilt
+	else
+		($ "text-block.8312468237815590845" i18n.id! Thegroup 0 i18n.arg! .. " is foiled when the trader runs in his vehicle, snaps the truck's armored shutters closed, and then drives away." 0 i18n.strlit! $) i18n.fmt cyoa-text! badfx morale--all
+	then aholeREV trade-flee
+;
+: charm-anime
+	most-charming if
+		choosechar ($ "text-block.11743870358065646745" i18n.id! " The trader gives " 0 i18n.strlit! .. cname 0 i18n.arg! .. " an extra katana.
+		" 1 i18n.strlit! .. "PROMOTIONAL OFFER, JUST FOR YOU! *WINK*" 2 i18n.strlit! pbold $) i18n.fmt 
+		+cr +text 1 WEAPON_OTAKU trunk.weapon+ cicon
+	then
+;
+cyoa-choice: trade-anime-20
+	($ "text-block.11334660203039099093" i18n.id! Thegroup 0 i18n.arg! .. " buys a gigantic throwing star.
+	" 0 i18n.strlit! .. "THIS IS THE OFFICIAL WINDSTAR USED IN THE LIVE-ACTION VERSION OF THE WINDSTAR ANIME!! EXCELLENT CHOICE!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_WINDSTAR trunk.weapon+ -15 trunk-food+ picon charm-anime ' anime-4 ++
+;
+: trade-anime-roll args( chara )
+	<- chara .trait@ "Anime Fan" $= if
+		<- chara .morale4+
+	then;	
+	<- chara .cwits+ if 
+		<- chara .morale-- 
+	else 
+		<- chara .morale3+ 
+	then 
+;
+: trade-anime-fancrush args( chara )
+	<- chara .trait@ "Anime Fan" $= if
+		<- chara .morale4-
+	then
+;
+cyoa-choice: trade-anime-10
+	($ "text-block.14955985810431920198" i18n.id! Thegroup 0 i18n.arg! .. " buys an anime figurine. It seems really expensive...
+	" 0 i18n.strlit! .. "I CAN TELL YOU HAVE EXQUISITE TASTES!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	' trade-anime-roll foreach-team-char -10 trunk-food+ picon charm-anime ' anime-3 ++
+;
+
+cyoa-choice: trade-anime-5
+	($ "text-block.13595638641984377179" i18n.id! Thegroup 0 i18n.arg! .. " buys 4 katanas.
+	" 0 i18n.strlit! .. "ENOUGH FOR A WHOLE GROUP! CUT THROUGH ANYTHING!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	4 WEAPON_OTAKU trunk.weapon+ -5 trunk-food+ picon charm-anime ' anime-2 ++
+;
+
+cyoa-choice: trade-anime-1
+	($ "text-block.2103924893703896856" i18n.id! Thegroup 0 i18n.arg! .. " buys 5 Shuriken.
+	" 0 i18n.strlit! .. "INCREDIBLE DEAL!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	5 WEAPON_SHURIKEN trunk.weapon+ -1 trunk-food+ picon ' anime-1 ++
+;
+cyoa-choice: trade-anime-coolit
+	cpet? if
+		($ "text-block.16140905985571788559" i18n.id! cname 0 i18n.arg! .. " destroys some anime, as a protest against the very existence of anime. The anime trader gets the message." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.4858970171922360305" i18n.id! cname 0 i18n.arg! .. " tells the anime trader to " 0 i18n.strlit! .. "COOL IT.
+	ALSO, ANIME ISN'T REAL!" 1 i18n.strlit! pbold $) i18n.fmt then cyoa-text!
+	cool-it++
+		($ "text-block.16838514094982557663" i18n.id! "There is no way that he could take this well.
+		" 0 i18n.strlit! .. "NO! YOU'RE WRONG! STOP IT! NOooooooo!" 1 i18n.strlit! rbold .. "
+		He enters the truck and then peels out in anger and confusion. The other traders are shocked!" 2 i18n.strlit! $) i18n.fmt badfx +crtext attitudeREV witsREV 
+		' trade-anime-fancrush foreach-team-char
+		trade-flee
+;
+cyoa-choice: trade-anime-anime
+	picon
+	($ "text-block.107033360211818901" i18n.id! pname 0 i18n.arg! .. " does her catch phrase.
+	" 0 i18n.strlit! .. "Ahem. " 1 i18n.strlit! pbold .. "'Love Beam'" 2 i18n.strlit! rainbold .. " *cough*" 3 i18n.strlit! pbold $) i18n.fmt text! goodfx
+	($ "text-block.5666829058950698572" i18n.id! "The anime man " 0 i18n.strlit! .. "FLIPS OUT" 1 i18n.strlit! fbold .. " and gives up his entire stock and a lot of his personal food supply as gifts!" 2 i18n.strlit! $) i18n.fmt +crtext clear-cyoa
+	morale3+all 12 trunk-food+ 1 WEAPON_WINDSTAR trunk.weapon+ 
+	5 WEAPON_SHURIKEN trunk.weapon+ 5 WEAPON_OTAKU trunk.weapon+
+;
+cyoa: trade-anime
+	"cyoa-title.5547593681789046099" i18n.id! "The Last Anime Sale" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.10917286751539066333" i18n.id! "This man is selling anime and anime accessories from a converted food truck." 0 i18n.strlit! i18n.id@ text!
+	pchar .trait@ "Anime Fan" $= if
+		($ "text-block.11302241725251180293" i18n.id! pname 0 i18n.arg! .. " FLIPS OUT" 0 i18n.strlit! fbold .. " over the Anime Truck!" 1 i18n.strlit! $) i18n.fmt +crtext
+		pchar .morale4+ goodfx +cr
+	else
+		($ "text-block.1846914082697950783" i18n.id! "I AM DOING MY PART TO KEEP CIVILIZATION TOGETHER, ONE ANIME SALE AT A TIME!" 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	then
+	basic-tone foodamt
+	choice( "choice-block.9088595885933270644" i18n.id! "Buy NO anime" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+	most-ahole if
+		charchoice( "choice-block.10575399518556290955" i18n.id! " robs the trader" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-anime-rob
+	then
+	most-grating if 
+		charchoice( "choice-block.1811997072454512747" i18n.id! " tells him to COOL IT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-anime-coolit
+	then
+	pchar anime? if
+		pchar charchoice( "choice-block.15093571813248610378" i18n.id! " says her anime catch phrase" 0 i18n.strlit! rainbold $) i18n.fmt ($ swap )choice: trade-anime-anime
+	then
+	trunk-food 1 < if
+		($ "text-block.3382758113101802884" i18n.id! "Sadly, this isn't enough food for anime, though he gives away a free shuriken as a souvenir." 0 i18n.strlit! $) i18n.fmt +cr +text
+		1 WEAPON_SHURIKEN trunk.weapon+ clear-cyoa
+	else
+		trunk-food 14 > anime-4 1 < and if
+			choice( "choice-block.6749913057384516081" i18n.id! "Windstar for 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-anime-20
+		then
+		trunk-food 9 > anime-3 1 < and if
+			choice( "choice-block.1713125622348187430" i18n.id! "Anime Figurine for 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-anime-10
+		then
+		trunk-food 4 > anime-2 1 < and if
+			choice( "choice-block.4668381469532126681" i18n.id! "4 Katanas for 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-anime-5
+		then
+		anime-1 1 < if
+			choice( "choice-block.15388617119132493061" i18n.id! "5 Shuriken for 1 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-anime-1
+		then
+	then
+;
+
+// Blunt Master
+
+0 value blunt-sledge
+0 value blunt-megamaul
+
+cyoa-choice: trade-blunt-rob 
+	
+		($ "text-block.2818070438093984869" i18n.id! "The Blunt Master fends off " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " by throwing a bunch of hammers at them, including a sledgehammer. " 1 i18n.strlit! .. cname 1 i18n.arg! .. " grabs them from the ground." 2 i18n.strlit! $) i18n.fmt cyoa-text! bitefx rob-fail 1 WEAPON_SLEDGE trunk.weapon+ 1 WEAPON_BALLPEEN trunk.weapon+ 2 WEAPON_CLAWHAMMER trunk.weapon+
+		aholeREV trade-flee
+;
+cyoa-choice: trade-blunt-coolit
+	cpet? if
+		($ "text-block.7771668869075174848" i18n.id! cname 0 i18n.arg! .. " gnaws on one of the Blunt Master's sledgehammers." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.13944851151874052495" i18n.id! cname 0 i18n.arg! .. " tells the Blunt Master to " 0 i18n.strlit! .. "COOL IT." 1 i18n.strlit! pbold $) i18n.fmt
+	then cyoa-text!
+	cool-it-7 if
+		($ "text-block.424224039404647614" i18n.id! "She chuckles.
+		" 0 i18n.strlit! .. "Finally! Someone who understands the importance of taking it easy! It's about time." 1 i18n.strlit! pbold .. "
+		The Blunt Master gives " 2 i18n.strlit! .. cname 0 i18n.arg! .. " her best weapon, a " 3 i18n.strlit! .. "Mega Maul." 4 i18n.strlit! rbold $) i18n.fmt goodfx
+		1 WEAPON_MEGAMAUL trunk.weapon+ cooled-it clear-cyoa
+	else cool-it++
+		($ "text-block.5054891393563734197" i18n.id! "Her mellow mood is ruined.
+		She starts throwing hammers in a blind rage. " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " is forced to flee the trading camp." 1 i18n.strlit! $) i18n.fmt badfx quitmission
+	then +crtext attitudeREV witsREV
+;
+
+cyoa-choice: trade-blunt-special
+	($ "text-block.515385233372709190" i18n.id! Thegroup 0 i18n.arg! .. " buys the " 0 i18n.strlit! .. "SPECIAL DEAL" 1 i18n.strlit! rainbold .. "!
+	" 2 i18n.strlit! .. "For today only! Here's a ton of blunt weapons!" 3 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_MEGAMAUL trunk.weapon+ 1 WEAPON_SLEDGE trunk.weapon+ 1 WEAPON_BALLPEEN trunk.weapon+
+	1 WEAPON_CLAWHAMMER trunk.weapon+ 1 WEAPON_LOG trunk.weapon+
+	-8 trunk-food+ someicon ' blunt-megamaul ++
+;
+
+cyoa-choice: trade-blunt-4
+	($ "text-block.7902718988808157780" i18n.id! Thegroup 0 i18n.arg! .. " buys the " 0 i18n.strlit! .. "MEGA MAUL" 1 i18n.strlit! rbold .. ", as once seen on TV. Can smash up to 3 zombies at once, if you're lucky. Just like in the old commercials.
+	" 2 i18n.strlit! .. "Th-the King of Hammers. I only sold it this cheap because you're a fellow blunt weapons fan." 3 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_MEGAMAUL trunk.weapon+ -16 trunk-food+ someicon ' blunt-megamaul ++
+;
+
+cyoa-choice: trade-blunt-3
+	($ "text-block.15107906196853902861" i18n.id! Thegroup 0 i18n.arg! .. " buys a sledgehammer. You're ready to smash some zombies.
+	" 0 i18n.strlit! .. "Now we're getting somewhere! This is a powerful blunt weapon, if you have the strength and fitness for it." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_SLEDGE trunk.weapon+ -8 trunk-food+ someicon ' blunt-sledge ++
+;
+
+cyoa-choice: trade-blunt-2
+	($ "text-block.1126359782929742310" i18n.id! Thegroup 0 i18n.arg! .. " buys a heavy ballpeen hammer.
+	" 0 i18n.strlit! .. "Perfect for zombie skulls! I have lots more, if you need extras." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_BALLPEEN trunk.weapon+ -3 trunk-food+ someicon
+;
+
+cyoa-choice: trade-blunt-1
+	($ "text-block.17517175624702301144" i18n.id! Thegroup 0 i18n.arg! .. " buys a shiny new claw hammer.
+	" 0 i18n.strlit! .. "Thanks for the trade. I have a countless amount of these." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_CLAWHAMMER trunk.weapon+ -2 trunk-food+ someicon
+;
+
+cyoa: trade-blunt
+	"cyoa-title.11315188889203249868" i18n.id! "Blunt Master" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.1754224210377105553" i18n.id! Thegroup 0 i18n.arg! .. " meets a woman who is covered in hammers. They hang from several toolbelts and bandoliers.
+	" 0 i18n.strlit! .. "Can I tell you a secret?
+	I love blunt weapons. I'll sell you my spares, cheap!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone foodamt
+	choice( "choice-block.6127308071529468625" i18n.id! "Leave her" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+	most-ahole if
+		charchoice( "choice-block.10575399518556290955" i18n.id! " robs the trader" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-blunt-rob
+	then
+	most-grating if 
+		charchoice( "choice-block.14043331825815846092" i18n.id! " tells her to COOL IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: trade-blunt-coolit
+	then
+	trunk-food 2 < if
+		($ "text-block.15256099215636437484" i18n.id! "This isn't enough food to buy anything! As consolation the trader gives " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " a wooden log, nature's blunt weapon." 1 i18n.strlit! $) i18n.fmt +crtext goodfx 1 WEAPON_LOG trunk.weapon+ clear-cyoa
+	else
+		time.month 3 = time.month.day 20 = and if
+			trunk-food 7 > blunt-megamaul 1 < and if
+				choice( "choice-block.7224552579107880328" i18n.id! "SPECIAL DEAL TODAY" 0 i18n.strlit! rainbold .. " for 8 food!" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-blunt-special
+			then
+		else
+			trunk-food 15 > blunt-megamaul 1 < and if
+				choice( "choice-block.15194509975497210670" i18n.id! "Mega Maul for 16 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-blunt-4
+			then
+		then
+		trunk-food 7 > blunt-sledge 2 < and if
+			choice( "choice-block.6456510791597816243" i18n.id! "Sledgehammer for 8 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-blunt-3
+		then
+		trunk-food 2 > if
+			choice( "choice-block.3811009562713623001" i18n.id! "Ballpeen Hammer for 3 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-blunt-2
+		then
+		trunk-food 1 > if
+			choice( "choice-block.3122756296635599201" i18n.id! "Claw Hammer for 2 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-blunt-1
+		then
+	then
+;
+
+// Polearm Pal
+
+0 value polearm-boot
+0 value polearm-spear
+0 value polearm-bardiche
+
+0 value polearm-pike 
+
+cyoa-choice: trade-polearm-rob 
+	
+		($ "text-block.13674654841948635783" i18n.id! "The polearm trader twirls his spear around and then throws it right into " 0 i18n.strlit! .. cname 0 i18n.arg! .. "!
+		Nice! Free spear!" 1 i18n.strlit! $) i18n.fmt cyoa-text! bitefx rob-fail 1 WEAPON_MODSPEAR trunk.weapon+
+		aholeREV trade-flee
+;
+cyoa-choice: trade-polearm-coolit
+	cpet? if
+		($ "text-block.15354260576452673339" i18n.id! cname 0 i18n.arg! .. " gnaws on one of the polearm trader's polearms." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.8227184001265663091" i18n.id! cname 0 i18n.arg! .. " tells the polearm trader to " 0 i18n.strlit! .. "COOL IT." 1 i18n.strlit! pbold $) i18n.fmt
+	then cyoa-text!
+	cool-it-7 if
+		($ "text-block.5224159200720642993" i18n.id! "He looks lost in his memories.
+		" 0 i18n.strlit! .. "You remind me of my old master, the Polearm Prince!" 1 i18n.strlit! pbold .. "
+		The polearm Master gives " 2 i18n.strlit! .. cname 0 i18n.arg! .. " his best weapon, a " 3 i18n.strlit! .. "Bardiche." 4 i18n.strlit! rbold $) i18n.fmt goodfx
+		1 WEAPON_BARDICHE trunk.weapon+ cooled-it clear-cyoa
+	else cool-it++
+		($ "text-block.10039223530209354967" i18n.id! "He is not pleased by this at all.
+		He starts twirling his spear in an aggressive manner. " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " is forced to flee the trading camp." 1 i18n.strlit! $) i18n.fmt badfx quitmission
+	then +crtext attitudeREV witsREV
+;
+
+cyoa-choice: trade-polearm-4
+	($ "text-block.114753185318198785" i18n.id! Thegroup 0 i18n.arg! .. " buys the " 0 i18n.strlit! .. "BARDICHE" 1 i18n.strlit! rbold .. "!
+	" 2 i18n.strlit! .. "Be careful swinging this, it's very heavy! Lift with your knees, not with your back." 3 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_BARDICHE trunk.weapon+ -25 trunk-food+ someicon ' polearm-bardiche ++
+;
+
+cyoa-choice: trade-polearm-3
+	($ "text-block.3730377943778204179" i18n.id! Thegroup 0 i18n.arg! .. " buys a spear the trader made." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		polearm-spear 0 = if 
+			($ "text-block.12579958053514911228" i18n.id! "This is the latest model in zombie spearing design! Very easy to use. Very tactical.
+			The leverage also makes it take about half the effort to attack with compared to most other weapons!" 0 i18n.strlit! pbold $) i18n.fmt +crtext 
+		then
+		polearm-spear 2 = if 
+			($ "text-block.12837198555895230193" i18n.id! "This is the last one I have in stock. I hope your phalanx works out!" 0 i18n.strlit! pbold $) i18n.fmt +crtext 
+		then
+	1 WEAPON_MODSPEAR trunk.weapon+ -9 trunk-food+ someicon ' polearm-spear ++
+;
+
+cyoa-choice: trade-polearm-5
+	($ "text-block.16913546703565664969" i18n.id! Thegroup 0 i18n.arg! .. " buys a pike. It's almost as long as a car!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		polearm-pike 0 = if 
+			($ "text-block.11054288034989042521" i18n.id! "I pilfered these from a museum. Don't ask.
+			Not only are they powerful, but they have tremendous range. Fight with ease! A group of pikes can be quite intimidating." 0 i18n.strlit! pbold $) i18n.fmt +crtext 
+		then
+		polearm-pike 2 = if 
+			($ "text-block.17771784730615322514" i18n.id! "This is my last pike. Cavalry would be wise to steer clear of you!" 0 i18n.strlit! pbold $) i18n.fmt +crtext 
+		then
+	1 WEAPON_STEELPIKE trunk.weapon+ -16 trunk-food+ someicon ' polearm-pike ++
+;
+
+cyoa-choice: trade-polearm-2
+	($ "text-block.16052709788697592033" i18n.id! Thegroup 0 i18n.arg! .. " buys a shoe attached to a stick.
+	" 0 i18n.strlit! .. "I invented this! Patent pending!
+	The kinks are still being worked out. No refunds." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_STICKBOOT trunk.weapon+ -6 trunk-food+ someicon ' polearm-boot ++
+;
+
+cyoa-choice: trade-polearm-1
+	($ "text-block.3162250557707980389" i18n.id! Thegroup 0 i18n.arg! .. " buys a pitchfork.
+	" 0 i18n.strlit! .. "I have a lot of these for sale! They're a little plain, but they work." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_PITCHFORK trunk.weapon+ -3 trunk-food+ someicon
+;
+
+cyoa: trade-polearm
+	"cyoa-title.8931423967257250821" i18n.id! "Polearm Pal" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.7502644434363480448" i18n.id! Thegroup 0 i18n.arg! .. " meets a man wielding a homemade spear. Despite being a knife tied to a stick, it seems like it would be a really effective weapon.
+	" 0 i18n.strlit! .. "Nothing beats polearms for zombie hunting!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone foodamt
+	choice( "choice-block.5415468117468191322" i18n.id! "Leave him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+	most-ahole if
+		charchoice( "choice-block.10575399518556290955" i18n.id! " robs the trader" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-polearm-rob
+	then
+	most-grating if 
+		charchoice( "choice-block.14360044878693312697" i18n.id! " tells him to COOL IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: trade-polearm-coolit
+	then
+	trunk-food 3 < if
+		($ "text-block.10566121900172309998" i18n.id! "This isn't enough food to buy anything! As consolation the trader gives " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " a pool cue." 1 i18n.strlit! $) i18n.fmt +crtext goodfx 1 WEAPON_POOLCUE trunk.weapon+ clear-cyoa
+	else
+		trunk-food 24 > polearm-bardiche 1 < and if
+			choice( "choice-block.18088348093548341590" i18n.id! "Bardiche for 25 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-polearm-4
+		then
+		trunk-food 15 > polearm-pike 3 < and if
+			choice( "choice-block.4673749869551105520" i18n.id! "Steel Pike for 16 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-polearm-5
+		then
+		trunk-food 8 > polearm-spear 3 < and if
+			choice( "choice-block.16933430235681131745" i18n.id! "Tactical Spear for 9 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-polearm-3
+		then
+		trunk-food 5 > polearm-boot 1 < and if
+			choice( "choice-block.721979390022870127" i18n.id! "Stick Boot for 6 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-polearm-2
+		then
+		trunk-food 2 > if
+			choice( "choice-block.5585075361446795591" i18n.id! "Pitchfork for 3 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-polearm-1
+		then
+	then
+;
+
+// Silent Gun Trader
+
+0 value silent-pistol
+0 value silent-rifle
+0 value silent-shotgun
+
+cyoa-choice: trade-silent-3
+	($ "text-block.4762430678687546098" i18n.id! Thegroup 0 i18n.arg! .. " buys a quiet shotgun.
+	" 0 i18n.strlit! .. "This solves the usual problem with shotguns, attracting every zombie in town.
+	The speed on this is right between a shotgun and an autoshotgun. It can do some damage." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_SILENTSHOTGUN trunk.weapon+ -30 trunk-food+ someicon ' silent-shotgun ++
+;
+
+cyoa-choice: trade-silent-2
+	($ "text-block.10804242582663002504" i18n.id! Thegroup 0 i18n.arg! .. " buys a sniper rifle!
+	" 0 i18n.strlit! .. "Nice choice. This is my favorite.
+	I've modified it to have a very high potential for piercing. In the hands of an expert, it could blast an entire line of zombies in one shot. At long range, in near silence." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_SILENTRIFLE trunk.weapon+ -25 trunk-food+ someicon ' silent-rifle ++
+;
+
+cyoa-choice: trade-silent-1
+	($ "text-block.17525980168243881585" i18n.id! Thegroup 0 i18n.arg! .. " buys a silenced pistol." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		silent-pistol 0 = if 
+			($ "text-block.16753048554465857719" i18n.id! "I have a few more for sale, if you want silent fireams for a whole group!" 0 i18n.strlit! pbold $) i18n.fmt +crtext 
+		then
+		silent-pistol 3 = if 
+			($ "text-block.8851342177563756064" i18n.id! "This is my last pistol. Enjoy your new silent but deadly arsenal!" 0 i18n.strlit! pbold $) i18n.fmt +crtext 
+		then
+	1 WEAPON_SILENTPISTOL trunk.weapon+ -3 trunk-food+ someicon ' silent-pistol ++
+;
+
+cyoa: trade-silent
+	"cyoa-title.15320933962484036519" i18n.id! "Silent But Deadly" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.15071267356784926729" i18n.id! "This suspicious person is wearing a mask and holding a fancy silenced sniper rifle.
+	" 0 i18n.strlit! .. "My weapons are so quiet. You'll attract much less zombies per shot." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone foodamt
+	(* most-ahole if
+		charchoice( "choice-block.10575399518556290955" i18n.id! " robs the trader" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-silent-rob
+	then
+	most-grating if 
+		charchoice( "choice-block.14360044878693312697" i18n.id! " tells him to COOL IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: trade-silent-coolit
+	then *)
+	trunk-food 3 < if
+		($ "text-block.373144377996264012" i18n.id! "This isn't enough food to buy anything! As consolation the trader gives " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " a free silenced pistol." 1 i18n.strlit! $) i18n.fmt +crtext goodfx 1 WEAPON_SILENTPISTOL trunk.weapon+ clear-cyoa
+	else
+		choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+		trunk-food 2 > silent-pistol 4 < and if
+			choice( "choice-block.9904657558432869147" i18n.id! "Silenced Pistol for 3 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-silent-1
+		then
+		trunk-food 24 > silent-rifle 1 < and if
+			choice( "choice-block.5915779186065928100" i18n.id! "Sniper Rifle for 25 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-silent-2
+		then
+		trunk-food 29 > silent-shotgun 1 < and if
+			choice( "choice-block.12312787710133269931" i18n.id! "Quiet Shotgun for 30 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-silent-3
+		then
+	then
+;
+	
+// Handy Tools Trader
+
+0 value handy-flashlight
+0 value handy-spray
+0 value handy-tacticop
+
+cyoa-choice: trade-handy-3
+	($ "text-block.16038224442567357981" i18n.id! Thegroup 0 i18n.arg! .. " buys a TactiCop Lite(TM)!
+	" 0 i18n.strlit! .. "The king of flashlights! Also good for thunking zombie skulls!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_TACTICOP trunk.weapon+ -5 trunk-food+ someicon ' handy-tacticop ++
+;
+
+cyoa-choice: trade-handy-2
+	($ "text-block.18320032671593342373" i18n.id! Thegroup 0 i18n.arg! .. " buys a can of Healing Spray!
+	" 0 i18n.strlit! .. "Spray someone to heal them. You can spray yourself by walking into the healing cloud! In emergencies, you can also melt zombies with it." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	3 WEAPON_HEALSPRAY trunk.weapon+ -6 trunk-food+ someicon ' handy-spray ++
+;
+
+cyoa-choice: trade-handy-1
+	($ "text-block.11692152661513752790" i18n.id! Thegroup 0 i18n.arg! .. " buys a flashlight." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		handy-flashlight 0 = if 
+			($ "text-block.2082695985532091932" i18n.id! "I have a zillion of these, if you happen to need hundreds of flashlights." 0 i18n.strlit! pbold $) i18n.fmt +crtext 
+		then
+	1 WEAPON_FLASHLIGHT trunk.weapon+ -1 trunk-food+ someicon ' handy-flashlight ++
+;
+
+
+// Could add more to handy survival tools later, likely have the healing spray get pushed offscreen
+// Firecrackers would be good here, maybe land mines?
+cyoa: trade-handy
+	"cyoa-title.16854906660009165040" i18n.id! "Handy Survival Tools" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.3300265448909646128" i18n.id! "This trader is waving a sturdy military flashlight around. It's an old business trick to draw in customers.
+	" 0 i18n.strlit! .. "It pays to be prepared!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone foodamt
+	(* most-ahole if
+		charchoice( "choice-block.10575399518556290955" i18n.id! " robs the trader" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-handy-rob
+	then
+	most-grating if 
+		charchoice( "choice-block.14360044878693312697" i18n.id! " tells him to COOL IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: trade-handy-coolit
+	then *)
+	trunk-food 1 < if
+		($ "text-block.2509274784632410894" i18n.id! "You're out of food! The trader gives " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " a free flashlight." 1 i18n.strlit! $) i18n.fmt +crtext goodfx 1 WEAPON_FLASHLIGHT trunk.weapon+ clear-cyoa
+	else
+		choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+		trunk-food 5 > handy-spray 3 < and if
+			choice( "choice-block.10138908650206321563" i18n.id! "Healing Spray for 6 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-handy-2
+		then
+		trunk-food 4 > handy-tacticop 1 < and if
+			choice( "choice-block.14954705532208694710" i18n.id! "TactiCop Lite for 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-handy-3
+		then
+		trunk-food 0 > if
+			choice( "choice-block.5487931624685714373" i18n.id! "Flashlight for 1 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-handy-1
+		then
+	then
+;
+
+// Heavy Weapons Trader
+
+0 value heavy-mine2
+0 value heavy-glaunch
+0 value heavy-mine1
+0 value heavy-bazooka
+
+cyoa-choice: trade-heavy-mine2
+	($ "text-block.648314725718949463" i18n.id! Thegroup 0 i18n.arg! .. " buys 8 land mines." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		($ "text-block.9729631934252812239" i18n.id! "Set a trap for the zombies with these, then let the explosions do all the work!" 0 i18n.strlit! pbold $) i18n.fmt +crtext 
+	8 WEAPON_LANDMINE trunk.weapon+ -20 trunk-food+ someicon ' heavy-mine2 ++
+;
+
+cyoa-choice: trade-heavy-1
+	($ "text-block.9399143318051087938" i18n.id! Thegroup 0 i18n.arg! .. " buys a grenade launcher with 6 shots!
+	" 0 i18n.strlit! .. "You can safely fire this right into a crowd of zombies! The grenades explode after one second." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	6 WEAPON_GLAUNCH trunk.weapon+ -12 trunk-food+ someicon ' heavy-glaunch ++
+;
+
+cyoa-choice: trade-heavy-2
+	($ "text-block.8164671484405256691" i18n.id! Thegroup 0 i18n.arg! .. " buys a bazooka and three rockets!
+	" 0 i18n.strlit! .. "This is THE tool for blowing up a crowd of zombies, fast." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	3 WEAPON_BAZOOKA trunk.weapon+ -12 trunk-food+ someicon ' heavy-bazooka ++
+;
+
+cyoa-choice: trade-heavy-mine1
+	($ "text-block.8193993432227137104" i18n.id! Thegroup 0 i18n.arg! .. " buys 2 land mines." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		($ "text-block.12781588206623777747" i18n.id! "Drop one on the ground, then run and wait for the explosion!" 0 i18n.strlit! pbold $) i18n.fmt +crtext 
+	2 WEAPON_LANDMINE trunk.weapon+ -6 trunk-food+ someicon ' heavy-mine1 ++
+;
+
+cyoa: trade-heavy
+	"cyoa-title.5306741457292564104" i18n.id! "Heavy Ordinance" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.312341764484988865" i18n.id! Thegroup 0 i18n.arg! .. " meets a man holding a bazooka and a satchel overstuffed with beeping mines. He looks so happy with his explosives.
+	" 0 i18n.strlit! .. "These weapons will not let you down! Unless, of course, you blow yourself up with them." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone foodamt
+	trunk-food 6 < if
+		($ "text-block.13147111183011894138" i18n.id! "You're out of food! The trader gives " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " a complimentary land mine." 1 i18n.strlit! $) i18n.fmt +crtext goodfx 1 WEAPON_LANDMINE trunk.weapon+ clear-cyoa
+	else
+		choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+		trunk-food 19 > heavy-mine2 1 < and if
+			choice( "choice-block.12864368314815310269" i18n.id! "8 Land Mines for 20 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-heavy-mine2
+		then
+		trunk-food 11 > heavy-bazooka 1 < and if
+			choice( "choice-block.356074039017232005" i18n.id! "Bazooka - 3 shots - 12 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-heavy-2
+		then
+		trunk-food 11 > heavy-glaunch 1 < and if
+			choice( "choice-block.4559433872013045825" i18n.id! "Grenade Launcher - 6 shots - 12 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-heavy-1
+		then
+		heavy-mine1 1 < if
+			choice( "choice-block.13140325282442137225" i18n.id! "2 Land Mines for 6 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-heavy-mine1
+		then
+	then
+;
+
+// Fireworks Trader
+
+0 value fireworks-4
+0 value fireworks-3
+0 value fireworks-2
+0 value fireworks-1
+
+cyoa-choice: trade-fireworks-special
+	($ "text-block.7845457680055459668" i18n.id! Thegroup 0 i18n.arg! .. " buys a fire whip! Embers bounce gently off its glowing tail end." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		($ "text-block.1407170824254748659" i18n.id! "I stole this from some guy who was running a circus.
+		Just don't hit yourself with it! Best used on groups of enemies.
+		It's quite lightweight, so maybe give it to your athletically challenged characters." 0 i18n.strlit! pbold $) i18n.fmt +crtext 
+	1 WEAPON_HIGHWHIP trunk.weapon+ -20 trunk-food+ someicon
+;
+
+cyoa-choice: trade-fireworks-4
+	($ "text-block.12520812940113536100" i18n.id! Thegroup 0 i18n.arg! .. " buys a KO Boomer! Formerly illegal in nearly all countries!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		($ "text-block.3974273764471011454" i18n.id! "I hear this is still really illegal in Canada!
+		25% chance to blow yourself up! Try your luck!
+		If it's feeling hot in your hand, try dropping it and running away REAL fast!" 0 i18n.strlit! pbold $) i18n.fmt +crtext 
+	20 WEAPON_KOBOOMER trunk.weapon+ -5 trunk-food+ someicon ' fireworks-4 ++
+;
+
+cyoa-choice: trade-fireworks-3
+	($ "text-block.11994986547373508770" i18n.id! Thegroup 0 i18n.arg! .. " buys a Roman Candle!
+	" 0 i18n.strlit! .. "It's so pretty! Zombies love it!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	10 WEAPON_ROMANCANDLE trunk.weapon+ -3 trunk-food+ someicon ' fireworks-3 ++
+;
+
+cyoa-choice: trade-fireworks-2
+	($ "text-block.11390948627327531690" i18n.id! Thegroup 0 i18n.arg! .. " buys a two-pack of Mount Dingus" 0 i18n.strlit! .. "[TM]" 1 i18n.strlit! pbold .. "!
+	THE most disappointing firework on the market.
+	" 2 i18n.strlit! .. "It doesn't even explode! It just sprays little sparks!
+	I hate it!" 3 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	2 WEAPON_MOUNTDINGUS trunk.weapon+ -3 trunk-food+ someicon ' fireworks-2 ++
+;
+
+cyoa-choice: trade-fireworks-1
+	($ "text-block.11739764370711786008" i18n.id! Thegroup 0 i18n.arg! .. " buys 3 bundles of firecrackers." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		($ "text-block.11560992047006359495" i18n.id! "Light a bundle, then watch the zombies chase it around!" 0 i18n.strlit! pbold $) i18n.fmt +crtext 
+	3 WEAPON_FIRECRACKERS trunk.weapon+ -2 trunk-food+ someicon ' fireworks-1 ++
+;
+
+cyoa: trade-firework
+	"cyoa-title.14366911626961419678" i18n.id! "Fireworks Enthusiast" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.17408883304660275676" i18n.id! Thegroup 0 i18n.arg! .. " meets a woman holding a roman candle. It's unlit. She seems like she's ready to light it at " 0 i18n.strlit! .. "ANY MOMENT.
+	" 1 i18n.strlit! rbold .. "So strong! So pretty! So practical!" 2 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone foodamt
+	trunk-food 4 > fireworks-4 3 < and if
+		"cyoa-text.3466980801680890273" i18n.id! "I won't be liable if you blow yourself up with the KO Boomer!" 0 i18n.strlit! i18n.id@ pbold +crtext
+	then
+	trunk-food 2 < if
+		($ "text-block.18170841354977770925" i18n.id! "You're out of food! The trader gives " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " a complimentary bundle of firecrackers." 1 i18n.strlit! $) i18n.fmt +crtext goodfx 1 WEAPON_FIRECRACKERS trunk.weapon+ clear-cyoa
+	else
+		choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+		trunk-food 19 > if
+			choice( "choice-block.14071199359082130" i18n.id! "Fire Whip - 20 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-fireworks-special
+		then
+		trunk-food 4 > fireworks-4 3 < and if
+			choice( "choice-block.10932688815745362212" i18n.id! "KO Boomer - 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-fireworks-4
+		then
+		trunk-food 2 > fireworks-3 3 < and if
+			choice( "choice-block.15292442720430819884" i18n.id! "Roman Candle - 3 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-fireworks-3
+		then
+		trunk-food 2 > fireworks-2 2 < and if
+			choice( "choice-block.10019664304753040559" i18n.id! "2 Mount Dingus" 0 i18n.strlit! .. "[TM]" 1 i18n.strlit! pbold .. " - 3 food" 2 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-fireworks-2
+		then
+		fireworks-1 3 < if
+			choice( "choice-block.10018457311292965728" i18n.id! "3 Firecrackers - 2 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-fireworks-1
+		then
+	then
+;
+
+} } 

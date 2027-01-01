@@ -1,0 +1,274 @@
+// 无差别攻击炮台
+
+: tan
+sin cos /
+;
+
+0 value cx // 角色x坐标
+0 value cy // 角色y坐标
+0 value wx // 物体x坐标
+0 value wy // 物体y坐标
+
+
+
+
+
+80 value cooldown-check // 炮台开火间隔
+
+cyoa{
+
+: .attacker? .typeid@ THING_HUMAN = ;
+
+: .teammate? dup .character@ args( me chara ) <- me .charid@ 0= if 0 then;
+		<- chara .team_status@ TEAM_STATUS_RECRUITED =
+	;
+
+
+// 炮台
+
+
+// 这函数关系式算得我头疼，尤其是drtc坐标第四象限是第一象限尤其只有正坐标
+
+
+
+: y-index-d-x
+ aim-machine #thing .pos.x@ wx -
+;
+
+: n-index-d-x
+ wx aim-machine #thing .pos.x@ -
+;
+
+: y-index-d-y
+ aim-machine #thing .pos.y@ wy - 
+;
+
+: n-index-d-y
+ wy aim-machine #thing .pos.y@ -
+;
+
+: y-index-d-y-0.01
+y-index-d-y 0.01 *
+;
+: y-index-d-y-add
+
+y-index-d-y-0.01 y-index-d-y +
+;
+
+: y-index-d-y-decrease
+
+y-index-d-y-0.01 y-index-d-y -
+;
+
+: test
+ aim-machine #thing .rot@
+;
+
+: index-x
+aim-machine #thing .pos.x@
+;
+
+: index-y
+aim-machine #thing .pos.y@
+;
+
+: index-0.05-x
+
+y-index-d-x 0.05 * 
+
+;
+
+: index-0.05-y
+
+y-index-d-y 0.05 * 
+
+;
+
+: slope
+  n-index-d-y n-index-d-x /
+;
+
+: angle-slope
+ 
+;
+
+: angle-ok
+ y-index-d-y 90 +
+;
+
+: angle-0.4
+ y-index-d-x 0.4 * 
+;
+
+(*
+	cy wy > if // 蓝本
+	else
+	then
+	
+	
+	// 建立四个象限
+	cx wx > if
+	             cy wy < if
+	   angle-ok lt .angle!
+	   
+		<- me .pos lt .angle@ anglexy 8 xymul xyadd lt .pos!
+		lt .angle@ anglexy 6 xymul lt .vel!
+	             else
+	   angle-ok lt .angle!
+		<- me .pos lt .angle@ anglexy 8 xymul xyadd lt .pos!
+		lt .angle@ anglexy 6 xymul lt .vel!
+		         then
+	else
+		
+	             cy wy < if
+	      angle-ok lt .angle!
+		<- me .pos lt .angle@ anglexy 8 xymul xyadd lt .pos!
+		lt .angle@ anglexy 6 xymul lt .vel!
+		         else
+		  angle-ok -1 * lt .angle!
+		<- me .pos lt .angle@ anglexy 8 xymul xyadd lt .pos!
+		lt .angle@ anglexy 6 xymul lt .vel!
+		         then
+		
+		
+		
+	then
+		
+		*)
+
+: harmful-human 0 args( me eventid cur )
+
+<- eventid THING_EVENT_TIMER = if
+			 3 <- me .timer!
+
+	<- me .pos 8 things-in-xyrad
+			depths for -1 picks .attacker? if // 判定人类
+				    -1 picks .character@ -> cur
+				<- cur .dead? not if // 防止角色死亡后被鞭尸
+					<- cur .health@ 1- <- cur .health! 
+					-1 picks .report-health
+				<- me silentkillit
+				then
+
+			then
+
+
+			pops drop
+		next
+		drop
+	then
+		
+		
+;
+
+: spawn-shoot args( me )
+    
+    1 for
+		bullet	
+		999 1000 rnd lt .anim.counter!
+		
+		' harmful-human lt .events!
+		
+		
+		aim-machine #thing .pos.x@ to cx 
+		// 将id为aim-machine的物体的横坐标赋予变量cx 下同纵坐标
+		aim-machine #thing .pos.y@ to cy
+		
+		
+		// 最终妥协不用倾斜角 最终耗费10小时
+		// 美中不足的是瞄准角度会使物体翻转
+		
+		aim-machine #thing <- me .turn-toward 
+		<- me .aim_angle@ -8 8 frnd + lt .angle!
+		<- me .pos lt .angle@ anglexy 8 xymul xyadd lt .pos!
+		lt .angle@ anglexy 6 xymul lt .vel!
+		
+			3 lt .hitcheck.power!
+		0.1 lt .hitcheck.shoot_thru!	
+	next
+	
+	1 lt .timer! // 循环触发.events!
+	
+    
+    ;
+    
+    : shoot-spawn-do 0 args( me eventid check )
+    <- eventid THING_EVENT_TIMER = if
+			 1 <- me .timer!
+			 
+			
+	<- me .pos.x@ to wx 
+	<- me .pos.y@ to wy
+	
+	
+	
+    <- me .pos 100 things-in-xyrad
+    depths for i picks .attacker? if
+    i picks .character@ -> check 
+  <- check .dead? not if
+		i picks .id@ to aim-machine
+		i picks .typeid@ THING_HUMAN = if 
+		  <- me .anim.counter@ 0 = if
+			cooldown-check <- me .anim.counter!
+			<- me spawn-shoot 
+		  then
+		then
+	
+  then
+	then
+
+			pops drop
+		next
+		drop
+		
+		
+	
+		
+		
+	<- me .pos 100 things-in-xyrad
+		depths for i picks .zombie? if
+		<- eventid THING_EVENT_TIMER = if
+			 1 <- me .timer!
+		i picks .id@ to aim-machine
+		
+		then
+		i picks .typeid@ THING_ZOMBIE = if 
+		<- me .anim.counter@ 0 = if
+			<- me spawn-shoot
+			cooldown-check <- me .anim.counter!
+			then
+		then
+		
+		then
+
+			pops drop
+		next
+		drop
+		
+		
+		
+		
+		then
+		
+	
+    ;
+    
+  
+    
+}
+
+
+
+: auto-turret spawn 
+	cyoa{ ' shoot-spawn-do } lt .events!
+	special_objects32_base_id 211 +  lt .spriteid!
+   
+	1 lt .timer!
+	1 lt .anim.counter!
+	1 health!
+	
+;
+
+
+
+

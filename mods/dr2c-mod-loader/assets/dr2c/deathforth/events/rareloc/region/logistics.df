@@ -1,0 +1,1515 @@
+uses paul/region-layout.df
+uses things.df
+uses car-logic.df
+uses events/inner/officeloc.df
+uses func/dingus_item.df
+uses don/teeth.df
+uses events/OPPmode.df
+uses cyoa-charstats.df
+
+"
+:map 1 
+:tags officstart  
+:scriptA tackboard 
+:scriptB watercooler -1 movey 
+:scriptC officecounter 
+:scriptD officechair 
+:size 11 11 
+:off 9 1 
+:tiles 
+22222222222
+23333333332
+21111111112
+21122222212
+21123333212
+2113ADAB212
+21111C11312
+21111111112
+21111111112
+22222222222
+33333333333
+
+:map 2 
+:tags officstart  
+:scriptA tackboard 
+:scriptB watercooler -1 movey 
+:scriptC officecounter 
+:scriptD officechair scatter 
+:size 11 11 
+:off 9 1 
+:tiles 
+22222022222
+23332023332
+21112221112
+21113331112
+21111A11112
+21111C1D112
+21111111112
+21111111112
+21111111112
+22222222222
+33333333333
+
+:map 3 
+:tags officstart  
+:scriptA tackboard 
+:scriptB watercooler -1 movey 
+:scriptC officecounter 
+:scriptD officechair 
+:size 10 11 
+:off 9 1 
+:tiles 
+2222222222
+2333333332
+211A11A112
+2111111112
+21111D1112
+21111C1112
+211B111112
+2111111112
+2111111112
+2222222222
+3333333333
+
+:map 4 
+:tags emplounge  
+:scriptA kfridge -1 movey 
+:scriptB tackboard 
+:scriptC kloot -1 movey 
+:scriptD table 
+:scriptE chair 
+:scriptF diningset 
+:scriptG watercooler 
+:size 9 12 
+:off 9 2 
+:tiles 
+222222222
+233333332
+2111BB112
+211222112
+211333112
+2111A1112
+211111112
+2111F1112
+211111112
+211111112
+222222222
+333333333
+
+:map 5 
+:tags emplounge  
+:scriptA kfridge -1 movey 
+:scriptB tackboard 
+:scriptC kloot -1 movey 
+:scriptD table 
+:scriptE chair 
+:scriptF diningset 
+:scriptG watercooler 
+:size 9 14 
+:off 9 2 
+:tiles 
+222222222
+233333332
+21B111112
+212222212
+213333312
+211A1C112
+211111112
+211111112
+2111F1112
+211111112
+211111112
+211111112
+222222222
+333333333
+
+:map 6 
+:tags emplounge  
+:scriptA kfridge -1 movey 
+:scriptB tackboard 
+:scriptC kloot -1 movey 
+:scriptD table 
+:scriptE chair 
+:scriptF diningset 
+:scriptG watercooler -1 movey 
+:size 11 13 
+:off 9 2 
+:tiles 
+22222222222
+23333333332
+21B11B11B12
+21222222212
+21332323312
+211C3G3A112
+21111111112
+211F111F112
+21111111112
+21111111112
+22221112222
+33322222333
+00033333000
+
+:map 7 
+:tags emplounge  
+:scriptA kfridge -1 movey 
+:scriptB tackboard 
+:scriptC kloot -1 movey 
+:scriptD table 
+:scriptE chair 
+:scriptF diningset 
+:scriptG watercooler -1 movey 
+:scriptH hockeytable 
+:size 11 14 
+:off 8 0 
+:tiles 
+22222222222
+23333333332
+21111111112
+21111111112
+21111111112
+21111F11112
+21222222212
+21332323312
+211B3G3A112
+21111111112
+211H111H112
+21111111112
+22222222222
+33333333333
+
+:map 8 
+:tags emplounge  
+:scriptA kfridge -1 movey 
+:scriptB tackboard 
+:scriptC kloot -1 movey 
+:scriptD table 
+:scriptE chair 
+:scriptF diningset 
+:scriptG watercooler -1 movey 
+:scriptH hockeytable 1 movey 
+:size 11 13 
+:off 8 0 
+:tiles 
+22222222222
+23333333332
+21111111112
+21111H11112
+21122222112
+21133333112
+2111BAB1112
+21111111112
+21111F11112
+21111111112
+21112221112
+22222322222
+33333033333
+
+:map 9 
+:tags execoffic  
+:scriptA execdesk 
+:scriptB chair 
+:size 9 11 
+:off 9 0 
+:tiles 
+222222222
+233333332
+211111112
+211111112
+2111B1112
+2111A1112
+211B1B112
+211111112
+211111112
+222222222
+333333333
+
+:map 10 
+:tags execoffic  
+:scriptA execdeskup 
+:scriptB chair 
+:scriptC llazypair 
+:size 9 14 
+:off 9 0 
+:tiles 
+022222220
+223333322
+231111132
+211111112
+211111112
+2111C1112
+211111112
+211111112
+2111A1112
+2111B1112
+211111112
+221111122
+322222223
+033333330
+
+:map 11 
+:tags execoffic  
+:scriptA execdesk 
+:scriptB chair 
+:scriptC lazyboy 
+:size 13 11 
+:off 7 0 
+:tiles 
+2222222222222
+2333333333332
+2111111111112
+2111111111112
+211111B111112
+211C11A11C112
+21111B1B11112
+2111111111112
+2111111111112
+2222222222222
+3333333333333
+
+:map 12 
+:tags bigofficstart  
+:scriptA tackboard 
+:scriptB watercooler -1 movey 
+:scriptC officecounter 
+:scriptD officechair 
+:scriptE officedesk 
+:scriptF filecabinet -1 movey 
+:scriptG officechair drift 
+:size 15 16 
+:off 7 1 
+:tiles 
+222222222222222
+233333333333332
+211111111111112
+211111111111112
+21111E1E1E11112
+21111G1G1G11112
+21111E1E1E11112
+21111G1G1G11112
+211122222221112
+211123333321112
+21112BADAF21112
+2111311C1131112
+211111111111112
+211111111111112
+222222222222222
+333333333333333
+
+:map 13 
+:tags bigofficstart  
+:scriptA tackboard 
+:scriptB watercooler -1 movey 
+:scriptC officecounter 
+:scriptD officechair drift 
+:scriptE filecabinet -1 movey 
+:scriptF officedesk 
+:size 11 19 
+:off 9 0 
+:tiles 
+22222222222
+23333333332
+21111111112
+21111111112
+21111111112
+2111F1F1112
+2111DED1112
+21122222112
+21123332112
+21120002112
+21122222112
+21133333112
+2111ADA1112
+21111C11112
+211E111E112
+21111111112
+21111111112
+22222222222
+33333333333
+
+:map 14 
+:tags bigofficstart  
+:scriptA tackboard 
+:scriptB watercooler -1 movey 
+:scriptC officecounter 
+:scriptD officechair drift 
+:scriptE officedesk 
+:scriptF 60 %filecabinet 
+:scriptG 30 %filecabinet 
+:size 13 16 
+:off 8 0 
+:tiles 
+2222222222222
+2333333333332
+2111A111A1112
+2111111111112
+2111EGEGE1112
+2111D1D1D1112
+2111111111112
+2111EGEGE1112
+2111D1D1D1112
+211111D111112
+211FF1C1F1112
+211111111B112
+2111111111112
+2111111111112
+2222222222222
+3333333333333
+
+:map 15 
+:tags execsafe 
+:scriptA execdesk 
+:scriptB chair 
+:scriptD metalsafe -1 movey 
+:size 9 14 
+:off 9 0 
+:tiles 
+222222222
+233333332
+211111112
+211111112
+2111B1112
+2111A1112
+211B1B112
+211111112
+211222112
+211232112
+2113D3112
+211111112
+222222222
+333333333
+
+:map 16 
+:tags execsafe 
+:scriptA execdeskup 
+:scriptB chair 
+:scriptC llazypair 
+:scriptD metalsafe -1 movey 
+:size 9 17 
+:off 9 0 
+:tiles 
+022222220
+223333322
+231111132
+211111112
+211111112
+2111C1112
+211111112
+211111112
+2111A1112
+2111B1112
+211222112
+211333112
+2111D1112
+211111112
+221111122
+322222223
+033333330
+
+:map 17 
+:tags execsafe 
+:scriptA execdesk 
+:scriptB chair 
+:scriptC lazyboy 
+:scriptD metalsafe 
+:size 13 13 
+:off 7 0 
+:tiles 
+2222222222222
+2333333333332
+2111111111112
+2111111111112
+211111D111112
+2111111111112
+211111B111112
+211C11A11C112
+21111B1B11112
+2111111111112
+2111111111112
+2222222222222
+3333333333333
+
+:map 18
+:tags start
+:scriptA watercooler -1 movey 
+:scriptB officechair 
+:scriptC officedesk 
+:scriptD tackboard 
+:scriptE 30 %filecabinet 
+:size 11 12 
+:off 8 0 
+:tiles 
+00022222000
+22223332222
+23331113332
+21111111A12
+21122222112
+21123332112
+21121B12112
+21131C13112
+21111111112
+21111111112
+22222222222
+33333333333
+
+:map 19
+:tags trashed
+:scriptA trashdoor 
+:scriptB officechair 
+:size 8 8 
+:off 8 2 
+:tiles 
+22222222
+23333332
+211A1112
+21111112
+21111112
+21111112
+22222222
+33333333
+
+
+:map 19
+:tags restroom  
+:scriptA bathtoilet -1 movey 
+:scriptB restsink -1 movey 
+:scriptC stall -1 movey 
+:size 15 10 
+:off 5 0 
+:tiles 
+222222222222222
+233333333333332
+211111111111112
+212222222222212
+213333333333312
+211BBBCACACAC12
+211111111111112
+211111111111112
+222222222222222
+333333333333333
+
+:map 20
+:tags restroom  
+:scriptA bathtoilet -1 movey 
+:scriptB restsink -1 movey 
+:scriptC stall -1 movey 
+:size 12 10 
+:off 6 0 
+:tiles 
+222222222222
+233332233332
+211112211112
+212222222212
+213333333312
+211BBCACAC12
+211111111112
+211111111112
+222222222222
+333333333333
+
+:map 21
+:tags restroom  
+:scriptA bathtoilet -1 movey 
+:scriptB restsink -1 movey 
+:scriptC stall -1 movey 
+:size 13 12 
+:off 6 0 
+:tiles 
+2222200022222
+2333222223332
+2111333331112
+21111BBB11112
+2111111111112
+2112222222112
+2113333333112
+211CACACAC112
+2111111111112
+2111111111112
+2222222222222
+3333333333333
+
+:map 22
+:tags restroom  
+:scriptA bathtoilet -1 movey 
+:scriptB restsink -1 movey 
+:scriptC stall -1 movey 
+:size 14 12 
+:off 6 0 
+:tiles 
+22222000000000
+23332222222220
+21113333333320
+2111CACACACA20
+21111111111120
+21111111111120
+21112222221120
+21113333331124
+21111BBBB11120
+21111111111120
+22222222222220
+33333333333330
+
+:map 23
+:tags restroom  
+:scriptA bathtoilet -1 movey 
+:scriptB restsink -1 movey 
+:scriptC stall -1 movey 
+:size 14 8 
+:off 5 2 
+:tiles 
+00000004000000
+22222222222222
+23333333333332
+21CACACACBBB12
+21111111111112
+21111111111112
+22222222222222
+33333333333333
+
+:map 24
+:tags restroom  
+:scriptA bathtoilet -1 movey 
+:scriptB restsink -1 movey 
+:scriptC stall -1 movey 
+:size 15 13 
+:off 5 0 
+:tiles 
+000000040000000
+222222222222222
+233333333333332
+211BBBCACACAC12
+211111111111112
+211111111111112
+212222222222212
+212333333333212
+213ACACACBBB312
+211111111111112
+211111111111112
+222222222222222
+333333333333333
+
+:map 25
+:tags restroom  
+:scriptA bathtoilet -1 movey 
+:scriptB restsink -1 movey 
+:scriptC stall -1 movey 
+:size 13 13 
+:off 6 0 
+:tiles 
+0000000022222
+0222222223332
+0233323321112
+02ACA3BB31112
+0211111111112
+0211111111112
+0222221222212
+4233321233212
+02ACA313BB312
+0211111111112
+0211111111112
+0222222222222
+0333333333333
+
+:map 26
+:tags restroom  
+:scriptA bathtoilet -1 movey 
+:scriptB restsink -1 movey 
+:scriptC stall -1 movey 
+:size 16 13 
+:off 3 0 
+:tiles 
+0000000000222222
+0222222222233332
+0233333333211112
+02ACACACBB311112
+0211111111111112
+0211111111111112
+0212222212222212
+4213333312333212
+021CACAC13BBB312
+0211111111111112
+0211111111111112
+0222222222222222
+0333333333333333
+
+:map 27
+:tags restroom  
+:scriptA bathtoilet -1 movey 
+:scriptB restsink -1 movey 
+:scriptC stall -1 movey 
+:size 15 16 
+:off 5 0 
+:tiles 
+222220000000000
+233322222222220
+211133333333320
+21111BBCACACA20
+211111111111120
+211111222222220
+211111333333320
+2111111BBCACA24
+211111111111120
+211122222222220
+211133333333320
+21111BBCACACA20
+211111111111120
+211122222222220
+222223333333330
+333330000000000
+
+:map 28
+:tags restroom  
+:scriptA bathtoilet -1 movey 
+:scriptB restsink -1 movey 
+:scriptC stall -1 movey 
+:size 16 14 
+:off 4 0 
+:tiles 
+2222222222222222
+2333333333333332
+2111111111111112
+2112222212222112
+2113333313333112
+211CACAC11BB1112
+2111111111111112
+2112222212222112
+2113333313333112
+211CACAC11BB1112
+2111111111111112
+2111111111111112
+2222222222222222
+3333333333333333
+
+:map 29
+:tags restroom  
+:scriptA bathtoilet -1 movey 
+:scriptB restsink -1 movey 
+:scriptC stall -1 movey 
+:size 16 14 
+:off 4 0 
+:tiles 
+2222222222222222
+2333333333333332
+2111111111111112
+2112222212222112
+2112323212332112
+2113A3A313BB3112
+2111111111111112
+2112222122222112
+2112332123232112
+2113BB313A3A3112
+2111111111111112
+2111111111111112
+2222222222222222
+3333333333333333
+
+:map 30
+:tags restroom  
+:scriptA bathtoilet -1 movey 
+:scriptB restsink -1 movey 
+:scriptC stall -1 movey 
+:size 16 13 
+:off 4 0 
+:tiles 
+2222222222222222
+2333333333333332
+2111111111111112
+2112222122222112
+2113333133333112
+2111BB11CACAC112
+2111111111111112
+2112222212222112
+2113333313333112
+211CACAC11BB1112
+2111111111111112
+2222222222222222
+3333333333333333
+
+:map 31
+:tags restroom  
+:scriptA bathtoilet -1 movey 
+:scriptB restsink -1 movey 
+:scriptC stall -1 movey 
+:size 17 8 
+:off 5 2 
+:tiles 
+00000000400000000
+22222222222222222
+23333333333333332
+21BBBBCACACACAC12
+21111111111111112
+21111111111111112
+22222222222222222
+33333333333333333
+
+:map 32
+:tags restroom  
+:scriptA bathtoilet -1 movey 
+:scriptB restsink -1 movey 
+:scriptC stall -1 movey 
+:size 13 11 
+:off 6 0 
+:tiles 
+0000004000000
+2222222222222
+2333333333332
+21CACACACAC12
+2111111111112
+2112222222112
+2113333333112
+2111BB1BB1112
+2111111111112
+2222222222222
+3333333333333
+
+:map 33
+:tags restroom  
+:scriptA bathtoilet -1 movey 
+:scriptB restsink -1 movey 
+:scriptC stall -1 movey 
+:size 13 13 
+:off 7 0 
+:tiles 
+0000040000000
+2222222222222
+2333333333332
+21CACACACAC12
+2111111111112
+2111111111112
+2122222222212
+2123333323212
+213BBBBB3A312
+2111111111112
+2111111111112
+2222222222222
+3333333333333
+
+
+:map 34
+:tags office  
+:scriptA watercooler -1 movey 
+:scriptB officechair 
+:scriptC officedesk 
+:scriptD tackboard 
+:scriptE 30 %filecabinet 
+:size 11 12 
+:off 8 0 
+:tiles 
+00022222000
+22223332222
+23331113332
+21DA111AD12
+21111111112
+21111111112
+211C1E1C112
+211C111C112
+211B111B112
+21111111112
+22222222222
+33333333333
+
+:map 35
+:tags office  
+:scriptA watercooler -1 movey 
+:scriptB 60 %chance if officechair then 
+:scriptC officedesk 
+:scriptD tackboard 
+:scriptE 20 %filecabinet 
+:size 11 12 
+:off 7 1 
+:tiles 
+22222222222
+23333333332
+21D11111D12
+21111111112
+211CECEC112
+211B1B1B112
+21111111112
+211CECEC112
+211B1B1B112
+21111111112
+22222222222
+33333333333
+
+:map 36
+:tags office  
+:scriptA watercooler -1 movey 
+:scriptB officechair 
+:scriptC officedesk 
+:scriptD tackboard 
+:scriptE 25 %filecabinet 
+:size 11 12 
+:off 7 1 
+:tiles 
+22222222222
+23333333332
+21111111112
+21222222212
+21232323212
+213D3A3D312
+21111111112
+211CECEC112
+211B1B1B112
+21111111112
+22222222222
+33333333333
+
+:map 37
+:tags office  
+:scriptA watercooler -1 movey 
+:scriptB 60 %chance if officechair then 
+:scriptC officedesk 
+:scriptD tackboard 
+:scriptE 30 %filecabinet 
+:size 13 13 
+:off 6 1 
+:tiles 
+2222222222222
+2333333333332
+2111D111D1112
+2111122211112
+211CE232EC112
+211B13A31B112
+2111111111112
+2111111111112
+2111C1C1C1112
+2111B1B1B1112
+2111111111112
+2222222222222
+3333333333333
+
+:map 38
+:tags office  
+:scriptA watercooler -1 movey 
+:scriptB officechair 
+:scriptC officedesk 
+:scriptD tackboard 
+:scriptE wallbulletin 
+:scriptF 15 %filecabinet 
+:size 15 12 
+:off 5 0 
+:tiles 
+222222222222222
+233333333333332
+2111D11E11D1112
+211111111111112
+211CFCFCFCFC112
+21111B1B1B11112
+211111111111112
+211CFCFCFCFC112
+21111B1B1B11112
+211111111111112
+222222222222222
+333333333333333
+
+:map 39
+:tags office  
+:scriptA watercooler -1 movey 
+:scriptB officechair 
+:scriptC officedesk 
+:scriptD tackboard 
+:size 11 14 
+:off 7 0 
+:tiles 
+22222222222
+23333333332
+211DD1DD112
+21111111112
+211C1C1C112
+211CBC1C112
+21B1111B112
+2111BB11112
+211C1CBC112
+211CBC1CB12
+21111B11112
+21111111112
+22222222222
+33333333333
+
+:map 40
+:tags office  
+:scriptA watercooler -1 movey 
+:scriptB officechair 
+:scriptC officedesk 
+:scriptD tackboard 
+:scriptE 30 %filecabinet 
+:size 11 15 
+:off 8 0 
+:tiles 
+22222222222
+23333333332
+21D11D11D12
+21111111112
+211C1E1C112
+211B111B112
+21111111112
+211C1E1C112
+211B111B112
+21111111112
+211C1E1C112
+211B111B112
+21111111112
+22222222222
+33333333333
+
+:map 41
+:tags office  
+:scriptA watercooler -1 movey 
+:scriptB officechair drift 
+:scriptC officedesk 
+:scriptD tackboard 
+:scriptE 30 %filecabinet 
+:size 11 17 
+:off 8 1 
+:tiles 
+22222222222
+23333333332
+211D111D112
+21111111112
+211C111C112
+211C1E1C112
+211B111B112
+21122222112
+21133333112
+2111DAD1112
+21111111112
+211C111C112
+211C1E1C112
+211B111B112
+21111111112
+22222222222
+33333333333
+
+:map 42
+:tags office  
+:scriptA watercooler -1 movey 
+:scriptB officechair drift 
+:scriptC officedesk 
+:scriptD tackboard 
+:scriptE 10 %filecabinet 
+:scriptF filecabinet -1 movey 
+:size 13 18 
+:off 7 0 
+:tiles 
+2222222222222
+2333333333332
+2111D111D1112
+2111111111112
+2111111111112
+211CECECEC112
+21111B1B11112
+2112222222112
+2112333332112
+2113FDADF3112
+2111111111112
+2111111111112
+211CECECEC112
+21111B1B11112
+2111111111112
+2111111111112
+2222222222222
+3333333333333
+
+:map 43
+:tags logistics
+:scriptA conveyor -1 movey 
+:size 33 21 
+:off 5 1 
+:tiles 
+222222222222222222222222222222222
+233333333333333333333333333333332
+21111A111111111A11111111111111112
+21111A111111111A11111111111111112
+21111A111111111A11111111111111112
+21111A111111111A11111111111111112
+21111A111111111A11111111111111112
+21111A111111111A11111111111111112
+21111A111111111A11111111111111112
+21111A111111111A11111111111111112
+21111A111111111A11111111111111112
+211111111111111111111111111111112
+211111111111111111111111111111112
+211111111111111111111111111111112
+211111111111111111111111111111112
+211111111111111111111111111111112
+211111111111111111111111111111112
+211111111111111111111111111111112
+211111111111111111111111111111112
+222222222222222222222222222222222
+333333333333333333333333333333333
+
+:map 44
+:tags turret
+:scriptA auto-turret
+:size 18 15
+:off 5 1
+:tiles 
+000000000000022220
+000000000000023320
+000000000000021120
+222222222222221122
+233333333333331132
+2111111A11111111A2
+211111111111111112
+211111111111111112
+211111111111111112
+211111111111111112
+211111111111111112
+211111111111111112
+211111111111111112
+222222222222222222
+333333333333333333
+
+:map 45
+:tags lootroom
+:scriptA safef
+:scriptB metalsafe -1 movey 
+:size 18 12
+:off 5 1 
+:tiles 
+222222222222222222
+233333333333333332
+211111111A111A1112
+211A111A1111111112
+2111A1111111A11112
+211111A11A11111112
+211111111111A11112
+211A111A111111A112
+211111111111111112
+211111111111111112
+222222222222222222
+333333333333333333
+
+
+"
+
+value LROOM
+LROOM $parse-rooms
+
+
+
+cyoa{
+
+: pumpfood pumpable amount! LOOT_FOOD loot! ;
+: pumpgas pumpable amount! LOOT_GAS loot! ;
+: pumpmedicine pumpable amount! LOOT_MEDICAL loot! ;
+
+
+: pumpgas-do
+	 60 90 rnd add-gas
+;
+: pumpfood-do
+	 1 nearest .open! clear-cyoa
+;
+
+cyoa-choice: case-open-food
+
+	($ Thegroup .. " can do it easily." $) text! goodfx 
+			1 nearest .open! clear-cyoa
+			6 11 rnd add-food
+;
+
+cyoa: case-how-food
+"Container" cyoa-title! picon!
+($ "The door is too stable to open with nothing." $) text!
+		WEAPON_CROWBAR team-has-weapon? if
+			"The crowbar may do a lot." +crtext
+			choice( "Lever it" )choice: case-open-food
+			choice( "Leave it for now" )choice
+		else
+		"How to open it?" +crtext
+	then
+;
+
+cyoa-choice: case-open-gas
+
+	($ Thegroup .. " can do it easily." $) text! goodfx 
+			1 nearest .open! clear-cyoa
+			40 70 rnd add-gas
+;
+
+cyoa: case-how-gas
+"Container" cyoa-title! picon!
+($ "The door is so stable that can't open it with nothing." $) text!
+		WEAPON_CROWBAR team-has-weapon? if
+			"The crowbar may do a lot." +crtext
+			choice( "Lever it" )choice: case-open-gas
+			choice( "Leave it for now" )choice
+	else
+	"How to open it?" +crtext
+then
+;
+
+}
+
+map{ roomgen{
+
+: safef
+  freesafe
+;
+
+: conveyor-events args( me eventid )
+
+    <- eventid THING_EVENT_TIMER = if
+    <- me special_objects32_base_id 208 + gameticks 1 >> 1 & + 2 + spriteid!
+    2 <- me .timer!
+    
+    then
+	<- eventid THING_EVENT_OVERLAP = if
+							<- me .overlapper .vel.y! -1 xymul <- me .overlapper .vel.y!
+					then	
+					
+	
+;
+
+: conveyor
+spawn
+special_objects32_base_id 208 + spriteid! 
+immovable nohit // walkover
+  // 1 lt .timer!
+  // ' conveyor-events lt .events!
+;
+
+} }
+	
+locdef{
+
+        
+
+location: trash
+		max-rooms: 1
+		entry-tags: trashed
+		script: set-theme-office
+		pre-script: set-theme-office
+		post-script: nad
+		
+    room-choice: trashed
+			room-weight: 10
+			room-count: 1
+			room-script: carkeys skelscat
+			filter-only
+			
+location: hide
+		max-rooms: 2
+		entry-tags: turret
+		pre-script: set-theme-office
+		script: set-theme-office
+		post-script: nad ndx
+		
+		: turret0script
+			n random-edge-door "lootroom" only-with-door
+			
+		;
+		
+		: safe-here
+		safef .drift safef drift safef .drift
+		safef .drift safef drift safef .drift
+		;
+		
+		: spray-heal
+		healspray .scatter
+	; 
+		
+		room-choice: turret
+			room-weight: 10
+			room-count: 1
+			room-script: skelscat skelscat skelscat skelscat
+			room-post-script: turret0script
+			filter-only
+			
+			
+			
+		room-choice: lootroom
+			room-weight: 10
+			room-count: 1
+			room-script: skelscat crowbar spray-heal
+			
+
+location: office
+		max-rooms: 7
+		entry-tags: officstart
+		pre-script: set-theme-office
+		script: set-theme-office
+		post-script: 10diff %zombs nad ndx
+		
+
+
+: execsupply
+	1 3 rnd case
+		1 of 1 3 rnd sfood endof
+		2 of 1 2 rnd smed endof
+		3 of grenade .drift 0 1 rnd for 20 30 rnd LOOT_GAS spawnscat next 1 2 rnd for 5 10 rnd LOOT_BULLET spawnscat next endof
+		
+	endcase
+;
+: execweapon
+	1 3 rnd case
+		1 of 70 %chance if pistol .drift 20 30 else dolt .drift 6 12 then rnd LOOT_BULLET spawnloot drift endof
+		2 of 50 %chance if golf .drift else uzi .drift 30 50 rnd LOOT_BULLET spawnloot drift then grenade .drift 1 LOOT_MEDICAL spawnloot drift endof
+		3 of 2 3 rnd sfood endof
+	endcase
+;
+
+: execweaponmini
+	1 3 rnd case
+		1 of pistol .drift 15 20 rnd LOOT_BULLET spawnloot drift endof
+		2 of golf .drift grenade .drift 1 LOOT_MEDICAL spawnloot drift endof
+		3 of 2 3 rnd sfood endof
+	endcase
+;
+
+: door-key-with-loot
+	skel drift
+	doorkeys
+	execweaponmini
+	execsupply
+	
+;
+	
+: execloot-k
+	skel drift
+	1 3 rnd for golf .drift next
+	execweapon
+	execsupply
+	
+;
+	
+	: %officeexec %chance if random-door "execoffic" only-with-door then ;	
+	: %officerestroom %chance if random-door "restroom" only-with-door then ;
+	: %officekitchen %chance if random-door "emplounge" only-with-door then ;
+		
+	: startofficehall 
+		30 %officerestroom
+		random-door "office" only-with-door
+	;
+	
+	: tryexecoffice 
+		rooms-left 1 > if then;
+		random-door "execoffic" only-with-door
+	;
+	
+	: officerooms
+		rooms-left . "rooms left" print
+		0 3 rnd roomgen{ officechairs }
+		rooms-left 2 < if then;
+		random-door "office" only-with-door
+		rooms-left 3 < if then; 
+		30 %officerestroom
+		25 %officekitchen
+		rooms-left 3 > if then;
+		100 %officerestroom
+		100 %officekitchen
+	;
+	
+	: officefood 1 3 rnd sfood skelscat 30 %chance if skelscat then ; 
+	
+		room-choice: officstart
+			room-weight: 10
+			room-count: 1
+			room-script:  
+			room-post-script: startofficehall
+			filter-only
+
+		room-choice: execoffic
+			room-weight: 10
+			room-count: 1
+			room-script: set-theme-office
+			room-post-script: door-key-with-loot
+			filter-only
+		
+		room-choice: emplounge
+			room-weight: 10
+			room-count: 1
+			room-script: set-theme-office
+			room-post-script: officefood 
+			filter-only
+
+		room-choice: office
+			room-weight: 10
+			room-count: 3
+			room-script: set-theme-office
+			room-post-script: officerooms tryexecoffice
+			filter-only
+			
+		room-choice: restroom
+			room-weight: 10
+			room-count: 1
+			room-script: floor-bath
+			filter-only
+			
+
+}
+
+map{ regiondef{
+
+: pumpfood pumpable amount! LOOT_FOOD loot! ;
+: pumpgas pumpable amount! LOOT_GAS loot! ;
+: pumpmedicine pumpable amount! LOOT_MEDICAL loot! ;
+
+
+
+: yellow 
+spawn
+cyoa{ ' case-how-food cyoa! }
+// 3 10 rnd pumpfood
+special_objects48_base_id 88 + spriteid! 
+bbox 85 health! 
+swolebolt 
+;
+
+: green
+spawn
+3 6 rnd pumpmedicine
+special_objects48_base_id 89 + spriteid! 
+bbox 85 health! 
+swolebolt 
+;
+
+: red
+spawn
+cyoa{ ' case-how-gas cyoa! }
+// 30 90 rnd pumpgas
+special_objects48_base_id 91 + spriteid! 
+bbox 85 health! 
+swolebolt 
+;
+
+: do-case
+1 2 rnd case
+		1 of red endof
+		2 of yellow endof
+	endcase
+
+;
+
+
+
+: spawn-bigcar
+	23 spawncar -3 movey 
+	mission{ cyoa{ ' cyoa-locked-car cyoa! } } 
+;
+
+: bldg3 tanchor!
+	"hide" $picklocid addloc 
+		prefab{
+		BLUE "DANGEROUS" .. sign-text!
+		1 1 1 sign-bg!
+		0 1 1 sign-border!
+		1 1 1 sign-fg!
+		1 sign-glow!
+		3 5 0 shop2 }
+;
+
+: bldg2 tanchor!
+	"trash" $picklocid addloc 
+		prefab{
+		BLUE "Logistics" .. sign-text!
+		0 3 rnd 11 4 shop }
+;
+	
+: bldg tanchor!
+	"office" $picklocid addloc 
+		prefab{
+		BLUE "Logistic Company" .. sign-text!
+		1 1 1 sign-bg!
+		0 1 1 sign-border!
+		1 1 1 sign-fg!
+		1 sign-glow!
+		0 3 rnd 11 4 shop }
+;
+
+0 value gbx
+0 value gby
+0 value bfx
+
+
+: pt
+	xyp.i char 1 = if xyp.x to bfx then;
+	xyp.i char 2 = if bfx xyp.y xyp.x barbfence then;
+	
+	xyp.i char @ = if xyp.xy yellow lt-here then;
+	xyp.i char g = if xyp.xy green lt-here then;
+	xyp.i char r = if xyp.xy red lt-here then;
+	xyp.i char 9 = if xyp.xy do-case lt-here then;
+	
+	xyp.i char b = if xyp.xy spawn-bigcar lt-here then;
+	xyp.i char s = if xyp.xy bldg then;
+	xyp.i char d = if xyp.xy bldg2 then;
+	xyp.i char t = if xyp.xy bldg3 then;
+	
+	xyp.i char i = if xyp.xy door lt-here then;
+;
+
+"
+..................................................
+..................................................
+..................................................
+..t...............................................
+..................................................
+..................................................
+..................................................
+12i1................2.............................
+..................................................
+....9...............d.............s...............
+..................................................
+...9..............................................
+....9.............................................
+...9..............................................
+....9.............................................
+..9...............................................
+..................................................
+..................................................
+..................................................
+1............2......1............................2
+..................................................
+.....b............................................
+..................................................
+..................................................
+..................................................
+..................................................
+..................................................
+.................................................."
+constant maplayout
+
+: plotmap
+	0 -1 maplayout xyplot: pt
+;
+
+: zomb
+player .mapid@ 0 = if 
+0 3 zwave-edge
+then
+;
+
+: do-zomb 1 zomb
+	400 timer_dur!
+	timer_retrigger
+;
+
+: auto-zomb 1 ' do-zomb timer_add do-zomb ;
+
+: site-setup
+
+	12 14 rnd o'clock
+	// auto-zomb
+
+	30 %chance if 0 0.2 frnd weather! -1 2 frnd wind_force! else -1 1 frnd wind_force! then
+
+	w h plotpave
+	plotmap
+	-1 -1 w 8 map{ gravellot }
+	
+	5sdiff %zombs
+
+	// Put char and chars in middle of map
+	
+	map{ street-junk }
+
+;
+
+region: specialcamp-3
+	w: maplayout layoutw
+	h: maplayout layouth
+	
+post-script: site-setup resetdoorkeys
+
+} }

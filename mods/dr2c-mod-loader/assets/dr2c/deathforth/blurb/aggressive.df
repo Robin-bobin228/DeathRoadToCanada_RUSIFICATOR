@@ -1,0 +1,178 @@
+
+: aggressive-sharp1
+	2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.17955154235046634406" i18n.id! "One time I punched a zombie so hard it exploded!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			cwits+ cattitude- or if
+				($ "text-block.14672826075653091349" i18n.id! "I don't believe you, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt blurbsay
+				"blurbsay.14071089432055977880" i18n.id! "You're a PHONEY!" 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE 1st-char .stat--
+		else
+			"blurbsay.9667326135445505868" i18n.id! "No way! Awesome!" 0 i18n.strlit! i18n.id@ blurbsay
+			STAT_MORALE 1st-char .stat++
+		then then
+	then
+;		
+
+: aggressive-pessi1
+	2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.8820595548249062967" i18n.id! "What if we attach bladed weapons to the outside of the car?" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			cattitude- if
+				($ "text-block.9921511528693800283" i18n.id! "That would never work, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "!" 1 i18n.strlit! $) i18n.fmt blurbsay
+				"blurbsay.6247376248534041040" i18n.id! "It's a bad idea!" 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE 1st-char .stat--
+		else
+			"blurbsay.5272932631159924060" i18n.id! "Yeah, just like a modern scythed chariot!" 0 i18n.strlit! i18n.id@ blurbsay
+			STAT_MORALE 1st-char .stat++
+		then then
+	then
+;
+	
+: aggressive-passpess1
+	2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.238872878722445566" i18n.id! "Hey! If you're going to take so long to shoot something give me some of your ammo!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			ctemper+ cattitude- or if
+				($ "text-block.326545933748697697" i18n.id! "Take some, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt blurbsay
+				"blurbsay.17244380363227657283" i18n.id! "I'd probably miss anyway." 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE me .stat--
+		else
+			"blurbsay.16799448679598425598" i18n.id! "Shut up! This is my ammo." 0 i18n.strlit! i18n.id@ blurbsay
+			STAT_MORALE 1st-char .stat--
+		then then
+	then
+;	
+
+: aggressive-carmageddon
+	2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.10173781766125551790" i18n.id! "Let's go run over some zombies with the car!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			ctemper- not if
+				($ "text-block.6288881085513554703" i18n.id! "That's a horrible idea, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt blurbsay
+				"blurbsay.12901004144468022936" i18n.id! "We can't risk damaging the car for stupid reasons!" 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE 1st-char .stat--
+		else
+			"blurbsay.3466258200948895950" i18n.id! "Yeah! That would be a great and we'd save on ammo!" 0 i18n.strlit! i18n.id@ blurbsay
+			STAT_MORALE me .stat++
+			STAT_MORALE 1st-char .stat++
+		then then
+	then
+;		
+
+: aggressive-passpess2
+	2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.6681612818220259812" i18n.id! "I need more weapons! Give me all the weapons!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			ctemper+ cattitude- or if
+				($ "text-block.17411536141781583827" i18n.id! "Fine, take mine, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt blurbsay
+				"blurbsay.592236370653270141" i18n.id! "I don't want them anymore!" 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE me .stat--
+		else
+			"blurbsay.8518924121453962394" i18n.id! "No! We need to divide the weapons evenly!" 0 i18n.strlit! i18n.id@ blurbsay
+			STAT_MORALE 1st-char .stat--
+		then then
+	then
+;	
+
+: aggressive-topic 1 11 rnd case
+	1 of "their favorite weapons" endof
+	2 of "their narrow escapes" endof
+	3 of "their best zombie kills" endof
+	4 of "how high they can kick" endof
+	5 of "how well they can drive" endof
+	6 of "how well they can use a gun" endof
+	7 of "how much they can bench press" endof
+	8 of "a car they once owned" endof
+	9 of "a sweet jump they once did on a bicycle" endof
+	10 of "how good they are at board games" endof
+	11 of "their video game speed runs" endof
+	endcase ;
+
+: aggressive-brag
+	blurbslot 0= if
+		qmsg ($ "text-block.8566731463343752863" i18n.id! me .name@ 0 i18n.arg! .. " brags about " 0 i18n.strlit! .. aggressive-topic 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt txt
+	else
+		blurbslot 3 < if
+			STAT_MORALE me .stat--
+		then
+	then
+;
+
+
+
+	: aggressive-oneline1 "colon-def.5988000845758314536" i18n.id! "We should run these zombies down with the car!" 0 i18n.strlit! ;
+	: aggressive-oneline2 "colon-def.5320015902482680214" i18n.id! "It's always worth trying to loot a place. Or else we could starve." 0 i18n.strlit! ;
+	: aggressive-oneline3 "colon-def.9327537295581811548" i18n.id! "We should try to kill every zombie we can!" 0 i18n.strlit! ;
+	: aggressive-oneline4 "colon-def.13258980079718076449" i18n.id! "I need to get in my zombie splattering practice." 0 i18n.strlit! ;
+	: aggressive-oneline5 "colon-def.3131477217941472634" i18n.id! "Let's try to find a faster car! This is taking forever." 0 i18n.strlit! ;
+// VVVVVVVV JONZ BLURBZ VVVVVVVVV
+	: aggressive-oneline6 "colon-def.282524422049649634" i18n.id! "I can't wait to fight some more zombies!" 0 i18n.strlit! ;
+	: aggressive-oneline7 "colon-def.8727916272606648074" i18n.id! "My weapons are a lot cleaner than they should be." 0 i18n.strlit! ;
+	: aggressive-oneline8 "colon-def.12019536203204889554" i18n.id! "Can this car go any faster?" 0 i18n.strlit! ;
+	: aggressive-oneline9 "colon-def.3893003798939480838" i18n.id! "I wish I had a bigger gun!" 0 i18n.strlit! ;
+	: aggressive-oneline10 "colon-def.10922243660364575040" i18n.id! "We need more lootin' so we can do some more shootin'." 0 i18n.strlit! ;
+	: aggressive-oneline11 "colon-def.16587117441476606344" i18n.id! "Let's take the car off some sweet jumps!" 0 i18n.strlit! ;
+	: aggressive-oneline12 "colon-def.13391087793723761742" i18n.id! "Let's go some place with a lot of zombies." 0 i18n.strlit! ;
+	: aggressive-oneline13 "colon-def.7921308287233734064" i18n.id! "It would be great if we were in a tank right now." 0 i18n.strlit! ;
+	: aggressive-oneline14 "colon-def.16942672030896532542" i18n.id! "We can just run over zombies with the car!" 0 i18n.strlit! ;
+	: aggressive-oneline15 "colon-def.4905232134434257218" i18n.id! "We should go shoot something!" 0 i18n.strlit! ;
+	: aggressive-oneline16 "colon-def.10003999850949637001" i18n.id! "We don't need to slow down!" 0 i18n.strlit! ;
+	: aggressive-oneline17 "colon-def.5492545325176657570" i18n.id! "Just drive on the side of the road if you have to." 0 i18n.strlit! ;
+	: aggressive-oneline18 "colon-def.14818026647742704999" i18n.id! "Run over that zombie, yeah!" 0 i18n.strlit! ;
+	: aggressive-oneline19 "colon-def.10689529868570625911" i18n.id! "Who cares if you're tired? Just keep swinging your weapon at all times!" 0 i18n.strlit! ;
+	: aggressive-oneline20 "colon-def.16180842901965001283" i18n.id! "The bigger the weapon the more things I can hit in one swing!" 0 i18n.strlit! ;
+
+	deck-new
+		card: aggressive-oneline1
+		card: aggressive-oneline2
+		card: aggressive-oneline3
+		card: aggressive-oneline4
+		card: aggressive-oneline5
+		card: aggressive-oneline6
+		card: aggressive-oneline7
+		card: aggressive-oneline8
+		card: aggressive-oneline9
+		card: aggressive-oneline10
+		card: aggressive-oneline11
+		card: aggressive-oneline12
+		card: aggressive-oneline13
+		card: aggressive-oneline14
+		card: aggressive-oneline15
+		card: aggressive-oneline16
+		card: aggressive-oneline17
+		card: aggressive-oneline18
+		card: aggressive-oneline19
+		card: aggressive-oneline20	
+		
+	constant AGGRESSIVE-ONELINERS
+	AGGRESSIVE-ONELINERS var aggressive-oneliners
+
+: aggressive-oneliner
+	aggressive-oneliners depths 0= if AGGRESSIVE-ONELINERS shuffles to aggressive-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+		card: aggressive-brag
+		card: aggressive-sharp1
+		card: aggressive-pessi1
+		card: aggressive-carmageddon
+		card: aggressive-passpess1
+		card: aggressive-passpess2
+		20 cards: aggressive-oneliner
+
+	constant BLURB-DECK-AGGRESSIVE
+	BLURB-DECK-AGGRESSIVE var blurb-deck-aggressive

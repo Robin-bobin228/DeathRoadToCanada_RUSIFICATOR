@@ -1,0 +1,260 @@
+uses paul/region-layout.df
+uses things.df
+uses car-logic.df
+uses events/OPPmode.df
+
+
+"
+
+
+
+"
+: traininghouseloot
+	trainingloot-pick
+;
+
+: mansionhouseloot
+	mansionloot-pick
+;
+
+: door
+    door
+;
+
+: specialweaponbox
+    specialweaponbox
+;
+
+: ammobox
+    ammobox
+;
+    
+
+value MODEROOM
+MODEROOM $parse-rooms
+
+cyoa{
+
+// specialweaponbox
+
+: specialweapon
+  depotmodeloot
+;
+
+: specialweaponbox
+   specialweapon onplayer -16 lt .pos.z! lt .pos.y@ 16 + lt .pos.y!
+   1 nearest .open! clear-cyoa
+; 
+
+}
+
+map{ roomgen{
+
+	: bunkerbars
+		spawn special_objects64_base_id 0x 9 + lt .spriteid!
+		bbox immovable as-metal
+	;
+
+} }
+	
+locdef{
+
+location: special-depot
+		max-rooms: 7
+		entry-tags: depot1
+		script: set-theme-bunker 
+		pre-script: set-theme-bunker
+		post-script: nad
+		
+		: mode-depot6script
+			e random-edge-door "keyroom" only-with-door
+			skelscat skelscat skelscat 10diff %zombs
+		;
+		
+		: mode-depot7script
+			s edge-inc n random-edge-door "weapon2" only-with-door
+			skelscat skelscat skelscat 10diff %zombs
+		;
+
+		: mode-depot8script
+			n random-edge-door "weapon-1" only-with-door
+			skelscat skelscat skelscat 10diff %zombs
+		;
+		
+		: mode-depot9script
+			e random-edge-door "soldier-mode" only-with-door
+			skelscat skelscat
+		;
+		
+		: mode-depot10script
+			n random-edge-door "soldier-hide" only-with-door
+			skelscat skelscat
+		;
+		
+		: mode-depot11script
+			e random-edge-door "relief" only-with-door
+			skelscat skelscat
+		;
+
+		room-choice: depot1
+			room-weight: 300
+			room-count: 1
+			room-script:
+			room-post-script: mode-depot6script
+			filter-only
+
+		room-choice: keyroom
+			room-weight: 300
+			room-count: 1
+			room-script: gcloset-theme
+			room-post-script: mode-depot7script mode-depot9script
+			filter-only
+
+		room-choice: weapon2
+			room-weight: 300
+			room-count: 1
+			room-script: gcloset-theme
+			room-post-script: mode-depot8script mode-depot11script
+			filter-only
+
+		room-choice: weapon-1
+			room-weight: 300
+			room-count: 1
+			room-script: gcloset-theme
+			room-post-script: 
+			filter-only
+			
+		room-choice: soldier-mode
+			room-weight: 300
+			room-count: 1
+			room-script: gcloset-theme
+			room-post-script: mode-depot10script
+			filter-only
+			
+		room-choice: soldier-hide
+			room-weight: 300
+			room-count: 1
+			room-script: gcloset-theme
+			room-post-script: soldier doorkeys
+			filter-only
+			
+		room-choice: relief
+			room-weight: 300
+			room-count: 1
+			room-script: gcloset-theme
+			room-post-script: 
+			filter-only
+		
+
+}
+			
+map{ regiondef{
+
+: grave spawn special_objects32_base_id 0x 78 + 0 0x 16 rnd + lt .spriteid! bbox immovable nohit
+
+	cyoa{ ' grave-1 cyoa! }
+;
+
+: door spawn special_objects32_base_id 193 + lt .spriteid! bbox immovable nohit
+
+	cyoa{ ' cyoa-locked-door  cyoa! }
+;
+
+: specialweaponbox spawn special_objects32_base_id 196 + spriteid! bbox as-metal 25 health! 20 mass!
+ 	openable
+
+ 	cyoa{ ' specialweaponbox  cyoa! }
+;
+
+: especialweaponbox specialweaponbox container special_objects32_base_id 197 + spriteid! bbox 25 health! swolebolt 
+;
+
+} }
+
+map{ regiondef{
+
+: bldg tanchor!
+	"special-depot" $picklocid addloc 
+	prefab{ 15 bunker }
+	
+;
+
+
+	
+0 value gbx
+0 value gby
+0 value bfx
+
+
+: pt
+	
+	xyp.i char ( = if xyp.xy to gby to gbx then;
+	xyp.i char ) = if gbx 1- gby xyp.xy swap 1+ swap gravellot then;
+		
+	
+	xyp.i char { = if dirtstart then;
+	xyp.i char } = if dirtend then;
+	
+	xyp.i char 1 = if xyp.x to bfx then;
+	xyp.i char 2 = if bfx xyp.y xyp.x barbfence then;
+	
+	xyp.i char @ = if xyp.xy bldg then;
+;
+
+"
+.........................
+.........................
+.........................
+.........................
+.........................
+.........................
+.........................
+.....@...................
+.........................
+.........................
+.........................
+.........................
+.........................
+1........2.....1........2
+.........................
+.........................
+.........................
+.........................
+.........................
+.........................
+.........................
+.........................
+.........................
+........................."
+constant maplayout
+
+: plotmap
+	0 -1 maplayout xyplot: pt
+;
+
+: site-setup
+
+	16 18 rnd o'clock
+
+	30 %chance if 0 0.2 frnd weather! -1 2 frnd wind_force! else -1 1 frnd wind_force! then
+
+	w h plotpave
+	plotmap
+	-1 -1 w 8 map{ gravellot }
+	
+	5sdiff %zombs
+
+	// Put char and chars in middle of map
+	25 %mv-up
+	30 %chars-up
+	
+	map{ street-junk }
+;
+
+region: specialcamp-3
+	w: maplayout layoutw
+	h: maplayout layouth
+
+	post-script: site-setup resetdoorkeys
+
+} }

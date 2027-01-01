@@ -1,0 +1,30 @@
+cyoa{ road{ 
+
+(*
+------------------------------------------------------------------------------------------------------------------------
+	020 - "That One Time We Found A Whole Baked Cod" - Don Thacker
+	The group finds a whole baked cod. 
+	It's pretty great. 
+	
+	Results:
+		12 trunk food+
+		morale3+all
+------------------------------------------------------------------------------------------------------------------------
+*)
+
+	: don-common-cod-thatcod
+		team-count 8 * trunk-food+ goodfx morale3+all
+	;
+
+	cyoa: don-common-cod
+		image-cod
+		"cyoa-title.14537132797907561663" i18n.id! "That One Time We Found A Whole Baked Cod" 0 i18n.strlit! i18n.id@ cyoa-title! 
+		($ "text-block.5192852196239597574" i18n.id! Thegroup 0 i18n.arg! .. " is delighted to have found an overturned " 0 i18n.strlit! .. "Caldwell's Caught Cod Contractors" 1 i18n.strlit! rbold .. " truck with it's hot-n-ready system still functioning.
+		Inside it is a single 212lb cod. Fresh. Baked. Ready to stink up the joint.
+		" 2 i18n.strlit! .. Thegroup 1 i18n.arg! .. " takes what " 3 i18n.strlit! .. gthey 2 i18n.arg! .. " figure" 4 i18n.strlit! .. g1s 3 i18n.arg! .. " " 5 i18n.strlit! .. gthey 4 i18n.arg! .. " can eat before the fish meat spoils on the road." 6 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	
+		// Only one result - GET THAT COD
+		don-common-cod-thatcod
+	;
+
+} }

@@ -1,0 +1,61 @@
+	: EMBER-oneline1 "colon-def.2002026737247451857" i18n.id! "THIS ONE TIME, ME AND THIS TONER PRINTER REALLY HIT IT OFF." 0 i18n.strlit! ;
+	: EMBER-oneline2 "colon-def.7431522537475393921" i18n.id! "BEST THING ABOUT ROBOTICS...FREE SURGERY." 0 i18n.strlit! ;
+	: EMBER-oneline3 "colon-def.12511346905484585013" i18n.id! "BABY I'M LIKE A DOLL, TAKE ME APART AND BEAT ME WITH A BAT" 0 i18n.strlit! ;
+	: EMBER-oneline4 "colon-def.14385131315053435792" i18n.id! "NOW, WHERE DID I LEAVE MY HEAD?-" 0 i18n.strlit! ;
+	: EMBER-oneline5 "colon-def.1513128703213224066" i18n.id! "THE GAS PORT KEEPS EYEING ME UP." 0 i18n.strlit! ;
+	: EMBER-oneline6 "colon-def.9842249024471449122" i18n.id! "BIGGER IS ALWAYS BETTER. I AM OF COURSE TALKING ABOUT MAULS" 0 i18n.strlit! ;
+	: EMBER-oneline7 "colon-def.4864404140263169005" i18n.id! "LET ME HOLD ALL THE GAS CANS. I PROMISE I WILL KEEP THEM AT THEIR CURRENT VOLUME" 0 i18n.strlit! ;
+	: EMBER-oneline8 "colon-def.5376397750060321143" i18n.id! "I AM WANTED BY THE POLICE FOR 42 COUNTS OF WANTON DESTRUCTION" 0 i18n.strlit! ;
+	: EMBER-oneline9 "colon-def.16554877564497662776" i18n.id! "FUN FACT - NOTHING MATTERS OR IS REAL. THE COLD WET GROUND AWAITS US. FUN!" 0 i18n.strlit! ;
+	: EMBER-oneline10 "colon-def.4691005543606102974" i18n.id! "THEY CALL ME THE GAS GUZZLER, BECAUSE I'M REALLY INTO WOMEN." 0 i18n.strlit! ;
+	: EMBER-oneline11 "colon-def.8929237059041228524" i18n.id! "BEEP BOOP IS SORT OF A REALLY MEAN THING TO SAY" 0 i18n.strlit! ;
+	: EMBER-oneline12 "colon-def.4050475032180678125" i18n.id! "LIFE...HOORAY!" 0 i18n.strlit! ;
+	: EMBER-oneline13 "colon-def.12606816261602419840" i18n.id! "I DID NOT CARE FOR THE TERMINATOR." 0 i18n.strlit! ;
+	: EMBER-oneline14 "colon-def.2696281619435765823" i18n.id! "PLEASE POINT OUT ANY CYANIDE PILLS. THANK YOU IN ADVANCE" 0 i18n.strlit! ;
+	: EMBER-oneline15 "colon-def.17452628261011084165" i18n.id! "YOUR CALL IS REALLY IMPORTANT TO US. PLEASE HOLD." 0 i18n.strlit! ;
+	: EMBER-oneline16 "colon-def.13380016032862508766" i18n.id! "FOR MAUL ENQUIRIES, PRESS 1. FOR SPLITTING YOUR SKULL, PRESS 2." 0 i18n.strlit! ;
+	: EMBER-oneline17 "colon-def.5488799977616798129" i18n.id! "DID YOU SEE THAT SPEED CAMERA? SHE IS A LOOKER." 0 i18n.strlit! ;
+	: EMBER-oneline18 "colon-def.7770831153937649748" i18n.id! "HA-HA. THE PASSAGE OF TIME IS RELENTLESS AND UNFORGIVING. HA-HA." 0 i18n.strlit! ;
+	: EMBER-oneline19 "colon-def.8872075383719861695" i18n.id! "GASSSS IN MA BELLYYYYYY. THERE'S GAS IN MA BELLYYYYYYY." 0 i18n.strlit! ;
+	: EMBER-oneline20 "colon-def.5281579711636774142" i18n.id! "MAMA SAID IM A REAL COWBOY. SHE WAS WRONG. I AM NEITHER COW OR BOY" 0 i18n.strlit! ;
+	: EMBER-oneline21 "colon-def.779266080477340183" i18n.id! "I'M A REAL SMASH HIT. SO MUCH SO I EVEN MADE MY FATHER CRY" 0 i18n.strlit! ;
+
+	deck-new
+		card: EMBER-oneline1
+		card: EMBER-oneline2
+		card: EMBER-oneline3
+		card: EMBER-oneline4
+		card: EMBER-oneline5
+		card: EMBER-oneline6
+		card: EMBER-oneline7
+		card: EMBER-oneline8
+		card: EMBER-oneline9
+		card: EMBER-oneline10
+		card: EMBER-oneline11
+		card: EMBER-oneline12
+		card: EMBER-oneline13
+		card: EMBER-oneline14
+		card: EMBER-oneline15
+		card: EMBER-oneline16
+		card: EMBER-oneline17
+		card: EMBER-oneline18
+		card: EMBER-oneline19
+		card: EMBER-oneline20
+		card: EMBER-oneline21
+	constant EMBER-ONELINERS
+	EMBER-ONELINERS var EMBER-oneliners
+	EMBER-ONELINERS shuffles to EMBER-oneliners
+
+: EMBER-oneliner
+	EMBER-oneliners depths 0= if EMBER-ONELINERS shuffles to EMBER-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	21 cards: EMBER-oneliner
+
+	constant BLURB-EMBER-DECK
+	BLURB-EMBER-DECK var blurb-EMBER-deck
+	BLURB-EMBER-DECK shuffles to blurb-EMBER-deck

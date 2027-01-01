@@ -1,0 +1,168 @@
+
+uses events/trade/trader-camp-shared.df
+
+0 var trade-deck
+
+cyoa{ road{ 
+	
+: trade-camp-special1 "events/trade/trader-camp-region-special1.df" ; // Sci Lab, weapon trader + single solo trader
+: trade-camp-special2 "events/trade/trader-camp-region-special2.df" ; // Ren Faire, recruit + weapon trader
+: trade-camp-special3 "events/trade/trader-camp-region-special3.df" ; // Swole Gym, recruit + weapon trader
+: trade-camp-special4 "events/trade/trader-camp-region-special4.df" ; // Open Mall, weapon+gas+recruit
+: trade-camp-special5 "events/trade/trader-camp-region-special5.df" ; // The Last Arcade, Weapon Trader and Gas Trader
+: trade-camp-special6 "events/trade/trader-camp-region-special6.df" ; // Prepper Paradise, Only weapon trader, but had a lot of stuff in it
+: trade-camp-special7 "events/trade/trader-camp-region-special7.df" ; // Functional Hospital, weapon trader only but special recruit option
+: trade-camp-special8 "events/trade/trader-camp-region-special8.df" ; // Mechanical Fortress, gas trader and weapon trader
+	
+// 40 trunk-food+ "events/trade/trader-camp-region-special5.df" $load-region to-mission
+	
+	deck-new
+		card: trade-camp-special1
+		card: trade-camp-special2
+		card: trade-camp-special3
+		card: trade-camp-special4
+		card: trade-camp-special5
+		card: trade-camp-special6
+		card: trade-camp-special7
+		card: trade-camp-special8
+			
+	constant TRADE-CAMP-SPECIAL-DECK
+	TRADE-CAMP-SPECIAL-DECK var trade-camp-special-deck
+	TRADE-CAMP-SPECIAL-DECK shuffles to trade-camp-special-deck
+	
+defer trade-camp-draw-instead
+
+: trade-camp-special-draw
+	regiondef{ cityseeker? } if 0 else 50 then
+	%chance if
+		trade-camp-draw-instead
+	then;
+	trade-camp-special-deck depths 0= if TRADE-CAMP-SPECIAL-DECK shuffles to trade-camp-special-deck then drawcard
+;
+	
+: trade-camp1 "events/trade/trader-camp-region1.df" ; // 3 traders, two loot houses
+: trade-camp2 "events/trade/trader-camp-region2.df" ; // campfire, 3 traders in line, woods and graveyard
+: trade-camp3 "events/trade/trader-camp-region3.df" ; // campfire + 3 traders in square, woods at north
+: trade-camp4 "events/trade/trader-camp-region4.df" ; // campfire, gasbuy, 3 traders, middle road
+: trade-camp5 "events/trade/trader-camp-region5.df" ; // campfire, gasbuy, 4 traders, middle road
+: trade-camp6 "events/trade/trader-camp-region6.df" ; // 3 traders, loothouse
+: trade-camp7 "events/trade/trader-camp-region7.df" ; // 2 traders, weapon buyer, graveyard
+: trade-camp8 "events/trade/trader-camp-region8.df" ; // 3 trader houses
+: trade-camp9 "events/trade/trader-camp-region9.df" ; // Bridge to 2 loot houses, gasbuy, weaponbuy, 3 traders
+: trade-camp10 "events/trade/trader-camp-region10.df" ; // Yallmart with 3 traders, weapon buyer
+// FEMUR update
+: trade-camp11 "events/trade/trader-camp-region11.df" ; // The Fence of Values, 4 traders
+: trade-camp12 "events/trade/trader-camp-region12.df" ; // Ruined camp, special trader only + zombies
+: trade-camp13 "events/trade/trader-camp-region13.df" ; // One story barn with eggs, 3 traders, weapon buyer
+: trade-camp14 "events/trade/trader-camp-region14.df" ; // Bazaar with all trimmings and 5 traders
+: trade-camp15 "events/trade/trader-camp-region15.df" ; // House with 3 traders, magazine chance, gasbuy
+
+	deck-new
+		card: trade-camp1
+		card: trade-camp2 
+		card: trade-camp3
+		card: trade-camp4
+		card: trade-camp5
+		card: trade-camp6
+		card: trade-camp7
+		card: trade-camp8
+		card: trade-camp9
+		card: trade-camp10
+		card: trade-camp11
+		card: trade-camp12
+		card: trade-camp13
+		card: trade-camp14
+		card: trade-camp15
+		2 cards: trade-camp-special-draw		
+			
+	constant TRADE-CAMP-DECK
+	TRADE-CAMP-DECK var trade-camp-deck
+	TRADE-CAMP-DECK shuffles to trade-camp-deck
+	
+: trade-camp-draw
+	trade-camp-deck depths 0= if TRADE-CAMP-DECK shuffles to trade-camp-deck then drawcard
+; ' trade-camp-draw to trade-camp-draw-instead
+
+: gototradecamp 
+	empty // Preventing overflow from rarely blanking out a camp
+	road-trip-days nearcanada-day = if
+		"events/trade/trader-camp-final.df"
+	else
+		trade-camp-draw	
+	then	
+	$load-region to-mission 
+;
+
+: trade-draw
+	choice( "choice-block.7771880904436939019" i18n.id! "Visit Trader Camp" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gototradecamp
+	choice( "choice-block.13879890928188170221" i18n.id! "Ignore Traders" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+: trade-msg ($ "text-block.1187980293245883498" i18n.id! Thegroup 0 i18n.arg! .. " runs into a trading camp!" 0 i18n.strlit! $) i18n.fmt ;
+
+: near-last-day-warn
+	road-trip-days 3 + nearcanada-day = if 
+	"cyoa-title.3112614098856742255" i18n.id! "Getting Closer to Canada" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"Canada is close! This is the second to last chance to trade!" else trade-msg then +crtext foodamt
+;
+
+: last-day-warn 
+	road-trip-days nearcanada-day = if
+	"cyoa-title.4861739057980341946" i18n.id! "Last Shop Before Canada" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"This is the last chance to trade! Good luck!" else trade-msg then +crtext foodamt
+;
+
+: end-trade-draw 
+	cyoa-text! +cr foodamt trade-msg +crtext trade-draw 
+;
+
+cyoa: tradeevent
+	"cyoa-title.12754775940770607827" i18n.id! "Trading on the Death Road" 0 i18n.strlit! i18n.id@ cyoa-title!
+	road-trip-days 3 = if
+		"Outside of Canada, most of society and civilization has been destroyed. You can still find people engaging in trade, with preserved food being the new currency." 
+		end-trade-draw
+	then;
+	road-trip-days 6 = if
+		($ "text-block.5636330139291573908" i18n.id! Thegroup 0 i18n.arg! .. " feels a sense of dread. Something dangerous is coming. The road seems like it's getting steadily more crowded with the undead, and they're getting riled up." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		near-last-day-warn
+		trade-draw
+	then;
+	road-trip-days 9 = if
+		"cyoa-text.10309615607735657791" i18n.id! "The drive to Canada used to take a few days, at most. The apocalypse filled the roads with debris, hordes of zombies, and lots of stranded cars. It's now a long trip." 0 i18n.strlit! i18n.id@ cyoa-text!
+		last-day-warn
+		trade-draw
+	then;
+	road-trip-days 12 = if
+		($ "text-block.5042034050436315326" i18n.id! "The road trip continues. The sky starts to turn an ominous red, as if the universe wants " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " to fail." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		near-last-day-warn
+		trade-draw
+	then;
+	road-trip-days 15 = if
+		($ "text-block.6063604979676244327" i18n.id! "An enormous army of undead shambles around the carnage that surrounds the border to Canada. Many have tried to get through. Most only succeed in having their bodies added to the horde.
+		Maybe " 0 i18n.strlit! .. yourteam 0 i18n.arg! .. " will be different..." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		last-day-warn
+		trade-draw
+	then;
+	road-trip-days 24 = if
+		($ "text-block.6650033107940967061" i18n.id! "It's been a very long and winding road to Canada. " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " is now only a couple days away!" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		near-last-day-warn
+		trade-draw
+	then;
+	road-trip-days 25 = if
+		($ "text-block.16823227852843365434" i18n.id! "The end is in sight. At the end of this very long road is a massive amount of zombies, the natural end result of the hordes getting a little bigger every few days of travel.
+		Maybe " 0 i18n.strlit! .. yourteam 0 i18n.arg! .. " can make it!" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		last-day-warn
+		trade-draw
+	then;
+	50 %chance if
+		($ "text-block.4092538432524003884" i18n.id! Thegroup 0 i18n.arg! .. " is driving down a long stretch of road. No threats on the horizon, but not much else of interest, either. " 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.10010974919166235888" i18n.id! Thegroup 0 i18n.arg! .. " continues making progress along the Death Road. As long as one person remains alive, the dream of Canada lives on." 0 i18n.strlit! $) i18n.fmt
+	then cyoa-text!
+	+cr foodamt
+	($ "text-block.11404219156516440335" i18n.id! "Unexpectedly, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " finds someone " 1 i18n.strlit! .. gthey 1 i18n.arg! .. " can trade with: " 2 i18n.strlit! $) i18n.fmt
+		+crtext trade-draw
+	
+;
+
+} }

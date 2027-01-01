@@ -1,0 +1,47 @@
+	: WOODWOMAN-oneline1 "colon-def.9420192309654065033" i18n.id! "My log says that we'll make it to Canada." 0 i18n.strlit! ;
+	: WOODWOMAN-oneline2 "colon-def.1103865615648851361" i18n.id! "My log says great danger lies ahead!" 0 i18n.strlit! ;
+	: WOODWOMAN-oneline3 "colon-def.16165317065996035809" i18n.id! "My log says to be careful." 0 i18n.strlit! ;
+	: WOODWOMAN-oneline4 "colon-def.5656893394216503269" i18n.id! "My log says we can't let our petty squabbles drive us apart." 0 i18n.strlit! ;
+	: WOODWOMAN-oneline5 "colon-def.6269096294559549886" i18n.id! "My log says we have to keep our morale up." 0 i18n.strlit! ;
+	: WOODWOMAN-oneline6 "colon-def.4553313542690954989" i18n.id! "My log says he wants more space in the car." 0 i18n.strlit! ;
+	: WOODWOMAN-oneline7 "colon-def.3473319033531687918" i18n.id! "My log says we should collect more logs, for future battles." 0 i18n.strlit! ;
+	: WOODWOMAN-oneline8 "colon-def.8986985684502488016" i18n.id! "My log says fire weapons are too dangerous." 0 i18n.strlit! ;
+	: WOODWOMAN-oneline9 "colon-def.6387932525451420330" i18n.id! "My log says he wants to splatter some zombies." 0 i18n.strlit! ;
+	: WOODWOMAN-oneline10 "colon-def.3435460278074556939" i18n.id! "My log says we should focus on training our strength and fitness." 0 i18n.strlit! ;
+	: WOODWOMAN-oneline11 "colon-def.14123957365370599854" i18n.id! "My log says we should try to use more blunt weapons." 0 i18n.strlit! ;
+	: WOODWOMAN-oneline12 "colon-def.2617712943614754107" i18n.id! "My log says chainsaws use up too much gas to be effective." 0 i18n.strlit! ;
+	: WOODWOMAN-oneline13 "colon-def.17397105632692175468" i18n.id! "My log will defend me, don't worry about us." 0 i18n.strlit! ;
+	: WOODWOMAN-oneline14 "colon-def.10167532337410339090" i18n.id! "My log says there is a log out there even more mighty than he." 0 i18n.strlit! ;
+
+	deck-new
+		card: WOODWOMAN-oneline1
+		card: WOODWOMAN-oneline2
+		card: WOODWOMAN-oneline3
+		card: WOODWOMAN-oneline4
+		card: WOODWOMAN-oneline5
+		card: WOODWOMAN-oneline6
+		card: WOODWOMAN-oneline7
+		card: WOODWOMAN-oneline8
+		card: WOODWOMAN-oneline9
+		card: WOODWOMAN-oneline10
+		card: WOODWOMAN-oneline11
+		card: WOODWOMAN-oneline12
+		card: WOODWOMAN-oneline13
+		card: WOODWOMAN-oneline14
+	constant WOODWOMAN-ONELINERS
+	WOODWOMAN-ONELINERS var woodwoman-oneliners
+	WOODWOMAN-ONELINERS shuffles to woodwoman-oneliners
+
+: woodwoman-oneliner
+	woodwoman-oneliners depths 0= if WOODWOMAN-ONELINERS shuffles to woodwoman-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	16 cards: woodwoman-oneliner
+
+	constant BLURB-WOODWOMAN-DECK
+	BLURB-WOODWOMAN-DECK var blurb-woodwoman-deck
+	BLURB-WOODWOMAN-DECK shuffles to blurb-woodwoman-deck

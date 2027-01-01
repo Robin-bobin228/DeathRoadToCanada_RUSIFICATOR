@@ -1,0 +1,54 @@
+
+cyoa{
+
+cyoa-bridge: npc-bogan-recruit
+	cchar to recruitee goodfx clear-cyoa
+	($ "text-block.15954816610525252004" i18n.id! "He fwinks out his claws with a little " 0 i18n.strlit! .. "fwiiiiiink" 1 i18n.strlit! pbold .. " noise.
+	" 2 i18n.strlit! .. "Let's hit the road, BUB!" 3 i18n.strlit! pbold .. "
+		-- " 4 i18n.strlit! .. cname 0 i18n.arg! $) i18n.fmt text!
+	recruitee .strengthREV recruitee .fitnessREV
+	0.25 cchar .ai.wander_chance! 0 nearest .unseen!
+	team-count 3 > if
+		($ "text-block.10946759721416144364" i18n.id! rname 0 i18n.arg! .. " needs a surprising amount of room in the car. You'll have to get rid of someone:" 0 i18n.strlit! $) i18n.fmt +crtext ' recruit-replace cyoa-team-choice
+	else
+		recruited
+		choice( "choice-block.11169054230703912204" i18n.id! "You're my new best friend, " 0 i18n.strlit! .. rname 0 i18n.arg! .. "!" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then
+;
+
+cyoa: npc-bogan
+	"cyoa-title.12059628940974072997" i18n.id! "Fierce Small Hairy Man" 0 i18n.strlit! i18n.id@ cyoa-title!
+	interactee .character@ choosechar cicon
+	($ "text-block.8918919133562734497" i18n.id! "It looks like a small hairy man. Maybe some sort of new gnome species? It's weird that gnomes never were seen before the zombocalypse.
+	Sorry, I got off-topic." 0 i18n.strlit! $) i18n.fmt text!
+	($ "text-block.16888835878526730448" i18n.id! "What do you want, BUB?" 0 i18n.strlit! pbold .. "
+		-- " 1 i18n.strlit! .. cname 0 i18n.arg! $) i18n.fmt +crtext
+		choice( "choice-block.14723662501720239596" i18n.id! "Leave him alone for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.2969302983904933604" i18n.id! "Recruit him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: npc-bogan-recruit
+;
+
+}
+
+: .bogan args( char )
+	<- char .boganify
+	<- char cyoa{ ' npc-bogan cyoa! }
+	drop
+;
+
+locdef{
+		
+location
+		tags: bogan
+		max-rooms: 2
+		entry-tags: trashed
+		script: set-theme-house
+		pre-script: set-theme-house
+		
+		room-choice: trashed
+			room-weight: 10
+			room-count: 2
+			room-script: nad
+			room-post-script: still-npc .bogan
+			filter-only
+			
+}

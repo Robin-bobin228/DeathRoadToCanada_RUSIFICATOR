@@ -1,0 +1,833 @@
+// HERE WE GO AGAIN
+
+cyoa{ road{ 
+
+// camping event
+
+: OMENT-gymcamp-buff
+	50 %chance if .fitness++ else .strength++ then
+;
+
+cyoa-choice: OMENT-gymcamp-A
+	($ "text-block.9516998891259883897" i18n.id! Thegroup 0 i18n.arg! .. " gets a good workout in on the ancient, awkward gym equipment. The results seem a bit random." 0 i18n.strlit! $) i18n.fmt text!
+	numpets 0 > if "cyoa-text.7656107346236539068" i18n.id! "Even the animals work out!" 0 i18n.strlit! i18n.id@ +crtext then
+	chow_calc_anytime -2 * trunk-food+ 2 calendar-day+ goodfx
+	' OMENT-gymcamp-buff foreach-team-char
+;
+
+cyoa: OMENT-gymcamp
+	"cyoa-title.5438983896893770782" i18n.id! "The Great Indoors" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.8501940100842297588" i18n.id! Thegroup 0 i18n.arg! .. " camps out in a small gym." 0 i18n.strlit! $) i18n.fmt text! +cr fullcamp someicon
+		choice( "choice-block.2070688013106058422" i18n.id! "Leave the camp" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food chow_calc_anytime 2 * > if
+		($ "text-block.6201013841208115237" i18n.id! "The gym is full of ancient exercise equipment. " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " has no idea how to use any of it, but " 1 i18n.strlit! .. gthey 1 i18n.arg! .. " could stay a couple days to try to figure it out." 2 i18n.strlit! $) i18n.fmt +crtext
+			choice( "choice-block.4552026709096474775" i18n.id! "Work out for 2 days" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-gymcamp-A
+		then
+		
+;
+
+// bandit events
+
+// Chess Bandit
+
+: bandit-wager-pay
+	bandit-toll? if
+		bandit-toll-pay haggler-morale 
+	else
+		trunk-food 4 > if
+			eat-all bandit-ammomed2 haggler-morale			
+		else
+			bandit-ammomed 
+			// check if in car
+			vehicle.which@ 0 if
+				bandit-gas
+			else
+				bandit-gastank
+			then morale2-all
+		then
+	then
+;
+
+: bandit-wager
+	bandit-toll? if
+		($ "text-block.3928322999999545860" i18n.id! bandit-toll 0 i18n.arg! .. " food." 0 i18n.strlit! rbold $) i18n.fmt +text
+	else
+		trunk-food 4 > if
+			ezbandit? if 
+				($ "text-block.17356414559669282949" i18n.id! "the remainder of your food, and a quarter of your ammo and medical supplies." 0 i18n.strlit! rbold $) i18n.fmt 
+			else
+				($ "text-block.17036136327354579305" i18n.id! "the remainder of your food, and half of your ammo and medical supplies." 0 i18n.strlit! rbold $) i18n.fmt 
+			then +text
+		else
+			ezbandit? if
+				($ "text-block.13073696460150546615" i18n.id! "all your extra gas, and half of your ammo and medical supplies!" 0 i18n.strlit! rbold $) i18n.fmt
+			else
+				($ "text-block.10401045745317472383" i18n.id! "all of your ammo, medical supplies, and extra gas tanks!" 0 i18n.strlit! rbold $) i18n.fmt
+			then +text
+		then
+	then
+;
+
+cyoa-choice: OMENT-bandit-chess-go
+	cpet? cchar isgourmand? or if
+		($ "text-block.16546084503261121103" i18n.id! cname 0 i18n.arg! .. " starts eating the chess pieces!
+		The perfect opening move!" 0 i18n.strlit! .. "
+		YOU CAN'T DO THAT! YOU CAN'T DO THAT!" 1 i18n.strlit! pbold .. " shrieks the chessmaster. The game is postponed until the chess pieces 'pass'. Medical science says this will take about 20 years.
+		" 2 i18n.strlit! .. cname 1 i18n.arg! .. " feels extremely satisfied." 3 i18n.strlit! $) i18n.fmt text! goodfx morale3+
+	then;
+	cchar angrystrong? if
+		($ "text-block.11235782230114680866" i18n.id! cname 0 i18n.arg! .. " begins by picking up a Rook!" 0 i18n.strlit! $) i18n.fmt text!
+		($ "text-block.15374684043069434829" i18n.id! cname 0 i18n.arg! .. " then bellows " 0 i18n.strlit! .. "BOARD GAMES ARE FOR NEEEEERDS" 1 i18n.strlit! fbold .. " and flips the chessboard and its pieces with " 2 i18n.strlit! .. "INCREDIBLE FORCE! " 3 i18n.strlit! rbold .. cHe 1 i18n.arg! .. " flings " 4 i18n.strlit! .. chis 2 i18n.arg! .. " Rook right between the eyes of the chessmaster, knocking him out." 5 i18n.strlit! $) i18n.fmt +crtext attitudeREV strengthREV goodfx morale++all
+		($ "text-block.11628566696117109518" i18n.id! Thegroup 0 i18n.arg! .. " gets a free SHOTGUN and HUNTING RIFLE!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		1 WEAPON_HUNTING trunk.weapon+ 1 WEAPON_SHOTGUN trunk.weapon+
+		12 20 rnd trunk-rifle-shell+ 9 15 rnd trunk-shotgun-shell+
+	then;
+	cchar oblivious? if
+		($ "text-block.5921550020644724537" i18n.id! cname 0 i18n.arg! .. " claims to have never heard of chess." 0 i18n.strlit! $) i18n.fmt text!
+		($ "text-block.5193495325185882889" i18n.id! "What do you mean you've never heard of chess?" 0 i18n.strlit! rbold .. " says the chessmaster." 1 i18n.strlit! $) i18n.fmt +crtext
+		"cyoa-text.378166610856362842" i18n.id! "Never heard of it, sorry. Is it like Fortnite?" 0 i18n.strlit! i18n.id@ bbold +crtext
+		"cyoa-text.17193090819958976144" i18n.id! "JUST LEAVE!" 0 i18n.strlit! i18n.id@ rbold +crtext
+		witsattREV goodfx
+	then;
+	cchar grating? if
+		($ "text-block.15682281288909261334" i18n.id! cname 0 i18n.arg! .. " plays against the chessmaster in the most annoying way that " 0 i18n.strlit! .. che 1 i18n.arg! .. " can possibly muster. Nearly endless throat clearing, long pauses between every move, off-tune humming, zany catch phrases. The works!
+		The chessmaster gets so angry that he can't even think. " 1 i18n.strlit! .. cname 2 i18n.arg! .. " declares " 2 i18n.strlit! .. "Checkmate! Also, I don't even know how to play chess!" 3 i18n.strlit! pbold $) i18n.fmt text!
+		"cyoa-text-append.12115360624590883523" i18n.id! " The chessmaster is too mad to shoot straight!" 0 i18n.strlit! i18n.id@ +text
+		goodfx cool-it++ witsattREV morale++all
+		"cyoa-text.11926653266459095429" i18n.id! "*Using the above Cool It Strategem in Chess counted as an honorary Cool It Point" 0 i18n.strlit! i18n.id@ rbold +crtext
+	then;
+	ctemper- if
+		($ "text-block.14852531511487763249" i18n.id! cHe 0 i18n.arg! .. " loses " 0 i18n.strlit! .. chis 1 i18n.arg! .. " temper during the chess match. " 1 i18n.strlit! .. cHe 2 i18n.arg! .. " flips the board and attacks the chessmaster at close range." 2 i18n.strlit! $) i18n.fmt text! bitefx ouch--
+		"cyoa-text.15096525712169269170" i18n.id! "The chessmaster flees! He can't collect his winnings, as this scenario counts as a 'draw' in chess." 0 i18n.strlit! i18n.id@ +crtext temperREV
+	then;
+	($ "text-block.1726578784007199587" i18n.id! cname 0 i18n.arg! .. " tries " 0 i18n.strlit! .. chis 1 i18n.arg! .. " hardest, but can't win against the chessmaster." 1 i18n.strlit! $) i18n.fmt text!
+	bandit-wager-pay badfx
+;
+
+cyoa-bridge: OMENT-bandit-chess-pick4
+	someicon
+	"cyoa-text.7062309630085416882" i18n.id! "Who should challenge the chessmaster?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' OMENT-bandit-chess-go cyoa-team-choice
+;
+
+cyoa: OMENT-bandit-chess
+	"cyoa-title.16691375335029275481" i18n.id! "Chess Match for your LIFE" 0 i18n.strlit! i18n.id@ cyoa-title! image-chess-board
+	($ "text-block.15894132884779805456" i18n.id! Thegroup 0 i18n.arg! .. " meets a man who claims to be a travelling chess master. Armed to the teeth, he challenges the group to a " 0 i18n.strlit! .. "not optional" 1 i18n.strlit! bbold .. " game of chess!" 2 i18n.strlit! .. " If you lose, he demands " 3 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+		bandit-wager
+		"cyoa-text.5683181396980839287" i18n.id! "Who should challenge this chessmaster?" 0 i18n.strlit! i18n.id@ +crtext
+		team-count 3 > if
+			' OMENT-bandit-chess-go 2 #cyoa-team-choice
+			choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-bandit-chess-pick4
+		else
+			' OMENT-bandit-chess-go 3 #cyoa-team-choice
+		then
+		bandit-fight
+;
+
+// Anime Bandits
+
+: OMENT-anime-fancrush args( chara )
+	<- chara .trait@ "Anime Fan" $= if
+		<- chara .morale4-
+	then
+;
+
+: OMENT-bandit-megaloot
+	morale3+all 12 trunk-food+ 1 goodfx
+	5 WEAPON_SHURIKEN trunk.weapon+ 5 WEAPON_OTAKU trunk.weapon+
+	18 27 trunk-bullet+ 12 20 rnd trunk-rifle-shell+ 9 15 rnd trunk-shotgun-shell+
+	2 4 trunk-medical+
+	
+;
+
+cyoa-choice: OMENT-bandit-anime-coolit
+	cpet? if
+		($ "text-block.12214031869133072214" i18n.id! cname 0 i18n.arg! .. " farts at the very concept of anime. The anime bandits somehow get the message." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.9809595505383192245" i18n.id! cname 0 i18n.arg! .. " tells the anime bandits that " 0 i18n.strlit! .. "ANIME ISN'T REAL!
+	ALSO, COOL IT!" 1 i18n.strlit! pbold $) i18n.fmt then cyoa-text!
+	cool-it-7 if
+		($ "text-block.16853622163183436170" i18n.id! "This shakes the bandits to their very core.
+			" 0 i18n.strlit! .. "IT'S TRUE! WE'VE BEEN WASTING OUR LIVES!!" 1 i18n.strlit! rbold .. "
+			The anime bandits leave in great shame. A lot of their supplies are left behind!" 2 i18n.strlit! $) i18n.fmt +crtext
+			OMENT-bandit-megaloot cooled-it
+	else
+		cool-it++
+			($ "text-block.1850866730159120834" i18n.id! "The bandits don't take this well.
+			" 0 i18n.strlit! .. "NO! YOU'RE WRONG! STOP IT! STOP IT!!" 1 i18n.strlit! rbold .. "
+			The bandits all focus their weapons on " 2 i18n.strlit! .. cname 0 i18n.arg! .. "!" 3 i18n.strlit! $) i18n.fmt +crtext
+			ouch2- bitefx ' OMENT-anime-fancrush foreach-team-char
+	then attitudeREV witsREV 
+;
+
+: cguyorgirl
+	cchar .female@ if "girl" else "guy" then
+
+;
+
+cyoa-choice: OMENT-bandit-animefan
+	($ "text-block.17107450703294628899" i18n.id! cname 0 i18n.arg! .. " states a controversial, and somewhat disgusting opinion: " 0 i18n.strlit! .. "I like anime!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	($ "text-block.14681291397726600565" i18n.id! "Heh... Hey, this " 0 i18n.strlit! rbold .. cguyorgirl rbold 0 i18n.arg! .. "'s alright!" 1 i18n.strlit! rbold $) i18n.fmt +crtext
+	"cyoa-text.16711755441835835033" i18n.id! "The bandits let you pass!" 0 i18n.strlit! i18n.id@ +crtext goodfx morale++all
+;
+
+cyoa-choice: OMENT-bandit-animegirl
+	($ "text-block.110344701790836408" i18n.id! cname 0 i18n.arg! .. " booms out: " 0 i18n.strlit! .. "I AM ANIME! I AM ANIME INCARNATE!" 1 i18n.strlit! fbold $) i18n.fmt cyoa-text!
+	($ "text-block.11877072633515353157" i18n.id! "The bandits bow down as their object of worship walks the earth!" 0 i18n.strlit! .. " Please accept our offerings! We love anime!" 1 i18n.strlit! rbold $) i18n.fmt +crtext
+	OMENT-bandit-megaloot
+;
+
+cyoa-choice: OMENT-bandit-obliv
+	// Decided not to do this one, as it's not an option for trade-anime and this update seems to be getting a lot of Oblivious choices, anyway
+;
+
+: isanimefan? .trait@ "Anime Fan" $= ;
+: numanimefanfilt args( chara ) <- chara isanimefan? ;
+: numanimefans team-stack ' numanimefanfilt stack-filter nip ;
+
+: animefancheck
+	checkchar isanimefan?
+;
+
+: OMENT-animefancheck
+	checkchar .trait@ "Anime Fan" $= checkchar
+;
+
+: cyoa-animefan-choice team-stack gourmandfilt cyoa-char-stack-choice ;
+
+: stpick-anime
+	62 stpick if true then;
+	63 stpick if true then;
+	64 stpick if true then;
+	65 stpick if true then;
+	false
+;
+
+cyoa: OMENT-bandit-anime
+	"cyoa-title.1531418289100408218" i18n.id! "The Anime Bandits" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.16732590969279471775" i18n.id! "Bandits are guarding a narrow section of the road. They are dressed in ridiculous anime outfits.
+	" 0 i18n.strlit! .. "In order for you to pass, they want " 1 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+		numanimefans 0 > if
+			' animefancheck pick-team-char 0= if false then; pickchar true if choosechar then
+			cchar charchoice( "choice-block.16997007341426239840" i18n.id! ": I like anime!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-bandit-animefan
+		then
+		most-grating if
+			charchoice( "choice-block.18024368835922524825" i18n.id! " tells Bandits ANIME ISN'T REAL" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: OMENT-bandit-anime-coolit
+		then
+		(* most-oblivious if
+			charchoice( "choice-block.2271792474489832206" i18n.id! ": What's an anime?" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-bandit-obliv
+		then  *)
+		stpick-anime if
+			charchoice( "choice-block.8933345772256323586" i18n.id! ":" 0 i18n.strlit! .. " I AM ANIME" 1 i18n.strlit! fbold $) i18n.fmt ($ swap )choice: OMENT-bandit-animegirl
+		then
+		bandit-demand-fight
+;
+
+// common events
+
+// The Sphinx
+
+
+
+// Precognition - Seeing the Future
+
+cyoa-choice: OMENT-thirdeye-A
+	($ "text-block.1163528116354501221" i18n.id! "True to the prophecy, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " finds a small cache of supplies a little later in the day!" 1 i18n.strlit! $) i18n.fmt text!
+	homesearch1 ammosearch1 goodfx
+;
+
+cyoa-choice: OMENT-thirdeye-B
+	($ "text-block.13474610661472942428" i18n.id! "True to the prophecy, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " learns an important life lesson brought on by hallucinations. These were caused from " 1 i18n.strlit! .. chim 1 i18n.arg! .. " also eating a can of mystery meat." 2 i18n.strlit! $) i18n.fmt text!
+	sting-- badfx
+	// cchar statmod{ .sick }
+	// ($ "text-block.15839262984284328322" i18n.id! cname 0 i18n.arg! .. " is sick, with lower fitness and morale until resting!" 0 i18n.strlit! rbold $) i18n.fmt +crtext
+	// Commented the sickness mod out because it's really harsh
+	morale--
+	33 %chance if 
+		medical++
+	else
+		50 %chance if shooting++ else mechanic++ then
+	then
+;
+
+// other side of this is in locplan.df, this lets you call locplan events in cyoa events
+defer innereventdefer
+
+: surprise-location innereventdefer
+	"cyoa-title.1508004292965433414" i18n.id! "Surprise Location!" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.9642201992250989564" i18n.id! "While driving on the Death Road, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " stumbles into an unexpected location: " 1 i18n.strlit! $) i18n.fmt text! ;
+
+cyoa-choice: OMENT-thirdeye-C
+	solo if
+		($ "text-block.9468103593492695160" i18n.id! "True to the prophecy, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " stubs " 1 i18n.strlit! .. chis 1 i18n.arg! .. " toe." 2 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.14847874851704698353" i18n.id! "True to the prophecy, in a series of freak accidents, the entire group stubs their respective toes." 0 i18n.strlit! $) i18n.fmt
+	then text!
+		sting--all morale--all bitefx badfx
+	($ "text-block.1590065283071924140" i18n.id! "Right after, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " unexpectedly stumbles into a dangerous location!" 1 i18n.strlit! $) i18n.fmt +crtext
+	' surprise-location stack-road-action
+;
+
+cyoa: OMENT-thirdeye
+	"cyoa-title.11875782462365222369" i18n.id! "Seeing the Future" 0 i18n.strlit! i18n.id@ cyoa-title! image-third-eye choosehuman badfx
+	($ "text-block.11730683512052548552" i18n.id! cname 0 i18n.arg! .. " hallucinates after eating a can of mystery meat. It was probably cat food." 0 i18n.strlit! $) i18n.fmt text!
+		sting-- morale--
+	($ "text-block.1482471176381037263" i18n.id! "This somehow opens up " 0 i18n.strlit! .. chis 0 i18n.arg! .. " 'third eye'" 1 i18n.strlit! rbold .. ", granting a temporary moment of " 2 i18n.strlit! .. "PRECOGNITION" 3 i18n.strlit! fbold .. "! " 4 i18n.strlit! .. cname 1 i18n.arg! .. " sees the future:" 5 i18n.strlit! $) i18n.fmt +crtext
+		choice( "choice-block.5963589604410874338" i18n.id! I-or-We 0 i18n.arg! .. "will find something good!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-thirdeye-A
+		choosehuman cchar charchoice( "choice-block.3407483515724857329" i18n.id! " will learn something important!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-thirdeye-B
+		choice( "choice-block.16701778236115011276" i18n.id! I-or-We 0 i18n.arg! .. "will face great danger!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-thirdeye-C
+;
+
+// Dead End Detour
+
+cyoa-choice: OMENT-deadend-A
+	"cyoa-title.14164761752722021031" i18n.id! "The Long Detour" 0 i18n.strlit! i18n.id@ cyoa-title! image-dead-end
+	($ "text-block.4969860869768224045" i18n.id! Thegroup 0 i18n.arg! .. " starts the long detour." 0 i18n.strlit! $) i18n.fmt text!
+	detour-roll
+	car-mpg 0 > if 
+		"cyoa-text.4630417389545558971" i18n.id! "The second leg of the detour begins." 0 i18n.strlit! i18n.id@ +crtext
+		detour-roll
+	then
+	($ "text-block.10444111662401697361" i18n.id! "The long detour ends, and " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " reaches an area that seems like it may be good for looting..." 1 i18n.strlit! $) i18n.fmt +crtext
+	' innereventdefer stack-road-action
+;
+
+cyoa: OMENT-deadend
+	"cyoa-title.10389474754971454913" i18n.id! "Dead End Detour" 0 i18n.strlit! i18n.id@ cyoa-title! image-dead-end
+	($ "text-block.16154769457040313168" i18n.id! Thegroup 0 i18n.arg! .. " gets confused by the route becoming a maze of blocked roads. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " arrive" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " at a dead end." 2 i18n.strlit! $) i18n.fmt text!
+	vehicle.which@ 0 = if
+		($ "text-block.4163120011319348451" i18n.id! gThey 0 i18n.arg! .. " get lost for a full day, until finally finding an alternate route. " 0 i18n.strlit! $) i18n.fmt +crtext
+		+cr fullcamp heal-event
+	then;
+	($ "text-block.14338439940720080813" i18n.id! gHis 0 i18n.arg! .. " choices are now between a detour, or a longer detour that may lead to loot. " 0 i18n.strlit! $) i18n.fmt +crtext
+	vehicle.which@ 0 > if
+		($ "text-block.18427175520500464074" i18n.id! gThey 0 i18n.arg! .. " could also ditch the car to continue on foot." 0 i18n.strlit! $) i18n.fmt +text
+	then
+		choice( "choice-block.6233200024941932066" i18n.id! "Take a detour" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car-detour
+		choice( "choice-block.1008278309159793774" i18n.id! "Take the longer detour" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-deadend-A
+	vehicle.which@ 0 > if choice( "choice-block.5977029318820862087" i18n.id! "Ditch the car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car-abandoned then
+;
+
+// Lone Dog
+// Items currently placeholder: the same as the Steal from Cardboard Man event
+
+0 value OMENT-lonedogprize
+
+: lonedogprize
+	OMENT-lonedogprize case
+		1 of "NIGHTSTICK" endof
+		2 of "SHOTGUN" endof
+		3 of "RIFLE" endof
+		4 of "DOLT45 REVOLVER" endof
+		5 of "FIRE AXE" endof
+		6 of "SNUBNOSE REVOLVER" endof
+	endcase
+;
+
+: lonedogget
+	OMENT-lonedogprize case
+		1 of 1 WEAPON_NIGHTSTICK endof
+		2 of 8 trunk-shotgun-shell+ 1 WEAPON_SHOTGUN endof
+		3 of 12 trunk-rifle-shell+ 1 WEAPON_RIFLE endof
+		4 of 6 trunk-bullet+ 1 WEAPON_DOLT endof
+		5 of 1 WEAPON_FIRE endof
+		6 of 6 trunk-bullet+ 1 WEAPON_SNUBNOSE endof
+	endcase
+;
+
+cyoa-choice: OMENT-lonedog-go
+	($ "text-block.8729154106255760417" i18n.id! cname 0 i18n.arg! .. " approaches the dog." 0 i18n.strlit! $) i18n.fmt text!
+	cchar isdogpal? if
+		($ "text-block.3416697471865894016" i18n.id! pname 0 i18n.arg! .. " uses every bit of " 0 i18n.strlit! .. phis 1 i18n.arg! .. " DOG PSYCHOLOGY. This involves picking up some garbage off the ground, acting really excited about it, and then stepping away from the garbage." 1 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.17035385079347279308" i18n.id! cname 0 i18n.arg! .. " steals the dog's precious " 0 i18n.strlit! .. lonedogprize rbold 1 i18n.arg! .. " while it is distracted!" 1 i18n.strlit! $) i18n.fmt +crtext
+		lonedogget trunk.weapon+ goodfx
+	then;
+	cloyalty- if
+		($ "text-block.6558618157576977323" i18n.id! cHe 0 i18n.arg! .. " plans to attack the dog. The dog senses this malevolent intent, and runs.
+		" 0 i18n.strlit! .. cname 1 i18n.arg! .. " chases it, and doesn't see a lone zombie in the area until " 1 i18n.strlit! .. che 2 i18n.arg! .. " practically runs into it." 2 i18n.strlit! $) i18n.fmt +crtext loyaltyREV ouch-- bitefx
+	then;
+	cchar oblivious? if
+		($ "text-block.6402769011552320336" i18n.id! cHe 0 i18n.arg! .. " frolics with the old dog, and they both have a lot of fun and get some good exercise. However, " 0 i18n.strlit! .. cname 1 i18n.arg! .. " completely forgets about the " 1 i18n.strlit! .. lonedogprize rbold 2 i18n.arg! .. "!" 2 i18n.strlit! $) i18n.fmt +crtext witsattREV goodfx morale2+ fitness++
+	then;
+	cattitude+ ctemper+ or if
+		($ "text-block.15546671192304174099" i18n.id! "The dog runs away from " 0 i18n.strlit! .. chim 0 i18n.arg! .. " for quite awhile, but " 1 i18n.strlit! .. che 1 i18n.arg! .. " keeps at it!" 2 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.13525511262335939192" i18n.id! cname 0 i18n.arg! .. " steals the dog's precious " 0 i18n.strlit! .. lonedogprize rbold 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt +crtext
+	lonedogget trunk.weapon+ goodfx
+	ctemper+ if temperREV then cattitude+ if attitudeREV then
+	then;
+	cwits+ if
+		($ "text-block.14028562168133698508" i18n.id! cHis 0 i18n.arg! .. " clever tricks are no match for the dog's simple, singleminded tactics of pick up thing, run a short distance, sit down, repeat." 0 i18n.strlit! $) i18n.fmt +crtext
+	then
+	($ "text-block.16921522017815679328" i18n.id! cHe 0 i18n.arg! .. " ends up chasing the dog for awhile, but eventually gets too frustrated and gives up!" 0 i18n.strlit! $) i18n.fmt +crtext morale-- cwits+ if witsREV then badfx
+;
+
+cyoa-choice: OMENT-lonedog-4
+	"cyoa-text.1474864485990221032" i18n.id! "Who should try to get the dog's toy?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' OMENT-lonedog-go cyoa-team-choice
+;
+
+cyoa: OMENT-lonedog
+	"cyoa-title.14302538124900877811" i18n.id! "The Dog and the Dinguses" 0 i18n.strlit! i18n.id@ cyoa-title! image-lone-dog
+	1 6 rnd to OMENT-lonedogprize
+	($ "text-block.15828214165715621572" i18n.id! "There's an old dog sitting across the road. It is near a " 0 i18n.strlit! .. lonedogprize rbold 0 i18n.arg! .. " lying on the ground. Whenever " 1 i18n.strlit! .. thegroup 1 i18n.arg! .. " tries to approach the dog, it picks up the object and runs a small distance away." 2 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.18024153863663139248" i18n.id! "Ignore the dog!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	solo if
+		soloer choosechar choice( "choice-block.3540739349225264396" i18n.id! "Try to get that item" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-lonedog-go
+	else
+		"cyoa-text.10007166160866426305" i18n.id! "Who should try to get the item?" 0 i18n.strlit! i18n.id@ +crtext
+		team-count 3 > if
+				' OMENT-lonedog-go 2 #cyoa-team-choice
+				choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-lonedog-4
+			else
+				' OMENT-lonedog-go 3 #cyoa-team-choice
+			then
+	then
+;
+
+// Cooking a Meal
+// This was going to be a dumbest check at first, but maybe that's too easy for getting fireproofing.
+// dumbest-pass if dumbest charchoice if I change my mind
+
+cyoa-choice: OMENT-cooking-gas
+	image-gas-can
+	($ "text-block.18125043557807908159" i18n.id! Thegroup 0 i18n.arg! .. " takes the gas from the generator. There wasn't much left, but every little bit helps.
+	Maybe there will be time for cooking later." 0 i18n.strlit! $) i18n.fmt text! 15 30 rnd trunk-gas+ goodfx
+;
+
+cyoa-choice: OMENT-cooking-full
+	image-cooking-on-fire
+	($ "text-block.2680080309135787638" i18n.id! Thegroup 0 i18n.arg! .. " eats an extra full meal, cooked in a kitchen and brimming with flavor!
+	What a morale booster! It's too bad that the next meal will be straight from a can." 0 i18n.strlit! $) i18n.fmt text!
+	food-required neg trunk-food+
+	goodfx morale3+all
+;
+
+cyoa-choice: OMENT-cooking-snack
+	image-cooking-on-fire
+	($ "text-block.14247329911232669011" i18n.id! Thegroup 0 i18n.arg! .. " eats a nice snack, one actually cooked in a kitchen! It's a rare break from eating straight out of cans.
+	What a morale booster!" 0 i18n.strlit! $) i18n.fmt text!
+	team-count neg trunk-food+
+	goodfx morale++all
+;
+
+: OMENT-cooking-megameal args( chara )
+	// 1.2 <- chara .scale.body.y!
+	1.3 <- chara .scale.body.x!
+	<- chara .vitality++ <- chara .health++ -1 STAT_DEXTERITY <- chara .bonus+
+;
+
+cyoa-choice: OMENT-cooking-gourmand
+	($ "text-block.9219208988770275921" i18n.id! cname 0 i18n.arg! .. " prepares a MEGA MEAL! The flavor is MEGA MAXIMIZED, not to mention the portions." 0 i18n.strlit! $) i18n.fmt text!
+	food-required 2 * neg trunk-food+
+	morale4+all goodfx
+	' OMENT-cooking-megameal foreach-team-char
+	($ "text-block.11721692027787853098" i18n.id! Thegroup 0 i18n.arg! .. " feels very solid after that meal, but so slow!" 0 i18n.strlit! $) i18n.fmt +crtext
+;
+
+: OMENT-cooking-burn args( chara )
+	<- chara isfireproof? not if
+		<- chara .ouch--
+	then
+;
+
+cyoa-choice: OMENT-cooking-fire
+	($ "text-block.11092943725450555648" i18n.id! cname 0 i18n.arg! .. " almost immediately sets the entire kitchen on fire by accident. NOW things are starting to get spicy!" 0 i18n.strlit! $) i18n.fmt text! badfx
+	' OMENT-cooking-burn foreach-team-char
+	cchar isfireproof? if
+		($ "text-block.9334397583937477823" i18n.id! cname 0 i18n.arg! .. " feels adequately spicy!" 0 i18n.strlit! $) i18n.fmt +crtext
+		morale++
+	else
+		ouch--
+		cchar alive? if
+			($ "text-block.12388182906271892257" i18n.id! cname 0 i18n.arg! .. " gets forged in the fires!
+			" 0 i18n.strlit! .. cHe 1 i18n.arg! .. " is now " 1 i18n.strlit! .. "mostly fireproof!" 2 i18n.strlit! fbold $) i18n.fmt +crtext
+			cchar statmod{ .fireproof } goodfx
+		else
+			"cyoa-text.5072387163085255186" i18n.id! "Maybe a little too spicy." 0 i18n.strlit! i18n.id@ +crtext
+		then;
+	then
+
+;
+
+cyoa: OMENT-cooking
+	"cyoa-title.12382633450404655069" i18n.id! "Cooking with Gas" 0 i18n.strlit! i18n.id@ cyoa-title! image-cooking-on-fire
+	($ "text-block.12334565022660042343" i18n.id! Thegroup 0 i18n.arg! .. " attempts to loot a restaurant. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " find" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " no food, but there's bunch of spices and a functioning kitchen, thanks to a gas generator!" 2 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.8238218668823971896" i18n.id! "Take Gas from Generator" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-cooking-gas
+		trunk-food team-count >= if
+			choice( "choice-block.9388257055111260203" i18n.id! "Cook a Snack - " 0 i18n.strlit! .. team-count 0 i18n.arg! .. " Food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-cooking-snack
+		then
+		trunk-food food-required >= if 
+			choice( "choice-block.3466348228305812289" i18n.id! "Cook a Meal - " 0 i18n.strlit! .. food-required 0 i18n.arg! .. " Food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-cooking-full
+		then
+		numgourmands 0 > trunk-food food-required 2 * >= and if
+			' gourmandcheck pick-team-char 0= if false then; pickchar true if choosechar then
+			cchar charchoice( "choice-block.8193170562121672603" i18n.id! ": Cook MEGA FEAST - " 0 i18n.strlit! .. food-required 2 * 0 i18n.arg! .. " Food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-cooking-gourmand
+		then
+		most-oblivious if
+			charchoice( "choice-block.12110377163001705919" i18n.id! ": Cook MEGA FEAST?" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-cooking-fire
+		then
+;
+
+// Maple Street
+
+cyoa-choice: OMENT-maplest-run
+	($ "text-block.15806001902998182547" i18n.id! Thegroup 0 i18n.arg! .. " runs as the angry mob pelts " 0 i18n.strlit! .. ghim 1 i18n.arg! .. " with rocks!" 1 i18n.strlit! $) i18n.fmt text!
+	sting--all
+	"cyoa-text.7294725074322300630" i18n.id! "But what hurts the most is the mean shouting." 0 i18n.strlit! i18n.id@ +crtext
+	morale--all badfx
+;
+
+cyoa-choice: OMENT-maplest-go
+	($ "text-block.17164216020075623185" i18n.id! cname 0 i18n.arg! .. " talks to the angry mob." 0 i18n.strlit! $) i18n.fmt text!
+	cpet? if
+		($ "text-block.14412663010170606192" i18n.id! cHe 0 i18n.arg! .. " can't talk, so instead " 0 i18n.strlit! .. che 1 i18n.arg! .. " spins around excitedly! How fun!
+		The mob forgets whatever their problem was." 1 i18n.strlit! $) i18n.fmt +crtext goodfx morale++all
+	then;
+	cchar grating? if
+		($ "text-block.7156034481422921062" i18n.id! cHe 0 i18n.arg! .. " screeches " 0 i18n.strlit! .. "YOU PEOPLE... ARE THE REAL ZOMBIES!" 1 i18n.strlit! pbold .. "
+		The people of Maple Street are thus made ashamed of their words and deeds.
+		" 2 i18n.strlit! .. Thegroup 1 i18n.arg! .. " is let through." 3 i18n.strlit! $) i18n.fmt +crtext witsattREV goodfx cool-it++
+	then;
+	cchar oblivious? if
+		($ "text-block.2640061918940440640" i18n.id! cHe 0 i18n.arg! .. " asks, " 0 i18n.strlit! .. "What's a zombie?" 1 i18n.strlit! pbold .. "
+		The mob is bewildered and exasperated by this.
+		After failing to explain ANYTHING to " 2 i18n.strlit! .. cname 1 i18n.arg! .. ", they decide the whole 'angry mob' thing is a waste of time. They put their pitchforks down and wander off. Hey, free pitchforks!" 3 i18n.strlit! $) i18n.fmt +crtext witsattREV goodfx 9 WEAPON_PITCHFORK trunk.weapon+
+	then;
+	cchar charming? if
+		($ "text-block.9612654767029136443" i18n.id! cHe 0 i18n.arg! .. " says, " 0 i18n.strlit! .. "Sorry about causing that zombie outbreak!" 1 i18n.strlit! pbold .. "
+		" 2 i18n.strlit! .. cname 1 i18n.arg! .. " winks.
+		That's all the mob really wanted. An apology.
+		" 3 i18n.strlit! .. cname 2 i18n.arg! .. " still gets beaten up, but it's a light beating." 4 i18n.strlit! $) i18n.fmt +crtext witsattREV sting-- bitefx goodfx
+	then;
+	ctemper- if
+	($ "text-block.13739968630594633251" i18n.id! cHe 0 i18n.arg! .. " loses " 0 i18n.strlit! .. chis 1 i18n.arg! .. " temper almost right away, and yells at the mob that THEY caused the zombie outbreak.
+		The angry mob and " 1 i18n.strlit! .. cname 2 i18n.arg! .. " shout at each other for a long time until they both storm off. Each side thinks they won the argument, and somehow, no one gets hurt." 2 i18n.strlit! $) i18n.fmt +crtext goodfx temperREV morale++
+	then;
+	cwits+ if
+		($ "text-block.11708918987890692866" i18n.id! cHe 0 i18n.arg! .. " expertly picks apart the mob's shouted accusations. The angry mob apologizes for saying mean things, and then beats " 0 i18n.strlit! .. cname 1 i18n.arg! .. " up for being a know-it-all.
+		" 1 i18n.strlit! .. cHe 2 i18n.arg! .. " still feels smug for being right." 2 i18n.strlit! $) i18n.fmt +crtext witsREV sting2- morale++ goodfx bitefx
+	then;
+	($ "text-block.4566192329429485324" i18n.id! "This goes very badly for " 0 i18n.strlit! .. chim 0 i18n.arg! .. "!" 1 i18n.strlit! $) i18n.fmt +crtext ouch-- sting-- morale-- bitefx badfx
+;
+
+cyoa-choice: OMENT-maplest-pick4
+	"cyoa-text.3281728138977316206" i18n.id! "Who reasons with the angry mob?" 0 i18n.strlit! i18n.id@ text!
+	' OMENT-maplest-go cyoa-team-choice
+;
+
+cyoa: OMENT-maplest
+	"cyoa-title.5042242725849987982" i18n.id! "The Monsters of Maple Street" 0 i18n.strlit! i18n.id@ cyoa-title! image-maple-street
+	($ "text-block.696925378576127205" i18n.id! Thegroup 0 i18n.arg! .. " stops on Maple Street, which has formed a fortified village to defend from zombies. Soon after, a mob gathers with pitchforks and torches, and blames " 0 i18n.strlit! .. thegroup 1 i18n.arg! .. " for the zombie outbreak!" 1 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.10177224835194432908" i18n.id! "Run away!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-maplest-run
+		solo if
+			soloer charchoice( "choice-block.11192253481998849771" i18n.id! ": Try to reason with them" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-maplest-go
+		then;
+		"cyoa-text.9990247206389147054" i18n.id! "Should someone try to reason with them?" 0 i18n.strlit! i18n.id@ +crtext
+	team-count 3 > if
+		' OMENT-maplest-go 2 #cyoa-team-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-maplest-pick4
+	else
+		' OMENT-maplest-go 3 #cyoa-team-choice
+	then	
+;
+
+// THE RIDDLE OF THE SPHINX
+
+cyoa-choice: OMENT-cat-go image-seat-cat
+	"cyoa-text.2005898178091741925" i18n.id! "CONGRATULATIONS, YOU HAVE SOLVED MY RIDDLE! " 0 i18n.strlit! i18n.id@ rbold text!
+	($ "text-block.14819376407979676050" i18n.id! "The cat then mauls " 0 i18n.strlit! .. solo if cname else "everyone" then 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt +text bitefx
+	solo if "cyoa-text.12392998582751678093" i18n.id! "In a rare act of mercy for a cat, it doesn't go for the kill." 0 i18n.strlit! i18n.id@ +crtext else ouch-- then 
+	sting--all
+	($ "text-block.7695050911699048385" i18n.id! "In the rest of the house, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " finds a big haul of loot!" 1 i18n.strlit! $) i18n.fmt +crtext
+		9 12 trunk-food+ 18 27 trunk-bullet+ 12 20 rnd trunk-rifle-shell+ 9 15 rnd trunk-shotgun-shell+
+		2 4 trunk-medical+
+	"cyoa-text.12609880677441821837" i18n.id! "The morale loss from getting mauled is perfectly counteracted by this." 0 i18n.strlit! i18n.id@ +crtext
+;
+
+0 stack 
+	"shove.14152147018580397520" i18n.id! "Uh... cardboard?" 0 i18n.strlit! i18n.id@ shove
+	"shove.11003661685559034732" i18n.id! "A mouse! That must be it!" 0 i18n.strlit! i18n.id@ shove
+	"shove.118635947183318174" i18n.id! "THE ANSWER..... IS MAN" 0 i18n.strlit! i18n.id@ shove
+	"shove.17655048367878928280" i18n.id! "I dunno, something gross?" 0 i18n.strlit! i18n.id@ shove
+	"shove.13241381679272638455" i18n.id! "... Cat food?" 0 i18n.strlit! i18n.id@ shove
+	"shove.4450658114484437671" i18n.id! "Is this a trick question? This is a trick question." 0 i18n.strlit! i18n.id@ shove
+	"shove.17353240497366746586" i18n.id! "You're the riddle! YOU'RE the riddle!" 0 i18n.strlit! i18n.id@ shove
+	"shove.6947681819759257605" i18n.id! "How should I know?!" 0 i18n.strlit! i18n.id@ shove
+value OMENT-catsayings-base
+OMENT-catsayings-base shuffles var OMENT-catsayings
+
+
+: OMENT-catsay 
+	OMENT-catsayings depths 0= if OMENT-catsayings-base shuffles to OMENT-catsayings then
+	pops nip
+;
+
+: OMENT-cat-choice-with-handler
+	// dup choice( over character# cyoa-choice-charid! swap .name@ )choice choosechar
+	dup charchoice( "choice-block.10846715331016379285" i18n.id! ": " 0 i18n.strlit! .. OMENT-catsay 0 i18n.arg! $) i18n.fmt ($ swap )choice choosechar
+	// dup cyoa-add-char-choice	
+	dup cyoa-choice-handler!
+;
+
+: OMENT-cat-handlers ' OMENT-cat-choice-with-handler foreach ;
+
+: OMENT-cat-choices2 ( ' cyoa-choice number -- )
+	#team-stack-shuffled
+	OMENT-cat-handlers
+	2drop
+;
+
+defer OMENT-cat-what
+
+: OMENT-cat-choices
+		choice( "choice-block.14990077027160157695" i18n.id! "What?" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-cat-what
+		' OMENT-cat-go team-count 4 < if team-count else 3 then OMENT-cat-choices2
+;
+
+: OMENT-cat-riddle
+	"cyoa-text-append.1460781896310857569" i18n.id! "WHAT DID I JUST EAT?
+	*NOTE: Whoever answers gets mauled extra hard!" 0 i18n.strlit! i18n.id@ rbold +text
+	OMENT-cat-choices
+;
+
+cyoa-choice: OMENT-cat-what_
+	image-seat-cat
+	($ "text-block.2737224419223699655" i18n.id! "The cat clears its throat and repeats the riddle:  " 0 i18n.strlit! $) i18n.fmt text!
+	OMENT-cat-riddle
+;
+
+last to OMENT-cat-what
+
+cyoa: OMENT-rare-cat
+	"cyoa-title.11601327109969635728" i18n.id! "The Riddle of the Sphinx" 0 i18n.strlit! i18n.id@ cyoa-title! image-seat-cat
+	($ "text-block.4352482599281691073" i18n.id! "When searching for loot in a ruined house, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " encounters a cat sitting in a mouldy chair.
+	The cat speaks from its throne! It's a riddle:  " 1 i18n.strlit! $) i18n.fmt text!
+		OMENT-cat-riddle
+;
+
+// SECRET DOCUMENTS, EXPOSED
+
+: OMENT-secretdoc-fail
+	($ "text-block.8604991770160557038" i18n.id! cname 0 i18n.arg! .. " tries to decipher the secret documents, but gets frustrated after awhile and gives up." 0 i18n.strlit! $) i18n.fmt text! badfx morale--
+;
+
+cyoa-choice: OMENT-secretdoc-go
+	cpet? if
+		($ "text-block.8030782356531860106" i18n.id! cname 0 i18n.arg! .. " just starts eating the papers.
+		I'm not sure what you were hoping for, here.
+		" 0 i18n.strlit! .. cname 1 i18n.arg! .. " is slightly pleased about solving this mystery." 1 i18n.strlit! $) i18n.fmt text! bitefx morale++
+	then;
+
+	cchar paranoid? if
+		($ "text-block.18209731837027560466" i18n.id! cname 0 i18n.arg! .. " gets PUMPED over the secret documents.
+		" 0 i18n.strlit! .. "Secret GOVERNMENT papers? Don't mind if I do!" 1 i18n.strlit! bbold $) i18n.fmt
+		($ "text-block.11608437968188372127" i18n.id! cname 0 i18n.arg! .. " claims the papers document a secret organization called " 0 i18n.strlit! .. "S*T*I*N*K*L*E" 1 i18n.strlit! bbold .. " whose goal was to create the Milk Duds shortage that lead to the zombocalype!
+		FINALLY, the truth has been revealed!" 2 i18n.strlit! $) i18n.fmt text! witsattREV morale3+ 
+		solo not if 
+			($ "text-block.6745120284414614848" i18n.id! "Absolutely no one believes what " 0 i18n.strlit! .. cname 0 i18n.arg! .. " is saying." 1 i18n.strlit! $) i18n.fmt +crtext
+			cchar morale--all-except
+		then
+	then;
+
+	cchar oblivious? if
+		($ "text-block.15121130741648904968" i18n.id! cname 0 i18n.arg! .. " almost instantly forgets what " 0 i18n.strlit! .. che 1 i18n.arg! .. " was doing and wanders off.
+		However, " 1 i18n.strlit! .. che 2 i18n.arg! .. " stumbles onto a small cache of supplies elsewhere in the office!" 2 i18n.strlit! $) i18n.fmt text!
+		homesearch1 witsattREV goodfx
+	then;
+	
+	cchar grating? if
+		($ "text-block.1766677704812938801" i18n.id! cname 0 i18n.arg! .. " tries to figure out the secret message for a little bit. Then " 0 i18n.strlit! .. che 1 i18n.arg! .. " frowns and halfheartedly writes " 1 i18n.strlit! .. "COOL IT!" 2 i18n.strlit! rbold .. " on one of the pieces of paper." 3 i18n.strlit! $) i18n.fmt text! witsattREV 
+		($ "text-block.5771362383149010800" i18n.id! cHe 0 i18n.arg! .. " just isn't feeling it today." 0 i18n.strlit! $) i18n.fmt +crtext
+		morale-- cool-it++ badfx
+	then;
+
+	cwits- if
+		OMENT-secretdoc-fail witsREV
+	then;
+
+	cmechanic+ cmedical+ and if
+		($ "text-block.9646644685227507345" i18n.id! cname 0 i18n.arg! .. " tries to decode the secret documents.
+		" 0 i18n.strlit! .. cHe 1 i18n.arg! .. " recognizes many patterns in the papers. These are blueprints! It's designs for a car that is powered by being on top of a giant zombie, made larger through a massive all-cheese diet and electrical zaps! Mad science!!" 1 i18n.strlit! $) i18n.fmt text!
+		morale3+ mechanic++ mechanicREV medical++ medicalREV goodfx
+	then;
+
+	cmechanic+ if
+		($ "text-block.15485630555038512514" i18n.id! cname 0 i18n.arg! .. " takes a crack at decoding the secret documents.
+		" 0 i18n.strlit! .. cHe 1 i18n.arg! .. " recognizes some patterns in the papers. These are blueprints! It's designs for an engine that runs off canned beans and expired cat food. Very interesting!" 1 i18n.strlit! $) i18n.fmt text!
+		morale2+ mechanic++ mechanicREV goodfx
+	then;
+	
+	cmedical+ if
+		($ "text-block.6125086915526637575" i18n.id! cname 0 i18n.arg! .. " attempts to decipher the secret documents.
+		" 0 i18n.strlit! .. cHe 1 i18n.arg! .. " figures out that these are actually medical papers. They are talking about a theory on how to possibly prevent future zombification through an all-cheese diet. Interesting!" 1 i18n.strlit! $) i18n.fmt text!
+		morale2+ medical++ medicalREV goodfx
+	then;
+	
+	ctemper- if
+		($ "text-block.6980414531698357414" i18n.id! cname 0 i18n.arg! .. " completely loses " 0 i18n.strlit! .. chis 1 i18n.arg! .. " patience while trying to decode the papers!
+		" 1 i18n.strlit! .. cHe 2 i18n.arg! .. " takes out " 2 i18n.strlit! .. chis 3 i18n.arg! .. " rage by kicking something. Unfortunately, that something was the heavy safe the papers came from." 3 i18n.strlit! $) i18n.fmt text!
+		temperREV bitefx sting-- morale2-
+	then;
+	
+	cwits+ if
+		($ "text-block.11380999572376818710" i18n.id! cname 0 i18n.arg! .. " decodes some of the secret documents!
+		The papers are full of incredibly dry technical jargon, so they're still unreadable. Still, " 0 i18n.strlit! .. cname 1 i18n.arg! .. " feels satisfied for decoding them." 1 i18n.strlit! $) i18n.fmt text!
+		witsREV goodfx morale++
+	then;
+	
+	OMENT-secretdoc-fail
+
+;
+
+cyoa-bridge: OMENT-secretdoc-pick
+	"cyoa-text.2976300000118038714" i18n.id! "Who should decipher these secret documents?" 0 i18n.strlit! i18n.id@ text!
+	' OMENT-secretdoc-go cyoa-human-choice
+
+;
+
+cyoa: OMENT-secretdoc
+	"cyoa-title.9009672249621861035" i18n.id! "Secret Documents" 0 i18n.strlit! i18n.id@ cyoa-title! image-secret-documents
+	($ "text-block.15259889069570945036" i18n.id! "While looking through an office building, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " finds a safe that has been left open. There's nothing in there but papers. The text is all jumbled and makes no sense.
+	They were locked up, they must be important! Who should decipher them?" 1 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.13235635349463568624" i18n.id! "Leave them alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	numhums 3 > if
+		' OMENT-secretdoc-go 2 #cyoa-team-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-secretdoc-pick
+	else
+		' OMENT-secretdoc-go cyoa-team-choice
+	then
+;
+
+// FACE THE WHEEL
+
+0 value OMENT-wheelspin
+
+: OMENT-wheelspintext
+	OMENT-wheelspin case
+		0 of badfx "DINGUS-DOO" endof
+		1 of badfx "HARD LABOR" endof
+		2 of goodfx "GIFT BASKET" endof
+		3 of goodfx "DANG IT" endof
+	endcase
+;
+
+: OMENT-thewheel-labor args( @ )
+	<- @ .cstrength+ if
+		<- @ .fitness++
+		<- @ .fitnessREV
+	then;
+	<- @ .strength++ 
+	<- @ .strengthREV
+;
+
+: OMENT-thewheel-hair args( @ )
+	<- @ dog? if
+		0 20 rnd <- @ .bodytype!
+	then;
+	<- @ ispet? if
+		0 17 rnd <- @ .bodytype!
+	then;
+	0 <- @ .hattype!
+	0 45 rnd <- @ .hairtype!
+;
+
+cyoa-choice: OMENT-thewheel-go
+	OMENT-wheelspintext cyoa-title! image-death-wheel
+	OMENT-wheelspin 0 = if
+		someicon
+		"cyoa-text.8593115475676739119" i18n.id! "The villagers start chanting. This seems bad..." 0 i18n.strlit! i18n.id@ text!
+		"cyoa-text.12307723203300934917" i18n.id! "DINGUS-DOO! DINGUS-DOO FOR YOU!" 0 i18n.strlit! i18n.id@ bbold +crtext
+		($ "text-block.14584490599793037809" i18n.id! "They change " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. "'s hairstyle" 1 i18n.strlit! .. gs 1 i18n.arg! .. " in a forced makeover. This seems mildly irritating!" 2 i18n.strlit! $) i18n.fmt +crtext ' OMENT-thewheel-hair foreach-team-char morale--all badfx
+	then;
+	OMENT-wheelspin 1 = if
+		($ "text-block.2422136279306787953" i18n.id! "The villagers sentence " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " to a week of hard labor in the Toilet Paper Factory!
+		It's grueling work, but at least they feed you. It's also good exercise!" 1 i18n.strlit! $) i18n.fmt text!
+		' OMENT-thewheel-labor foreach-team-char 7 calendar-day+ morale2-all goodfx
+	then;
+	OMENT-wheelspin 2 = if
+		($ "text-block.13562003171257555596" i18n.id! "The villagers present " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " with a tasteful gift basket! They don't want to do this, but they have to absolutely follow the will of " 1 i18n.strlit! .. "THE WHEEL" 2 i18n.strlit! rbold .. "
+		It's delightful!" 3 i18n.strlit! $) i18n.fmt text! morale++all homesearch1 goodfx
+	then;
+		($ "text-block.11818042705045043963" i18n.id! "DANG IT" 0 i18n.strlit! rbold .. "? That sounds really bad!" 1 i18n.strlit! $) i18n.fmt text!
+		($ "text-block.1344632649422794501" i18n.id! "DANG IT! Looks like we have to let " 0 i18n.strlit! bbold .. ghim bbold 0 i18n.arg! .. " go!" 1 i18n.strlit! bbold $) i18n.fmt +crtext
+		($ "text-block.7488576287676863559" i18n.id! "What a relief! Thanks, " 0 i18n.strlit! .. "THE WHEEL" 1 i18n.strlit! rbold .. "!" 2 i18n.strlit! $) i18n.fmt +crtext morale++all goodfx
+;
+
+: OMENT-thewheel-spin
+	"cyoa-text.4164910482345610615" i18n.id! "THE WHEEL spins... it stops at: " 0 i18n.strlit! i18n.id@ rbold +crtext
+	0 3 rnd to OMENT-wheelspin
+	OMENT-wheelspintext fbold +text
+;
+
+cyoa-choice: OMENT-thewheel-run
+	"cyoa-title.13630126099389195871" i18n.id! "RUN FOR IT" 0 i18n.strlit! i18n.id@ cyoa-title! image-death-wheel
+	($ "text-block.3083914457355233449" i18n.id! Thegroup 0 i18n.arg! .. " refuses to let " 0 i18n.strlit! .. ghis 1 i18n.arg! .. " fate be decided by some weird wheel!
+	" 1 i18n.strlit! .. gThey 2 i18n.arg! .. " decide" 2 i18n.strlit! .. g1s 3 i18n.arg! .. " to run for it, but " 3 i18n.strlit! .. gthey 4 i18n.arg! .. " must ditch the car during the escape." 4 i18n.strlit! $) i18n.fmt text!
+	car-abandon
+;
+
+
+
+: OMENT-thewheel-choices
+		choice( "choice-block.11343467747424833703" i18n.id! "Accept this fate" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-thewheel-go
+		choice( "choice-block.18078142702628248444" i18n.id! "Run away, but lose car!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-thewheel-run
+;
+
+cyoa-choice: OMENT-thewheel-again
+	"cyoa-title.4165193135349801497" i18n.id! "FACE THE WHEEL... AGAIN" 0 i18n.strlit! i18n.id@ cyoa-title! image-death-wheel
+	"cyoa-text.17112503724609681462" i18n.id! "Do-overs? How'd you know about our most sacred rule?
+	Well, fine, but you only get one!" 0 i18n.strlit! i18n.id@ bbold text!
+	OMENT-thewheel-spin OMENT-thewheel-choices
+;
+
+cyoa: OMENT-thewheel
+	"cyoa-title.5368783288914093413" i18n.id! "FACE THE WHEEL" 0 i18n.strlit! i18n.id@ cyoa-title! image-death-wheel
+	($ "text-block.3217223702174499961" i18n.id! Thegroup 0 i18n.arg! .. " stops at a small village. Rather than being a safe trading spot, things quickly take a bad turn with the locals. As punishment, they bring out..." 0 i18n.strlit! .. "THE WHEEL" 1 i18n.strlit! rbold $) i18n.fmt text!
+		OMENT-thewheel-spin
+		choice( "choice-block.4253732078682211734" i18n.id! "Demand do-overs!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: OMENT-thewheel-again
+		OMENT-thewheel-choices
+;
+
+// Blank
+(*
+cyoa-choice: OMENT--go
+
+;
+
+cyoa: OMENT-
+	"cyoa-title.3021839725951415992" i18n.id! "" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.15801628374258362215" i18n.id! " " 0 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.210545438009727287" i18n.id! " " 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.210545438009727287" i18n.id! " " 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+*)
+
+
+} }
+
+cyoa{ regiondef{
+
+} }
+
+// OMENTUM testing words
+
+: OMENTtest 
+	// 10 trunk-food+
+	// 3 0 #teamchar .wits! 
+	// 5 0 #teamchar .mechanical! 
+	// 5 0 #teamchar .medical! 
+	// 0 0 #teamchar .attitude!
+	// 3 1 #teamchar .wits! 
+	// 5 1 #teamchar .medical! 
+	// 5 1 #teamchar .mechanical! 
+	// 6 1 #teamchar .attitude!
+	// 0 0 #teamchar .strength! 0 0 #teamchar .composure!
+	// "Anime Fan" 1 #teamchar .trait!
+	// 0 #teamchar .animeify
+	road{ OMENT-thewheel } 
+;
+
+
+: OMEN1 40 trunk-food+ "events/trade/trader-camp-region-special7.df" $load-region to-mission ;
+: OMEN2 "events/OPPmode.df" $load-region to-mission ;
+

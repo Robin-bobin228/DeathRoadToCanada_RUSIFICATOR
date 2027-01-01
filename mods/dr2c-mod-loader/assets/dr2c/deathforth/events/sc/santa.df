@@ -1,0 +1,37 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+cyoa{ road{
+
+cyoa: santa-despair
+	bully choosechar cicon
+	solo if 
+		"cyoa-title.17577178830808868473" i18n.id! "CHRISTMAS IS OVER FOREVER" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.14374093693169916025" i18n.id! cname 0 i18n.arg! .. ", alone and defeated, stops at an empty house. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " goes up the chimney, and is never seen again." 1 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+		decruit-bad-silent
+	then;
+	notcchar to victim
+	"cyoa-title.2204288588475155477" i18n.id! "THAT ONE TIM ALLEN MOVIE BASICALLY" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.17176633237884482371" i18n.id! cname 0 i18n.arg! .. " lies down on the road in a state of despair. In a freak accident, " 0 i18n.strlit! .. vname 1 i18n.arg! .. " runs " 1 i18n.strlit! .. chim 2 i18n.arg! .. " over with the car.
+	Due to the CURSE OF SAINT NICK, " 2 i18n.strlit! .. vname 3 i18n.arg! .. " is instantly turned into the new Santa." 3 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+		cchar .kill
+		3 victim .specialtype!		
+;
+
+cyoa: santa-camp
+	"cyoa-title.8407030212887603734" i18n.id! "The Night Before Christmas" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.762019766831842997" i18n.id! Thegroup 0 i18n.arg! .. " wakes up after a night of camping to find an extra Santa. " 0 i18n.strlit! .. gHe 1 i18n.arg! .. " decides to say nothing about this, and to pretend that nothing is wrong." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	char-gen to recruitee 4 recruitee .shooting! 0 recruitee .female! 6 recruitee .morale!  ricon
+	50 %chance if 
+		3 screcruit "Santa" recruitee .name! santajoins
+	else
+		4 screcruit "Evil Santa" recruitee .name! evilsantajoins
+	then
+	+cr fullcamp
+;
+
+} }
+
+

@@ -1,0 +1,49 @@
+
+events{
+road{
+
+
+
+(*
+		card: epic-loc
+		card: raredeck
+		card: raredeck
+		card: tradeevent-special
+*)
+
+
+deck-new
+	constant EPIC-DAY-CAMPING
+	
+	
+(*
+		card: locpick-rare
+	    card: raredeck
+		card: raredeck
+		card: raredeck
+*)
+
+	
+deck-new
+
+	constant EPIC-DAY-EVENTS
+	
+	
+(*
+		card: locpick-rare
+		card: raredeck
+		card: locpick-rare
+		card: raredeck
+*)
+	
+	
+deck-new
+
+	constant EPIC-DAY-NORMAL
+	
+
+} 
+}
+
+
+	

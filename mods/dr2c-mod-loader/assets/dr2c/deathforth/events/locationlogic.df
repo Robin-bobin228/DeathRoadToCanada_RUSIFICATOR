@@ -1,0 +1,184 @@
+uses locals.df
+
+
+road{
+
+	1 value temp-difficulty
+	0 value temp-aggro
+	1 value road-difficulty
+	1 value siege-duration
+	
+	0 value gas-drivemore
+	0 value gas-drove
+}
+
+12 value timeofday
+
+: aggrocheck road{ temp-aggro } ;
+
+: aggro 
+	aggrocheck 4 < if
+		road{ temp-aggro } region.zombie_aggro! 
+	else
+		3 region.zombie_aggro! 3 region.zombie_alertscale!
+	then
+;
+
+: difficulty road{ road-difficulty temp-difficulty } * * ;
+: 20diff aggro 20 difficulty ;
+: 10diff aggro 10 difficulty ;
+: 5diff aggro 5 difficulty ;
+: 2diff aggro 2 difficulty ;
+
+// sdiff just gets rid of the aggro for sieges, since siege-start puts that in anyway
+: 2sdiff 2 difficulty ; 
+: 5sdiff 5 difficulty ; 
+: 10sdiff 10 difficulty ;
+
+: halfrnd rnd 2 / ;
+
+: siege-endtime timeofday road{ siege-duration } + 0.5 + >int ;
+
+: swarmforecast "colon-def.1763622400021920272" i18n.id! 10diff 0 = if "Empty" 0 i18n.strlit! i18n.id@ then; 10diff 6 < if "Sparse" 1 i18n.strlit! i18n.id@ then; 10diff 10 < if "Mild" 2 i18n.strlit! i18n.id@ then; 10diff 13 < if "Moderate" 3 i18n.strlit! i18n.id@ then; 10diff 16 < if "Thick" 4 i18n.strlit! i18n.id@ then; 10diff 19 < if "Very Thick" 5 i18n.strlit! rbold i18n.id@ then; 10diff 22 < if "Very Thick!" 6 i18n.strlit! rbold i18n.id@ then; 10diff 24 < if "Very Thick!!" 7 i18n.strlit! rbold i18n.id@ then; 10diff 26 < if "Very Thick!!!" 8 i18n.strlit! rbold i18n.id@ then; 10diff 29 < if "Sardine Packed" 9 i18n.strlit! rbold i18n.id@ then; 10diff 32 < if "Sardine Packed!" 10 i18n.strlit! rbold i18n.id@ then; 10diff 35 < if "Sardine Packed!!" 11 i18n.strlit! rbold i18n.id@ then; 10diff 38 < if "Sardine Packed!!!" 12 i18n.strlit! rbold i18n.id@ then; 10diff 41 < if "Death Swarm" 13 i18n.strlit! fbold i18n.id@ then; 10diff 45 < if "Death Swarm!" 14 i18n.strlit! fbold i18n.id@ then; 10diff 49 < if "Death Swarm!!" 15 i18n.strlit! fbold i18n.id@ then; 10diff 54 < if "Death Swarm!!!" 16 i18n.strlit! fbold i18n.id@ then; 10diff 61 < if "Impossible" 17 i18n.strlit! fbold i18n.id@ then; 10diff 81 < if "NEARLY SOLID" 18 i18n.strlit! fbold i18n.id@ then; "COMPLETELY SOLID??!" 19 i18n.strlit! fbold i18n.id@ ;
+
+: timeforecast "colon-def.11541714095054336789" i18n.id! timeofday 1 < if "Midnight" 0 i18n.strlit! fbold i18n.id@ then; timeofday 5 < if "Before Dawn" 1 i18n.strlit! fbold i18n.id@ then; timeofday 7 < if "Daybreak" 2 i18n.strlit! i18n.id@ then; timeofday 9 < if "Morning" 3 i18n.strlit! i18n.id@ then; timeofday 11 < if "Late Morning" 4 i18n.strlit! i18n.id@ then; timeofday 12 = if "Noon" 5 i18n.strlit! i18n.id@ then; timeofday 13 < if "Near Noon" 6 i18n.strlit! i18n.id@ then; timeofday 14 < if "Afternoon" 7 i18n.strlit! i18n.id@ then; timeofday 17 < if "Late Afternoon" 8 i18n.strlit! i18n.id@ then; timeofday 19 < if "Near Sunset" 9 i18n.strlit! rbold i18n.id@ then; timeofday 21 < if "Nightfall" 10 i18n.strlit! rbold i18n.id@ then; timeofday 22 < if "After Dark" 11 i18n.strlit! rbold i18n.id@ then; timeofday 24 < if "Late Night" 12 i18n.strlit! fbold i18n.id@ then; "TIME TO BUY A NEW WATCH" 13 i18n.strlit! fbold i18n.id@ ;
+
+: aggroforecast "colon-def.7240203740188063354" i18n.id! aggrocheck 0 = if "Sluggish" 0 i18n.strlit! i18n.id@ then; aggrocheck 1 = if "Calm" 1 i18n.strlit! i18n.id@ then; aggrocheck 2 = if "Irritated" 2 i18n.strlit! rbold i18n.id@ then; aggrocheck 3 = if "Hunting" 3 i18n.strlit! rbold i18n.id@ then; aggrocheck 4 = if "Mega-Cheesed" 4 i18n.strlit! fbold i18n.id@ then; "DIE!!!" 5 i18n.strlit! fbold i18n.id@ ;
+
+: zforetext
+	($ "text-block.2718051335931154703" i18n.id! "Your zombie forecast is:
+		SWARM SIZE: " 0 i18n.strlit! pbold .. swarmforecast 0 i18n.arg! .. "
+		AGGRESSION: " 1 i18n.strlit! pbold .. aggroforecast 1 i18n.arg! .. "
+		CURRENT TIME: " 2 i18n.strlit! pbold .. timeforecast 2 i18n.arg! $) i18n.fmt +crtext
+;
+
+: zfore-music
+	10diff 19 < if 
+		easy-music-load
+	else
+		hard-music-load
+	then
+;
+
+: dusk-music-setup mission{ ' dusk-music to main-event-mission-dusk } ;
+
+: zforetext-short
+	($ "text-block.17825114862379610578" i18n.id! "Your zombie forecast is:
+		SWARM SIZE: " 0 i18n.strlit! pbold .. swarmforecast 0 i18n.arg! .. "   AGGRESSION: " 1 i18n.strlit! pbold .. aggroforecast 1 i18n.arg! .. "
+		CURRENT TIME: " 2 i18n.strlit! pbold .. timeforecast 2 i18n.arg! $) i18n.fmt +crtext
+;
+
+// OMENTUM: Added zforecast-short and zforetext-short just to have a shorter option for canada-crossing
+
+: zforecast-short locals( tdiff timeset aggro )
+	-> aggro -> timeset -> tdiff
+	<- timeset to timeofday
+	<- aggro road{ to temp-aggro }
+	<- tdiff road{ to temp-difficulty }
+		
+	zforetext-short	
+	zfore-music
+;
+
+: zforecast locals( tdiff timeset aggro ) // 0 9 3 -- for no zombies, 9 o'clock, 3 aggro
+	-> aggro -> timeset -> tdiff
+	<- timeset to timeofday
+	<- aggro road{ to temp-aggro }
+	<- tdiff road{ to temp-difficulty }
+		
+	zforetext	
+	zfore-music
+;
+
+: siegeforecast "colon-def.3527649536522659691" i18n.id! 10diff 0 = if "Empty" 0 i18n.strlit! i18n.id@ then; 10diff 12 < if "Mild" 1 i18n.strlit! i18n.id@ then; 10diff 15 < if "Moderate" 2 i18n.strlit! i18n.id@ then; 10diff 17 < if "Large" 3 i18n.strlit! i18n.id@ then; 10diff 19 < if "Very Large" 4 i18n.strlit! rbold i18n.id@ then; 10diff 20 < if "Very Large!" 5 i18n.strlit! rbold i18n.id@ then; 10diff 21 < if "Very Large!!" 6 i18n.strlit! rbold i18n.id@ then; 10diff 22 < if "Very Large!!!" 7 i18n.strlit! rbold i18n.id@ then; 10diff 24 < if "Massive" 8 i18n.strlit! rbold i18n.id@ then; 10diff 25 < if "Massive!" 9 i18n.strlit! rbold i18n.id@ then; 10diff 26 < if "Massive!!" 10 i18n.strlit! rbold i18n.id@ then; 10diff 27 < if "Massive!!!" 11 i18n.strlit! rbold i18n.id@ then; 10diff 29 < if "Overwhelming" 12 i18n.strlit! rbold i18n.id@ then; 10diff 31 < if "Overwhelming!" 13 i18n.strlit! rbold i18n.id@ then; 10diff 33 < if "Overwhelming!!" 14 i18n.strlit! rbold i18n.id@ then; 10diff 35 < if "Overwhelming!!!" 15 i18n.strlit! rbold i18n.id@ then; 10diff 37 < if "Undead Flood" 16 i18n.strlit! fbold i18n.id@ then; 10diff 39 < if "Undead Flood!" 17 i18n.strlit! fbold i18n.id@ then; 10diff 41 < if "Undead Flood!!" 18 i18n.strlit! fbold i18n.id@ then; 10diff 43 < if "Undead Flood!!!" 19 i18n.strlit! fbold i18n.id@ then; 10diff 45 < if "Army of Death" 20 i18n.strlit! fbold i18n.id@ then; 10diff 47 < if "Army of Death!" 21 i18n.strlit! fbold i18n.id@ then; 10diff 49 < if "Army of Death!!" 22 i18n.strlit! fbold i18n.id@ then; 10diff 51 < if "Army of Death!!!" 23 i18n.strlit! fbold i18n.id@ then; 10diff 53 < if "Army of Death!!!!" 24 i18n.strlit! fbold i18n.id@ then; 10diff 55 < if "Army of Death!!!!!" 25 i18n.strlit! fbold i18n.id@ then; "NO HOPE" 26 i18n.strlit! fbold i18n.id@ ;
+
+: siegeduration road{ siege-duration } ;
+
+: siegetime "colon-def.9036302938859299680" i18n.id! siegeduration 1 < if siegeduration .. " HOURS " 0 i18n.strlit! i18n.id@ then; siegeduration 1 = if "1 HOUR" 1 i18n.strlit! i18n.id@ then; siegeduration 2 <= if RED .. siegeduration .. " HOURS " 2 i18n.strlit! .. WHITE i18n.id@ then; 5 textclr$ .. siegeduration .. " HOURS " 3 i18n.strlit! .. 0 textclr$ i18n.id@ ;
+
+1.1 value siege-scalar // For quickly playing with siege difficulty
+
+: siegecast locals( sdiff timeset stime ) // 0 9 3 -- for no zombies, 9 o'clock, 3 hour siege
+	-> stime -> timeset -> sdiff
+	<- timeset to timeofday
+	<- stime road{ to siege-duration }
+	<- sdiff siege-scalar * road{ to temp-difficulty }
+	zfore-music
+	
+	($ "text-block.8389954037390674559" i18n.id! "SIEGE ALERT! THERE'S NO ESCAPE!" 0 i18n.strlit! fbold .. "
+		HORDE SIZE: " 1 i18n.strlit! pbold .. siegeforecast 0 i18n.arg! .. "
+		CURRENT TIME: " 2 i18n.strlit! pbold .. timeforecast 1 i18n.arg! .. "
+		SIEGE LENGTH: " 3 i18n.strlit! pbold .. siegetime 2 i18n.arg! $) i18n.fmt +crtext
+	
+;
+
+: isexplorer? statmod{ .explorer? } ;
+: numexplorer team-stack ' isexplorer? stack-filter ;
+: explorer? numexplorer 0 > ;
+
+: explorerdiscount
+	explorer? if drop
+		gstats{ perk-explorer } 3 >= if 2 - 
+			else gstats{ perk-explorer } 2 >= if 1 - then then
+	else 
+		drop 
+	then
+;
+: gas-drawcost 
+	road{ gas-drove 1 + car-guzzle 2 / explorerdiscount * } >int
+;
+: gas-reroll
+	road{ gas-drawcost -1 * trunk-gas+ -1 car-tune+ 1 to gas-drivemore }
+;
+
+: gas-drawchoice 
+	choice( "choice-block.17501103473121844995" i18n.id! "Drive to Another Location - " 0 i18n.strlit! .. gas-drawcost 0 i18n.arg! .. " gas" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: gas-reroll
+;
+
+0 stack
+"shove.15329302662208654406" i18n.id! "Ignore them" 0 i18n.strlit! i18n.id@ shove
+"shove.16410690438110664417" i18n.id! "Leave them behind" 0 i18n.strlit! i18n.id@ shove
+"shove.18078022154403807774" i18n.id! "Leave them be" 0 i18n.strlit! i18n.id@ shove
+"shove.10840222529702941499" i18n.id! "Pass them by" 0 i18n.strlit! i18n.id@ shove
+"shove.6255740853311333564" i18n.id! "Leave them" 0 i18n.strlit! i18n.id@ shove
+"shove.9142562246531451406" i18n.id! "Avoid them" 0 i18n.strlit! i18n.id@ shove
+"shove.10844007819433520184" i18n.id! "Drive past them" 0 i18n.strlit! i18n.id@ shove
+"shove.14679864131320974759" i18n.id! "Keep driving" 0 i18n.strlit! i18n.id@ shove
+"shove.1705425199963994700" i18n.id! "Keep driving past" 0 i18n.strlit! i18n.id@ shove
+constant skiptxtstack
+
+: skiptxt skiptxtstack shuffles pops nip ;
+: gas-skip 
+	choice( skiptxt pbold )choice
+;
+
+: explorerskip explorer? if drop 2 else drop 1 then ;
+
+// No explorer: 5, 10, 15, skip. 4 things seen, 30 gas cost total.
+// Explorer: 3, 6, 9, 12, skip. 5 things seen. 30 gas cost total.
+
+// Not used anymore, replaced by locpick in locplan.df
+// gas-draw is still called by many things, but is currently blank
+: gas-draw ;
+: gas-draw-noskip gas-draw ;
+
+(* Old system below
+
+: gas-draw-noskip
+	road{ gas-drove } 1 > if then;
+	trunk-gas gas-drawcost 1 - > if
+		gas-drawchoice
+	then;
+;
+
+: gas-draw
+	// road{ gas-drove } 1 > 80 %chance and if gas-skip then;
+	road{ gas-drove } explorerskip > if gas-skip then;
+	trunk-gas gas-drawcost 1 - > if
+		gas-drawchoice
+	else
+		gas-skip
+	then;
+;
+
+*)

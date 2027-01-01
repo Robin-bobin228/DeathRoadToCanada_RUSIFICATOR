@@ -1,0 +1,144 @@
+
+// Normal Santa deck
+
+: santa-hohoho
+	blurbslot 0= if // Conversation starter, then everyone in party responds
+		"blurbsay.17396807903593963588" i18n.id! "HO HO HO! HO HO HO! HO HO HO!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		50 %chance if
+			blurbslot 2 < if ($ "text-block.1888111124108923882" i18n.id! "SHUT UP, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt blurbsay
+			STAT_MORALE me .stat--
+			then
+		else
+			STAT_MORALE me .stat++
+		then
+	then
+;
+
+: santa-merrychristmas // Random first person, random single responder, stuff happens.
+	blurbslot 0= if
+		"blurbsay.14039704888250414327" i18n.id! "HO HO HO! MEEEEEERRY CHRISTMAS!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		50 %chance if
+			blurbslot 2 < if ($ "text-block.17315058198858220473" i18n.id! "CAN IT, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "!" 1 i18n.strlit! $) i18n.fmt blurbsay
+			then
+		else
+			STAT_MORALE me .stat++
+		then
+	then
+;
+
+	: SANTA-oneline1 "colon-def.15395058512946306474" i18n.id! "MERRY CHRISTMAS TO ALL!" 0 i18n.strlit! ;
+	: SANTA-oneline2 "colon-def.11321758215385365193" i18n.id! "LETS ALL GET MILK AND COOKIES AT THE NORTH POLE!" 0 i18n.strlit! ;
+	: SANTA-oneline3 "colon-def.12931982095982159562" i18n.id! "HO HO HO!" 0 i18n.strlit! ;
+	: SANTA-oneline4 "colon-def.14458895967986438728" i18n.id! "I HOPE EVERYONE'S BEEN GOOD THIS YEAR!" 0 i18n.strlit! ;
+	: SANTA-oneline5 "colon-def.15407030102099467454" i18n.id! "NOW DASH AWAY! DASH AWAY! DASH AWAY ALL!" 0 i18n.strlit! ;
+	: SANTA-oneline6 "colon-def.8947029482582345050" i18n.id! "ON, COMET! ON, CUPID! ON, DUNDER AND BLIXEM!" 0 i18n.strlit! ;
+	: SANTA-oneline7 "colon-def.10786992963601633043" i18n.id! "HO HO HO! HO HO HO!" 0 i18n.strlit! ;
+	: SANTA-oneline8 "colon-def.13809881572508159718" i18n.id! "HO, HO, HO!" 0 i18n.strlit! ;
+	: SANTA-oneline9 "colon-def.12143602569550163675" i18n.id! "THIS IS THE BEST CHRISTMAS EVER!" 0 i18n.strlit! ;
+	: SANTA-oneline10 "colon-def.4692445151824598217" i18n.id! "AND GOOD WILL TOWARDS MEN!" 0 i18n.strlit! ;
+
+	deck-new
+		card: SANTA-oneline1
+		card: SANTA-oneline2
+		card: SANTA-oneline3
+		card: SANTA-oneline4
+		card: SANTA-oneline5
+		card: SANTA-oneline6
+		card: SANTA-oneline7
+		card: SANTA-oneline8
+		card: SANTA-oneline9
+		card: SANTA-oneline10
+	constant SANTA-ONELINERS
+	SANTA-ONELINERS var santa-oneliners
+	SANTA-ONELINERS shuffles to santa-oneliners
+
+: santa-oneliner
+	santa-oneliners depths 0= if SANTA-ONELINERS shuffles to santa-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+
+	deck-new
+		card: santa-hohoho
+		card: santa-merrychristmas
+	10 cards: santa-oneliner
+
+	constant BLURB-SANTA-DECK
+	BLURB-SANTA-DECK var blurb-santa-deck
+	BLURB-SANTA-DECK shuffles to blurb-santa-deck
+	
+// END Normal Santa Deck
+	
+// Sad Santa Deck
+
+: santa-whocares
+	blurbslot 0= if
+		"blurbsay.9587921012392135574" i18n.id! "WHO EVEN CARES ABOUT CHRISTMAS ANYMORE? NOT ME..." 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if 
+			rnd5050 if ($ "text-block.16345076613322704230" i18n.id! "Santa, no! Don't give up!" 0 i18n.strlit! $) i18n.fmt blurbsay 
+			else
+				me .morale--
+			then
+		then
+	then
+;
+
+: santa-allover
+	blurbslot 0= if
+		"blurbsay.1010760835041869370" i18n.id! "CHRISTMAS IS OVER FOREVER! I'M CANCELLING CHRISTMAS FOREVER!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		50 %chance if
+			blurbslot 2 < if "blurbsay.14141665928685909204" i18n.id! "NO!" 0 i18n.strlit! i18n.id@ blurbsay then
+		then
+			me .morale--
+	then
+;
+
+	: SANTA-oneline1-sad "SAD CHRISTMAS! SAD CHRISTMAS!" ;
+	: SANTA-oneline2-sad "RUDOLPH WAS EATEN AND I'LL NEVER MAKE IT BACK TO THE NORTH POLE!" ;
+	: SANTA-oneline3-sad "MERRY CHRISTMAS, MORE LIKE MERRY FISHMAS!" ;
+	: SANTA-oneline4-sad "THIS DOESN'T LOOK LIKE CHRISTMAS TO ME..." ;
+	: SANTA-oneline5-sad "ho ho ... ho ..." ;
+	: SANTA-oneline6-sad "THERE'S NO HOPE LEFT IN OLD SANTA!" ;
+	: SANTA-oneline7-sad "NO MORE COOKIES FOR SANTA, EVER AGAIN!" ;
+	: SANTA-oneline8-sad "THIS IS ALL BECAUSE TOO MANY PEOPLE WERE NAUGHTY LAST YEAR!" ;
+	: SANTA-oneline9-sad "NO ONE EVEN DECORATES THE TREE ANYMORE! WHO CARES?" ;
+	: SANTA-oneline10-sad "... ho ho ho ..." ;
+
+	deck-new
+		card: SANTA-oneline1-sad
+		card: SANTA-oneline2-sad
+		card: SANTA-oneline3-sad
+		card: SANTA-oneline4-sad
+		card: SANTA-oneline5-sad
+		card: SANTA-oneline6-sad
+		card: SANTA-oneline7-sad
+		card: SANTA-oneline8-sad
+		card: SANTA-oneline9-sad
+		card: SANTA-oneline10-sad
+	constant SANTA-ONELINERS-SAD
+	SANTA-ONELINERS-SAD var santa-oneliners-sad
+	SANTA-ONELINERS-SAD shuffles to santa-oneliners-sad
+
+: santa-oneliner-sad
+	santa-oneliners-sad depths 0= if SANTA-ONELINERS-SAD shuffles to santa-oneliners-sad then
+	blurbslot 0= if
+		drawcard blurbsay
+		me .morale--
+	then
+;
+
+
+	deck-new
+		card: santa-whocares
+		card: santa-allover
+	10 cards: santa-oneliner-sad
+
+	constant BLURB-SANTA-DECK-SAD
+	BLURB-SANTA-DECK-SAD var blurb-santa-deck-sad
+	BLURB-SANTA-DECK-SAD shuffles to blurb-santa-deck-sad

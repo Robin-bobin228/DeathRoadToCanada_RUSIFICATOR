@@ -1,0 +1,39 @@
+	: KNIGHT-oneline1 "colon-def.1568486818401073955" i18n.id! "My quest is sacred and secret, from the king himself! I can't talk about it." 0 i18n.strlit! ;
+	: KNIGHT-oneline2 "colon-def.8591991488940764821" i18n.id! "I'm more or less invincible! What could go wrong?" 0 i18n.strlit! ;
+	: KNIGHT-oneline3 "colon-def.12326314042170285481" i18n.id! "With no squire, I just never take the armor off." 0 i18n.strlit! ;
+	: KNIGHT-oneline4 "colon-def.7444982500719689014" i18n.id! "May thou-est be successful in thine-est quest." 0 i18n.strlit! ;
+	: KNIGHT-oneline5 "colon-def.12734482008688515357" i18n.id! "No, I'm not LARPing. I'm a real knight!" 0 i18n.strlit! ;
+	: KNIGHT-oneline6 "colon-def.13938396171052628605" i18n.id! "The code of chivalry yet lives on!" 0 i18n.strlit! ;
+	: KNIGHT-oneline7 "colon-def.2090119854557701972" i18n.id! "This armor isn't great for long hikes. If only I still had a horse!" 0 i18n.strlit! ;
+	: KNIGHT-oneline8 "colon-def.13116002281867617938" i18n.id! "It would take a legion of the undead to get through my steel plate." 0 i18n.strlit! ;
+	: KNIGHT-oneline9 "colon-def.10074587658030550167" i18n.id! "The bards will sing of my adventures." 0 i18n.strlit! ;
+	: KNIGHT-oneline10 "colon-def.8128997873221395323" i18n.id! "Thanks for this jolly cooperation!" 0 i18n.strlit! ;
+
+	deck-new
+		card: KNIGHT-oneline1
+		card: KNIGHT-oneline2
+		card: KNIGHT-oneline3
+		card: KNIGHT-oneline4
+		card: KNIGHT-oneline5
+		card: KNIGHT-oneline6
+		card: KNIGHT-oneline7
+		card: KNIGHT-oneline8
+		card: KNIGHT-oneline9
+		card: KNIGHT-oneline10
+	constant KNIGHT-ONELINERS
+	KNIGHT-ONELINERS var knight-oneliners
+	KNIGHT-ONELINERS shuffles to knight-oneliners
+
+: knight-oneliner
+	knight-oneliners depths 0= if KNIGHT-ONELINERS shuffles to knight-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	10 cards: knight-oneliner
+
+	constant BLURB-KNIGHT-DECK
+	BLURB-KNIGHT-DECK var blurb-knight-deck
+	BLURB-KNIGHT-DECK shuffles to blurb-knight-deck

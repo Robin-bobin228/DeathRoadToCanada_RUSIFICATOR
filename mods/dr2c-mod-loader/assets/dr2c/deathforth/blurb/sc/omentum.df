@@ -1,0 +1,299 @@
+
+	: ARQ-oneline1 "colon-def.7612134477051661687" i18n.id! "Woo hoo, zombies." 0 i18n.strlit! ;
+	: ARQ-oneline2 "colon-def.16003188464269563369" i18n.id! "H is a consonant, a letter in the alphabet." 0 i18n.strlit! ;
+	: ARQ-oneline3 "colon-def.15000721163612440544" i18n.id! "Do zombies get tired?" 0 i18n.strlit! ;
+	: ARQ-oneline4 "colon-def.7213162431694151910" i18n.id! "How's the rest of the world doing?" 0 i18n.strlit! ;
+	: ARQ-oneline5 "colon-def.14054776853046016324" i18n.id! "I'm hungry." 0 i18n.strlit! ;
+	: ARQ-oneline6 "colon-def.2955256176765036817" i18n.id! "Anyone want some orange juice?" 0 i18n.strlit! ;
+	: ARQ-oneline7 "colon-def.15699049307965789105" i18n.id! "Can we nuke the zombies?" 0 i18n.strlit! ;
+	: ARQ-oneline8 "colon-def.11281239209521138407" i18n.id! "Don't forget about the Well of Wishes in the Crypt of Decay!" 0 i18n.strlit! ;
+	: ARQ-oneline9 "colon-def.14808014910840742713" i18n.id! "Why was I here in Florida again?" 0 i18n.strlit! ;
+	: ARQ-oneline10 "colon-def.9691096149396438459" i18n.id! "I don't like coffee." 0 i18n.strlit! ;
+	: ARQ-oneline11 "colon-def.6508809558475941608" i18n.id! "I wonder where all my friends went." 0 i18n.strlit! ;
+	: ARQ-oneline12 "colon-def.8325968636685352701" i18n.id! "I want a minigun that's easy to carry." 0 i18n.strlit! ;
+	: ARQ-oneline13 "colon-def.3697699738931254194" i18n.id! "Why do we have to drive so fast?" 0 i18n.strlit! ;
+	: ARQ-oneline14 "colon-def.8812589556568146947" i18n.id! "I HATE EXERCISE!" 0 i18n.strlit! ;
+	: ARQ-oneline15 "colon-def.16035993805089827292" i18n.id! "I wish I could have some Boyger Queen right about now." 0 i18n.strlit! ;
+	: ARQ-oneline16 "colon-def.305362738682603324" i18n.id! "Does snow feel good to touch?" 0 i18n.strlit! ;
+	: ARQ-oneline17 ($ "text-block.14901416004215242916" i18n.id! "It's the year " 0 i18n.strlit! .. time.year 1900 + 0 i18n.arg! .. " and we still have to use cars to drive." 1 i18n.strlit! $) i18n.fmt ;
+	: ARQ-oneline18 "colon-def.12579396462673294649" i18n.id! "Some strangers are dinks, let's be careful." 0 i18n.strlit! ;
+	: ARQ-oneline19 "colon-def.16405252875008794103" i18n.id! "This is Hell on earth, way too hot." 0 i18n.strlit! ;
+	: ARQ-oneline20 "colon-def.9307842038098891975" i18n.id! "We should find an electronics store so I can get a laptop." 0 i18n.strlit! ;
+	: ARQ-oneline21 "colon-def.14253017562437585058" i18n.id! "Gnomes are weird." 0 i18n.strlit! ;
+	: ARQ-oneline22 "colon-def.18412117781475460601" i18n.id! "Did that zombie just walk off a cliff?" 0 i18n.strlit! ;
+	: ARQ-oneline23 "colon-def.17732237506137574372" i18n.id! "Cool, my finger is bleeding." 0 i18n.strlit! ;
+	: ARQ-oneline24 "colon-def.6187900551335884970" i18n.id! "I need to eat." 0 i18n.strlit! ;
+	: ARQ-oneline25 "colon-def.5082919252815163741" i18n.id! "I spy, with my little eye, a very ugly person. No wait, that's a zombie." 0 i18n.strlit! ;
+	: ARQ-oneline26 "colon-def.8204728104355011267" i18n.id! "I wonder if this is too meta." 0 i18n.strlit! ;
+	: ARQ-oneline27 "colon-def.4179402951593826215" i18n.id! "Hum..." 0 i18n.strlit! ;
+
+	deck-new
+		card: ARQ-oneline1
+		card: ARQ-oneline2
+		card: ARQ-oneline3
+		card: ARQ-oneline4
+		card: ARQ-oneline5
+		card: ARQ-oneline6
+		card: ARQ-oneline7
+		card: ARQ-oneline8
+		card: ARQ-oneline9
+		card: ARQ-oneline10
+		card: ARQ-oneline11
+		card: ARQ-oneline12
+		card: ARQ-oneline13
+		card: ARQ-oneline14
+		card: ARQ-oneline15
+		card: ARQ-oneline16
+		card: ARQ-oneline17
+		card: ARQ-oneline18
+		card: ARQ-oneline19
+		card: ARQ-oneline20
+		card: ARQ-oneline21
+		card: ARQ-oneline22
+		card: ARQ-oneline23
+		card: ARQ-oneline24
+		card: ARQ-oneline25
+		card: ARQ-oneline26
+		card: ARQ-oneline27
+	constant ARQ-ONELINERS
+	ARQ-ONELINERS var arq-oneliners
+	ARQ-ONELINERS shuffles to arq-oneliners
+
+	: ARQ-emote1 "colon-def.9087556680317936851" i18n.id! " wants to drive the car." 0 i18n.strlit! ;
+	: ARQ-emote2 "colon-def.15546851575428394484" i18n.id! " needs to fart." 0 i18n.strlit! ;
+	: ARQ-emote3 "colon-def.11789559223644213443" i18n.id! " spits out the window." 0 i18n.strlit! ;
+	: ARQ-emote4 "colon-def.529126832353584785" i18n.id! " jeers a nearby zombie." 0 i18n.strlit! ;
+	: ARQ-emote5 "colon-def.11321093592958524939" i18n.id! " falls asleep." 0 i18n.strlit! ;
+	: ARQ-emote6 "colon-def.14482658715557462692" i18n.id! " talks about how good life was before the apocalypse." 0 i18n.strlit! ;
+	: ARQ-emote7 "colon-def.11083359586434805705" i18n.id! " wants french fries." 0 i18n.strlit! ;
+	: ARQ-emote8 "colon-def.6297063621249370821" i18n.id! " coughs repeatedly." 0 i18n.strlit! ;
+	: ARQ-emote9 "colon-def.15718824309474587012" i18n.id! " groans about floaters in his eyes." 0 i18n.strlit! ;
+	: ARQ-emote10 "colon-def.6569678326626002767" i18n.id! " asks to stop for a pee break." 0 i18n.strlit! ;
+
+	deck-new
+		card: ARQ-emote1
+		card: ARQ-emote2
+		card: ARQ-emote3
+		card: ARQ-emote4
+		card: ARQ-emote5
+		card: ARQ-emote6
+		card: ARQ-emote7
+		card: ARQ-emote8
+		card: ARQ-emote9
+		card: ARQ-emote10
+	constant ARQ-EMOTES
+	ARQ-EMOTES shuffles var arq-emotes
+	
+: arq-oneliner
+	arq-oneliners depths 0= if ARQ-ONELINERS shuffles to arq-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	else
+		drop
+	then
+;
+
+: arq-emote
+	arq-emotes depths- 0= if ARQ-EMOTES shuffles to arq-emotes then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. arq-emotes drawcard $) txt
+	then
+;
+
+	deck-new
+		ARQ-EMOTES depths- cards: arq-emote
+		ARQ-ONELINERS depths- cards: arq-oneliner
+	constant BLURB-ARQ-DECK
+	BLURB-ARQ-DECK shuffles var blurb-arq-deck
+
+: arq-deck blurb-arq-deck depths 0= if BLURB-ARQ-DECK shuffles to blurb-arq-deck then ;
+
+	: CART-oneline1 "colon-def.5833334910552404159" i18n.id! "The map says to go this way!" 0 i18n.strlit! ;
+	: CART-oneline2 "colon-def.4110302812220924674" i18n.id! "Map, map, mappy map..." 0 i18n.strlit! ;
+	: CART-oneline3 "colon-def.9234222520578752374" i18n.id! "Making a map of Canada's gonna be so cool!" 0 i18n.strlit! ;
+	: CART-oneline4 "colon-def.7844100869224222295" i18n.id! "I always have paper on me, I need to be able to make a map at a moment's notice!" 0 i18n.strlit! ;
+	: CART-oneline5 "colon-def.13706262834188017332" i18n.id! "Go up, left, northwest, up in the left, uppity up..." 0 i18n.strlit! ;
+
+	deck-new
+		card: CART-oneline1
+		card: CART-oneline2
+		card: CART-oneline3
+		card: CART-oneline4
+		card: CART-oneline5
+	constant CART-ONELINERS
+	CART-ONELINERS shuffles var cart-oneliners
+
+	: CART-emote1 "colon-def.5718125140938266093" i18n.id! " is drafting a new map of the eastern coast." 0 i18n.strlit! ;
+	: CART-emote2 "colon-def.4844995952777589480" i18n.id! " wants to make another map." 0 i18n.strlit! ;
+	: CART-emote3 "colon-def.908411042342134234" i18n.id! " reorganizes her collection of maps." 0 i18n.strlit! ;
+	: CART-emote4 "colon-def.1143101278800906947" i18n.id! " studies her map, ensuring it is accurate." 0 i18n.strlit! ;
+	: CART-emote5 "colon-def.6796240600829912620" i18n.id! " sings a song about being a map." 0 i18n.strlit! ;
+
+	deck-new
+		card: CART-emote1
+		card: CART-emote2
+		card: CART-emote3
+		card: CART-emote4
+		card: CART-emote5
+	constant CART-EMOTES
+	CART-EMOTES shuffles var cart-emotes
+	
+: cart-oneliner
+	cart-oneliners depths 0= if CART-ONELINERS shuffles to cart-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	else
+		drop
+	then
+;
+
+: cart-emote
+	cart-emotes depths- 0= if CART-EMOTES shuffles to cart-emotes then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. cart-emotes drawcard $) txt
+	then
+;
+
+	deck-new
+		CART-EMOTES depths- cards: cart-emote
+		CART-ONELINERS depths- cards: cart-oneliner
+	constant BLURB-CART-DECK
+	BLURB-CART-DECK shuffles var blurb-cart-deck
+
+: cart-deck blurb-cart-deck depths 0= if BLURB-CART-DECK shuffles to blurb-cart-deck then ;
+
+: .brck-charm-check args( me ) <- me .charm@ 0= if "Geyodyde" then; <- me .charm@ 2 < if "Groveler" then; "Galem" ;
+
+	: BRCK-oneline1 "colon-def.2842415114269989080" i18n.id! "With the right preparation and careful planning, we can all get out of here safe!" 0 i18n.strlit! ;
+	: BRCK-oneline2 "colon-def.14636017849290342215" i18n.id! "Anyone hungry? I'll cook a delicious meal for everyone!" 0 i18n.strlit! ;
+	: BRCK-oneline3 "colon-def.9255749148140615474" i18n.id! "The power of friendship is unstoppable, I believe in my friends and they believe in me!" 0 i18n.strlit! ;
+	: BRCK-oneline4 "colon-def.8306241860703696087" i18n.id! "We just need to try harder next time, defeat is only when you refuse to get stronger." 0 i18n.strlit! ;
+	: BRCK-oneline5 "colon-def.10161104426966652756" i18n.id! "This would be easier if we all had Pukeymon with us but we have to use what we've got!" 0 i18n.strlit! ;
+
+	deck-new
+		card: BRCK-oneline1
+		card: BRCK-oneline2
+		card: BRCK-oneline3
+		card: BRCK-oneline4
+		card: BRCK-oneline5
+	constant BRCK-ONELINERS
+	BRCK-ONELINERS shuffles var brck-oneliners
+
+	: BRCK-emote1 "colon-def.14132454315490890541" i18n.id! " stares out the window, visions of women dance in his eyes." 0 i18n.strlit! ;
+	: BRCK-emote2 "colon-def.12909457612379280819" i18n.id! " is talking to himself about improvements to some of his recipes, while tapping on his frying pan." 0 i18n.strlit! ;
+	: BRCK-emote3 "colon-def.17052193498282483943" i18n.id! " snores loudly having fallen comatose due to lack of women to propose to." 0 i18n.strlit! ;
+	: BRCK-emote4 "colon-def.5892585999739570144" i18n.id! " carefully takes inventory. He seems slightly dissatisfied." 0 i18n.strlit! ;
+	: BRCK-emote5 ($ "text-block.3186454036307233237" i18n.id! " and " 0 i18n.strlit! .. me .brck-charm-check 0 i18n.arg! .. " have a staring contest. Wait, can " 1 i18n.strlit! .. me .name@ 1 i18n.arg! .. " blink? No one knows." 2 i18n.strlit! $) i18n.fmt ;
+
+	deck-new
+		card: BRCK-emote1
+		card: BRCK-emote2
+		card: BRCK-emote3
+		card: BRCK-emote4
+		card: BRCK-emote5
+	constant BRCK-EMOTES
+	BRCK-EMOTES shuffles var brck-emotes
+	
+: brck-oneliner
+	brck-oneliners depths 0= if BRCK-ONELINERS shuffles to brck-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	else
+		drop
+	then
+;
+
+: brck-emote
+	brck-emotes depths- 0= if BRCK-EMOTES shuffles to brck-emotes then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. brck-emotes drawcard $) txt
+	then
+;
+
+	deck-new
+		BRCK-EMOTES depths- cards: brck-emote
+		BRCK-ONELINERS depths- cards: brck-oneliner
+	constant BLURB-BRCK-DECK
+	BLURB-BRCK-DECK shuffles var blurb-brck-deck
+
+: brck-deck blurb-brck-deck depths 0= if BLURB-BRCK-DECK shuffles to blurb-brck-deck then ;
+
+: johnny-conv1
+	blurbslot 0= if
+		"AGH! *beep bleep beep*"
+	else
+		blurbslot 3 < 50 %chance and if
+			STAT_MORALE me .stat--
+		then
+	then
+;
+
+	: JOHNNY-oneline1 "colon-def.10430989717959131468" i18n.id! "DANG IT!" 0 i18n.strlit! ;
+	: JOHNNY-oneline2 ($ "text-block.7171034031047271456" i18n.id! "I " 0 i18n.strlit! .. "really" 1 i18n.strlit! rbold .. " hate these zombies." 2 i18n.strlit! $) i18n.fmt ;
+	: JOHNNY-oneline3 "colon-def.12748873736138940217" i18n.id! "A shotgun will blast em' zombies real good." 0 i18n.strlit! ;
+	: JOHNNY-oneline4 "colon-def.1801932194273669176" i18n.id! "BERSERKERRRRR!" 0 i18n.strlit! fbold ;
+	: JOHNNY-oneline5 "colon-def.4875751619022685207" i18n.id! "I hate literally everything about this." 0 i18n.strlit! ;
+	: JOHNNY-oneline6 "colon-def.5515094214508659551" i18n.id! "I need a bigger weapon." 0 i18n.strlit! ;
+	: JOHNNY-oneline7 "colon-def.8848230256352667212" i18n.id! "Where is the army at?" 0 i18n.strlit! ;
+	: JOHNNY-oneline8 "colon-def.2026662553081835217" i18n.id! "AAARGH!" 0 i18n.strlit! ;
+	: JOHNNY-oneline9 "colon-def.8466340380068948308" i18n.id! "'zerkin is what I do." 0 i18n.strlit! ;
+	: JOHNNY-oneline10 "colon-def.7500662547803942920" i18n.id! "Why are we here? Just to suffer?" 0 i18n.strlit! ;
+	: JOHNNY-oneline11 "colon-def.11962530931040583713" i18n.id! "Remind me to never breathe ever again after this is over." 0 i18n.strlit! ;
+	: JOHNNY-oneline12 "colon-def.10863351157852501000" i18n.id! "Dang it all." 0 i18n.strlit! ;
+	
+	
+	deck-new
+		card: JOHNNY-oneline1
+		card: JOHNNY-oneline2
+		card: JOHNNY-oneline3
+		card: JOHNNY-oneline4
+		card: JOHNNY-oneline5
+		card: JOHNNY-oneline6
+		card: JOHNNY-oneline7
+		card: JOHNNY-oneline8
+		card: JOHNNY-oneline9
+		card: JOHNNY-oneline10
+		card: JOHNNY-oneline11
+		card: JOHNNY-oneline12
+	constant JOHNNY-ONELINERS
+	JOHNNY-ONELINERS shuffles var johnny-oneliners
+
+	: JOHNNY-emote1 "colon-def.7085000553419048517" i18n.id! " looks very angry." 0 i18n.strlit! ;
+	: JOHNNY-emote2 "colon-def.5213044067064355224" i18n.id! " screams at a zombie." 0 i18n.strlit! ;
+	: JOHNNY-emote3 "colon-def.9965917251210785312" i18n.id! " chants about being berserk." 0 i18n.strlit! ;
+	: JOHNNY-emote4 "colon-def.9039181683266771027" i18n.id! " clenches his shotgun in his hand, eyeing the outside." 0 i18n.strlit! ;
+	: JOHNNY-emote5 "colon-def.7694208887368836454" i18n.id! " says a lot of things about zombies." 0 i18n.strlit! ;
+
+	deck-new
+		card: JOHNNY-emote1
+		card: JOHNNY-emote2
+		card: JOHNNY-emote3
+		card: JOHNNY-emote4
+		card: JOHNNY-emote5
+	constant JOHNNY-EMOTES
+	JOHNNY-EMOTES shuffles var johnny-emotes
+	
+: johnny-oneliner
+	johnny-oneliners depths 0= if JOHNNY-ONELINERS shuffles to johnny-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	else
+		drop
+	then
+;
+
+: johnny-emote
+	johnny-emotes depths- 0= if JOHNNY-EMOTES shuffles to johnny-emotes then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. johnny-emotes drawcard $) txt
+	then
+;
+
+	deck-new
+		JOHNNY-EMOTES depths- cards: johnny-emote
+		JOHNNY-ONELINERS depths- cards: johnny-oneliner
+		card: johnny-conv1
+	constant BLURB-JOHNNY-DECK
+	BLURB-JOHNNY-DECK shuffles var blurb-johnny-deck
+
+: johnny-deck blurb-johnny-deck depths 0= if BLURB-JOHNNY-DECK shuffles to blurb-johnny-deck then ;

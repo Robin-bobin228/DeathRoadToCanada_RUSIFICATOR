@@ -1,0 +1,1139 @@
+cyoa{ regiondef{
+
+0 value camprecruit-talked
+0 value camprecruit-final-talked
+
+// Special characters
+
+: camp-ninja-vanish 
+	interactee mission{ .smokepoof } deleteme
+;
+
+cyoa-choice: camp-ninja-flee
+	ricon
+	($ "text-block.2187441726050486194" i18n.id! rname 0 i18n.arg! .. " slams a smoke bomb into the ground!
+	She's gone!" 0 i18n.strlit! $) i18n.fmt cyoa-text! badfx 
+	camp-ninja-vanish
+;
+
+cyoa-bridge: camp-ninja-recruit
+	ricon
+	($ "text-block.11350781510646094390" i18n.id! rname 0 i18n.arg! .. " takes the food and then slams a smoke bomb into the ground. She's gone!
+	No wait, she's following you now." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+
+	interactee mission{ .smokepoof } interactee .scatter 15 interactee .fade!
+
+	5 recruitee .morale! clear-cyoa
+		team-count 3 > if
+			"cyoa-text.14222296038722444517" i18n.id! "She likes her personal space for sword swinging, so you'll have to boot someone." 0 i18n.strlit! i18n.id@ +crtext 
+			-5 trunk-food+ ' recruit-replace cyoa-team-choice
+		then;
+	recruitee .strengthREV recruitee .fitnessREV recruitee .temperREV
+	-5 trunk-food+
+	recruited 
+	road{ 6 8 rnd to ninja-countdown }
+;
+
+cyoa: camp-rec-ninja
+	"cyoa-title.8581557917169457988" i18n.id! "Ninja Strike 3: Third Strike" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	"Ninja" recruitee .name!
+	($ "text-block.9994681798043336697" i18n.id! Thegroup 0 i18n.arg! .. " finds someone dressed in a ninja costume, standing in camp with a dramatic crossing-arms pose. Her impractical-length headband waves in the wind." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.2641923496213935614" i18n.id! "Leave her be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.15671303933844461229" i18n.id! "Approach her" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-ninja-flee
+	trunk-food 4 > if
+		choice( "choice-block.7763636957384809256" i18n.id! "Bribe her to join for 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-ninja-recruit
+	then
+;
+
+cyoa-bridge: camp-ramb-recruit
+	ricon recruitee .strengthREV recruitee .fitnessREV recruitee .shootingREV
+	4 recruitee .morale!
+	clear-cyoa
+	team-count 3 > if
+		($ "text-block.12460822454141422338" i18n.id! rname 0 i18n.arg! .. " notices that the team is already full.
+		You'll have to boot someone out of the team to make room. You should, since you already gave up the food." 0 i18n.strlit! $) i18n.fmt cyoa-text! -10 trunk-food+ ' recruit-replace cyoa-team-choice
+	then;
+	($ "text-block.17465002224649251527" i18n.id! rname 0 i18n.arg! .. " joins the team! He outright refuses to let go of " 0 i18n.strlit! .. "BERTHA" 1 i18n.strlit! pbold .. ", and says no one will ever be able to pry it from him." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		-10 trunk-food+	recruited
+;
+
+cyoa: camp-rec-ramb
+	"cyoa-title.11511531853929964123" i18n.id! "RAMBEUX: FIRST BUTT" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	"Rambeux" recruitee .name!
+	($ "text-block.5258981172856688045" i18n.id! Thegroup 0 i18n.arg! .. " meets a serious looking guy. He's holding a gigantic knife and he's carrying a " 0 i18n.strlit! .. "MINIGUN" 1 i18n.strlit! fbold .. " across his back.
+	He mumbles that he is a mercenary for hire, paid up front." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	trunk-food 9 > if
+		choice( "choice-block.1548139349238483482" i18n.id! "Leave him for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.6900486550422808091" i18n.id! "Pay up front - 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-ramb-recruit
+	else
+		"cyoa-text.11764957778929589057" i18n.id! "His price is 10 food, and you don't have enough." 0 i18n.strlit! i18n.id@ +crtext
+		choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then		
+;
+
+cyoa-choice: camp-catlady-pet
+	ricon clear-cyoa
+	($ "text-block.11621092315082069012" i18n.id! rname 0 i18n.arg! .. " seems disappointed by the amount of food you gave her, but only for the briefest moment.
+	" 0 i18n.strlit! .. "Thanks for the cat food! Please pet the kitties! " 1 i18n.strlit! pbold .. "
+	The cats consider killing you, but don't this time. " 2 i18n.strlit! .. "NICE!" 3 i18n.strlit! fbold $) i18n.fmt cyoa-text! goodfx
+		-5 trunk-food+ morale2+all
+;
+
+cyoa-choice: camp-catlady-pet2
+	ricon clear-cyoa
+	($ "text-block.3910791645016972246" i18n.id! rname 0 i18n.arg! .. " is delighted by the makeshift cat food!
+	She shows the group her special reserve of cats dressed in little clothes and the ones that are less likely to bite hard enough to draw blood." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		-10 trunk-food+ morale4+all
+;
+
+cyoa-bridge: camp-catlady-recruit
+	6 recruitee .morale!
+	clear-cyoa
+	($ "text-block.9266506050561356924" i18n.id! "Much like the cats she loves, " 0 i18n.strlit! .. rname 0 i18n.arg! .. " now sees you as a source of food that she can then give directly to her cats. She starts following you around." 1 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		recruitee .witsREV recruitee .attitudeREV -20 trunk-food+
+	team-count 3 > if
+		($ "text-block.14578487750699431613" i18n.id! rname 0 i18n.arg! .. " insists that you get rid of someone that's scaring her precious cats! She points at:" 0 i18n.strlit! $) i18n.fmt +crtext ' recruit-replace cyoa-team-choice
+	else
+		recruited
+	then
+;
+
+cyoa: camp-rec-catlady
+	"cyoa-title.8739610281860163778" i18n.id! "The Last Cat Lady" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.6931753490621577745" i18n.id! "When entering the trading camp, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " detected an " 1 i18n.strlit! .. "overpowering stench" 2 i18n.strlit! rbold .. ", different from the usual smell of death. The source is all these cats.
+	A woman is among the cats, and she asks right away if " 3 i18n.strlit! .. thegroup 1 i18n.arg! .. " has any spare cat food.
+	She will join you for 20 food!" 4 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food 4 > if
+		choice( "choice-block.11506520905509507198" i18n.id! "Give her 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-catlady-pet
+	then
+	trunk-food 9 > if
+		choice( "choice-block.18117634118520651615" i18n.id! "Give her 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-catlady-pet2
+	then
+	trunk-food 19 > if
+		choice( "choice-block.9676616558929993110" i18n.id! "Give her 20 food!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-catlady-recruit
+	then	
+;
+
+cyoa-bridge: camp-maria-recruit
+	ricon 4 recruitee .morale!
+	clear-cyoa
+	team-count 3 > if
+		($ "text-block.4054714849968523948" i18n.id! rname 0 i18n.arg! .. " notices that the team is already full.
+		You'll have to boot someone out of the team to make room for her." 0 i18n.strlit! $) i18n.fmt cyoa-text! -10 trunk-food+ recruitee .strengthREV recruitee .fitnessREV ' recruit-replace cyoa-team-choice
+	then;
+	($ "text-block.7344117277135342911" i18n.id! rname 0 i18n.arg! .. " joins the team! She says she'd rather be heading towards Colombia, but at least Canada also starts with a " 0 i18n.strlit! .. "'C'." 1 i18n.strlit! rbold $) i18n.fmt cyoa-text! goodfx
+		-10 trunk-food+	recruitee .strengthREV recruitee .fitnessREV recruited
+;
+
+cyoa: camp-rec-maria
+	"cyoa-title.10918629960964931662" i18n.id! "Zombie Harvest" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.11569177280724962518" i18n.id! Thegroup 0 i18n.arg! .. " meets a sturdy woman wearing old fashioned clothes. She is wielding an especially heavy cast iron frying pan.
+	She says that she was visiting this country, but got stuck here after the zombies happened. She offers to join the team in exchange for 10 food, up front." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	trunk-food 9 > if
+		choice( "choice-block.14049887380538947950" i18n.id! "Leave her for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.18117634118520651615" i18n.id! "Give her 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-maria-recruit
+	else
+		"cyoa-text.849721438880414243" i18n.id! "Her price is 10 food, and you don't have enough." 0 i18n.strlit! i18n.id@ +crtext
+		choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then		
+;
+
+cyoa-bridge: camp-goat-recruit
+	ricon 4 recruitee .morale!
+	clear-cyoa
+
+	($ "text-block.7999893306810800130" i18n.id! rname 0 i18n.arg! .. " starts following! It " 0 i18n.strlit! .. "IMMEDIATELY" 1 i18n.strlit! rbold .. " crams its horns into " 2 i18n.strlit! .. cname 1 i18n.arg! .. "!" 3 i18n.strlit! $) i18n.fmt cyoa-text! bitefx
+		recruitee .loyaltyREV recruitee .attitudeREV ouch--
+		recruited
+;
+
+0 value camp-goat-milked
+
+cyoa-choice: camp-goat-milk
+	' camp-goat-milked ++
+	camp-goat-milked 2 < if
+		($ "text-block.12293468209963952781" i18n.id! "Did you know that goats produce the most milk out of any livestock animal? Roughly 300 times more than a cow!
+		Also the goat gores " 0 i18n.strlit! .. cname 0 i18n.arg! .. " pretty bad." 1 i18n.strlit! $) i18n.fmt 
+	else
+		($ "text-block.5089628842841183371" i18n.id! cname 0 i18n.arg! .. " attempts to milk the goat again.
+		Once again, the goat gores " 0 i18n.strlit! .. cname 1 i18n.arg! .. " pretty bad." 1 i18n.strlit! $) i18n.fmt 
+	then
+		text!
+		ouch-- morale-- bitefx
+		recruitee .female@ if 
+			alive? if
+				($ "text-block.2320973813921669919" i18n.id! cname 0 i18n.arg! .. " manages to get some milk from the goat!" 0 i18n.strlit! $) i18n.fmt
+			else
+				($ "text-block.10191634349741100029" i18n.id! cname 0 i18n.arg! .. " gets some milk from the goat before dying. Nice!" 0 i18n.strlit! $) i18n.fmt
+			then +crtext 2 trunk-food+ goodfx
+		else
+			"cyoa-text.8334519967922636358" i18n.id! "You can't get goat milk from a male goat!" 0 i18n.strlit! i18n.id@ +crtext
+			alive? if
+				camp-goat-milked 2 < if
+					($ "text-block.18416809232697914829" i18n.id! "The goat gores " 0 i18n.strlit! .. cname 0 i18n.arg! .. " extra hard, so " 1 i18n.strlit! .. che 1 i18n.arg! .. " remembers this lesson." 2 i18n.strlit! $) i18n.fmt 
+				else
+					($ "text-block.10724926070582796283" i18n.id! cname 0 i18n.arg! .. " didn't manage to remember this lesson from last time." 0 i18n.strlit! $) i18n.fmt 
+				then
+					+crtext	ouch--
+			else
+				($ "text-block.10193147561186141843" i18n.id! "The goat is disappointed that " 0 i18n.strlit! .. cname 0 i18n.arg! .. " died already, as he wanted to thunk " 1 i18n.strlit! .. chim 1 i18n.arg! .. " twice." 2 i18n.strlit! $) i18n.fmt +crtext 
+			then
+		then
+;
+
+cyoa-bridge: camp-goat-milk-pick
+	solohuman if
+		choosehuman camp-goat-milk
+	then;
+	($ "text-block.16594663349314214977" i18n.id! "Who should milk the goat? " 0 i18n.strlit! .. rHe 0 i18n.arg! .. " seems " 1 i18n.strlit! .. "ornery." 2 i18n.strlit! rbold $) i18n.fmt text!
+	choice( "choice-block.11064001143642110218" i18n.id! "Changed my mind!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	' camp-goat-milk cyoa-human-choice
+;
+
+cyoa-bridge: camp-goat-rec-pick
+	solohuman if
+		choosehuman camp-goat-recruit
+	then;
+	($ "text-block.17937824770745999145" i18n.id! "Who should recruit the goat? " 0 i18n.strlit! .. rHe 0 i18n.arg! .. " seems " 1 i18n.strlit! .. "ornery." 2 i18n.strlit! rbold $) i18n.fmt text!
+	' camp-goat-recruit cyoa-human-choice
+;
+
+cyoa: camp-rec-goat
+	"cyoa-title.3661250501333645074" i18n.id! "Year of the Goat" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.7561789471036540026" i18n.id! "It's a goat! " 0 i18n.strlit! .. cHe 0 i18n.arg! .. "'s just chilling near the camp. Doing goat things. No one seems to own " 1 i18n.strlit! .. chim 1 i18n.arg! .. "... the goat is just here." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.11070205079144097281" i18n.id! "Leave it for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.17549260154883896422" i18n.id! "Milk the goat!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-goat-milk-pick
+		team-count 4 < if
+			($ "text-block.4762793781863458026" i18n.id! "The goat is staring at " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " with intensity. " 1 i18n.strlit! .. cHe 1 i18n.arg! .. "'s up to something." 2 i18n.strlit! $) i18n.fmt +crtext
+			choice( "choice-block.5708699874529548969" i18n.id! "Recruit the goat!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-goat-rec-pick
+		else
+			($ "text-block.10287538070121237677" i18n.id! "The goat is startled by your full group! If only you had a smaller team..." 0 i18n.strlit! $) i18n.fmt +crtext
+		then
+;
+
+cyoa-bridge: camp-sports-recruit
+	4 recruitee .morale!
+	clear-cyoa
+	($ "text-block.885779093826400611" i18n.id! "You say that you also love sports. The " 0 i18n.strlit! .. "Ultimate Sports Fan" 1 i18n.strlit! pbold .. " bonds with you instantly due to shared interests." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	team-count 3 > if
+		($ "text-block.10006958727085800539" i18n.id! rname 0 i18n.arg! .. " notices that the team is already full. You'll have to boot someone out to make room for more sports." 0 i18n.strlit! $) i18n.fmt +crtext ' recruit-replace cyoa-team-choice
+	then;
+	goodfx recruited
+;
+
+cyoa: camp-rec-sports
+	"cyoa-title.8097607563129200593" i18n.id! "ULTIMATE SPORTS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.11140574123120469837" i18n.id! Thegroup 0 i18n.arg! .. " meets the " 0 i18n.strlit! .. "Ultimate Sports Fan" 1 i18n.strlit! pbold .. ". " 2 i18n.strlit! .. rHe 1 i18n.arg! .. " is holding a limited edition air horn and it looks like " 3 i18n.strlit! .. rhe 2 i18n.arg! .. " is about to " 4 i18n.strlit! .. "BLAST IT!" 5 i18n.strlit! fbold $) i18n.fmt cyoa-text! basic-tone
+	"cyoa-text.3171902321269065457" i18n.id! "I love sports. Even in the post-zombocalypse." 0 i18n.strlit! i18n.id@ pbold +crtext
+		choice( "choice-block.2582745729410227568" i18n.id! "Leave " 0 i18n.strlit! .. rhim 0 i18n.arg! .. " for now" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.6078671048270650230" i18n.id! "Recruit Sports" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-sports-recruit
+;
+
+: samedi-roomcheck
+	3 recruitee .morale! recruitee .witsREV recruitee .attitudeREV goodfx
+	clear-cyoa
+	team-count 3 > if
+		($ "text-block.4699954165723853057" i18n.id! rname 0 i18n.arg! .. " needs more skeleton room! You have to get rid of someone:" 0 i18n.strlit! $) i18n.fmt +crtext ' recruit-replace cyoa-team-choice
+	else
+		recruited
+	then
+;
+
+cyoa-choice: camp-samedi-skeleton
+	pchar .skelbody picon
+	($ "text-block.13808656603564132992" i18n.id! rname 0 i18n.arg! .. " waves her hand at " 0 i18n.strlit! .. pname 1 i18n.arg! .. ". " 1 i18n.strlit! .. pHis 2 i18n.arg! .. " cumbersome flesh falls off, revealing a wonderful skeleton underneath." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	"cyoa-text.1103346860089305686" i18n.id! "Much better! Big improvement! Well, let's go." 0 i18n.strlit! i18n.id@ pbold +crtext
+	samedi-roomcheck
+;
+
+cyoa-bridge: camp-samedi-recruit
+	($ "text-block.457381156679640674" i18n.id! rname 0 i18n.arg! .. " looks a little disappointed. Maybe it's because she would have preferred to turn someone into a skeleton." 0 i18n.strlit! $) i18n.fmt cyoa-text! -10 trunk-food+
+	samedi-roomcheck
+;
+
+cyoa: camp-rec-samedi
+	"cyoa-title.11259934433448148808" i18n.id! "Skeletons vs Zombies" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.18063550701995758920" i18n.id! "This woman offers to join " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. ", along with her " 1 i18n.strlit! .. "ARMY OF SKELETONS!" 2 i18n.strlit! rbold $) i18n.fmt text!
+	($ "text-block.9066365656871074044" i18n.id! "She asks for either 10 food, or that she gets to turn " 0 i18n.strlit! .. pname 0 i18n.arg! .. " into a skeletal minion." 1 i18n.strlit! $) i18n.fmt +crtext basic-tone
+	choice( "choice-block.7472457164383647854" i18n.id! "Leave her alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food 9 > if
+		choice( "choice-block.17322003486673433298" i18n.id! "Recruit her for 10 food!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-samedi-recruit
+	then	
+	choice( "choice-block.13755881063022591648" i18n.id! "Let her skeletonize " 0 i18n.strlit! .. pname 0 i18n.arg! $) i18n.fmt ($ swap )choice: camp-samedi-skeleton
+;
+
+// HANK
+
+0 value hnk-red9
+
+cyoa-choice: camp-hnk-gun
+	($ "text-block.14818614281800560756" i18n.id! Thegroup 0 i18n.arg! .. " buys the Ded9!
+	Big revolver power, little pistol speed.
+	" 0 i18n.strlit! .. "This gun has never let me down! It won't betray you!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	1 WEAPON_RED9 trunk.weapon+ -10 trunk-food+ ' hnk-red9 ++ goodfx
+;
+
+: hnk-recruitcost hnk-red9 1 < if 20 else 10 then ;
+
+cyoa-bridge: camp-hnk-recruit
+	3 recruitee .morale! clear-cyoa
+	hnk-red9 1 < if WEAPON_RED9 recruitee .weaponb! then
+	($ "text-block.9961683003777198868" i18n.id! "I'll protect you on the way to Canada! I promise I won't betray you." 0 i18n.strlit! pbold .. " He's said that at least twice now, so he must really mean it." 1 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		recruitee .shootingREV recruitee .fitnessREV recruitee .strengthREV hnk-recruitcost -1 * trunk-food+
+	team-count 3 > if
+		($ "text-block.3087321739939752954" i18n.id! rname 0 i18n.arg! .. " needs extra room for his unnecessarily large pistol. Who leaves the group?" 0 i18n.strlit! $) i18n.fmt +crtext ' recruit-replace cyoa-team-choice
+	else
+		recruited
+	then
+;
+
+cyoa: camp-rec-hnk
+	"cyoa-title.4930893690114827961" i18n.id! "No Idea on the Acronym" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.9609157926791820243" i18n.id! "This guy looks ominous.
+	" 0 i18n.strlit! .. "I'm a special agent on a special mission. It's a zombie warzone out there. I promise I won't betray you." 1 i18n.strlit! pbold $) i18n.fmt text! basic-tone
+	hnk-red9 1 < if 
+		($ "text-block.11513040966579476526" i18n.id! "This all sounds good. He offers to sell " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " a powerful pistol for 10 food, or join " 1 i18n.strlit! .. ghim 1 i18n.arg! .. " for 20 food." 2 i18n.strlit! $) i18n.fmt +crtext
+	else
+		($ "text-block.13450844546233034916" i18n.id! Thegroup 0 i18n.arg! .. " already bought the Ded9, so he's reduced the price of recruiting him to 10 food." 0 i18n.strlit! $) i18n.fmt +crtext
+	then
+	choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food 9 > hnk-red9 1 < and if
+		choice( "choice-block.5822258374005420772" i18n.id! "Buy Ded9 Pistol - 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-hnk-gun
+	then
+	trunk-food hnk-recruitcost 1 - > if
+		choice( "choice-block.5114263914411989307" i18n.id! "Recruit him - " 0 i18n.strlit! .. hnk-recruitcost 0 i18n.arg! .. " food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-hnk-recruit
+	then	
+;
+
+// PIRATE CAPTAIN
+
+0 value pirate-cannon
+
+cyoa-choice: camp-pirate-gun
+	($ "text-block.17242768593866405505" i18n.id! Thegroup 0 i18n.arg! .. " buys the cannon! It's the type that you'd find on an old ship.
+	She throws in an enormous pile of cannonballs and gunpowder. It somehow fits in a little space in the trunk.
+	" 0 i18n.strlit! .. "Yarp." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	30 WEAPON_CANNON trunk.weapon+ -5 trunk-food+ ' pirate-cannon ++ goodfx
+;
+
+: pirate-recruitcost pirate-cannon 1 < if 20 else 15 then ;
+
+cyoa-bridge: camp-pirate-recruit
+	3 recruitee .morale! clear-cyoa
+	pirate-cannon 1 < if WEAPON_CANNON recruitee .weaponc! 30 recruitee .stackedc! then
+	($ "text-block.3003748117511148026" i18n.id! "Yarrrrrr!" 0 i18n.strlit! pbold .. " She sounds enthusiastic." 1 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		recruitee .shootingREV recruitee .fitnessREV recruitee .strengthREV pirate-recruitcost -1 * trunk-food+
+	team-count 3 > if
+		($ "text-block.8021007830338750620" i18n.id! rname 0 i18n.arg! .. " needs extra room for the cannonballs she's bringing. Who leaves the group?" 0 i18n.strlit! $) i18n.fmt +crtext ' recruit-replace cyoa-team-choice
+	else
+		recruited
+	then
+;
+
+cyoa: camp-rec-pirate
+	"cyoa-title.12393602484485752350" i18n.id! "Terror of the Zombie Sea" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.4995660745757780773" i18n.id! "This woman is a pirate. At least that's what you assume, due to the peg leg, eyepatch, cutlass, clothing, and hat.
+	" 0 i18n.strlit! .. "Yarr!" 1 i18n.strlit! pbold $) i18n.fmt text! basic-tone
+	pirate-cannon 1 < if 
+		($ "text-block.14043639791717887563" i18n.id! "This checks out. She offers to sell " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " a cannon for 5 food, or join " 1 i18n.strlit! .. ghim 1 i18n.arg! .. " for 20 food." 2 i18n.strlit! $) i18n.fmt +crtext
+	else
+		($ "text-block.10445642979402254612" i18n.id! Thegroup 0 i18n.arg! .. " already bought a cannon, so she reduced the price of recruiting her." 0 i18n.strlit! $) i18n.fmt +crtext
+	then
+	choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food 4 > pirate-cannon 1 < and if
+		choice( "choice-block.16730267973231552086" i18n.id! "Buy Cannon - 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-pirate-gun
+	then
+	trunk-food pirate-recruitcost 1 - > if
+		choice( "choice-block.3765573315683119342" i18n.id! "Recruit her - " 0 i18n.strlit! .. pirate-recruitcost 0 i18n.arg! .. " food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-pirate-recruit
+	then	
+;
+
+// LOG
+
+cyoa-bridge: camp-log-recruit
+	ricon 4 recruitee .morale!
+	clear-cyoa
+	team-count 3 > if
+		($ "text-block.4054714849968523948" i18n.id! rname 0 i18n.arg! .. " notices that the team is already full.
+		You'll have to boot someone out of the team to make room for her." 0 i18n.strlit! $) i18n.fmt cyoa-text! -10 trunk-food+ ' recruit-replace cyoa-team-choice
+	then;
+	($ "text-block.7806659973311691192" i18n.id! rname 0 i18n.arg! .. " and her companion both join the team! Two for the price of one!" 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+		-10 trunk-food+	recruited
+;
+
+cyoa: camp-rec-log
+	"cyoa-title.514677808036820664" i18n.id! "Wood Woman" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.4178632531981135725" i18n.id! Thegroup 0 i18n.arg! .. " meets a mysterious woman. She holds a massive chunk of wood in her arms.
+	" 0 i18n.strlit! .. "My log says you can be trusted. I am more pragmatic. Pay me and I'll join you." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	trunk-food 9 > if
+		choice( "choice-block.14049887380538947950" i18n.id! "Leave her for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.4531718425217905689" i18n.id! "Recruit her - 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-log-recruit
+	else
+		"cyoa-text.849721438880414243" i18n.id! "Her price is 10 food, and you don't have enough." 0 i18n.strlit! i18n.id@ +crtext
+		choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then		
+;
+
+// Fireproof Person
+
+cyoa-bridge: camp-fireproof-recruit
+	ricon 4 recruitee .morale! clear-cyoa
+	15 recruit-yes-food recruitee .strengthREV recruitee .fitnessREV
+;
+
+cyoa: camp-rec-fireproof
+	"cyoa-title.7181605833418691297" i18n.id! "Try Burning Everything" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.7103802006018937115" i18n.id! "This person is covered head to toe in fireproof gear.
+	This would usually be more suspicious, but you're used to this sort of thing.
+	" 0 i18n.strlit! .. "Hi. Did you know that zombies are highly flammable?" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! basic-tone
+	trunk-food 14 > if
+		choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.8378233589843028470" i18n.id! "Recruit for 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-fireproof-recruit
+	else
+		"cyoa-text.7272720412091535290" i18n.id! "You need 15 food to properly make friends." 0 i18n.strlit! i18n.id@ +crtext
+		choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then		
+;
+
+// Giga Guy
+
+cyoa-bridge: camp-giga-recruit
+	ricon 4 recruitee .morale! clear-cyoa
+	20 recruit-yes-food "cyoa-text.10597893503773693965" i18n.id! "PLINK PLINK PLINK PLINK PLINK" 0 i18n.strlit! i18n.id@ pbold +crtext
+;
+
+cyoa: camp-rec-giga
+	"cyoa-title.18159138600771375109" i18n.id! "Is This Cosplay?" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.16172198608502188136" i18n.id! "This person is covered in blue tights, a weird helmet, and is wearing a big plastic tube on one of his arms.
+	This would usually be more suspicious, but you're used to this sort of thing.
+	He strikes a dynamic pose with his plastic tube arm." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	trunk-food 19 > if
+		choice( "choice-block.1548139349238483482" i18n.id! "Leave him for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.8202440858257316681" i18n.id! "Recruit him - 20 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-giga-recruit
+	else
+		"cyoa-text.7590702728334184297" i18n.id! "You need 20 food to recruit him to the party." 0 i18n.strlit! i18n.id@ +crtext
+		choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then		
+;
+
+cyoa-bridge: camp-bee-recruit
+	ricon 6 recruitee .morale! clear-cyoa
+	5 recruit-yes-food "cyoa-text.7860451371576790633" i18n.id! "Bee strong, bee loyal." 0 i18n.strlit! i18n.id@ pbold +crtext recruitee .loyaltyREV
+;
+
+cyoa: camp-rec-bee
+	"cyoa-title.15149872998307444066" i18n.id! "Bee Power" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.2120976221477680669" i18n.id! "It's Bee Mann! He was a popular children's show host, when TV still existed.
+	By some miracle, he's still around." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	"cyoa-text.2262060493797457444" i18n.id! "It's a little strange that he's still wearing his costume." 0 i18n.strlit! i18n.id@ +crtext
+	trunk-food 4 > if
+		choice( "choice-block.1548139349238483482" i18n.id! "Leave him for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.17311337280518231742" i18n.id! "Recruit him - 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-bee-recruit
+	else
+		"cyoa-text.6123262451112792954" i18n.id! "You need 5 food to recruit him to the party." 0 i18n.strlit! i18n.id@ +crtext
+		choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then		
+;
+
+// Puppy or Kitten
+
+cyoa-bridge: camp-puppy-recruit
+	ricon 2 4 rnd recruitee .morale! clear-cyoa
+	3 recruit-yes-food recruitee .loyaltyREV
+	1 2 rnd to petgrow-checker
+;
+
+cyoa: camp-rec-puppy
+	"cyoa-title.8295793027910284475" i18n.id! "Tiny Animal" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.1934760031646666810" i18n.id! "It's a small animal.
+	" 0 i18n.strlit! .. rHe 0 i18n.arg! .. " looks like some kind of rodent?
+	I'm not an expert on what is and isn't a rodent." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	trunk-food 2 > if
+		choice( "choice-block.2582745729410227568" i18n.id! "Leave " 0 i18n.strlit! .. rhim 0 i18n.arg! .. " for now" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.18403382187651946426" i18n.id! "Recruit " 0 i18n.strlit! .. rhim 0 i18n.arg! .. " - 3 food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-puppy-recruit
+	else
+		($ "text-block.5673715239050264524" i18n.id! "You need 3 food to recruit " 0 i18n.strlit! .. rhim 0 i18n.arg! .. " to the party." 1 i18n.strlit! $) i18n.fmt +crtext
+		choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then		
+;
+
+// Double Barrel Shotgun Farmer
+
+cyoa-bridge: camp-farmshot-recruit
+	ricon 4 recruitee .morale! clear-cyoa
+	10 recruit-yes-food "cyoa-text.14184332375578829769" i18n.id! "Let's blast our way to Canada! Two shells at a time!" 0 i18n.strlit! i18n.id@ pbold +crtext
+	recruitee .strengthREV recruitee .fitnessREV recruitee .shootingREV
+;
+
+cyoa: camp-rec-farmshot
+	"cyoa-title.18362046582382684883" i18n.id! "Super Shotgun" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.10070243880292721563" i18n.id! "This woman is cleaning a double barrel shotgun. On closer inspection, her weapon seems sturdier than normal. It is covered in fine engraving." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	"cyoa-text.3286278412480532103" i18n.id! "Have shotgun, will travel.
+	Recruit me and I'll show you how many zombies I can splat in one shot!" 0 i18n.strlit! i18n.id@ pbold +crtext
+	trunk-food 9 > if
+		choice( "choice-block.14049887380538947950" i18n.id! "Leave her for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.4531718425217905689" i18n.id! "Recruit her - 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-farmshot-recruit
+	else
+		"cyoa-text.3278406713282825831" i18n.id! "You need 10 food to recruit her to the party." 0 i18n.strlit! i18n.id@ +crtext
+		choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then		
+;
+
+// Barbarian
+
+cyoa-bridge: camp-barbar-recruit
+	ricon 4 recruitee .morale! clear-cyoa
+	15 recruit-yes-food "cyoa-text.880033071375271708" i18n.id! "What weapon should I get out first?" 0 i18n.strlit! i18n.id@ pbold +crtext
+	recruitee .loyaltyREV
+;
+
+cyoa: camp-rec-barbar
+	"cyoa-title.15626615620617891392" i18n.id! "Truly Barbaric" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.7749427975833385527" i18n.id! "She is wearing primitive leather armor, and her hair is stuffed into a very old looking metal helmet. Is this the next fashion trend in the zombocalypse?" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	"cyoa-text.11554084441253443628" i18n.id! "I own 18 different weapons, each one is my favorite.
+	I like to switch between them so I don't get bored!" 0 i18n.strlit! i18n.id@ pbold +crtext
+	trunk-food 14 > if
+		choice( "choice-block.14049887380538947950" i18n.id! "Leave her for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.15870851508636449303" i18n.id! "Recruit her - 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-barbar-recruit
+	else
+		"cyoa-text.16387203955932161796" i18n.id! "You need 15 food to recruit her to the party." 0 i18n.strlit! i18n.id@ +crtext
+		choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then		
+;
+
+// Moodguy
+
+cyoa-bridge: camp-moody-recruit
+	ricon 4 recruitee .morale! clear-cyoa
+	15 recruit-yes-food "cyoa-text.18431645482287948710" i18n.id! "I brought my own weapons!" 0 i18n.strlit! i18n.id@ pbold +crtext
+	recruitee .strengthREV recruitee .fitnessREV recruitee .shootingREV
+;
+
+cyoa: camp-rec-moody
+	"cyoa-title.2389098977648752315" i18n.id! "MooD" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.15078539312508170184" i18n.id! "This man is wearing futuristic sci-fi armor and holding a matching rifle. Likely some kind of cosplay, though I don't know who because I'm not a nerd." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	"cyoa-text.13023597598371215834" i18n.id! "Nobody tells Moody what to do!
+	I'm Moody." 0 i18n.strlit! i18n.id@ pbold +crtext
+	trunk-food 14 > if
+		choice( "choice-block.1548139349238483482" i18n.id! "Leave him for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.14250186768336997687" i18n.id! "Recruit him - 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-moody-recruit
+	else
+		"cyoa-text.17054752794981975628" i18n.id! "You need 15 food to recruit him to the party." 0 i18n.strlit! i18n.id@ +crtext
+		choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then		
+;
+
+// A CharBro Reference
+
+cyoa-bridge: camp-charbro-recruit
+	ricon 4 recruitee .morale! clear-cyoa
+	15 recruit-yes-food
+	"cyoa-text.12237473657245948013" i18n.id! "[STAND NAME] S DOGGY DOGG   [STAND MASTER] CharBro" 0 i18n.strlit! i18n.id@ bbold +crtext
+	"cyoa-text.17340733134024525244" i18n.id! "DESTRUCTIVE POWER: B   SPEED: B   RANGE: C
+	DURABILITY: C   PRECISION: C   POTENTIAL: C" 0 i18n.strlit! i18n.id@ pbold +crtext
+	recruitee .strengthREV recruitee .fitnessREV
+;
+
+cyoa: camp-rec-charbro
+	"cyoa-title.10034720656719508095" i18n.id! "Finally, a CharBro Reference" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.4743959800145697141" i18n.id! "This extremely buff man claims to be a 'Stamp User', though " 0 i18n.strlit! .. pname 0 i18n.arg! .. " has no idea what this means and does not care to know." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	"cyoa-text.9800445632652225616" i18n.id! "Yare yare daze...." 0 i18n.strlit! i18n.id@ pbold +crtext
+	"cyoa-text.13288426123387644144" i18n.id! "TRANSLATORS NOTE: LOOSELY TRANSLATED FROM JAPANESE, THIS MEANS 'GOOD GRIEF.'" 0 i18n.strlit! i18n.id@ rbold +crtext
+	trunk-food 14 > if
+		choice( "choice-block.1548139349238483482" i18n.id! "Leave him for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.14250186768336997687" i18n.id! "Recruit him - 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-charbro-recruit
+	else
+		"cyoa-text.17054752794981975628" i18n.id! "You need 15 food to recruit him to the party." 0 i18n.strlit! i18n.id@ +crtext
+		choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then		
+;
+
+// Construction Guy
+
+cyoa-bridge: camp-jackham-recruit
+	ricon 4 recruitee .morale! clear-cyoa
+	15 recruit-yes-food 
+	($ "text-block.3946068875916695721" i18n.id! Thegroup 0 i18n.arg! .. " offers him a new job: Zombie crushing." 0 i18n.strlit! $) i18n.fmt +crtext
+	"cyoa-text.13431953813169636084" i18n.id! "Break over!" 0 i18n.strlit! i18n.id@ pbold +crtext
+	recruitee .strengthREV recruitee .fitnessREV
+;
+
+cyoa: camp-rec-jackham
+	"cyoa-title.87069369875081798" i18n.id! "Under Construction" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.7170445063843687660" i18n.id! "This man is dressed up like a construction worker, but what's being built? It seems like he's just standing around. Maybe he's been standing around for years." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	"cyoa-text.6933957919037684054" i18n.id! "I'm on break!" 0 i18n.strlit! i18n.id@ pbold +crtext
+	trunk-food 14 > if
+		choice( "choice-block.1548139349238483482" i18n.id! "Leave him for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.9419825953949561262" i18n.id! "Hire him - 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-jackham-recruit
+	else
+		"cyoa-text.17054752794981975628" i18n.id! "You need 15 food to recruit him to the party." 0 i18n.strlit! i18n.id@ +crtext
+		choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then		
+;
+
+// Cartographer
+
+0 value cartmap-bought
+
+cyoa-bridge: camp-cart-map
+	' cartmap-bought ++
+	($ "text-block.9133315968235454009" i18n.id! Thegroup 0 i18n.arg! .. " buys a map! This will help for a sense of direction." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx ricon
+	-5 trunk-food+
+;
+
+cyoa-bridge: camp-cart-recruit
+	ricon 4 recruitee .morale! clear-cyoa
+	15 recruit-yes-food "cyoa-text.5137504346520453442" i18n.id! "My maps will get us straight to Canada!" 0 i18n.strlit! i18n.id@ pbold +crtext
+	0.25 recruitee .ai.wander_chance!
+;
+
+cyoa: camp-rec-cart
+	"cyoa-title.13105252806692912309" i18n.id! "I like Maps" 0 i18n.strlit! i18n.id@ cyoa-title!
+	interactee .character@ to recruitee ricon
+	($ "text-block.10512373933685060332" i18n.id! "This woman is carrying a bunch of maps. You can see a bunch of papers sticking out of her backpack.
+	" 0 i18n.strlit! .. "I love maps! Started makin' them ever since before the apocalypse, now they've been more useful than ever!
+	" 1 i18n.strlit! pbold .. "She offers to sell " 2 i18n.strlit! .. thegroup 0 i18n.arg! .. " one of her maps, or to join for some food." 3 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	choice( "choice-block.14049887380538947950" i18n.id! "Leave her for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food 4 > if
+		cartmap-bought 0= if 
+			choice( "choice-block.1206921607805267173" i18n.id! "Buy a Map - 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-cart-map
+		else
+			($ "text-block.7970966842062454127" i18n.id! Thegroup 0 i18n.arg! .. " already bought a map from her. She doesn't seem to want to give out any more maps." 0 i18n.strlit! $) i18n.fmt +crtext
+		then
+		trunk-food 14 > if
+			choice( "choice-block.15870851508636449303" i18n.id! "Recruit her - 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-cart-recruit
+		else
+			($ "text-block.15194292263478380443" i18n.id! Thegroup 0 i18n.arg! .. " doesn't have enough food to recruit her, unfortunately." 0 i18n.strlit! $) i18n.fmt +crtext
+		then
+	else
+		($ "text-block.12378633022862409214" i18n.id! Thegroup 0 i18n.arg! .. " doesn't have enough food to buy anything!" 0 i18n.strlit! $) i18n.fmt +crtext
+	then
+;
+
+// Brick
+6 value brck-pukey
+road{ 0 value brck-countdown }
+
+cyoa-bridge: brck-recruit
+	ricon
+	"cyoa-title.10559146889647610904" i18n.id! "Champion in Training" 0 i18n.strlit! i18n.id@ cyoa-title! road{ 4 6 rnd to brck-countdown }
+	15 recruit-yes-food
+	($ "text-block.8010392093791062472" i18n.id! "Alright! Let's go!
+	" 0 i18n.strlit! pbold .. "He eats the food in no time at all." 1 i18n.strlit! $) i18n.fmt +crtext goodfx
+	recruitee .attitudeREV 4 recruitee .morale! clear-cyoa
+	0.25 recruitee .ai.wander_chance!
+;
+
+cyoa-choice: camp-rec-brck-buy-base args( amt )
+	ricon
+	($ "text-block.11963425354784192167" i18n.id! Thegroup 0 i18n.arg! .. " buys " 0 i18n.strlit! .. <- amt 1 > if "some" else "one" then 1 i18n.arg! .. " Pukeyball" 1 i18n.strlit! .. <- amt 1 > if "s" else "" then 2 i18n.arg! .. " from the man.
+	" 2 i18n.strlit! .. "They'll fare you well!" 3 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	<- amt -2 * trunk-food+
+	recruitee .stackedb@ <- amt - 3 max recruitee .stackedb!
+	<- amt WEAPON_PUKEYBALL trunk.weapon+
+	<- amt -1 * ' brck-pukey +!
+;
+
+: camp-rec-brck-fullbuy 6 camp-rec-brck-buy-base ;
+: camp-rec-brck-halfbuy 3 camp-rec-brck-buy-base ;
+: camp-rec-brck-buy 1 camp-rec-brck-buy-base ;
+
+cyoa: camp-rec-brck
+	// char-gen to recruitee recruitee .brckify ricon
+	"cyoa-title.1278002763523603628" i18n.id! "Catch 'em All" 0 i18n.strlit! i18n.id@ cyoa-title!
+	interactee .character@ to recruitee ricon
+	($ "text-block.2457006219754677513" i18n.id! Thegroup 0 i18n.arg! .. " finds a man with a frying pan in the camp. He's being followed by a floating rock with arms?
+	" 0 i18n.strlit! .. "All these zombies chased the Pukeymon all away, but I won't give up hope! I'll keep training and be the best there ever was!
+	" 1 i18n.strlit! pbold .. "What in the world is he babbling about?
+	Aside from that, he offers to sell " 2 i18n.strlit! .. thegroup 1 i18n.arg! .. " some Pukeyballs, 2 food for 1 ball, or to join for 15 food." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+	choice( "choice-block.7421284493565187300" i18n.id! "Leave him be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food 14 > if
+		choice( "choice-block.14250186768336997687" i18n.id! "Recruit him - 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: brck-recruit
+	else
+		($ "text-block.2227577101306126954" i18n.id! Thegroup 0 i18n.arg! .. " doesn't have enough food to recruit him." 0 i18n.strlit! $) i18n.fmt +crtext
+	then
+	brck-pukey 0= if "cyoa-text.9670887637395377091" i18n.id! "He's out of pukeyballs to sell you!" 0 i18n.strlit! i18n.id@ +crtext then;
+	trunk-food 2 < if ($ "text-block.13004946524042999067" i18n.id! Thegroup 0 i18n.arg! .. " has no food to buy any Pukeyballs with!" 0 i18n.strlit! $) i18n.fmt +crtext then;
+	brck-pukey 5 > if
+		trunk-food 11 > if
+			choice( "choice-block.4386053592903918616" i18n.id! "Buy full Pukeymon team - 12 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-rec-brck-fullbuy
+		then
+	else
+		brck-pukey 2 > trunk-food 5 > and if
+			choice( "choice-block.6624200338477589004" i18n.id! "Buy 3 Pukeyballs - 6 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-rec-brck-halfbuy
+		then
+	then
+	brck-pukey 0 > trunk-food 1 > and if
+		choice( "choice-block.6774177909692141933" i18n.id! "Buy a Pukeyball - 2 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-rec-brck-buy
+	then
+;
+
+} } 
+
+cyoa{ road{ regiondef{
+
+// Generic recruits
+
+: .recruit-setup-default args( chara )
+;
+
+: .chara-link args( chara thing )
+
+	<- chara character# <- thing .charid!
+	<- thing thing# <- chara .cur_thingid!
+;
+
+: .recruit-setup-familiar .thing@ 0 args( thing newchara )
+
+	// No familiars? Just go with the rando char
+	draw-familiar dup 0= if drop then;
+
+	// Save the familiar that we drew
+	-> newchara
+
+	// Free the old rando chara from the NPC
+	<- thing .character@ char-free
+
+	// Link the familiar character to the NPC
+	<- newchara <- thing .chara-link
+	<- newchara .ai_defaults
+;
+
+cyoa-bridge: recruit-campyes-familiar
+	($ "text-block.15416790184850350991" i18n.id! rname 0 i18n.arg! .. " is glad to be back!" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	clear-cyoa
+	team-full? if
+		($ "text-block.16969063960431809675" i18n.id! "The group is full.
+		Who would you like to replace to make room for " 0 i18n.strlit! .. rname 0 i18n.arg! .. "?" 1 i18n.strlit! $) i18n.fmt +crtext
+		' recruit-familiarreplace cyoa-team-choice
+	else
+		recruited goodfx
+		familiar-recruit-check
+	then
+;
+
+cyoa-bridge: recruit-campyes
+	($ "text-block.3130878531926506798" i18n.id! rname 0 i18n.arg! .. " devours the food!" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	-5 trunk-food+
+	clear-cyoa
+	team-full? if
+		($ "text-block.16969063960431809675" i18n.id! "The group is full.
+		Who would you like to replace to make room for " 0 i18n.strlit! .. rname 0 i18n.arg! .. "?" 1 i18n.strlit! $) i18n.fmt +crtext
+		' recruit-replace cyoa-team-choice
+	else
+		recruited goodfx
+	then
+;
+
+: recruit-campyesno
+	choice( "choice-block.6870929600947265929" i18n.id! "Leave " 0 i18n.strlit! .. rname 0 i18n.arg! .. " for now" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food 4 > if
+		choice( "choice-block.8040302513136978838" i18n.id! "Recruit " 0 i18n.strlit! .. rname 0 i18n.arg! .. " - 5 food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit-campyes
+	then
+;
+
+cyoa-bridge: recruit-finalcampyes
+	($ "text-block.8050098867381098622" i18n.id! rname 0 i18n.arg! .. " devours the food! It's like watching a speed eating competition, but with one person." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	-10 trunk-food+
+	clear-cyoa
+	team-full? if
+		($ "text-block.16969063960431809675" i18n.id! "The group is full.
+		Who would you like to replace to make room for " 0 i18n.strlit! .. rname 0 i18n.arg! .. "?" 1 i18n.strlit! $) i18n.fmt +crtext
+		' recruit-replace cyoa-team-choice
+	else
+		recruited goodfx
+	then
+;
+
+: recruit-finalcampyesno
+	choice( "choice-block.6870929600947265929" i18n.id! "Leave " 0 i18n.strlit! .. rname 0 i18n.arg! .. " for now" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food 9 > if
+		choice( "choice-block.17957591528493204225" i18n.id! "Recruit " 0 i18n.strlit! .. rname 0 i18n.arg! .. " - 10 food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit-finalcampyes
+	then
+;
+
+: camp-recruit-intro
+	nearest .character@ choosechar
+	cchar to recruitee ricon
+	
+	($ "text-block.11801818177461388090" i18n.id! rname 0 i18n.arg! .. " is tired of being stuck in this camp. " 0 i18n.strlit! .. rHe 1 i18n.arg! .. " will join you, for a small fee of 5 food!" 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+;
+
+: camp-recruit-nofood
+	"cyoa-text.2615809067358738911" i18n.id! "You don't have enough food to spare." 0 i18n.strlit! i18n.id@ +crtext
+	choice( "choice-block.6870929600947265929" i18n.id! "Leave " 0 i18n.strlit! .. rname 0 i18n.arg! .. " for now" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+// Due to how they're set up with camprecruit-talked, there should likely be only one skill recruit per camp. Two won't break anything, but it will mess up the chance for liars with 0-2 skill 0-1 loyalty allocation vs chance for strong recruits with 4, 20% chance of 5 skill.
+
+cyoa: camp-recruit-fitness
+	"cyoa-title.16490552829051438794" i18n.id! "The Outdoors Fitness Lifestyle" 0 i18n.strlit! i18n.id@ cyoa-title!
+	camp-recruit-intro
+	WEAPON_HOCKEY recruitee .weaponc!
+	trunk-food 5 < if
+		camp-recruit-nofood
+	then;
+	($ "text-block.3063516842721925612" i18n.id! rname 0 i18n.arg! .. " claims to be physically fit. " 0 i18n.strlit! $) i18n.fmt +crtext
+	regiondef{ camprecruit-talked } 1 < if 
+		($ rHe .. recruit-fitness-flavor $) +text
+		60 %chance if
+			recruit-highstat .fitness!
+		else
+			recruit-liestat .fitness!
+		then
+	then
+	regiondef{ ' camprecruit-talked ++ }
+	recruitee .fitness@ 3 > if
+		fittest-pass if fittest recruit-confirm .fitnessREV fitnessREV
+		else
+			most-paranoid if recruit-confirm .fitnessREV witsREV attitudeREV then 
+		then
+	else
+		fittest-pass if fittest recruit-scoff .fitnessREV fitnessREV
+		else
+			most-paranoid if recruit-scoff .fitnessREV witsREV attitudeREV then
+		then
+	then
+	recruit-campyesno
+;
+
+cyoa: camp-recruit-strength
+	"cyoa-title.6909732563858875901" i18n.id! "Muscle Mercenary" 0 i18n.strlit! i18n.id@ cyoa-title!
+	camp-recruit-intro
+	WEAPON_SLEDGE recruitee .weaponc!
+	trunk-food 5 < if
+		camp-recruit-nofood
+	then;
+	($ "text-block.15845683218526148388" i18n.id! rname 0 i18n.arg! .. " claims to be really strong. " 0 i18n.strlit! $) i18n.fmt +crtext
+	regiondef{ camprecruit-talked } 1 < if 
+		($ rHe .. recruit-strength-flavor $) +text
+		60 %chance if
+			recruit-highstat .strength!
+		else
+			recruit-liestat .strength!
+		then
+	then
+	regiondef{ ' camprecruit-talked ++ }
+	recruitee .strength@ 3 > if
+		strongest-pass if strongest recruit-confirm .strengthREV strengthREV
+		else
+			most-paranoid if recruit-confirm .strengthREV witsREV attitudeREV then 
+		then
+	else
+		strongest-pass if strongest recruit-scoff .strengthREV strengthREV
+		else
+			most-paranoid if recruit-scoff .strengthREV witsREV attitudeREV then
+		then
+	then
+	recruit-campyesno
+;
+
+cyoa: camp-recruit-shooting
+	"cyoa-title.9562069625581460644" i18n.id! "Hired Gun" 0 i18n.strlit! i18n.id@ cyoa-title!
+	camp-recruit-intro
+	WEAPON_PISTOL recruitee .weaponc!
+	trunk-food 5 < if
+		camp-recruit-nofood
+	then;
+	($ "text-block.12906358377403454614" i18n.id! rname 0 i18n.arg! .. " claims to be a great shot with a gun. " 0 i18n.strlit! $) i18n.fmt +crtext
+	regiondef{ camprecruit-talked } 1 < if 
+		($ rHe .. recruit-shooting-flavor $) +text
+		60 %chance if
+			recruit-highstat .shooting!
+		else
+			recruit-liestat .shooting!
+		then
+	then
+	regiondef{ ' camprecruit-talked ++ }
+	recruitee .shooting@ 3 > if
+		shootest-pass if shootest recruit-confirm .shootingREV shootingREV
+		else
+			most-paranoid if recruit-confirm .shootingREV witsREV attitudeREV then 
+		then
+	else
+		shootest-pass if shootest recruit-scoff .shootingREV shootingREV
+		else
+			most-paranoid if recruit-scoff .shootingREV witsREV attitudeREV then
+		then
+	then
+	recruit-campyesno
+;
+
+cyoa: camp-recruit-medical
+	"cyoa-title.15039255329597246731" i18n.id! "Field Medic" 0 i18n.strlit! i18n.id@ cyoa-title!
+	camp-recruit-intro
+	WEAPON_MACHETE1 recruitee .weaponc!
+	trunk-food 5 < if
+		camp-recruit-nofood
+	then;
+	($ "text-block.5082875655034676853" i18n.id! rname 0 i18n.arg! .. " claims to be experienced in medical matters. " 0 i18n.strlit! $) i18n.fmt +crtext
+	regiondef{ camprecruit-talked } 1 < if 
+		($ rHe .. recruit-medical-flavor $) +text
+		60 %chance if
+			recruit-highstat .medical!
+		else
+			recruit-liestat .medical!
+		then
+	then
+	regiondef{ ' camprecruit-talked ++ }
+	recruitee .medical@ 3 > if
+		medicalest-pass if medicalest recruit-confirm .medicalREV medicalREV
+		else
+			most-paranoid if recruit-confirm .medicalREV witsREV attitudeREV then 
+		then
+	else
+		medicalest-pass if medicalest recruit-scoff .medicalREV medicalREV
+		else
+			most-paranoid if recruit-scoff .medicalREV witsREV attitudeREV then
+		then
+	then
+	recruit-campyesno
+;
+
+cyoa: camp-recruit-mechanical
+	"cyoa-title.18431803506495329805" i18n.id! "Mechanic for Hire" 0 i18n.strlit! i18n.id@ cyoa-title!
+	camp-recruit-intro
+	WEAPON_WRENCH recruitee .weaponc!
+	trunk-food 5 < if
+		camp-recruit-nofood
+	then;
+	($ "text-block.9179924635947018463" i18n.id! rname 0 i18n.arg! .. " claims to be great at fixing cars and machinery. " 0 i18n.strlit! $) i18n.fmt +crtext
+	regiondef{ camprecruit-talked } 1 < if 
+		($ rHe .. recruit-mechanical-flavor $) +text
+		60 %chance if
+			recruit-highstat .mechanical!
+		else
+			recruit-liestat .mechanical!
+		then
+	then
+	regiondef{ ' camprecruit-talked ++ }
+	recruitee .mechanical@ 3 > if
+		mechanicest-pass if mechanicest recruit-confirm .mechanicREV mechanicREV
+		else
+			most-paranoid if recruit-confirm .mechanicREV witsREV attitudeREV then 
+		then
+	else
+		mechanicest-pass if mechanicest recruit-scoff .mechanicREV mechanicREV
+		else
+			most-paranoid if recruit-scoff .mechanicREV witsREV attitudeREV then
+		then
+	then
+	recruit-campyesno
+;
+
+cyoa-bridge: camp-recruit-dog-psych
+	($ "text-block.14866262984933140438" i18n.id! rname 0 i18n.arg! .. " is tamed using DOG PSYCHOLOGY by " 0 i18n.strlit! .. cname 1 i18n.arg! .. ", who insists on bringing " 1 i18n.strlit! .. rhim 2 i18n.arg! .. " along!" 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	clear-cyoa
+	team-full? if
+		($ "text-block.16969063960431809675" i18n.id! "The group is full.
+		Who would you like to replace to make room for " 0 i18n.strlit! .. rname 0 i18n.arg! .. "?" 1 i18n.strlit! $) i18n.fmt +crtext
+		' recruit-replace cyoa-team-choice
+	else
+		recruited
+	then
+;
+
+cyoa: camp-recruit-dog
+	"cyoa-title.18045486999267173078" i18n.id! "A Dog With No Cause" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar
+	cchar to recruitee ricon
+	
+	($ "text-block.10125401229780498590" i18n.id! rname 0 i18n.arg! .. " is hanging around the camp, tame but with no one to follow. " 0 i18n.strlit! .. rHe 1 i18n.arg! .. " must have been abandoned here." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	
+	choice( "choice-block.7681487505486485211" i18n.id! "Leave the dog alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	trunk-food 4 > if
+		choice( "choice-block.8040302513136978838" i18n.id! "Recruit " 0 i18n.strlit! .. rname 0 i18n.arg! .. " - 5 food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit-campyes
+	then
+	dogpal? if
+		choosedogpal cchar charchoice( "choice-block.2391800170681700011" i18n.id! " recruits the dog!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp-recruit-dog-psych
+	then
+;
+
+cyoa: camp-recruit-final
+	"cyoa-title.16116974597782207030" i18n.id! "If At First You Don't Succeed" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.12409961871095523390" i18n.id! rname 0 i18n.arg! .. " almost made it to Canada. " 0 i18n.strlit! .. rHe 1 i18n.arg! .. " got as far as the City of Crushed Hopes, where the rest of " 1 i18n.strlit! .. rhis 2 i18n.arg! .. " group was eaten.
+	" 2 i18n.strlit! .. rHe 3 i18n.arg! .. " offers to join you for 10 food. " 3 i18n.strlit! .. rHe 4 i18n.arg! .. " has a real good feeling about this attempt!" 4 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	WEAPON_HOCKEY recruitee .weaponc!
+	
+	trunk-food 10 < if
+		camp-recruit-nofood
+	then;
+	
+	regiondef{ camprecruit-final-talked } 1 < if 
+		($ "text-block.14978551090571668068" i18n.id! rname 0 i18n.arg! .. " gives a quick demonstration of " 0 i18n.strlit! .. rhis 1 i18n.arg! .. " " 1 i18n.strlit! $) i18n.fmt +crtext
+		40 %chance if
+			"cyoa-text-append.11688916039293218469" i18n.id! "shooting skills!" 0 i18n.strlit! i18n.id@ +text
+			recruit-highstat .shooting!
+			recruitee .shootingREV
+		else
+			50 %chance if
+				"cyoa-text-append.11314496813089051157" i18n.id! "mighty strength!" 0 i18n.strlit! i18n.id@ +text
+				recruit-highstat .strength!
+				recruitee .strengthREV
+			else
+				"cyoa-text-append.5392814370322619188" i18n.id! "physical fitness!" 0 i18n.strlit! i18n.id@ +text
+				recruit-highstat .fitness!
+				recruitee .fitnessREV
+			then
+		then
+	else
+		($ "text-block.11800957855792225639" i18n.id! "My last team was a bunch of wieners! I think I'll do a lot better this time around, if you give me a chance!" 0 i18n.strlit! $) i18n.fmt pbold +crtext
+	then
+	regiondef{ ' camprecruit-final-talked ++ }
+	
+	recruit-finalcampyesno
+;
+
+cyoa: camp-rec-familiar
+	"cyoa-title.9790144116969795425" i18n.id! "Familiar Face" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar
+	cchar to recruitee ricon
+		
+	($ "text-block.3482595738549236996" i18n.id! rname 0 i18n.arg! .. " is hanging around the camp. " 0 i18n.strlit! .. rHe 1 i18n.arg! .. " has been waiting for you to show up!" 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	
+	recruitee .trait@ $len 0= if
+		($ "text-block.3689822953124183321" i18n.id! rHe 0 i18n.arg! .. " claims to know you, but you swear you've never seen this person before..." 0 i18n.strlit! $) i18n.fmt +crtext
+	else
+		($ "text-block.12567668144411659022" i18n.id! "TRAIT: " 0 i18n.strlit! pbold .. recruitee .trait@ 0 i18n.arg! $) i18n.fmt +crtext 
+		($ "text-block.17166590709433488901" i18n.id! "  PERK: " 0 i18n.strlit! pbold .. recruitee .perk@ 0 i18n.arg! $) i18n.fmt +text 
+	then
+	
+	choice( "choice-block.6870929600947265929" i18n.id! "Leave " 0 i18n.strlit! .. rname 0 i18n.arg! .. " for now" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+
+		choice( "choice-block.12216649936982822544" i18n.id! "Recruit " 0 i18n.strlit! .. rname 0 i18n.arg! .. "!" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit-campyes-familiar
+;
+
+
+deck-new
+	card-pair: 	camp-rec-ramb				.rambify
+	card-pair: 	camp-rec-ninja				.ninjaify
+	card-pair: 	camp-rec-catlady			.catladyify
+	card-pair: 	camp-rec-maria				.mariaify
+	card-pair: 	camp-rec-goat				.goatify
+	card-pair:	camp-rec-sports				.sportify
+	card-pair:	camp-rec-hnk				.hnkify
+	card-pair:	camp-rec-samedi				.samedify
+	card-pair:	camp-rec-pirate				.piratify
+	card-pair:	camp-rec-log				.woodwomanify
+	card-pair:	camp-rec-fireproof			.firemanify
+	card-pair:	camp-rec-giga				.gigaguyify
+	card-pair:	camp-rec-bee				.beemanify
+	card-pair:	camp-rec-puppy				.puppykittify
+	card-pair: 	camp-rec-farmshot			.farmshotify
+	card-pair: 	camp-rec-barbar				.barbarify
+	card-pair: 	camp-rec-moody				.moodguyify
+	card-pair: 	camp-rec-charbro			.charbroify
+	card-pair:	camp-rec-jackham			.jackhamify
+	card-pair: 	camp-rec-cart 				.cartify
+	card-pair: 	camp-rec-brck 				.brckify
+	card-pair: 	camp-rec-pool				.poolify
+	card-pair: 	camp-rec-honcho 			.honchoify
+	card-pair: 	camp-rec-vansmelt 			.vansmeltify
+	card-pair: 	camp-rec-admiral 			.ravenify
+	card-pair: 	camp-rec-zeus 				.zeusify
+	card-pair: 	camp-rec-bayonetta 			.bayonetta_ify
+constant CAMPRECRUIT-LIST-RARE
+CAMPRECRUIT-LIST-RARE var camprecruit-list-rare
+\ stomach : bayonetta, zeus, raven 
+\ trachea : rubick? 
+
+
+//				CYOA WORD					CHAR SETUP WORD 
+deck-new
+	card-pair: 	camp-recruit-dog			.doggify
+	card-pair: 	camp-recruit-strength		.recruit-setup-default
+	card-pair: 	camp-recruit-mechanical		.recruit-setup-default
+	card-pair: 	camp-recruit-fitness		.recruit-setup-default
+	card-pair: 	camp-recruit-medical		.recruit-setup-default
+	card-pair: 	camp-recruit-shooting		.recruit-setup-default
+constant CAMPRECRUIT-LIST
+CAMPRECRUIT-LIST var camprecruit-list
+
+deck-new
+	card-pair: 	camp-rec-familiar			.recruit-setup-familiar
+	card-pair: 	camp-rec-familiar			.recruit-setup-familiar
+	card-pair: 	camp-rec-familiar			.recruit-setup-familiar
+constant CAMPRECRUIT-LIST-FAMILIAR
+CAMPRECRUIT-LIST-FAMILIAR var camprecruit-list-familiar
+
+: camprecruit-drawpair camprecruit-list depths 2 < if 
+		CAMPRECRUIT-LIST to camprecruit-list 8 250 debug-tone
+	then drawpair
+;
+
+: camprecruit-drawpair-rare camprecruit-list-rare PRINTSTACK depths 2 < if 
+		camprecruit-drawpair
+		// CAMPRECRUIT-LIST-RARE to camprecruit-list-rare 8 250 debug-tone
+	then; drawpair
+;
+
+: camprecruit-drawpair-familiar 
+	familiar-stack depths 0= if
+		camprecruit-drawpair
+	else
+		camprecruit-list-familiar depths 2 < if 
+			CAMPRECRUIT-LIST-FAMILIAR to camprecruit-list-familiar 8 250 debug-tone
+		then drawpair
+	then
+;
+
+deck-new
+	6 cards: camprecruit-drawpair
+	card: camprecruit-drawpair-rare
+	3 cards: camprecruit-drawpair-familiar
+constant CAMPRECRUIT-DRAW-PICK
+CAMPRECRUIT-DRAW-PICK shuffles var camprecruit-draw-pick
+
+deck-new
+	\ card-pair: 	camp-rec-admiral 			.ravenify
+	card-pair: 	camp-rec-zeus 				.zeusify
+	\ card-pair: 	camp-rec-bayonetta 			.bayonetta_ify
+constant CAMPRECRUIT-DRAW-TEST
+CAMPRECRUIT-DRAW-TEST ( shuffles <- DON'T SHUFFLE! ) var camprecruit-draw-test
+
+: camprecruit-test camprecruit-draw-test depths 2 < if 
+		camprecruit-drawpair
+	then drawpair
+;
+
+: camprecruit-draw-picker 
+	
+	specialchar-mode 1 = if
+		camprecruit-drawpair-rare
+	then;
+	
+	familiar-mode 1 = if
+		camprecruit-drawpair-familiar
+	then;
+	
+	\ camprecruit-test
+	// Above line is for testing one new recruit, comment when done and uncomment below line
+			
+	camprecruit-draw-pick depths 0= if CAMPRECRUIT-DRAW-PICK shuffles to camprecruit-draw-pick 8 250 debug-tone then drawcard
+	
+	
+;
+
+
+} } }

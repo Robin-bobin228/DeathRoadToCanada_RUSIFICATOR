@@ -1,0 +1,374 @@
+"../deathforth/rooms/tutorial.txt" $load-rooms
+"../deathforth/rooms/city.txt" $add-rooms
+
+cyoa{
+
+cyoa-choice: tutorchat-1
+	pchar choosechar
+	($ "text-block.9971163315356907244" i18n.id! pname 0 i18n.arg! .. " tells " 0 i18n.strlit! .. bname 1 i18n.arg! .. " to " 1 i18n.strlit! .. "COOL IT!" 2 i18n.strlit! pbold $) i18n.fmt text!
+	($ "text-block.13803886733139790470" i18n.id! bname 0 i18n.arg! .. " is infuriated by this! " 0 i18n.strlit! .. bHe 1 i18n.arg! .. " gets " 1 i18n.strlit! .. "SUPER STEAMING MAD!" 2 i18n.strlit! rbold $) i18n.fmt +crtext
+	($ "text-block.4758470395405426149" i18n.id! "I'm not sure if telling someone to " 0 i18n.strlit! .. "'COOL IT'" 1 i18n.strlit! pbold .. " has ever worked, in the history of the whole world." 2 i18n.strlit! $) i18n.fmt +crtext
+	1 cchar .wits! 1 cchar .attitude!
+	witsattREV badfx clear-cyoa morale2-all
+;
+
+cyoa-choice: tutorchat-2
+	pchar choosechar
+	($ "text-block.10781603003071014626" i18n.id! pname 0 i18n.arg! .. " tries to lay on the charm and get " 0 i18n.strlit! .. bname 1 i18n.arg! .. " to help fight the zombies swarming in.
+	" 1 i18n.strlit! .. bname 2 i18n.arg! .. " sweats visibly." 2 i18n.strlit! $) i18n.fmt text!
+	($ "text-block.10711333958223977531" i18n.id! "I'm busy! I'm busy doing stuff! You go do it!" 0 i18n.strlit! pbold $) i18n.fmt +crtext
+	"cyoa-text.6601283521580680915" i18n.id! "Well, it was worth a try. This might have worked on someone that was less of a jerk." 0 i18n.strlit! i18n.id@ +crtext
+	6 cchar .wits! 6 cchar .attitude!
+	witsattREV badfx clear-cyoa
+;
+
+cyoa-choice: tutorchat-3 
+	pchar choosechar
+	($ "text-block.13988566390986358122" i18n.id! pname 0 i18n.arg! .. " calls " 0 i18n.strlit! .. bname 1 i18n.arg! .. " a " 1 i18n.strlit! .. "dink." 2 i18n.strlit! pbold $) i18n.fmt text!
+	($ "text-block.17507349033231307696" i18n.id! bname 0 i18n.arg! .. " is shocked! It was fun to finally tell " 0 i18n.strlit! .. bhim 1 i18n.arg! .. " what a dink " 1 i18n.strlit! .. bhe 2 i18n.arg! .. " was." 2 i18n.strlit! $) i18n.fmt +crtext
+	goodfx clear-cyoa morale++all
+;
+
+cyoa: tutorchat
+	rescue choosechar cicon
+	cchar to bully
+	dead? if npc-died then;
+	($ "text-block.2297198790169417804" i18n.id! pname 0 i18n.arg! .. " sees " 0 i18n.strlit! .. cname 1 i18n.arg! .. ", who is a real dink.
+	" 1 i18n.strlit! .. "Zombies have broken into my home! This is probably your fault! It certainly isn't mine!" 2 i18n.strlit! pbold .. "
+	When the group found this zombie bunker, " 3 i18n.strlit! .. bname 2 i18n.arg! .. " called dibs on this big bedroom before anyone else." 4 i18n.strlit! $) i18n.fmt text!
+	
+	choice( "choice-block.1675393335533005150" i18n.id! "Leave " 0 i18n.strlit! .. chim 0 i18n.arg! .. " be for now" 1 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.7141990857205997269" i18n.id! "Tell " 0 i18n.strlit! .. chim 0 i18n.arg! .. " to 'Cool It'" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: tutorchat-1
+	choice( "choice-block.16008144791085403274" i18n.id! "Convince " 0 i18n.strlit! .. chim 0 i18n.arg! .. " to help fight zombies" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: tutorchat-2
+	choice( "choice-block.17605545241040005318" i18n.id! "Call " 0 i18n.strlit! .. chim 0 i18n.arg! .. " a dink" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: tutorchat-3
+;
+
+cyoa: tutorrecruit
+	recruitee choosechar cicon
+	dead? if npc-died then;
+	($ "text-block.6603932766011329696" i18n.id! pname 0 i18n.arg! .. " greets " 0 i18n.strlit! .. rname 1 i18n.arg! .. ".
+	" 1 i18n.strlit! .. "I think we will have to leave this safehouse. At least we got to rest for awhile.
+	We should try heading to Canada! Would you like me to travel with you?" 2 i18n.strlit! pbold .. "
+	More people means more hands to loot and fight with. It also means more people to get in the way, eat up the food, and argue." 3 i18n.strlit! $) i18n.fmt text!
+	0.25 cchar .ai.wander_chance! 0 nearest .unseen! clear-cyoa
+	recruit-yesno
+	
+;
+
+}
+
+: tutorial-npc1 
+	new-npc@ 0 over .ai.wander_chance! 180 lt .aim_angle! lt .character@ to rescue
+	cyoa{ ' tutorchat cyoa! } drop
+;
+
+: tutorial-npc2
+	// new-rescue-npc 0 lt .character@ .ai.wander_chance!
+	new-npc@ rescue-weapon over .weapona! 1 lt .unseen! 0 over .ai.wander_chance! 180 lt .aim_angle! lt .character@ to recruitee 
+	cyoa{ ' tutorrecruit cyoa! } drop
+;
+
+mission{ 
+
+: door-tutorial-escape
+	cyoa-start
+	beep "door-no-escape" print
+	"cyoa-title.5199028253208275856" i18n.id! "No Exit" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.3957414696773522043" i18n.id! "You can't leave from this location!
+	This door just leads to the " 0 i18n.strlit! .. "Garbage Room" 1 i18n.strlit! rbold .. ", which is nearly full. Whoever designed this zombie bunker didn't put a lot of thought into how long it would last.
+	You will have to find another way out. " 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	"cyoa-text-append.4620049120283603713" i18n.id! "Or, if you'd like, you can skip the tutorial." 0 i18n.strlit! i18n.id@ rbold +text
+		choice( "choice-block.18336525314686812052" i18n.id! "Go Back to Tutorial" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		cyoa-add-choice
+		"choice.9135392562752019701" i18n.id! "Skip Tutorial!" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+			cyoa{ ' tutorial-ladder-end cyoa-choice-handler! }
+;
+
+: tutortopmsg
+	eventid THING_EVENT_TIMER <> if drop then;
+	( beep ) // Good for debugging timers
+	me .retrigger_timer
+	curmapview me .mapid@ <> if then;
+	WHITE swap $cat 10 view_w 0.5 * 16 msgtickxy
+;
+
+: best_btn_name args( cmd ) <- cmd p1_cmd_joy_alt <- cmd p1_btn_name ;
+
+
+: attackbtn CMD_ATTACK best_btn_name ;
+: swapbtn CMD_SWAP best_btn_name ;
+: usebtn CMD_USE best_btn_name ;
+: startbtn CMD_START best_btn_name ;
+
+: upbtn CMD_UP best_btn_name ;
+: downbtn CMD_DOWN best_btn_name ;
+: leftbtn CMD_LEFT best_btn_name ;
+: rightbtn CMD_RIGHT best_btn_name ;
+
+: usebtns usebtn
+	// .. usebtn $len 1 usebtn $len and if "OR " else "" then .. 1 usebtn
+;
+: attackbtns attackbtn 
+	// .. attackbtn $len 1 attackbtn $len and if "OR " else "" then .. 1 attackbtn
+;
+: swapbtns swapbtn
+	// .. swapbtn $len 1 swapbtn $len and if "OR " else "" then .. 1 swapbtn 
+;
+: startbtns startbtn 
+	// .. startbtn $len 1 startbtn $len and if "OR " else "" then .. 1 startbtn 
+;
+
+: arrowbtns
+	upbtn ", " .. downbtn .. ", " .. leftbtn .. ", " .. rightbtn ..
+;
+
+: tutorial_touch_check touch_controls@ 0 > ;
+
+thing-event: tutormsg1
+	tutorial_touch_check if
+		($ "text-block.6826362675208935602" i18n.id! "DRAG LEFT THUMB TO MOVE
+		TAP USE BUTTON TO OPEN" 0 i18n.strlit! $) i18n.fmt
+		// ADJUST CONTROLS IN TOP LEFT OF PAUSE MENU - Removed from second line for now
+		// Could we have the USE button glow here or something? That way could get rid of the third line maybe...
+	else
+		($ "text-block.16314452114628485554" i18n.id! arrowbtns 0 i18n.arg! .. " TO MOVE
+		" 0 i18n.strlit! .. usebtns 1 i18n.arg! .. " TO OPEN OR USE" 1 i18n.strlit! $) i18n.fmt 
+	then tutortopmsg ;
+thing-event: tutormsg2 
+	tutorial_touch_check if
+		($ "text-block.12287081439519057305" i18n.id! "USE BUTTON TO PICK UP WEAPONS
+		SWAP BUTTON TO SWAP
+		HOLD USE TO DROP" 0 i18n.strlit! $) i18n.fmt 
+	else
+		($ "text-block.14317720583161174231" i18n.id! usebtns 0 i18n.arg! .. " TO PICK UP WEAPONS
+		" 0 i18n.strlit! .. swapbtns 1 i18n.arg! .. " TO SWAP WEAPONS
+		HOLD " 1 i18n.strlit! .. usebtn 2 i18n.arg! .. " TO DROP WEAPON" 2 i18n.strlit! $) i18n.fmt 
+	then tutortopmsg ;
+thing-event: tutormsg3 
+	tutorial_touch_check if
+		player if 
+			player .carryid@ 0 = not if 
+				($ "text-block.8743996760833026943" i18n.id! "USE BUTTON TO SLAM CHAIR
+				TAP RIGHT SIDE OF SCREEN TO LOB CHAIR
+				SWAP BUTTON TO DROP" 0 i18n.strlit! $) i18n.fmt
+			else 
+				($ "text-block.8855930963862466339" i18n.id! "USE BUTTON TO PICK UP CHAIRS
+				GET SWOLE TO LIFT BETTER STUFF
+				HEAVIER OBJECTS DO MORE DAMAGE" 0 i18n.strlit! $) i18n.fmt
+			then 
+		then 
+	else
+		player if 
+		player .carryid@ 0 = not if 
+			($ "text-block.8845633919730035369" i18n.id! usebtns 0 i18n.arg! .. " TO SLAM CHAIR
+			" 0 i18n.strlit! .. attackbtns 1 i18n.arg! .. " TO LOB CHAIR
+			" 1 i18n.strlit! .. swapbtns 2 i18n.arg! .. " TO DROP CHAIR" 2 i18n.strlit! $) i18n.fmt
+		else 
+			($ "text-block.14815955992906185504" i18n.id! usebtns 0 i18n.arg! .. " TO PICK UP CHAIRS
+			GET SWOLE TO LIFT BETTER STUFF
+			HEAVIER OBJECTS DO MORE DAMAGE" 0 i18n.strlit! $) i18n.fmt
+		then then 
+	then tutortopmsg ;
+thing-event: tutormsg4 
+	tutorial_touch_check if
+		($ "text-block.5414283219360767595" i18n.id! "TAP RIGHT SIDE OF SCREEN TO ATTACK
+		TRY TO PACE YOURSELF" 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.17114014765409876474" i18n.id! attackbtns 0 i18n.arg! .. " TO ATTACK
+		TRY TO PACE YOURSELF" 0 i18n.strlit! $) i18n.fmt
+	then tutortopmsg ;
+
+thing-event: tutormsg5 
+	"WATCH OUT FOR HUGE SWARMS
+	RUNNING OFTEN BEATS FIGHTING" tutortopmsg ;
+thing-event: tutormsg6 
+	"LADDER LEADS TO OUTSIDE
+	GOOD LUCK OUT THERE" tutortopmsg ;
+
+thing-event: tutormsg7 
+	tutorial_touch_check if
+		($ "text-block.1343054472288123151" i18n.id! "USE BUTTON TO TALK OR INTERACT" 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.6718226673842814482" i18n.id! usebtns 0 i18n.arg! .. " TO TALK OR INTERACT" 0 i18n.strlit! $) i18n.fmt
+	then tutortopmsg ;
+
+thing-event: tutormsg8 
+	"CHOOSE YOUR PALS WISELY" tutortopmsg ;
+thing-event: tutormsg9 
+	"BATHROOMS MAY HAVE MEDS" tutortopmsg ;
+thing-event: tutormsg10 
+		($ "text-block.1648036400294864428" i18n.id! "ALWAYS BE LOOTING
+		LOOK OUT FOR LOOTABLE SHELVES!" 0 i18n.strlit! $) i18n.fmt tutortopmsg ;
+
+	thing-event: tutormsg11
+	tutorial_touch_check if
+		($ "text-block.16017161568525121318" i18n.id! "PAUSE FOR TEAM SWAP OR INFO
+		SWAP LEADERS BY SELECTING CHAR FACE
+		DOUBLE-TAP WEAPON TO LOCK IT TO CHAR" 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.8383729420097435175" i18n.id! startbtns 0 i18n.arg! .. " FOR TEAM SWAP OR INFO
+		SWAP LEADERS BY SELECTING CHAR FACE
+		DOUBLE-TAP WEAPON TO LOCK IT TO CHAR" 0 i18n.strlit! $) i18n.fmt
+	then tutortopmsg ;
+}
+
+map{ roomgen{
+
+: tutorialbars
+	spawn special_objects64_base_id 0x 9 + lt .spriteid!
+	bbox immovable as-metal
+;
+
+: tutormsg lt .events! 10 lt .repeating_timer invisible ;
+
+: tutor1msg spawn mission{ ' tutormsg1 } tutormsg ;
+: tutor2msg spawn mission{ ' tutormsg2 } tutormsg ;
+: tutor3msg spawn mission{ ' tutormsg3 } tutormsg ;
+: tutor4msg spawn mission{ ' tutormsg4 } tutormsg ;
+: tutor5msg spawn mission{ ' tutormsg5 } tutormsg ;
+: tutor6msg spawn mission{ ' tutormsg6 } tutormsg ;
+
+: tutorbedmsg spawn mission{ ' tutormsg7 } tutormsg ;
+: tutorkitchmsg spawn mission{ ' tutormsg8 } tutormsg ;
+: tutorbathmsg spawn mission{ ' tutormsg9 } tutormsg ;
+: tutorstormsg spawn mission{ ' tutormsg10 } tutormsg ;
+
+: tutor11msg spawn mission{ ' tutormsg11 } tutormsg ;
+
+} }
+
+locdef{
+
+location: tutorial
+		max-rooms: 11
+		entry-tags: tutor1
+		script: set-theme-house
+		pre-script: set-theme-house
+		post-script: nad
+
+		: tutor1script
+			e random-edge-door "tutor2" only-with-door
+			tutor1msg
+		;
+
+		: tutor2script
+			e random-edge-door "tutor3" only-with-door
+			s random-edge-door "tutorbath" only-with-door
+			n random-edge-door "bedroom" only-with-door
+			tutor2msg
+			baseball .scatter wrench .scatter
+		;
+		
+		: tutor3script
+			e random-edge-door "tutor4" only-with-door
+			n random-edge-door "kitchen" only-with-door
+			tutor3msg
+		;
+		
+		: tutor4script
+			e random-edge-door "tutor5" only-with-door
+			s random-edge-door "tutorstorage" only-with-door
+			tutor4msg
+		;
+		
+		: tutor5script
+			e random-edge-door "tutor6" only-with-door
+			tutor5msg
+		;
+		
+		: tutor6script
+			e random-edge-door "tutorend" only-with-door
+			tutor11msg
+		;
+
+		room-choice: tutor1
+			room-weight: 300
+			room-count: 1
+			room-script:
+			room-post-script: tutor1script
+			filter-only
+
+		room-choice: tutor2
+			room-weight: 300
+			room-count: 1
+			room-post-script: tutor2script
+			filter-only
+
+		room-choice: tutor3
+			room-weight: 300
+			room-count: 1
+			room-post-script: tutor3script
+			filter-only
+		
+		room-choice: tutor4
+			room-weight: 300
+			room-count: 1
+			room-script: gcloset-theme
+			room-post-script: tutor4script
+			filter-only
+
+		room-choice: tutorstorage
+			room-weight: 300
+			room-count: 1
+			room-script: gcloset-theme
+			room-post-script: tutorstormsg
+			filter-only
+		
+		room-choice: tutor5
+			room-weight: 300
+			room-count: 1
+			room-script: gcloset-theme
+			room-post-script: tutor5script
+			filter-only		
+			
+		room-choice: tutor6
+			room-weight: 300
+			room-count: 1
+			room-script: gcloset-theme
+			room-post-script: tutor6script
+			filter-only		
+		
+		room-choice: tutorend
+			room-weight: 300
+			room-count: 1
+			room-script: gcloset-theme
+			// gcloset-theme gbath-theme
+			room-post-script: tutor6msg
+			filter-only
+
+		room-choice: tutorbath
+			room-weight: 1
+			room-count: 1
+			room-script: floor-bath
+			room-post-script: tutorbathmsg
+
+		room-choice: bedroom
+			room-weight: 10
+			room-count: 1
+			room-post-script: tutorbedmsg tutorial-npc1
+
+		room-choice: kitchen
+			room-weight: 10
+			room-count: 1
+			room-script: floor-kitchen
+			room-post-script: tutorial-npc2 tutorkitchmsg
+}
+			
+regiondef{			
+
+	: tutorial-setup
+		mission{ ' door-tutorial-escape to main-event-mission-location-leave }
+		easy-music-fade 0 region.zombie_basespawn!
+	;
+
+	region: tutorial
+		script: timeofday o'clock
+
+		inside
+					
+		loc-choice: tutorial
+			loc-weight: 99
+			loc-count: 1
+
+		post-script: tutorial-setup
+}

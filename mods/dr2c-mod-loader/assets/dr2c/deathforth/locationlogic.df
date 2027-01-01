@@ -1,0 +1,242 @@
+uses locals.df
+
+
+road{
+
+	1 value temp-difficulty
+	0 value temp-aggro
+	1 value road-difficulty
+	1 value siege-duration
+
+	0 value gas-drivemore
+	0 value gas-drove
+}
+
+12 value timeofday
+
+: aggrocheck road{ temp-aggro } ;
+
+: aggro
+	aggrocheck 4 < if
+		road{ temp-aggro } region.zombie_aggro!
+	else
+		3 region.zombie_aggro! 3 region.zombie_alertscale!
+	then
+;
+
+: difficulty road{ road-difficulty temp-difficulty } * * ;
+: 20diff aggro 20 difficulty ;
+: 10diff aggro 10 difficulty ;
+: 5diff aggro 5 difficulty ;
+: 2diff aggro 2 difficulty ;
+
+// sdiff just gets rid of the aggro for sieges, since siege-start puts that in anyway
+: 2sdiff 2 difficulty ;
+: 5sdiff 5 difficulty ;
+: 10sdiff 10 difficulty ;
+
+: halfrnd rnd 2 / ;
+
+: siege-endtime timeofday road{ siege-duration } + 0.5 + >int ;
+
+: swarmforecast
+	10diff 0 = if "没有僵尸" then;
+	10diff 6 < if "一丁点" then; // 6
+	10diff 10 < if "一点点" then; // 11
+	10diff 13 < if "普普通通" then; // 16
+	10diff 16 < if "有点多" then; // 21
+	10diff 19 < if "非常多" rbold then; // 31
+	10diff 22 < if "非常多!" rbold then;
+	10diff 24 < if "非常多!!" rbold then;
+	10diff 26 < if "非常多!!!" rbold then;
+	10diff 29 < if "拥挤不堪" rbold then; // 41
+	10diff 32 < if "拥挤不堪!" rbold then;
+	10diff 35 < if "拥挤不堪!!" rbold then;
+	10diff 38 < if "拥挤不堪!!!" rbold then;
+	10diff 41 < if "尸潮起伏" fbold then;
+	10diff 45 < if "尸潮起伏!" fbold then;
+	10diff 49 < if "尸潮起伏!!" fbold then;
+	10diff 54 < if "尸潮起伏!!!" fbold then;
+	10diff 61 < if "水泄不通" fbold then; // 61
+	10diff 81 < if "接近凝固" fbold then; // 81
+	"完全凝固??!" fbold
+;
+
+: timeforecast
+	timeofday 1 < if "午夜" fbold then;
+	timeofday 5 < if "拂晓" fbold then;
+	timeofday 7 < if "清晨" then;
+	timeofday 9 < if "早晨" then;
+	timeofday 11 < if "上午" then;
+	timeofday 12 = if "正午" then;
+	timeofday 13 < if "午后" then;
+	timeofday 14 < if "下午" then;
+	timeofday 17 < if "傍晚" then;
+	timeofday 19 < if "落日" rbold then;
+	timeofday 21 < if "晚上" rbold then;
+	timeofday 22 < if "深夜" rbold then;
+	timeofday 24 < if "漆黑一片" fbold then;
+	"永夜!!!" fbold
+;
+
+: aggroforecast
+	aggrocheck 0 = if "呆滞" then;
+	aggrocheck 1 = if "蹒跚" then;
+	aggrocheck 2 = if "躁动" rbold then;
+	aggrocheck 3 = if "狩猎" rbold then;
+	aggrocheck 4 = if "狂暴" fbold then;
+	"等死吧!!!" fbold
+;
+
+: zforetext
+	($ "「僵尸预报」:
+		尸群规模: " pbold .. swarmforecast .. "
+		攻击性　: " pbold .. aggroforecast .. "
+		当前时间: " pbold .. timeforecast $) +crtext
+;
+
+: zfore-music
+	10diff 19 < if
+		easy-music-load
+	else
+		hard-music-load
+	then
+;
+
+: dusk-music-setup mission{ ' dusk-music to main-event-mission-dusk } ;
+
+: zforecast locals( tdiff timeset aggro ) // 0 9 3 -- for no zombies, 9 o'clock, 3 aggro
+	-> aggro -> timeset -> tdiff
+	<- timeset to timeofday
+	<- aggro road{ to temp-aggro }
+	<- tdiff road{ to temp-difficulty }
+
+	zforetext
+	zfore-music
+;
+
+: siegeforecast
+	10diff 0 = if "没有僵尸" then;
+	10diff 12 < if "一丁点" then;
+	10diff 15 < if "普普通通" then;
+	10diff 17 < if "有点多" then;
+	10diff 19 < if "非常多" rbold then;
+	10diff 20 < if "非常多!" rbold then;
+	10diff 21 < if "非常多!!" rbold then;
+	10diff 22 < if "非常多!!!" rbold then;
+	10diff 24 < if "数不过来" rbold then;
+	10diff 25 < if "数不过来!" rbold then;
+	10diff 26 < if "数不过来!!" rbold then;
+	10diff 27 < if "数不过来!!!" rbold then;
+	10diff 29 < if "铺天盖地" rbold then;
+	10diff 31 < if "铺天盖地!" rbold then;
+	10diff 33 < if "铺天盖地!!" rbold then;
+	10diff 35 < if "铺天盖地!!!" rbold then;
+	10diff 37 < if "不死尸潮" fbold then;
+	10diff 39 < if "不死尸潮!" fbold then;
+	10diff 41 < if "不死尸潮!!" fbold then;
+	10diff 43 < if "不死尸潮!!!" fbold then;
+	10diff 45 < if "死亡军团" fbold then;
+	10diff 47 < if "死亡军团!" fbold then;
+	10diff 49 < if "死亡军团!!" fbold then;
+	10diff 51 < if "死亡军团!!!" fbold then;
+	10diff 53 < if "死亡军团!!!!" fbold then;
+	10diff 55 < if "死亡军团!!!!!" fbold then;
+"你不可能活下来的！" fbold
+;
+
+: siegeduration road{ siege-duration } ;
+
+: siegetime
+	siegeduration 1 < if siegeduration .. " 小时 " then;
+	siegeduration 1 = if "1 小时" then;
+	siegeduration 2 <= if RED .. siegeduration .. " 小时 " .. WHITE then;
+	5 textclr$ .. siegeduration .. " 小时 " .. 0 textclr$
+;
+
+1.1 value siege-scalar // For quickly playing with siege difficulty
+
+: siegecast locals( sdiff timeset stime ) // 0 9 3 -- for no zombies, 9 o'clock, 3 hour siege
+	-> stime -> timeset -> sdiff
+	<- timeset to timeofday
+	<- stime road{ to siege-duration }
+	<- sdiff siege-scalar * road{ to temp-difficulty }
+	zfore-music
+
+	($ "围攻警告! 无路可逃! " fbold .. "
+		僵尸数量: " pbold .. siegeforecast .. "
+		当前时间: " pbold .. timeforecast .. "
+		围攻时长: " pbold .. siegetime $) +crtext
+
+;
+
+: isexplorer? statmod{ .explorer? } ;
+: numexplorer team-stack ' isexplorer? stack-filter ;
+: explorer? numexplorer 0 > ;
+
+: explorerdiscount
+	explorer? if drop
+		gstats{ perk-explorer } 3 >= if 2 -
+			else gstats{ perk-explorer } 2 >= if 1 - then then
+	else
+		drop
+	then
+;
+: gas-drawcost
+	road{ gas-drove 1 + car-guzzle 2 / explorerdiscount * } >int
+;
+: gas-reroll
+	road{ gas-drawcost -1 * trunk-gas+ -1 car-tune+ 1 to gas-drivemore }
+;
+
+: gas-drawchoice
+	choice( "开车再找找 - " .. gas-drawcost .. "汽油" )choice: gas-reroll
+;
+
+0 stack
+"忽略它们" shove
+"不管这些地方" shove
+"别管它们" shove
+"略过它们" shove
+"离开那些地方" shove
+"避开它们" shove
+"开过它们" shove
+"继续驾驶" shove
+"继续前进" shove
+constant skiptxtstack
+
+: skiptxt skiptxtstack shuffles pops nip ;
+: gas-skip
+	choice( skiptxt pbold )choice
+;
+
+: explorerskip explorer? if drop 2 else drop 1 then ;
+
+// No explorer: 5, 10, 15, skip. 4 things seen, 30 gas cost total.
+// Explorer: 3, 6, 9, 12, skip. 5 things seen. 30 gas cost total.
+
+// Not used anymore, replaced by locpick in locplan.df
+// gas-draw is still called by many things, but is currently blank
+: gas-draw ;
+: gas-draw-noskip gas-draw ;
+
+(* Old system below
+
+: gas-draw-noskip
+	road{ gas-drove } 1 > if then;
+	trunk-gas gas-drawcost 1 - > if
+		gas-drawchoice
+	then;
+;
+
+: gas-draw
+	// road{ gas-drove } 1 > 80 %chance and if gas-skip then;
+	road{ gas-drove } explorerskip > if gas-skip then;
+	trunk-gas gas-drawcost 1 - > if
+		gas-drawchoice
+	else
+		gas-skip
+	then;
+;
+
+*)

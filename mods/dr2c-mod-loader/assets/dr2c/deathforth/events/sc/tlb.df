@@ -1,0 +1,34 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+cyoa{ road{
+
+0 value tlb-camped
+
+cyoa: tlb-camp
+	sc-camper choosechar cicon
+	"cyoa-title.14804205261267139091" i18n.id! "Muscle Camp" 0 i18n.strlit! i18n.id@ cyoa-title!
+	solo if 
+		($ "text-block.5443010634326375473" i18n.id! "Before camping for the night, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " has a full Olympic Style pose-down contest in front of a bunch of judges he constructed out of garbage." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	else
+		($ "text-block.17347184378088454207" i18n.id! cname 0 i18n.arg! .. " shows his entire bodybuilder posing routine off to " 0 i18n.strlit! .. everyone 1 i18n.arg! .. ". His routine is incredible, without words it conveys a strong message of hope and forgiveness. The group goes to sleep feeling pumped in a spiritual sense." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	then
+		' .morale2+ foreach-team-char +cr fullcamp
+;
+
+cyoa: tlb-despair
+	"cyoa-title.11962400145715755938" i18n.id! "Stalled Gains" 0 i18n.strlit! i18n.id@ cyoa-title!
+	bully choosechar cicon
+	solo if 
+		($ "text-block.11472187945351792334" i18n.id! cname 0 i18n.arg! .. " realizes that the promise of Canada really isn't doing much for his physique. He makes a quick decision to abandon the entire mission." 0 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+		decruit-bad-silent-takeweapons
+	then;
+	($ "text-block.7650494517656648712" i18n.id! cname 0 i18n.arg! .. " yells something about his gains stalling. He starts walking away as he yells something about nothing on this trip being swole. As far as " 0 i18n.strlit! .. everyone 1 i18n.arg! .. " can guess, he's still yelling as he disappears over the horizon." 1 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+		decruit-bad-silent-takeweapons	
+;
+
+} }
+
+

@@ -1,0 +1,82 @@
+
+road{ voc{ cyoa-examples
+
+0 value recruitee
+
+: recruit-yes
+	cyoa-good-dialog
+		recruitee character# cyoa-char-icon!
+		($ "text-block.9864404537445028757" i18n.id! recruitee .colourname 0 i18n.arg! .. " is IN like FLYNN. Who is Flynn anyway." 0 i18n.strlit! $) i18n.fmt
+		cyoa-text!
+
+	recruitee .recruit
+;
+ 
+: recruit-no
+	cyoa-bad-dialog
+	($ "text-block.15934498149045641369" i18n.id! "Sorry bub, ain't happenin'. The team sends " 0 i18n.strlit! .. recruitee .name@ 0 i18n.arg! .. " packing." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	recruitee char-as-icon 1 cyoa-icon-hint!
+;
+
+: recruitment
+	cyoa-new
+		"cyoa-title.10057678869501125876" i18n.id! "ENCOUNTER" 0 i18n.strlit! i18n.id@ cyoa-title!
+
+		// Generating a char RIGHT here for example, but we probably
+		// should create the chars ahead of time
+
+		char-gen to recruitee
+		recruitee character# cyoa-char-icon!
+
+		// TODO: Show some stats info?
+		($ "text-block.15831075582557351168" i18n.id! "A hitchhiker, " 0 i18n.strlit! .. recruitee .colourname 0 i18n.arg! .. ", wants to join the group." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+
+		choice( "choice-block.11250638086462585864" i18n.id! "Sure I guess we can take one more." 0 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit-yes // recruitee choosechar
+		choice( "choice-block.12025580653818957251" i18n.id! "Forget it!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit-no
+;
+
+
+// : char-choice-with-handler
+//	cyoa-add-char-choice dup cyoa-choice-handler! ;
+
+: char-choice-with-handler
+	dup choice( swap .name@ )choice choosechar
+	dup cyoa-choice-handler!
+;
+
+: cyoa-team-choices-with-handler ( handler -- )
+	team-count #team-stack-shuffled
+	' char-choice-with-handler foreach
+	drop
+;
+
+
+: seeya
+	cyoa-bad-dialog
+	choicechar-as-icon
+	($ "text-block.15562808852508932841" i18n.id! "See ya, " 0 i18n.strlit! .. choicechar .name@ 0 i18n.arg! .. "... BOOSH!" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+
+	TEAM_STATUS_BAD_LEFT choicechar .decruit
+;
+
+
+: decruitment
+	cyoa-new
+		"cyoa-title.1107373414837902763" i18n.id! "SO LONG" 0 i18n.strlit! i18n.id@ cyoa-title!
+
+		team-count 1 = if
+			($ "text-block.10925070325739947277" i18n.id! "YOU CANNOT KICK OUT THE LAST DUDE. Well you can, but I won't let you." 0 i18n.strlit! $) i18n.fmt
+			cyoa-text!
+		then;
+
+		($ "text-block.7696873566071578496" i18n.id! "It's time to kick someone out, because Kepa wants to have an EXAMPLE MADE. So who is it gonna be?" 0 i18n.strlit! $) i18n.fmt
+			cyoa-text!
+
+		' seeya cyoa-team-choices-with-handler
+;
+
+' recruitment 1 hotkey!
+' decruitment 2 hotkey!
+
+
+} }

@@ -1,0 +1,67 @@
+	: IZZY-oneline1 "colon-def.16748737227640847081" i18n.id! "We'll get there. For sure!" 0 i18n.strlit! ;
+	: IZZY-oneline2 "colon-def.14568025051024288167" i18n.id! "Call me 'sunflower', the way my armor's so yellow." 0 i18n.strlit! ;
+	: IZZY-oneline3 "colon-def.13233791188564537976" i18n.id! "I wonder how things are up north?" 0 i18n.strlit! ;
+	: IZZY-oneline4 "colon-def.10397739484173002789" i18n.id! "SYCAMORE...HEED MY CALL!" 0 i18n.strlit! ;
+	: IZZY-oneline5 "colon-def.1970292321943525451" i18n.id! "MY OATH COMPELS ME...to drive for a bit." 0 i18n.strlit! ;
+	: IZZY-oneline6 "colon-def.7423886167411265089" i18n.id! "SUNDER THE HERETICAL!" 0 i18n.strlit! ;
+	: IZZY-oneline7 "colon-def.16348923551035181074" i18n.id! "I'm not giving up. Not now. Not yet." 0 i18n.strlit! ;
+	: IZZY-oneline8 "colon-def.9935964608926017620" i18n.id! "^W^" 0 i18n.strlit! ;
+	: IZZY-oneline9 "colon-def.11360601556644167251" i18n.id! "'The dawn shall be radiant!'...so sayeth the wise sun." 0 i18n.strlit! ;
+	: IZZY-oneline10 "colon-def.14200001903516090707" i18n.id! "Hungry work, lugging this armor about." 0 i18n.strlit! ;
+	: IZZY-oneline11 "colon-def.955312319997656073" i18n.id! "MY OATH COMPELS ME...to stop the car for a loo break." 0 i18n.strlit! ;
+	: IZZY-oneline12 "colon-def.7555498166389692165" i18n.id! "SMITE THE FIENDS! SLAY THE FIENDS! FOR SUNLIGHT!" 0 i18n.strlit! ;
+	: IZZY-oneline13 "colon-def.6879531151628870434" i18n.id! "I once had a puppy. I hope she survived..." 0 i18n.strlit! ;
+	: IZZY-oneline14 "colon-def.4369966005882699972" i18n.id! "I'd sooner die than let the zombies win." 0 i18n.strlit! ;
+	: IZZY-oneline15 "colon-def.11953363146445936290" i18n.id! "Sorry about all the blinding lights. It kinda just happens." 0 i18n.strlit! ;
+	: IZZY-oneline16 "colon-def.9660087458628400231" i18n.id! "THIS CAR NEEDS MORE LIGHTS!" 0 i18n.strlit! ;
+	: IZZY-oneline17 "colon-def.16948520184610041430" i18n.id! "Okay. I'll tell you what. You carry a sword around for 20 years and we'll compare notes." 0 i18n.strlit! ;
+	: IZZY-oneline18 "colon-def.3609359499148466985" i18n.id! "For sure!" 0 i18n.strlit! ;
+	: IZZY-oneline19 "colon-def.16622225541333751007" i18n.id! "If you see any dresses, they're mine. What, a paladin gal can't dress nice, too?" 0 i18n.strlit! ;
+	: IZZY-oneline20 "colon-def.15921763206395939607" i18n.id! "NO FIEND TOO BIG, NO MONSTER TOO BIG, unless it's about 8 foot tall or so." 0 i18n.strlit! ;
+	: IZZY-oneline21 "colon-def.17702214419666606061" i18n.id! "I love sunflowers. They're so adorable." 0 i18n.strlit! ;
+
+	// road{ qmsg } for on the road stuff
+
+	// : IZZY-oneline21 qmsg ($ "text-block.1693404781633793964" i18n.id! me .name@ 0 i18n.arg! .. " really loves cheese." 0 i18n.strlit! $) i18n.fmt txt ;
+	// example for actions characters can perform
+
+
+	deck-new
+		card: IZZY-oneline1
+		card: IZZY-oneline2
+		card: IZZY-oneline3
+		card: IZZY-oneline4
+		card: IZZY-oneline5
+		card: IZZY-oneline6
+		card: IZZY-oneline7
+		card: IZZY-oneline8
+		card: IZZY-oneline9
+		card: IZZY-oneline10
+		card: IZZY-oneline11
+		card: IZZY-oneline12
+		card: IZZY-oneline13
+		card: IZZY-oneline14
+		card: IZZY-oneline15
+		card: IZZY-oneline16
+		card: IZZY-oneline17
+		card: IZZY-oneline18
+		card: IZZY-oneline19
+		card: IZZY-oneline20
+		card: IZZY-oneline21
+	constant IZZY-ONELINERS
+	IZZY-ONELINERS var IZZY-oneliners
+	IZZY-ONELINERS shuffles to IZZY-oneliners
+
+: IZZY-oneliner
+	IZZY-oneliners depths 0= if IZZY-ONELINERS shuffles to IZZY-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	21 cards: IZZY-oneliner
+
+	constant BLURB-IZZY-DECK
+	BLURB-IZZY-DECK var blurb-IZZY-deck
+	BLURB-IZZY-DECK shuffles to blurb-IZZY-deck

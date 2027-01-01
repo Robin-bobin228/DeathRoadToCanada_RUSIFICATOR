@@ -1,0 +1,51 @@
+	: CAVEMAN-oneline1 "colon-def.17136981702701839754" i18n.id! "I don't understand your crazy future 'chairs'. I get everything else." 0 i18n.strlit! ;
+	: CAVEMAN-oneline2 "colon-def.4194187081883057109" i18n.id! "We didn't have zombos where I'm from. What did you do to get them?" 0 i18n.strlit! ;
+	: CAVEMAN-oneline3 "colon-def.9212666771264101204" i18n.id! "MAYBE I was sleeping in that ice on purpose! Maybe I like ice." 0 i18n.strlit! ;
+	: CAVEMAN-oneline4 "colon-def.3970512204558986909" i18n.id! "These zombos are slow, but so is ice and that can sneak up." 0 i18n.strlit! ;
+	: CAVEMAN-oneline5 "colon-def.17948919117288110870" i18n.id! "I need a bigger weapon." 0 i18n.strlit! ;
+	: CAVEMAN-oneline6 "colon-def.15069441833558994963" i18n.id! "Are talking dinosaurs still around?" 0 i18n.strlit! ;
+	: CAVEMAN-oneline7 "colon-def.13310856482632022344" i18n.id! "I speak your language cause I've done time travel once, ice sleep twice." 0 i18n.strlit! ;
+	: CAVEMAN-oneline8 "colon-def.55075202951814143" i18n.id! "I'm used to this future travel. It happens a lot to me." 0 i18n.strlit! ;
+	: CAVEMAN-oneline9 "colon-def.13684786659733189254" i18n.id! "I'm sure there's a time portal around, somewhere in Canada." 0 i18n.strlit! ;
+	: CAVEMAN-oneline10 "colon-def.12960551288065348600" i18n.id! "Maybe I shouldn't go back to past. I'll just fall asleep in ice again." 0 i18n.strlit! ;
+	: CAVEMAN-oneline11 "colon-def.17553090170896154751" i18n.id! "For monsters, zombies are real slow. I'm going to get lazy fighting them." 0 i18n.strlit! ;
+	: CAVEMAN-oneline12 "colon-def.10464223031202053839" i18n.id! "Dinosaurs were all coated in feathers. They looked ridiculous." 0 i18n.strlit! ;
+	: CAVEMAN-oneline13 "colon-def.15730753256150879260" i18n.id! "At least I didn't travel to the far far future this time." 0 i18n.strlit! ;
+	: CAVEMAN-oneline14 "colon-def.13395472102878663590" i18n.id! "I wonder how many others get frozen in ice. I do, all the time." 0 i18n.strlit! ;
+	: CAVEMAN-oneline15 "colon-def.16302090601185011209" i18n.id! "Running is better than being eaten. Not as good as smashing." 0 i18n.strlit! ;
+	: CAVEMAN-oneline16 "colon-def.14019226048264645118" i18n.id! "I can't get used to your 'guns' fad. Give me a tree trunk, any day." 0 i18n.strlit! ;
+
+	deck-new
+		card: CAVEMAN-oneline1
+		card: CAVEMAN-oneline2
+		card: CAVEMAN-oneline3
+		card: CAVEMAN-oneline4
+		card: CAVEMAN-oneline5
+		card: CAVEMAN-oneline6
+		card: CAVEMAN-oneline7
+		card: CAVEMAN-oneline8
+		card: CAVEMAN-oneline9
+		card: CAVEMAN-oneline10
+		card: CAVEMAN-oneline11
+		card: CAVEMAN-oneline12
+		card: CAVEMAN-oneline13
+		card: CAVEMAN-oneline14
+		card: CAVEMAN-oneline15
+		card: CAVEMAN-oneline16
+	constant CAVEMAN-ONELINERS
+	CAVEMAN-ONELINERS var caveman-oneliners
+	CAVEMAN-ONELINERS shuffles to caveman-oneliners
+
+: caveman-oneliner
+	caveman-oneliners depths 0= if CAVEMAN-ONELINERS shuffles to caveman-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	16 cards: caveman-oneliner
+
+	constant BLURB-CAVEMAN-DECK
+	BLURB-CAVEMAN-DECK var blurb-caveman-deck
+	BLURB-CAVEMAN-DECK shuffles to blurb-caveman-deck

@@ -1,0 +1,360 @@
+uses paul/region-layout.df
+
+"events/inner/arcadeloc.df" $load
+
+"
+:map 1
+:tags traderarcade  
+:scriptA arcademachine -1 movey 
+:scriptB cashcounter -1 movey 0.2 movex
+:scriptC traderarcade-npc -0.5 movey 0.4 movex
+:scriptD traderarcade-shoot -1 movey 
+:scriptE traderarcade-rp -1 movey 
+:scriptF clawmachine -1 movey
+:scriptG traderarcade-fire -1 movey
+:scriptH traderarcade-axe -1 movey
+:size 14 9 
+:off 8 0 
+:tiles 
+22222222222000
+23333333332222
+2AEADFGAHA3332
+21111111111112
+2111111111BC12
+21111111111112
+21111111111112
+22222222222222
+33333333333333
+"
+value TRADERARCADE
+TRADERARCADE $parse-rooms
+
+locdef{
+
+location: traderarcade
+		max-rooms: 1
+		entry-tags: traderarcade
+		pre-script: yall-theme
+		script: yall-theme
+		post-script: 
+		
+		room-choice: traderarcade
+			room-weight: 10
+			room-count: 1
+			room-script: ndx 
+			room-post-script:
+			filter-only
+
+}
+
+cyoa{
+
+// Shooting Arcade Machine
+
+0 value traderarcade-shoot+
+
+: traderarcade-amt traderarcade-shoot+ 2 * 2 + ;
+: traderarcade-pay? trunk-food traderarcade-amt 1 - > ;
+: traderarcade-pay traderarcade-amt -1 * trunk-food+ ;
+
+cyoa-choice: traderarcade-mech
+	($ "text-block.7820596293746378635" i18n.id! "HEY! LEAVE THE ARCADE MACHINE ALONE, YOU NERD!" 0 i18n.strlit! bbold $) i18n.fmt text!
+	"cyoa-text.13888332314019931706" i18n.id! "The arcade worker is not happy." 0 i18n.strlit! i18n.id@ +crtext
+	($ "text-block.433707893073117773" i18n.id! cname 0 i18n.arg! .. " flinches." 0 i18n.strlit! $) i18n.fmt +crtext 
+	mechanicREV badfx
+;
+
+cyoa-choice: traderarcade-shoot-go
+	($ "text-block.5424740177562706204" i18n.id! cname 0 i18n.arg! .. " continues the arcade game. The screen is full of moving shapes. It's really impossible to tell what's going on, and yet " 0 i18n.strlit! .. che 1 i18n.arg! .. " feels completely engrossed.
+	The game ends in a flash, yet it is burned into " 1 i18n.strlit! .. cname 2 i18n.arg! .. "'s mind. There's still no clue on what the game is even called." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+		shootingREV shooting++ goodfx traderarcade-pay ' traderarcade-shoot+ ++
+;
+
+cyoa: traderarcade-shoot
+	"cyoa-title.4642770714726532841" i18n.id! "Mystery Arcade Game" 0 i18n.strlit! i18n.id@ cyoa-title!
+	picon!
+	($ "text-block.9469991306198946043" i18n.id! "This arcade machine has its coin slot replaced with a big drop bin that says " 0 i18n.strlit! .. "PUT FOOD IN HERE" 1 i18n.strlit! rbold .. " above it.
+	It's not even clear what game it's supposed to be, the only thing on screen is a message that says: " 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	($ "text-block.18146374812909695435" i18n.id! "CONTINUE: " 0 i18n.strlit! fbold .. traderarcade-amt rainbold 0 i18n.arg! .. " FOOD" 1 i18n.strlit! rainbold $) i18n.fmt +text
+	+cr foodamt
+	chumany? not if
+		($ "text-block.4725315556647572637" i18n.id! pname 0 i18n.arg! .. " stares at the arcade machine in confusion. Animals mostly don't play video games, with some exceptions. For example, flatworms can play walking simulators, even though they can't understand the sublime genius of the narration." 0 i18n.strlit! $) i18n.fmt +crtext
+	then;
+		traderarcade-pay? not if
+			"cyoa-text.2198664389272739986" i18n.id! "You can't afford this." 0 i18n.strlit! i18n.id@ +crtext 
+		then;
+	choice( "choice-block.11070205079144097281" i18n.id! "Leave it for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	pchar charchoice( "choice-block.10604017401443131852" i18n.id! " plays for " 0 i18n.strlit! .. traderarcade-amt 0 i18n.arg! .. " food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: traderarcade-shoot-go
+	cmechanic+ if
+		pchar charchoice( "choice-block.9436538520241920832" i18n.id! " dismantles the arcade machine" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: traderarcade-mech
+	then
+;
+
+// Road Punchers Machine
+
+0 value rp-saguts
+0 value rp-bryu
+
+cyoa-choice: traderarcade-rp-done2
+	rp-saguts 0 > rp-bryu 0 > and if
+		clear-cyoa
+		"cyoa-text.8633292991533405335" i18n.id! "This arcade machine suddenly shorts out!" 0 i18n.strlit! i18n.id@ text!
+		"cyoa-text.10572847937395449100" i18n.id! "NO! WHAT DID YOU DOOOOOOOOOO?" 0 i18n.strlit! i18n.id@ bbold +crtext
+		"cyoa-text.11474548417773856732" i18n.id! "The arcade worker is less happy than even previously thought possible." 0 i18n.strlit! i18n.id@ +crtext badfx
+	then 
+;
+
+: traderarcade-rp-done
+	 // -10 add-food pchar .loot-to-trunk 
+	 -10 trunk-food+ rp-saguts 0 > rp-bryu 0 > and if traderarcade-rp-done2 then 
+;
+
+cyoa-bridge: rp_recruit
+	nearest .character@ choosechar cchar to recruitee ricon clear-cyoa
+	($ "text-block.10094889083625414317" i18n.id! cname 0 i18n.arg! .. " is ready to test his strength on the road of punching." 0 i18n.strlit! $) i18n.fmt text!
+	recruitee .strengthREV recruitee .fitnessREV
+	cchar .name@ "BRYU" $= if "HADOOK! HADOOK! KADOOSHIN'!" else "I-GER! I-GER! I-GER UPPERCUT!" then fbold +crtext recruit-yesno
+	0.25 cchar .ai.wander_chance! 0 nearest .unseen!	
+;
+
+: rp_pop_share
+	lt mission{ .smokepoof }
+	0.01 lt .character@ .ai.wander_chance! 0 lt .character@ .ai.loot_chance! 1 lt .unseen!
+	-30 lt .fade!
+	90 lt .stun!
+	180 lt .aim_angle! goodfx
+	' rp_recruit cyoa!
+;
+
+: bryu_pop
+	new-npc lt .character@ .bryuify rp_pop_share
+;
+
+: saguts_pop
+	new-npc lt .character@ .sagutsify rp_pop_share
+;
+
+: traderarcade-bryu	bryu_pop ' rp-bryu ++ traderarcade-rp-done ;
+: traderarcade-saguts saguts_pop ' rp-saguts ++ traderarcade-rp-done ;
+
+cyoa: traderarcade-rp
+	"cyoa-title.10384234264414935997" i18n.id! "Road Punchers 2: The New Punchers" 0 i18n.strlit! i18n.id@ cyoa-title!
+	picon!
+	($ "text-block.16658408466123554881" i18n.id! "This is an old arcade machine for the famous classic fighting game: " 0 i18n.strlit! .. "ROAD PUNCHERS" 1 i18n.strlit! bbold .. "
+	This machine has been converted to run on food instead of quarters. It's 10 food to pick a character. For reasons unknown, it looks like almost all the characters are grayed out..." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	+cr foodamt
+		trunk-food 10 < if
+			"cyoa-text.3879875717191797426" i18n.id! "You don't have the food needed to play!" 0 i18n.strlit! i18n.id@ +crtext 
+		then;
+	choice( "choice-block.11070205079144097281" i18n.id! "Leave it for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	rp-saguts 1 < if
+		choice( "choice-block.3244949407362628098" i18n.id! "Pick SAGUTS - 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: traderarcade-saguts
+	then
+	rp-bryu 1 < if
+		choice( "choice-block.13830466304348807269" i18n.id! "Pick BRYU - 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: traderarcade-bryu
+	then
+;
+	
+// Fireproofing Arcade
+
+cyoa-choice: traderarcade-fire-go
+	"cyoa-title.3567374598523966333" i18n.id! "Forged in the Fire" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.10833772037577587614" i18n.id! "On putting in the food and touching the button, the arcade machine " 0 i18n.strlit! .. "IMMEDIATELY EXPLODES!" 1 i18n.strlit! fbold .. " Real Mature!" 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	cchar statmod{ .fireproof? } not if
+		($ "text-block.10984334073953282845" i18n.id! cname 0 i18n.arg! .. " gets burnt up in a big fireball! However, " 0 i18n.strlit! .. che 1 i18n.arg! .. " is alive and only mildly irritated.
+		" 1 i18n.strlit! .. cname 2 i18n.arg! .. "'s skin feels strangely cool." 2 i18n.strlit! bbold $) i18n.fmt +crtext
+		cchar statmod{ .fireproof } sting-- bitefx
+		choice( "choice-block.15797682028315561497" i18n.id! "OW! DANG IT!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	else
+		($ "text-block.14054844748699750122" i18n.id! cname 0 i18n.arg! .. " gets engulfed in a fireball! Of course, this doesn't do anything.
+		" 0 i18n.strlit! .. cname 1 i18n.arg! .. " feels pretty smug about this." 1 i18n.strlit! bbold $) i18n.fmt +crtext
+		goodfx morale2+
+	then
+	-10 trunk-food+ clear-cyoa deleteme
+;
+
+cyoa: traderarcade-fire
+	"cyoa-title.5775822854144557187" i18n.id! "Strange Arcade Machine" 0 i18n.strlit! i18n.id@ cyoa-title!
+	picon!
+	($ "text-block.851032870163758628" i18n.id! "This is an new looking arcade machine. There are giant letters onscreen that spell out: " 0 i18n.strlit! .. "FIRE EXPLODERS" 1 i18n.strlit! rainbold .. "
+	This machine has been converted to run on food, so the coin slot is enormous. There's only one button. Instead of any sort of gameplay, the machine displays a roaring fire behind the title..." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	+cr foodamt
+		trunk-food 10 < if
+			"cyoa-text.3879875717191797426" i18n.id! "You don't have the food needed to play!" 0 i18n.strlit! i18n.id@ +crtext 
+		then;
+	choice( "choice-block.11070205079144097281" i18n.id! "Leave it for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		pchar charchoice( "choice-block.16908810675790968467" i18n.id! " plays for 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: traderarcade-fire-go
+;
+
+cyoa-choice: traderarcade-axe-go
+	($ "text-block.15686073207242193575" i18n.id! "An flying axe spins closer and closer, and then " 0 i18n.strlit! .. "FLIES THROUGH THE SCREEN!" 1 i18n.strlit! fbold .. " They don't make games like this anymore!" 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	cfitness+ cstrength+ or if
+		($ "text-block.1309433300599232207" i18n.id! cname 0 i18n.arg! .. " is physically fit enough to deflect the axe. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " feels very happy that the axe was handle first, not blade first." 1 i18n.strlit! $) i18n.fmt +crtext morale++ goodfx fitnessREV strengthREV
+	else
+		($ "text-block.18401313143182187427" i18n.id! cname 0 i18n.arg! .. " gets smashed right in the face by the axe, handle first! The arcade worker is pretty happy about this, as it's less cleanup than the other end would have required." 0 i18n.strlit! $) i18n.fmt +crtext ouch-- bitefx
+		alive? if morale-- then fitnessREV strengthREV
+	then
+	"cyoa-text.14199173171440594562" i18n.id! "The screen glitches out as the axe clatters to the floor." 0 i18n.strlit! i18n.id@ +crtext
+	clear-cyoa
+;
+
+: traderarcade-axe-hard goldenaxe2 drop southofcyoa drop traderarcade-axe-go ;
+: traderarcade-axe-normal goldenaxe1 drop southofcyoa drop traderarcade-axe-go ;
+
+cyoa: traderarcade-axe
+	"cyoa-title.8246392805515847634" i18n.id! "DIFFICULTY SELECT" 0 i18n.strlit! i18n.id@ cyoa-title!
+	picon!
+	($ "text-block.275283257046771577" i18n.id! "This machine gives an 80's vibe. There are golden letters onscreen that spell out: " 0 i18n.strlit! .. "SHINY*AXE" 1 i18n.strlit! rainbold .. "
+	The arcade machine seems to run on tokens from a different arcade chain. " 2 i18n.strlit! .. pname 0 i18n.arg! .. " notices this and turns to look at the arcade worker, who just gives a listless shrug and looks away." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+	($ "text-block.8029370230492854138" i18n.id! "Someone must have put a token in before you got here, the screen says " 0 i18n.strlit! .. "ONE CREDIT REMAINING!" 1 i18n.strlit! fbold .. " and " 2 i18n.strlit! .. "SELECT A DIFFICULTY:" 3 i18n.strlit! rbold $) i18n.fmt +crtext
+	choice( "choice-block.11070205079144097281" i18n.id! "Leave it for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	pchar charchoice( "choice-block.5225443681909383511" i18n.id! " plays on NORMAL mode" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: traderarcade-axe-normal
+	pchar charchoice( "choice-block.5389045119721719016" i18n.id! " plays on HARD mode" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: traderarcade-axe-hard
+;
+
+
+// NPC
+
+cyoa: traderarcade
+	"cyoa-title.6527129283174389170" i18n.id! "Arcade Worker" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.5344200212750864040" i18n.id! "I'm bringing arcades back! They're going to get really popular now that the internet has been destroyed.
+
+	No refunds." 0 i18n.strlit! i18n.id@ bbold text!
+;
+
+}
+
+roomgen{
+
+: tradercade-box
+	gasarcademachine
+	' arcade-events events!
+	5 lt .timer!
+;
+
+: traderarcade-shoot
+	tradercade-box cyoa{ ' traderarcade-shoot cyoa! }
+;
+
+: traderarcade-rp
+	tradercade-box cyoa{ ' traderarcade-rp cyoa! }
+;
+
+: traderarcade-fire
+	tradercade-box cyoa{ ' traderarcade-fire cyoa! }
+;
+
+: traderarcade-axe
+	tradercade-box cyoa{ ' traderarcade-axe cyoa! }
+;
+
+: .arcadify args( chara )
+	"Arcader" <- chara .name!
+;
+
+: traderarcade-npc
+	still-npc .arcadify cyoa{ ' traderarcade cyoa! } ;
+	// regiondef{ ' trader-event lt .events! 1 lt .timer! }
+}
+
+map{ regiondef{
+
+trade-camp-reset
+
+: bldg tanchor!
+	"traderarcade" $picklocid addloc 
+		prefab{
+"sign-text.17712565766571397873" i18n.id! BLINKY "THE LAST " 0 i18n.strlit! .. FLASHY .. "ARCADE" 1 i18n.strlit! .. i18n.id@ sign-text!
+		0 0 0 sign-bg!
+		0 1 0 sign-border!
+		1 1 1 sign-fg!
+		1 sign-glow!
+		0 3 rnd 8 4 shop }
+	
+;
+	
+0 value gbx
+0 value gby
+0 value gbx2
+0 value gby2
+
+' plotpave >defer ft
+
+: pt
+	xyp.xy ft // Plot the current floor by default
+
+	xyp.i char < = if xyp.xy to gby to gbx then;
+	xyp.i char > = if gbx 1- gby xyp.xy swap 1+ swap gravellot then;
+	xyp.i char ( = if xyp.xy to gby2 to gbx2 then;
+	xyp.i char ) = if gbx2 1- gby2 xyp.xy swap 1+ swap gravellot then;
+		
+	xyp.i char P = if ' plotpave to ft xyp.xy ft then;
+	
+	xyp.i char x = if ' plotdirt to ft then;
+	xyp.i char G = if ' plotgrass to ft xyp.xy ft then;
+	xyp.i char $ = if xyp.xy grassedge then;
+	xyp.i char { = if dirtstart then;
+	xyp.i char } = if dirtend then;
+
+	xyp.i char t = if pictable2 lt-here 8 rdrift then;		
+	xyp.i char w = if pine lt-here drift then;
+	xyp.i char V = if tradercarhere then;
+	xyp.i char f = if campfirehere then;
+		
+	xyp.i char W = if trader-weapon-buyer then;
+	xyp.i char T = if traderhere then;
+	xyp.i char Z = if tnomey-spawn then;
+	xyp.i char g = if trader-food-for-gas then;
+	
+	xyp.i char @ = if xyp.xy bldg then;
+;
+
+"
+P........................
+(........................
+.........................
+.........................
+.........................
+.........................
+.........................
+....W....@.........g..Z.)
+.........................
+.........................
+.........................
+.........................
+.........................
+.........................
+........................."
+constant maplayout
+
+: plotmap
+	0 -1 maplayout xyplot: pt
+;
+
+: site-setup
+	1 no_time!
+	17 19 rnd o'clock
+
+	' plotdirt to ft
+
+	30 %chance if 0 0.2 frnd weather! -1 2 frnd wind_force! else -1 1 frnd wind_force! then
+
+	plotmap
+	mission{ no-edge-spawns }
+
+	// Put char and chars in middle of map
+	25 %mv-up
+	45 %chars-up
+	
+	map{ street-junk }
+;
+
+region: specialcamp-3
+	w: maplayout layoutw
+	h: maplayout layouth
+
+	trade-mode
+
+	post-script: site-setup
+
+} }

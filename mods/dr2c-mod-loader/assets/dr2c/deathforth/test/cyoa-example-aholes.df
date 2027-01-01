@@ -1,0 +1,66 @@
+uses charfilt.df
+uses charstats.df
+
+(*
+- A CYOA that does the following:
+	- Makes a CYOA choice for 3 people at random in your party, showing their name
+	- When you choose a name, it runs a check on if they're an ahole or not.
+	- In next CYOA (a $cyoa-ok-dialog), states [CHOICENAME] [IS/IS NOT] [AN ahole]
+		- If ahole, lowers morale of everyone by one but increases attitude of CHOICENAME by one
+		- If not an ahole, lowers the CHOICENAME's morale by one but increases the morale of everyone else in party by one.
+*)
+
+// EXAMPLE 1
+
+// Searches the road and cyoa-example namespace, compiles to cyoa-example
+
+
+road{
+
+// : ahole? 1 ;
+
+: morale-- STAT_MORALE swap .stat-- ;
+
+: ahole-do
+
+	// FYI cyoa-start will clear cyoa-chosen-charid
+	cyoa-start
+		"cyoa-title.7220664403657759503" i18n.id! "OH, MAN" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.17124083333715282141" i18n.id! me .name@ 0 i18n.arg! .. " IS AN AhOLE!" 0 i18n.strlit! $) i18n.fmt cyoa-text! cyoa-text-cr
+		me# cyoa-char-icon!
+
+		STAT_ATTITUDE me .stat++
+		me ' morale-- foreach-team-char-except
+;
+
+: ahole-don't
+	cyoa-start
+		"cyoa-title.1764788583844789417" i18n.id! "AW, MAN" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.14265017911638610485" i18n.id! me .name@ 0 i18n.arg! .. " IS NO AhOLE." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		me# cyoa-char-icon!
+		STAT_MORALE me .stat--
+;
+
+: aholeresult
+	cyoa-chosen-charid to me# // SELECT the chosen character for SHORTCUT words
+	me ahole?	if ahole-do else ahole-don't then
+;
+
+: ahole-add-char-choice
+	cyoa-add-char-choice
+	' aholeresult cyoa-choice-handler!
+;
+
+: choose-3randaholes
+	3 #team-stack-shuffled ' ahole-add-char-choice foreach ;
+
+: ahole
+	cyoa-start
+		"cyoa-title.18329447319582061776" i18n.id! "EXAMPLE 1" 0 i18n.strlit! i18n.id@ cyoa-title!
+		"cyoa-text.8714049248924235919" i18n.id! "Hey, who here is an ahole?" 0 i18n.strlit! i18n.id@ cyoa-text!
+		choose-3randaholes
+;
+
+// ' ahole 0 hotkey!
+
+}

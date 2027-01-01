@@ -1,0 +1,44 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+cyoa{ road{
+
+cyoa: madsci-timeup
+	10 stpick if choosechar cicon else ($ "text-block.8935293023574088956" i18n.id! "Looks like the " 0 i18n.strlit! .. "mad scientist" 1 i18n.strlit! pbold .. " will never get to her destination, now." 2 i18n.strlit! $) i18n.fmt text! exit then
+	notcchar to victim
+	"cyoa-title.3940475363776089739" i18n.id! "Back to the Lab" 0 i18n.strlit! i18n.id@ cyoa-title!
+	solo if 
+		($ "text-block.149352106801474923" i18n.id! "The scientist" 0 i18n.strlit! pbold .. " gets to her lab alone.
+		She wasn't part of the Canada plan, so looks like the journey is at an end." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		decruit-good-silent
+	then;
+	($ "text-block.16884622706344762115" i18n.id! "The scientist" 0 i18n.strlit! pbold .. " is delivered to her laboratory!
+		She thanks " 1 i18n.strlit! .. thegroup 0 i18n.arg! .. " and gives an " 2 i18n.strlit! .. "overcharged teleporter" 3 i18n.strlit! rbold .. " as a reward!" 4 i18n.strlit! $) i18n.fmt cyoa-text! goodfx decruit-good-silent 10 WEAPON_DOODAD trunk.weapon+
+			choice( "choice-block.2093413258296678207" i18n.id! "NICE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+: madsci-lash
+"If I knew you were going to be " .. "weiner" aVSs .. " about all this I never would have accepted the ride!" ;
+
+cyoa: madsci-despair
+	bully choosechar cicon
+	solo if 
+		"cyoa-title.12781446352242408786" i18n.id! "Look on the bright side" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.6748977300854100976" i18n.id! cname 0 i18n.arg! .. " wonders how this got so bad THIS fast.
+		" 0 i18n.strlit! .. "I just accepted the ride and everyone's dead!
+		Well, at least I have this sweet car now." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+		morale3+ goodfx
+	then;
+	"cyoa-title.7252114506858477386" i18n.id! "Scientific Analysis" 0 i18n.strlit! i18n.id@ cyoa-title!
+	// Maybe add a chance to teleport out of the car, destroying it
+	($ "text-block.4322875886041510922" i18n.id! cname 0 i18n.arg! .. " lashes out at " 0 i18n.strlit! .. everyone 1 i18n.arg! .. ".
+	" 1 i18n.strlit! .. PURPLE .. madsci-lash 2 i18n.arg! .. "
+	In my professional opinion you're " 2 i18n.strlit! .. "butt" 3 i18n.strlit! aVSs .. "." 4 i18n.strlit! .. WHITE $) i18n.fmt cyoa-text!
+	cchar ' .morale-- foreach-team-char-except badfx
+;
+
+} }
+
+

@@ -1,0 +1,61 @@
+	: ROHOA-oneline1 "colon-def.17473029240414477480" i18n.id! "No, I don't believe in 'Kepa', shut up." 0 i18n.strlit! ;
+	: ROHOA-oneline2 "colon-def.6873420590960748458" i18n.id! "Yes, yes I know the goop smells. Okay, well, if you die, I don't want to hear complaining." 0 i18n.strlit! ;
+	: ROHOA-oneline3 "colon-def.13815096580723446561" i18n.id! "What a ruin...so much knowledge wasted." 0 i18n.strlit! ;
+	: ROHOA-oneline4 "colon-def.14029909903265026307" i18n.id! "I wander what pa would be up to now..." 0 i18n.strlit! ;
+	: ROHOA-oneline5 "colon-def.1823302695793626562" i18n.id! "I keep other things in my satchel too you know. Ever played poker?" 0 i18n.strlit! ;
+	: ROHOA-oneline6 "colon-def.9359096757383184233" i18n.id! "You don't want to know how the goop is made. TRUST ME." 0 i18n.strlit! ;
+	: ROHOA-oneline7 "colon-def.1637437528671414722" i18n.id! "Shall I make us something to eat?" 0 i18n.strlit! ;
+	: ROHOA-oneline8 "colon-def.12215640215319304082" i18n.id! "You've never been hit round the head with a satchel before, have you?" 0 i18n.strlit! ;
+	: ROHOA-oneline9 "colon-def.16568932944273008685" i18n.id! "I almost prefer things this way. There's less screaming, more groaning." 0 i18n.strlit! ;
+	: ROHOA-oneline10 "colon-def.14414212608447943844" i18n.id! "Wonder if we'll meet any other doctors around here..." 0 i18n.strlit! ;
+	: ROHOA-oneline11 "colon-def.17816148038523762397" i18n.id! "I already can't wait for this catastrophe to be over." 0 i18n.strlit! ;
+	: ROHOA-oneline12 "colon-def.10065690113304790993" i18n.id! "We need to stockpile medicine. We never know what's around the corner." 0 i18n.strlit! ;
+	: ROHOA-oneline13 "colon-def.6342650354350253692" i18n.id! "I know I go on, sometimes, but I'm here for you." 0 i18n.strlit! ;
+	: ROHOA-oneline14 "colon-def.12990828203987009556" i18n.id! "Come on. Chin up. We can make it, still." 0 i18n.strlit! ;
+	: ROHOA-oneline15 "colon-def.15860325353951673108" i18n.id! "Look, look. It's not my fault you stink of purple reeds." 0 i18n.strlit! ;
+	: ROHOA-oneline16 "colon-def.8019152274066496751" i18n.id! "Hmm...got a spare flint and steel around?" 0 i18n.strlit! ;
+	: ROHOA-oneline17 "colon-def.2488643072093066916" i18n.id! "We're gonna make it through this. Come on. We've got this." 0 i18n.strlit! ;
+	: ROHOA-oneline18 "colon-def.5117714005347140078" i18n.id! "Did you try the medicine drug? Only stupid people try the medicine drug." 0 i18n.strlit! ;
+	: ROHOA-oneline19 "colon-def.10396878634028702908" i18n.id! "Make sure you're changing your socks often, please." 0 i18n.strlit! ;
+	: ROHOA-oneline20 "colon-def.1646042388310887478" i18n.id! "This is our burden to bear, because we're the only ones who can carry it." 0 i18n.strlit! ;
+	: ROHOA-oneline21 "colon-def.9797631714090478103" i18n.id! "In this world the only people we can trust is us." 0 i18n.strlit! ;
+
+	deck-new
+		card: ROHOA-oneline1
+		card: ROHOA-oneline2
+		card: ROHOA-oneline3
+		card: ROHOA-oneline4
+		card: ROHOA-oneline5
+		card: ROHOA-oneline6
+		card: ROHOA-oneline7
+		card: ROHOA-oneline8
+		card: ROHOA-oneline9
+		card: ROHOA-oneline10
+		card: ROHOA-oneline11
+		card: ROHOA-oneline12
+		card: ROHOA-oneline13
+		card: ROHOA-oneline14
+		card: ROHOA-oneline15
+		card: ROHOA-oneline16
+		card: ROHOA-oneline17
+		card: ROHOA-oneline18
+		card: ROHOA-oneline19
+		card: ROHOA-oneline20
+		card: ROHOA-oneline21
+	constant ROHOA-ONELINERS
+	ROHOA-ONELINERS var ROHOA-oneliners
+	ROHOA-ONELINERS shuffles to ROHOA-oneliners
+
+: ROHOA-oneliner
+	ROHOA-oneliners depths 0= if ROHOA-ONELINERS shuffles to ROHOA-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	21 cards: ROHOA-oneliner
+
+	constant BLURB-ROHOA-DECK
+	BLURB-ROHOA-DECK var blurb-ROHOA-deck
+	BLURB-ROHOA-DECK shuffles to blurb-ROHOA-deck

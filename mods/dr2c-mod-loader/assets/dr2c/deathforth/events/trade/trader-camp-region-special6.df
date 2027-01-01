@@ -1,0 +1,490 @@
+uses paul/region-layout.df
+// "../deathforth/rooms/TEMPROOM.txt" $load-rooms
+	
+" 
+:map 2 
+:tags prepperstairs
+:scriptA prepperturret 
+:size 7 10 
+:off 10 3 
+:tiles 
+2222222
+2333332
+21A1A12
+2111112
+2112112
+2112662
+2112662
+2112112
+2222222
+3333333
+
+:map 2
+:tags prepperend  
+:scriptA preppertrader
+:scriptB still-npc .redturretify
+:scriptC bed 
+:scriptD nkitchenset 
+:scriptE diningset 
+:scriptF nbathsetsmall 2 movex 
+:scriptG prepper-magchance 
+:scriptH livingset
+:size 27 23 
+:off 1 1 
+:tiles 
+000000000002222200000000000
+000000000002333200000000000
+000000000002111200000000000
+000000000002666200000000000
+000000000002666200000000000
+222222000002666200000002222
+233222222222666200000002332
+2C12223333326662000222221C2
+21133211F113111200023333112
+2A111211G111111222221111112
+211212222222212222221222112
+211213333333313333331232112
+2C12111111111111111112021C2
+222222221222222222122222222
+333233331333333333133332333
+0002111111111D111111A112000
+00021A111111111111111112000
+000211111122222221111A12000
+000211111122222221111112000
+00021111E123333321H11112000
+00021B111120000021111B12000
+000222222220000022222222000
+000333333330000033333333000
+"
+value PREPPERCAMP
+PREPPERCAMP $parse-rooms
+
+cyoa{
+
+: prepperturret-grab clear-cyoa deleteme goodfx turretgreen drop southofcyoa ;
+
+cyoa-choice: prepperturret-hack
+	cmechanic+ if
+		($ "text-block.5177778952319445328" i18n.id! pname 0 i18n.arg! .. " uses their skills to figure out how to reset the turret into its deployable state!
+		" 0 i18n.strlit! .. "FREE TURRET!" 1 i18n.strlit! rainbold $) i18n.fmt cyoa-text! mechanicREV prepperturret-grab
+	else
+		($ "text-block.18039355951750719323" i18n.id! pname 0 i18n.arg! .. " tries to use brute force to smoosh the turret back into its carrying state!
+		" 0 i18n.strlit! .. "GRAAAAAAAAAAAAAH!" 1 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+		cstrength+ if
+			"cyoa-text.4520876240138408615" i18n.id! "Amazingly, this actually works!" 0 i18n.strlit! i18n.id@ +crtext prepperturret-grab
+		else
+			($ "text-block.4755674979546526275" i18n.id! "This works about as well as you'd expect it to. In addition, " 0 i18n.strlit! .. pname 0 i18n.arg! .. " gets shocked pretty badly." 1 i18n.strlit! $) i18n.fmt +crtext bitefx sting-- morale--
+		then strengthREV 
+	then
+;
+
+cyoa: prepperturret
+	"cyoa-title.9239430647909268052" i18n.id! "Turret Thief" 0 i18n.strlit! i18n.id@ cyoa-title!
+	picon!
+	($ "text-block.16290686500576725842" i18n.id! "This turret is doing turret stuff. Whirring, scanning for hostiles, so on. Wow, look at it go!
+	One little problem: " 0 i18n.strlit! .. "It's not YOUR turret!" 1 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+		choice( "choice-block.1494288074487808911" i18n.id! "Leave it be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		pchar charchoice( "choice-block.15928471498208113719" i18n.id! " tries to steal the turret" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: prepperturret-hack
+;
+
+0 value pt1-1
+0 value pt1-2
+0 value pt1-3
+
+cyoa-choice: trade-p1-3
+	($ "text-block.16628295283292987864" i18n.id! Thegroup 0 i18n.arg! .. " buys a Napalm Thrower modded for double capacity!
+	" 0 i18n.strlit! .. "Talk about friendly FIRE! Seriously, watch out for teammates." 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	100 WEAPON_NAPALM trunk.weapon+ -16 trunk-food+ someicon ' pt1-3 ++
+;
+
+cyoa-choice: trade-p1-2
+	($ "text-block.8173707958453316928" i18n.id! Thegroup 0 i18n.arg! .. " buys a bazooka modded with eight rockets!
+	" 0 i18n.strlit! .. "TOTAL carnage! I love it!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	8 WEAPON_BAZOOKA trunk.weapon+ -12 trunk-food+ someicon ' pt1-2 ++
+;
+
+cyoa-choice: trade-p1-1
+	($ "text-block.14717040152840029454" i18n.id! Thegroup 0 i18n.arg! .. " buys a grenade launcher modded with 15 grenades!
+	" 0 i18n.strlit! .. "See how many zombies you can splat at once!" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	15 WEAPON_GLAUNCH trunk.weapon+ -12 trunk-food+ someicon ' pt1-1 ++
+;
+
+cyoa: preptrader1
+	"cyoa-title.9713819034644585959" i18n.id! "Carnage Weapons XL" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.15271203313810091018" i18n.id! "I've modded all of these already DEVASTATING weapons to have double capacity or more! You can't get these anywhere else!" 0 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	trunk-food 11 > if "cyoa-text.3060605071308368357" i18n.id! "NOW we're talking." 0 i18n.strlit! i18n.id@ +crtext then
+	basic-tone foodamt
+	trunk-food 12 < if
+		($ "text-block.11640154607491797676" i18n.id! Thegroup 0 i18n.arg! .. " is DEVASTATED to learn that they can't afford anything." 0 i18n.strlit! $) i18n.fmt +crtext
+	else
+		choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+		trunk-food 15 > pt1-3 1 < and if
+			choice( "choice-block.3442364111833820739" i18n.id! "Napalm Launcher XL - 100 'palm - 16 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-p1-3
+		then
+		trunk-food 11 > pt1-2 1 < and if
+			choice( "choice-block.13034698517952424276" i18n.id! "Bazooka XL - 8 shots - 12 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-p1-2
+		then
+		trunk-food 11 > pt1-1 1 < and if
+			choice( "choice-block.15947271051836620005" i18n.id! "Grenade Launcher XL - 15 shots - 12 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-p1-1
+		then
+	then
+;
+
+0 value pt2-1
+0 value pt2-2
+0 value pt2-3
+
+cyoa-choice: trade-p2-3
+	($ "text-block.9812197616428961930" i18n.id! Thegroup 0 i18n.arg! .. " buys the " 0 i18n.strlit! .. "Minigun!" 1 i18n.strlit! fbold .. " It is the pinnacle of rifle ammo delivery!
+	" 2 i18n.strlit! .. "I sold this at a massive discount because I accidentally got peanut butter stains on it." 3 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	1 WEAPON_MINIGUN trunk.weapon+ -35 trunk-food+ someicon ' pt2-3 ++
+;
+	
+cyoa-choice: trade-p2-2
+	($ "text-block.9518963923971454986" i18n.id! Thegroup 0 i18n.arg! .. " buys the " 0 i18n.strlit! .. "BIG DAWG" 1 i18n.strlit! rbold .. ". It's a one of a kind custom shotgun! Every shot is a massive blast of zombie splattering." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx ' pt2-2 ++
+	1 WEAPON_DAWG trunk.weapon+ -20 trunk-food+ picon
+;
+
+cyoa-choice: trade-p2-1
+	($ "text-block.12455864663099051365" i18n.id! Thegroup 0 i18n.arg! .. " buys the " 0 i18n.strlit! .. "GOLDEN PISTOL" 1 i18n.strlit! rbold .. ". It has an unusual amount of power and shot penetration for a pistol, plus it is nice and shiny." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx ' pt2-1 ++
+	1 WEAPON_GOLDPISTOL trunk.weapon+ -15 trunk-food+ picon
+;
+
+cyoa: preptrader2
+	"cyoa-title.16773130376089712762" i18n.id! "Pinnacle Weapons" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.18006883774705915158" i18n.id! "Welcome to " 0 i18n.strlit! pbold .. "PREPPER PARADISE!" 1 i18n.strlit! rainbold .. " I'm selling only the BEST weapons! The biggest shotgun, the fastest automatic rifle, and the shiniest pistol!" 2 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	basic-tone foodamt
+	trunk-food 15 < if
+		($ "text-block.7458276984624196980" i18n.id! Thegroup 0 i18n.arg! .. " lacks enough food to buy anything!" 0 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.7855503084314898609" i18n.id! "Don't worry, I got you covered." 0 i18n.strlit! pbold .. " The trader winks and then gives " 1 i18n.strlit! .. thegroup 0 i18n.arg! .. " the " 2 i18n.strlit! .. "LIL' DAWG!" 3 i18n.strlit! rbold $) i18n.fmt +crtext goodfx 1 WEAPON_LILDAWG trunk.weapon+ clear-cyoa
+	else
+		choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+		trunk-food 34 > pt2-3 1 < and if
+			choice( "choice-block.1526763572926981063" i18n.id! "Minigun - 35 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-p2-3
+		then
+		trunk-food 19 > pt2-2 1 < and if
+			choice( "choice-block.512008781640391231" i18n.id! "BIG DAWG Shotgun - 20 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-p2-2
+		then
+		trunk-food 14 > pt2-1 1 < and if
+			choice( "choice-block.11403212606933842456" i18n.id! "Golden Pistol - 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-p2-1
+		then
+	then
+;
+
+0 value pt3-1
+0 value pt3-2
+0 value pt3-3
+
+cyoa-choice: trade-p3-3
+	($ "text-block.1924581741135443742" i18n.id! Thegroup 0 i18n.arg! .. " buys the " 0 i18n.strlit! .. "Healing Spray XL!" 1 i18n.strlit! rbold .. " Use it to heal yourself, or to damage a group of zombies.
+	" 2 i18n.strlit! .. "Sometimes, I even spray it on my food." 3 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	10 WEAPON_HEALSPRAY trunk.weapon+ -10 trunk-food+ someicon ' pt3-3 ++
+;
+	
+cyoa-choice: trade-p3-2
+	($ "text-block.12196900517233740585" i18n.id! Thegroup 0 i18n.arg! .. " buys a " 0 i18n.strlit! .. "SURVIVAL KNIFE" 1 i18n.strlit! rbold .. ". It's light, easy to swing even if exhausted, and can consistently hit two zombies in one slash." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx ' pt3-2 ++
+	1 WEAPON_SURVKNIFE trunk.weapon+ -6 trunk-food+ picon
+;
+
+cyoa-choice: trade-p3-1
+	($ "text-block.9518527143561354524" i18n.id! Thegroup 0 i18n.arg! .. " buys a " 0 i18n.strlit! .. "BOW WITH 50 ARROWS" 1 i18n.strlit! rbold .. ". Bows benefit from every stat: strength, fitness, and shooting all make bows more powerful." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx ' pt3-1 ++
+	50 WEAPON_BOW trunk.weapon+ -5 trunk-food+ picon
+;
+
+cyoa: preptrader3
+	"cyoa-title.10373029561137447293" i18n.id! "Survival Gear" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.17107547467513205836" i18n.id! "I'm trading some affordable and effective survival gear!
+	Bows are great at taking down zombies silently, especially if you're athletic enough to use them well. If you have the food, I have a lot of extra arrows in stock." 0 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	basic-tone foodamt
+	trunk-food 5 < if
+		($ "text-block.18116858601726887742" i18n.id! Thegroup 0 i18n.arg! .. " lacks enough food to even buy a bow!" 0 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.10293002267297848589" i18n.id! "The trader takes some pity on " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " and hands out " 1 i18n.strlit! .. "a free survival knife, and a bow with 12 arrows!" 2 i18n.strlit! rbold $) i18n.fmt +crtext goodfx 12 WEAPON_BOW trunk.weapon+ 1 WEAPON_SURVKNIFE trunk.weapon+ clear-cyoa
+	else
+		choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+		trunk-food 9 > pt3-3 1 < and if
+			choice( "choice-block.6595121423168362834" i18n.id! "Healing Spray XL - 10 Sprays - 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-p3-3
+		then
+		trunk-food 5 > pt3-2 2 < and if
+			choice( "choice-block.13549012817480813522" i18n.id! "Survival Knife - 6 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-p3-2
+		then
+		trunk-food 4 > pt3-1 8 < and if
+			choice( "choice-block.16189278811438262687" i18n.id! "Bow with 50 arrows - 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-p3-1
+		then
+	then
+;
+
+: delta-good args( chara )
+	"Good " pchar .name@ $cat
+	"Bad " pchar .name@ $cat pchar .name!
+;
+
+: delta-cool args( chara )
+	"Cool " <- chara .name@ $cat
+;
+
+: deltrarecruit-rename
+	ricon recruitee .name! ($ "text-block.826811191816961132" i18n.id! "DELTA" 0 i18n.strlit! pbold .. "'s name is now " 1 i18n.strlit! .. rname 0 i18n.arg! .. "!" 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+;
+
+cyoa-choice: deltarecruit-name1
+	"Smellberto" deltrarecruit-rename
+	"cyoa-text.16484818061223359728" i18n.id! "What a completely awful new name! And yet, it does have a hint of the exotic." 0 i18n.strlit! i18n.id@ +crtext
+;
+
+cyoa-choice: deltarecruit-name2
+	"Harry Hamm" deltrarecruit-rename 
+	$( rname .. " was one of the most popular dog names, right before the Zombocalypse. Not to be confused with the very powerful human name, 'Harry Ham'." $) +crtext 
+;
+
+cyoa-choice: deltarecruit-name3
+	cchar delta-cool deltrarecruit-rename 
+	($ "text-block.1353519527268931093" i18n.id! "This name is even more cool, somehow." 0 i18n.strlit! $) i18n.fmt +crtext
+;
+
+cyoa-choice: deltarecruit-name4
+	cchar delta-good deltrarecruit-rename 
+	"cyoa-text.11224428263196722176" i18n.id! "What a great name!" 0 i18n.strlit! i18n.id@ +crtext
+	($ "text-block.15715743756385630510" i18n.id! pname 0 i18n.arg! .. " feels unhappy." 0 i18n.strlit! $) i18n.fmt +crtext
+	pchar .morale--
+;
+
+cyoa-bridge: deltarecruit-name
+	ricon "cyoa-text.18099279634882538344" i18n.id! "What should the supersoldier dog's new name be?" 0 i18n.strlit! i18n.id@ text!
+	choice( "choice-block.1578430718422522699" i18n.id! "Smellberto" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: deltarecruit-name1
+	choice( "choice-block.2216248459811745384" i18n.id! "Harry Hamm" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: deltarecruit-name2
+	choice( "choice-block.11034712892688899615" i18n.id! "Cool " 0 i18n.strlit! .. rname 0 i18n.arg! $) i18n.fmt ($ swap )choice: deltarecruit-name3
+	choice( "choice-block.5083895903915314634" i18n.id! "Good " 0 i18n.strlit! .. pchar .name@ 0 i18n.arg! $) i18n.fmt ($ swap )choice: deltarecruit-name4
+;
+
+cyoa-bridge: deltarecruit-go
+	ricon 4 recruitee .morale! clear-cyoa 0.25 recruitee .ai.wander_chance! 0 nearest .unseen!
+	($ "text-block.15025609491974017940" i18n.id! "Now without a cause, DELTA decides to follow a new master...... YOU..........." 0 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+	-10 trunk-food+ goodfx
+	
+	team-full? if
+		($ "text-block.16969063960431809675" i18n.id! "The group is full.
+		Who would you like to replace to make room for " 0 i18n.strlit! .. rname 0 i18n.arg! .. "?" 1 i18n.strlit! $) i18n.fmt +crtext
+		recruit-replace?
+	else
+		recruited
+		($ "text-block.346077248605928468" i18n.id! "Would you like to give " 0 i18n.strlit! .. rname 0 i18n.arg! .. " a new name?" 1 i18n.strlit! $) i18n.fmt +crtext
+		choice( "choice-block.17945810586434619122" i18n.id! "NO" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.17360702882969621629" i18n.id! "YES" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: deltarecruit-name
+	then
+	
+	WEAPON_SHOTGUN recruitee .weaponb! 	20 LOOT_SHOTGUN_SHELL recruitee .lootamt!
+;
+
+cyoa: deltarecruit
+	"cyoa-title.15156202865547735768" i18n.id! "PROJECT: DELTA" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.4172810743793481706" i18n.id! cname 0 i18n.arg! .. " is a supersoldier dog trained by the government.
+	Now that the government has fallen, DELTA seeks a new master......... for the right price........" 0 i18n.strlit! rbold $) i18n.fmt cyoa-text!
+	"cyoa-text-append.38742126533037178" i18n.id! " (About 10 cans of food)" 0 i18n.strlit! i18n.id@ bbold +text basic-tone
+	trunk-food 9 > if
+		choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.15155604474898346308" i18n.id! "Recruit DELTA - 10 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: deltarecruit-go
+	else
+		choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then		
+;
+	
+}
+
+roomgen{
+
+
+: .pt1 args( ch ) 
+	10 <- ch .hattype! // Helmet, modded explosives
+;
+: .pt2 args( ch ) 
+	11 <- ch .hattype! // General's Hat, fancy weapons
+;
+: .pt3 args( ch ) 
+	12 <- ch .hattype! // Camo Hat, cheap survival
+;
+
+: preptradercommon
+	still-npc regiondef{ ' trader-event lt .events! 1 lt .timer! }
+	
+;
+
+: preptrader1
+	preptradercommon .pt1 cyoa{ ' preptrader1 cyoa! }
+;
+
+: preptrader2
+	preptradercommon .pt2 cyoa{ ' preptrader2 cyoa! }
+;
+
+: preptrader3
+	preptradercommon .pt3 cyoa{ ' preptrader3 cyoa! }
+;
+
+: preptrader4
+	preptradercommon .deltaify cyoa{ ' deltarecruit cyoa! }
+;
+
+		0 stack
+			' preptrader1 shove
+			' preptrader2 shove
+			' preptrader3 shove
+			' preptrader4 shove
+		value preptrader-base
+		preptrader-base shuffles var preptrader-picker
+
+: preppertrader
+	preptrader-picker depths 0= if preptrader-base shuffles to preptrader-picker then pops nip execute ;
+
+: prepperturret
+	still-npc .greenturretify cyoa{ ' prepperturret cyoa! } ;
+
+}
+
+locdef{
+
+location: preppercamp
+		max-rooms: 2
+		entry-tags: prepperstairs
+		script: set-theme-bunker
+		pre-script: set-theme-bunker
+		post-script: nad 0 %zombs
+		
+		: prepstart
+			s edge-inc s random-edge-door "prepperend" only-with-door
+		;
+		
+		
+		room-choice: prepperstairs
+			room-weight: 10
+			room-count: 1
+			room-post-script: prepstart
+			filter-only
+		
+		room-choice: prepperend
+			room-weight: 10
+			room-count: 1
+			filter-only
+
+}
+		
+root{
+
+: prepper-magchance
+	20 %chance if
+		magazine 0 4 rnd cyoa{ to bookmagtype ' bookmag-get cyoa! } 50 health! drift
+	then
+;
+
+}
+		
+map{ regiondef{
+
+trade-camp-reset
+
+0 value gbx
+0 value gby
+0 value gbx2
+0 value gby2
+0 value bfx
+0 value bfy
+
+: bldg tanchor!
+	"preppercamp" $picklocid addloc
+
+	prefab{ 5 bunker }
+	
+;
+
+: preplogs-big
+	2 for biglog 50 %chance if 40 160 else 270 390 then rnd 30 120 rnd lt .pos! next
+	ultimalog 10 420 rnd 10 40 rnd lt .pos!
+	// lt-here 60 rdrift
+;
+
+: pt
+	
+	xyp.i char 1 = if xyp.x to bfx then;
+	xyp.i char 2 = if bfx xyp.y xyp.x barbfence then;
+
+	xyp.i char t = if pine lt-here drift then;
+	// xyp.i char S = if trader-food-for-gas then;
+	xyp.i char U = if tnomey-spawn then;
+	xyp.i char W = if trader-weapon-buyer then;
+	
+	xyp.i char L = if 2 for log lt-here 40 rdrift next then;
+	xyp.i char B = if preplogs-big then;
+	
+	xyp.i char @ = if xyp.xy bldg then;
+
+	xyp.i char 5 = if xyp.xy to gby to gbx then;
+	xyp.i char 6 = if gbx 1- gby xyp.xy swap 1+ swap 4dup gravelbox grasshole then;
+	
+	xyp.i char < = if xyp.xy to gby2 to gbx2 then;
+	xyp.i char > = if gbx2 1- gby2 xyp.xy map{ 4dup dirtbox grasshole } then;
+;
+
+"
+...........................
+..t.t.t.t.t.t.t.t.t.t.t.t..
+.......................B...
+..t.t.....5...........t.t..
+...........................
+..t.t.................t.t..
+...........................
+..t.t..L...........L..t.t..
+...........@...............
+..t.t.................t.t..
+................6..........
+..t.t.................t.t..
+...........................
+..t.t.................t.t..
+...........................
+.<.........................
+1..........2....1.........2
+......W.............U......
+...........................
+...........>...............
+...........................
+...........................
+...........................
+...........................
+...........................
+...........................
+..........................."
+constant maplayout
+
+: specialcamp-6
+	0 -1 maplayout xyplot: pt
+;
+
+
+: site-setup
+
+	// Clear the map with grass
+	-1 -1 w h grassbox
+
+	// Plot trader stuff
+	specialcamp-6
+
+	// Add dirt road at bottom
+	-1 h 5 - w h 4dup map{ dirtbox grasshole }
+
+	1 no_time!
+	7 14 rnd o'clock
+	50 %chance if 1 2 frnd weather! -1 -2 frnd wind_force! else 1 2 frnd wind_force! then
+	
+	mission{ no-edge-spawns }
+	
+	18 %mv-up
+	30 %chars-up
+;
+
+	 region: specialcamp-6
+		w: maplayout layoutw
+		h: maplayout layouth
+
+		trade-mode
+
+		post-script: site-setup
+} }

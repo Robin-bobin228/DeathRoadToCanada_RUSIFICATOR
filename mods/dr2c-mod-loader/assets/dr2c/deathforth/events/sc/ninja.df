@@ -1,0 +1,48 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+cyoa{ road{
+
+: ninja-restock
+	15 stpick if choosechar then
+	WEAPON_SHURIKEN cchar .weapona! 7 cchar .stackeda!
+	1 cchar .weapon_nodropa!
+	WEAPON_SMOKEBOMB cchar .weaponb! 5 cchar .stackedb! 
+	1 cchar .weapon_nodropb!
+;
+
+cyoa: ninja-timeup
+	15 stpick if choosechar cicon else ($ "text-block.8570292428893949018" i18n.id! "The ninja" 0 i18n.strlit! pbold .. " was planning to leave the group now, but it looks like she left just a little early." 1 i18n.strlit! $) i18n.fmt text! exit then
+	"cyoa-title.7946758441213458975" i18n.id! "Ninja Vanish!" 0 i18n.strlit! i18n.id@ cyoa-title!
+	solo if 
+		($ "text-block.6664487346922387001" i18n.id! "The ninja" 0 i18n.strlit! pbold .. " was about to slam down a smoke bomb and disappear mysteriously, but there's no one around to witness it. What's the fun in that?
+		She decides to stick around for a bit longer." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		4 to ninja-countdown goodfx
+	then;
+	($ "text-block.5519274275333562438" i18n.id! "The ninja" 0 i18n.strlit! pbold .. " strikes a dramatic crossed-arms pose. Her headband flutters in the wind.
+	" 1 i18n.strlit! .. "Looks like... my work is done." 2 i18n.strlit! pbold .. "
+		She slams a smoke bomb into the ground and disappears, leaving behind a small satchel.
+		The satchel is full of smoke bombs!
+		" 3 i18n.strlit! .. "GOT 7 SMOKE BOMBS!" 4 i18n.strlit! rbold $) i18n.fmt cyoa-text! 7 WEAPON_SMOKEBOMB trunk.weapon+ goodfx
+		decruit-good-silent
+;
+
+cyoa: ninja-despair
+	bully choosechar cicon
+	"cyoa-title.835387667511895350" i18n.id! "Ninja Tantrum!" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13406576655820747086" i18n.id! cname 0 i18n.arg! .. " kicks her door open.
+	" 0 i18n.strlit! .. "Screw this!" 1 i18n.strlit! pbold .. "
+	She tumbles out of the car, does a backflip, lands into a crouch, stands up, then throws a smoke bomb and vanishes." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	decruit-bad-silent badfx
+	team-count 0 = if
+		"cyoa-text-append.15177560372111596229" i18n.id! "The car drives on for a bit but eventually comes to a stop." 0 i18n.strlit! i18n.id@ +cr +text
+	else
+		($ "text-block.6441305832891717847" i18n.id! Thegroup 0 i18n.arg! .. " is both startled and impressed by this." 0 i18n.strlit! $) i18n.fmt +cr +text
+	then
+;
+
+} }
+
+

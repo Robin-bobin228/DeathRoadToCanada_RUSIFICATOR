@@ -1,0 +1,33 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+cyoa{ road{
+
+cyoa-choice: turkey-rid
+	turkey-meal
+	"cyoa-text-append.13943349255944427234" i18n.id! "It took long enough for that meal to happen." 0 i18n.strlit! i18n.id@ +cr +text
+	cchar .kill
+;
+
+cyoa-choice: turkey-kick
+	($ "text-block.3199024220657118433" i18n.id! vname 0 i18n.arg! .. " gets kicked out of the group!
+	" 0 i18n.strlit! .. "I can't believe this! How is that turkey even still alive?" 1 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+		victim .weapons-to-trunk TEAM_STATUS_BAD_LEFT victim .decruit badfx
+;
+
+cyoa: turkey-despair
+	bully choosechar cicon
+	notcchar to victim 
+	"cyoa-title.6137288716206812995" i18n.id! "Turkey Fight" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.12905484179324259028" i18n.id! cname 0 i18n.arg! .. " pecks at " 0 i18n.strlit! .. vname 1 i18n.arg! .. " while making frantic gobbling noises!
+	It looks like there's no compromise here.
+	Either the turkey goes or " 1 i18n.strlit! .. vname 2 i18n.arg! .. " has to." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+		choice( "choice-block.6011923221963272140" i18n.id! "Get rid of Turkey" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: turkey-rid
+		choice( "choice-block.493583061385505626" i18n.id! "Kick " 0 i18n.strlit! .. vname 0 i18n.arg! .. " from team" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: turkey-kick
+;
+	
+} }
+
+

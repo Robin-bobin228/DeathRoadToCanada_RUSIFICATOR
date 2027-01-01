@@ -1,0 +1,57 @@
+	: OCTODAD-oneline1 "colon-def.12421765292379900458" i18n.id! "*burbling survival advice*" 0 i18n.strlit! ;
+	: OCTODAD-oneline2 "colon-def.12351696148570494244" i18n.id! "*blub*" 0 i18n.strlit! ;
+	: OCTODAD-oneline3 "colon-def.11879010343093907556" i18n.id! "*burble*" 0 i18n.strlit! ;
+	: OCTODAD-oneline4 "colon-def.8856518750964178905" i18n.id! "*blubbing anxiously*" 0 i18n.strlit! ;
+	: OCTODAD-oneline5 "colon-def.10595507881702805614" i18n.id! "*burbling with a message of hope*" 0 i18n.strlit! ;
+	: OCTODAD-oneline6 "colon-def.9459178525373898104" i18n.id! "*burbled meaningful anecdote*" 0 i18n.strlit! ;
+
+	deck-new
+		card: OCTODAD-oneline1
+		card: OCTODAD-oneline2
+		card: OCTODAD-oneline3
+		card: OCTODAD-oneline4
+		card: OCTODAD-oneline5
+		card: OCTODAD-oneline6
+	constant OCTODAD-ONELINERS
+	OCTODAD-ONELINERS var octodad-oneliners
+	OCTODAD-ONELINERS shuffles to octodad-oneliners
+
+	: OCTODAD-emote1 "colon-def.17103467531881765935" i18n.id! " makes burbling noises." 0 i18n.strlit! ;
+	: OCTODAD-emote2 "colon-def.5251604490507194258" i18n.id! " gets very tangled up in his seatbelt." 0 i18n.strlit! ;
+	: OCTODAD-emote3 "colon-def.17465426447775011859" i18n.id! " frantically tries not to drop a weapon." 0 i18n.strlit! ;
+	: OCTODAD-emote4 "colon-def.7596473379549098769" i18n.id! " tries to put his seat belt on for a good 20 minutes." 0 i18n.strlit! ;
+	: OCTODAD-emote5 "colon-def.97824454857395557" i18n.id! " swings a tentacle around the car." 0 i18n.strlit! ;
+	: OCTODAD-emote6 "colon-def.10235065032915115003" i18n.id! " keeps grabbing stuff by accident." 0 i18n.strlit! ;
+
+	deck-new
+		card: OCTODAD-emote1
+		card: OCTODAD-emote2
+		card: OCTODAD-emote3
+		card: OCTODAD-emote4
+		card: OCTODAD-emote5
+		card: OCTODAD-emote6
+	constant OCTODAD-EMOTES
+	OCTODAD-EMOTES var octodad-emotes	
+	OCTODAD-EMOTES shuffles to octodad-emotes	
+	
+: octodad-oneliner
+	octodad-oneliners depths 0= if OCTODAD-ONELINERS shuffles to octodad-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+: octodad-emote
+	octodad-emotes depths 0= if OCTODAD-EMOTES shuffles to octodad-emotes then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. octodad-emotes drawcard $) txt
+	then
+;
+
+	deck-new
+	6 cards: octodad-emote
+	6 cards: octodad-oneliner
+
+	constant BLURB-OCTODAD-DECK
+	BLURB-OCTODAD-DECK var blurb-octodad-deck
+	BLURB-OCTODAD-DECK shuffles to blurb-octodad-deck

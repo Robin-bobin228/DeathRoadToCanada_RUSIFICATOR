@@ -1,0 +1,197 @@
+: sharp-topic 1 7 rnd case
+	1 of "the importance of washing your hands" endof
+	2 of "the importance of boiling water" endof
+	3 of "how to properly lift furniture" endof
+	4 of "the best ways to open canned food" endof
+	5 of "why you shouldn't trust strangers" endof
+	6 of "shot placement to conserve ammo" endof
+	7 of "the importance of sterile medical supplies" endof
+	endcase ;
+
+: sharp-advice
+	blurbslot 0= if
+		qmsg ($ "text-block.866668160917868709" i18n.id! me .name@ 0 i18n.arg! .. " talks about " 0 i18n.strlit! .. sharp-topic 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt txt
+	else
+		blurbslot 3 < if
+			STAT_MORALE me .stat++
+		then
+	then
+;
+
+: boring-stuff
+	2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.5364761362730620472" i18n.id! "We need to inventory all of our supplies!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			ctemper- cwits- or if
+				($ "text-block.479917688044080039" i18n.id! "WE GOT NO TIME FOR THAT TYPE OF BORING STUFF!" 0 i18n.strlit! $) i18n.fmt blurbsay
+				STAT_MORALE 1st-char .stat--
+		else
+			($ "text-block.4019396210822325650" i18n.id! "Sure, maybe when we get some extra time, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt blurbsay
+			
+		then then
+	then
+;
+
+: useful-info
+	blurbslot 0= if
+		"blurbsay.15243232470158550078" i18n.id! "If you tie a string around your finger real tight your finger will turn purple!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			// sc-pick 0= works to check if there's a character in there or not, but I have no idea why. If it's the right character, printing it out says their phrase like Gnomey's "You're a DINKUS!". If it's the wrong character, checking by printing either does a blank line or an underflow error. So not sure how this logic works with 0=, especially since there's no false in sc-pick.
+			sc-pick 0= if
+				rnd5050 if
+					// Similarly I'm not sure how this works either. It's also checking sc-pick. Does it count as 1 if there's simply any text in there? If so, why isn't it sc-pick 1 = above, too? 
+					screply- 1 = if	1st-char .morale-- then;
+				else
+					// screply is neutral response, screply+ is happy, screply- is angry/sad. May expand on this later, but I like how this part turned out.
+					screply+ 1 = if	1st-char .morale++ then;
+				then
+			then
+			rnd5050 if
+				($ "text-block.9682050837333794333" i18n.id! "Why would I need to know that, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "?" 1 i18n.strlit! $) i18n.fmt blurbsay
+				"blurbsay.12061304738851628394" i18n.id! "WHO CARES?" 0 i18n.strlit! i18n.id@ blurbsay
+				1st-char .morale--
+			else
+				"blurbsay.15322824413200201343" i18n.id! "Good to know, thanks!" 0 i18n.strlit! i18n.id@ blurbsay
+				me .morale++
+			then 
+		then
+	then
+;
+
+: snare-trap
+	2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.16796078151124359345" i18n.id! "Next time we stop I should show you how to make snare traps." 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			screply 1 = if exit then
+			ctemper- if
+				($ "text-block.17742176197180775915" i18n.id! "Maybe next time I should show you how to shut your trap!" 0 i18n.strlit! $) i18n.fmt blurbsay
+				1st-char .morale--
+			else
+				($ "text-block.18321378406491188689" i18n.id! "Sounds good to me, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt blurbsay
+		then then
+	then
+;
+
+: sharp-too-swole
+	blurbslot 0= if
+		"blurbsay.3442167315573341580" i18n.id! "Can any human truly be too swole?" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			rnd5050 if
+				($ "text-block.11831502328596608701" i18n.id! "What are you even talking about?" 0 i18n.strlit! $) i18n.fmt blurbsay
+				STAT_MORALE 1st-char .stat--
+		else
+			"blurbsay.9125676698150926188" i18n.id! "TOO SWOLE TO CONTROLL, BABY. WOO!" 0 i18n.strlit! i18n.id@ blurbsay
+			STAT_MORALE me .stat++
+			STAT_MORALE 1st-char .stat++
+		then then
+	then
+;
+
+: sharp-dull1
+2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.3612182925180106353" i18n.id! "If we could get solar panels and a couple batteries, it could come in handy." 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			cwits- if
+				($ "text-block.5602824031678555733" i18n.id! "Awesome idea, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "!" 1 i18n.strlit! $) i18n.fmt blurbsay
+				"blurbsay.11565218664736301559" i18n.id! "I could hook up my video game console to it!" 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE 1st-char .stat--
+		else
+			"blurbsay.10906322375054599009" i18n.id! "Let's keep our eyes out then. I can see something like that being useful." 0 i18n.strlit! i18n.id@ blurbsay
+		then then
+	then
+;
+
+: sharp-aggressive1
+2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.9338270015433269268" i18n.id! "Make sure to keep both hands on the wheel when driving! " 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			ctemper- if
+				($ "text-block.17541138276265262830" i18n.id! "Shut it, " 0 i18n.strlit! .. 1st-char .name@ 0 i18n.arg! .. "!" 1 i18n.strlit! $) i18n.fmt blurbsay
+				"blurbsay.2709563446969256481" i18n.id! "How else am I going to shoot zombies at the same time?" 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE 1st-char .stat--
+		else
+			"blurbsay.13900531274789736103" i18n.id! "Fine, whatever!" 0 i18n.strlit! i18n.id@ blurbsay
+			STAT_MORALE me .stat--
+		then then
+	then
+;
+
+	: sharp-oneline1 "colon-def.7278653124075992618" i18n.id! "We can make it as long as we keep our supplies and morale up." 0 i18n.strlit! ;
+	: sharp-oneline2 "colon-def.9482388195911349888" i18n.id! "Don't always have to get every recruit, unless we have lots of food." 0 i18n.strlit! ;
+	: sharp-oneline3 "colon-def.3215680337975837848" i18n.id! "Sometimes it seems worth it to run past a horde instead of fighting." 0 i18n.strlit! ;
+	: sharp-oneline4 "colon-def.11798540078646408425" i18n.id! "The zombies have an awful lot of trouble with closed doors." 0 i18n.strlit! ;
+	: sharp-oneline5 "colon-def.8407784980109443358" i18n.id! "Really need to be careful with our supply of gas..." 0 i18n.strlit! ;
+// VVVVVVVV JONZ BLURBZ VVVVVVVVV
+	: sharp-oneline6 "colon-def.13558270545751189121" i18n.id! "Try to conserve your ammo, attack only when you have to." 0 i18n.strlit! ;
+	: sharp-oneline7 "colon-def.2217211321515184841" i18n.id! "Shot placement is crucial for making our ammo last." 0 i18n.strlit! ;
+	// : sharp-oneline8 "colon-def.8924048626970114173" i18n.id! "We should keep the car at a lower RPM to conserve our gas." 0 i18n.strlit! ;
+	: sharp-oneline8 "colon-def.12194049138992489571" i18n.id! "We should try to find efficient cars to conserve our gas." 0 i18n.strlit! ;
+	: sharp-oneline9 "colon-def.15406158376754496549" i18n.id! "Throwing furniture at zombies seems pretty effective." 0 i18n.strlit! ;
+	: sharp-oneline10 "colon-def.18227226218588593339" i18n.id! "We should bring as little attention to ourselves as possible." 0 i18n.strlit! ;
+	: sharp-oneline11 "colon-def.5238742599828546778" i18n.id! "This canned food is a lot better when you're able to heat it up." 0 i18n.strlit! ;
+	: sharp-oneline12 "colon-def.15937439595657594980" i18n.id! "It is important to keep set rations to conserve our supplies." 0 i18n.strlit! ;
+	: sharp-oneline13 "colon-def.6445010189062218238" i18n.id! "Things are going good now, but we got to be prepared for anything." 0 i18n.strlit! ;
+	: sharp-oneline14 "colon-def.5169752317489997904" i18n.id! "Being prepared is one of the most important parts of survival." 0 i18n.strlit! ;
+	: sharp-oneline15 "colon-def.16270905188723506796" i18n.id! "Keep your eyes open for anything suspicious." 0 i18n.strlit! ;
+	: sharp-oneline16 "colon-def.12857947606048218945" i18n.id! "Zombies are not our only problems out here." 0 i18n.strlit! ;
+	: sharp-oneline17 "colon-def.10938878170822395638" i18n.id! "We need to be wary of random people, who knows what they are capable of." 0 i18n.strlit! ;
+	: sharp-oneline18 "colon-def.13246105934269550973" i18n.id! "We need to watch out for possible bandit ambushes." 0 i18n.strlit! ;
+	: sharp-oneline19 "colon-def.10621112453467175850" i18n.id! "It wouldn't be a bad idea to try to hunt for food when possible." 0 i18n.strlit! ;
+	: sharp-oneline20 "colon-def.11938883093698222862" i18n.id! "Conserve your water, we don't want to waste any." 0 i18n.strlit! ;
+	: sharp-oneline21 "colon-def.3290889758602754035" i18n.id! "You can slow zombies down by dropping furniture in front of them." 0 i18n.strlit! ;
+	
+	deck-new
+		card: sharp-oneline1
+		card: sharp-oneline2
+		card: sharp-oneline3
+		card: sharp-oneline4
+		card: sharp-oneline5
+		card: sharp-oneline6
+		card: sharp-oneline7
+		card: sharp-oneline8
+		card: sharp-oneline9
+		card: sharp-oneline10
+		card: sharp-oneline11
+		card: sharp-oneline12
+		card: sharp-oneline13
+		card: sharp-oneline14
+		card: sharp-oneline15
+		card: sharp-oneline16
+		card: sharp-oneline17
+		card: sharp-oneline18
+		card: sharp-oneline19
+		card: sharp-oneline20
+		card: sharp-oneline21
+		
+	constant SHARP-ONELINERS
+	SHARP-ONELINERS var sharp-oneliners
+
+: sharp-oneliner
+	sharp-oneliners depths 0= if SHARP-ONELINERS shuffles to sharp-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+		card: snare-trap
+		card: sharp-too-swole
+		card: useful-info
+		card: sharp-dull1
+		card: sharp-aggressive1
+		card: boring-stuff
+		card: sharp-advice
+		21 cards: sharp-oneliner
+
+	constant BLURB-DECK-SHARP
+	BLURB-DECK-SHARP var blurb-deck-sharp

@@ -1,0 +1,70 @@
+	: CLOWN-oneline1 "colon-def.8513790198591232381" i18n.id! "HA HA HA" 0 i18n.strlit! ;
+	: CLOWN-oneline2 "colon-def.11017750053806094228" i18n.id! "HAHAHAHAHA" 0 i18n.strlit! ;
+	: CLOWN-oneline3 "colon-def.12873717562307532978" i18n.id! "HA HA HA HA HA HA HA" 0 i18n.strlit! ;
+	: CLOWN-oneline4 "colon-def.8911791631275859852" i18n.id! "HAHAHA! HAHAHAHAHAHA!" 0 i18n.strlit! ;
+	: CLOWN-oneline5 "colon-def.691227516413293706" i18n.id! "HAHA, WHAT'S THE MATTER? IT LOOKS LIKE YOU'VE JUST SEEN A CLOWN!" 0 i18n.strlit! ;
+	: CLOWN-oneline6 "colon-def.1132747334752324208" i18n.id! "*HONK* *HONK*" 0 i18n.strlit! ;
+	: CLOWN-oneline7 "colon-def.18258372591651226928" i18n.id! "HAHA, THIS ISN'T MAKEUP!" 0 i18n.strlit! ;
+	: CLOWN-oneline8 "colon-def.6340394333401846481" i18n.id! "THIS IS MY NATURAL HAIR COLOUR! HAHA!" 0 i18n.strlit! ;
+
+	deck-new
+		card: CLOWN-oneline1
+		card: CLOWN-oneline2
+		card: CLOWN-oneline3
+		card: CLOWN-oneline4
+		card: CLOWN-oneline5
+		card: CLOWN-oneline6
+		card: CLOWN-oneline7
+		card: CLOWN-oneline8
+	constant CLOWN-ONELINERS
+	CLOWN-ONELINERS var clown-oneliners
+	CLOWN-ONELINERS shuffles to clown-oneliners
+
+	: CLOWN-emote1 "colon-def.11997266999352586584" i18n.id! " turns a little music box and it plays something creepy." 0 i18n.strlit! ;
+	: CLOWN-emote2 "colon-def.1443902462841215093" i18n.id! " makes a balloon animal but it somehow has a human face." 0 i18n.strlit! ;
+	: CLOWN-emote3 "colon-def.17106504150620114835" i18n.id! " stares while making eager giggling noises." 0 i18n.strlit! ;
+	: CLOWN-emote4 "colon-def.10035077536942459191" i18n.id! " acts generally unsettling at all times." 0 i18n.strlit! ;
+	: CLOWN-emote5 "colon-def.5911066474155569009" i18n.id! " starts polishing their oversized shoes." 0 i18n.strlit! ;
+	: CLOWN-emote6 "colon-def.7357285419940969062" i18n.id! " removes fake nose to reveal another fake nose." 0 i18n.strlit! ;
+	: CLOWN-emote7 "colon-def.14526039418656278977" i18n.id! " pulls out a small horn and starts caressing it." 0 i18n.strlit! ;
+	: CLOWN-emote8 "colon-def.17011873226763081429" i18n.id! " starts juggling canned food." 0 i18n.strlit! ;
+	: CLOWN-emote9 "colon-def.4158270598707002693" i18n.id! " starts juggling weapons." 0 i18n.strlit! ;
+	: CLOWN-emote10 "colon-def.206248576794254409" i18n.id! " whistles carnival songs." 0 i18n.strlit! ;
+
+	deck-new
+		card: CLOWN-emote1
+		card: CLOWN-emote2
+		card: CLOWN-emote3
+		card: CLOWN-emote4
+		card: CLOWN-emote5
+		card: CLOWN-emote6
+		card: CLOWN-emote7
+		card: CLOWN-emote8
+		card: CLOWN-emote9
+		card: CLOWN-emote10
+	constant CLOWN-EMOTES
+	CLOWN-EMOTES var clown-emotes	
+	CLOWN-EMOTES shuffles to clown-emotes
+	
+: clown-oneliner
+	clown-oneliners depths 0= if CLOWN-ONELINERS shuffles to clown-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+: clown-emote
+	clown-emotes depths 0= if CLOWN-EMOTES shuffles to clown-emotes then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. clown-emotes drawcard $) txt
+	then
+;
+
+	deck-new
+	card: ...say
+	10 cards: clown-emote
+	8 cards: clown-oneliner
+
+	constant BLURB-CLOWN-DECK
+	BLURB-CLOWN-DECK var blurb-clown-deck
+	BLURB-CLOWN-DECK shuffles to blurb-clown-deck

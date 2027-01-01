@@ -1,0 +1,70 @@
+	: HHECK-oneline1 "colon-def.17227454886275301753" i18n.id! "Yep..." 0 i18n.strlit! ;
+	: HHECK-oneline2 "colon-def.16241183787965371004" i18n.id! "I've got a sense of humor! I like Tony Danza!" 0 i18n.strlit! ;
+	: HHECK-oneline3 "colon-def.3059295739074905408" i18n.id! "Let me tell you all about the wonders of propane..." 0 i18n.strlit! ;
+	: HHECK-oneline4 "colon-def.11296326675386536677" i18n.id! "BWAAAAAAAAAAAAAAH!" 0 i18n.strlit! ;
+	: HHECK-oneline5 "colon-def.1578740513981839612" i18n.id! "There was soot under my boy's fingernails! You don't get that with a clean burning fuel!" 0 i18n.strlit! ;
+	: HHECK-oneline6 "colon-def.13730070167959571419" i18n.id! "Dale, you chunderhead!" 0 i18n.strlit! ;
+	: HHECK-oneline7 "colon-def.15386003965797821748" i18n.id! "I want to buy a got-dang hammer! Can you tell me where the hammers are?" 0 i18n.strlit! ;
+	: HHECK-oneline8 "colon-def.5090186680277084617" i18n.id! "We have a lot of fun, but let's talk about something serious: propane safety." 0 i18n.strlit! ;
+	: HHECK-oneline9 "colon-def.13545599339608436150" i18n.id! "Mmm-hmm..." 0 i18n.strlit! ;
+
+	deck-new
+		card: HHECK-oneline1
+		card: HHECK-oneline2
+		card: HHECK-oneline3
+		card: HHECK-oneline4
+		card: HHECK-oneline5
+		card: HHECK-oneline6
+		card: HHECK-oneline7
+		card: HHECK-oneline8
+		card: HHECK-oneline9
+	constant HHECK-ONELINERS
+	HHECK-ONELINERS var hheck-oneliners
+	HHECK-ONELINERS shuffles to hheck-oneliners
+
+: hheck-oneliner
+	hheck-oneliners depths 0= if HHECK-ONELINERS shuffles to hheck-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	9 cards: hheck-oneliner
+
+	constant BLURB-HHECK-DECK
+	BLURB-HHECK-DECK var blurb-hheck-deck
+	BLURB-HHECK-DECK shuffles to blurb-hheck-deck
+	
+	
+	: EFUDD-oneline1 "colon-def.7352660480392057454" i18n.id! "I'm hunting wabbits!" 0 i18n.strlit! ;
+	: EFUDD-oneline2 "colon-def.18102928262086128076" i18n.id! "Huhuhuhuhuhuhuhuh" 0 i18n.strlit! ;
+	: EFUDD-oneline3 "colon-def.4995605562719520055" i18n.id! "I hates that wabbit!" 0 i18n.strlit! ;
+	: EFUDD-oneline4 "colon-def.9883885695698004366" i18n.id! "Nuggs Chungus is my blessing and my curse." 0 i18n.strlit! ;
+	: EFUDD-oneline5 "colon-def.16085251285417919056" i18n.id! "Sometimes, I worry that my hat is too big. But then I realize it's simply a symbol of my power!" 0 i18n.strlit! ;
+	: EFUDD-oneline6 "colon-def.15690634565088922646" i18n.id! "The power of my Stamp lets me stop time! You can't perceive this, as time is stopped for you." 0 i18n.strlit! ;
+
+	deck-new
+		card: EFUDD-oneline1
+		card: EFUDD-oneline2
+		card: EFUDD-oneline3
+		card: EFUDD-oneline4
+		card: EFUDD-oneline5
+		card: EFUDD-oneline6
+	constant EFUDD-ONELINERS
+	EFUDD-ONELINERS var efudd-oneliners
+	EFUDD-ONELINERS shuffles to efudd-oneliners
+
+: efudd-oneliner
+	efudd-oneliners depths 0= if EFUDD-ONELINERS shuffles to efudd-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	6 cards: efudd-oneliner
+
+	constant BLURB-EFUDD-DECK
+	BLURB-EFUDD-DECK var blurb-efudd-deck
+	BLURB-EFUDD-DECK shuffles to blurb-efudd-deck

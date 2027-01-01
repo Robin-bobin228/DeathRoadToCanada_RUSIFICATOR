@@ -1,0 +1,444 @@
+uses paul/region-layout.df
+"events/inner/clinicloc.df" $load
+
+// "../deathforth/rooms/TEMPROOM.txt" $load-rooms
+	
+" 
+:map 1 
+:tags tradehospital  
+:scriptA hospbag 
+:scriptB hosptrader 
+:scriptC regiondef{ trader-weapon-buyer-inside } 
+:scriptD regiondef{ tnomey-spawn-inside } 
+:scriptE hospitaldecomain 
+:scriptF hospitaldecoside 
+:scriptG hosptoilets 
+:scriptH hospitalwall 
+:size 45 22 
+:off 0 0 
+:tiles 
+000000000000000000000000000000000000000222222
+000002222222222222222222000000000000000233332
+000002333332333332333332222222220000000211112
+0000021E1EH2HEHE121EHE12333333320000000211112
+00000211B11211B11211B1121111G1120000000211112
+2222221111121111F2F11112111111120000000222222
+233332F111F2F111121111F2111111120000000333333
+2EHE12221222221222221222122222220000000000000
+21B113331333331333331333133323330000000000000
+211111H111H111111H111111111F20000000000000000
+211111111111111111111111111120000000000000000
+21F1F2222222221122222222222120000000000000000
+222222333333321133333333333120000000000000000
+333333000000021111111C11111120000000000000000
+0000000000000211A1111111111120000000000000000
+0000000000000211111111111D1120000000000000000
+000000000000021111111111111120000000000000000
+000000000000021122222222222220000000000000000
+000000000000021123333333333330000000000000000
+000000000000021120000000000000000000000000000
+000000000000022220000000000000000000000000000
+000000000000033330000000000000000000000000000
+
+"
+value TRADEHOSPITAL
+TRADEHOSPITAL $parse-rooms
+
+cyoa{
+
+cyoa-choice: hosptrader1-go
+	"cyoa-title.7221520389084936927" i18n.id! "BURNED FOREVER" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.4107825390325359408" i18n.id! "The doctor (?) hands " 0 i18n.strlit! .. cname 0 i18n.arg! .. " a little slip of paper. It reads:
+	" 1 i18n.strlit! .. "ur a dingus
+	u smell like egg" 2 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	cchar statmod{ .fireproof? } not if
+		"cyoa-text.3619543461340993684" i18n.id! "OH!
+		OH! BURNED! OH!!!!!" 0 i18n.strlit! i18n.id@ fbold +crtext
+		($ "text-block.1871904603671573481" i18n.id! cname 0 i18n.arg! .. " feels emotionally devastated by the fire damage of this sick burn! " 0 i18n.strlit! .. cname 1 i18n.arg! .. "'s skin feels strangely cool." 1 i18n.strlit! bbold $) i18n.fmt +crtext
+		cchar statmod{ .fireproof } morale4- badfx
+		choice( "choice-block.11881674784451297941" i18n.id! "ARGH!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	else
+		($ "text-block.3998152244036819990" i18n.id! cname 0 i18n.arg! .. ", being fireproof, is not affected by this burn at all. " 0 i18n.strlit! .. cname 1 i18n.arg! .. " feels extremely smug about this." 1 i18n.strlit! bbold $) i18n.fmt +crtext
+		goodfx morale4+
+		"cyoa-text.3660354381943197798" i18n.id! "NO! NO!
+		NO! NO!!!!" 0 i18n.strlit! i18n.id@ fbold +crtext
+		($ "text-block.10386858255989271197" i18n.id! "The doctor flees in intense shame, and " 0 i18n.strlit! .. cname 0 i18n.arg! .. " reacts by looting the room immediately." 1 i18n.strlit! $) i18n.fmt +crtext
+		deleteme +cr 6 8 rnd trunk-medical+
+	then
+	clear-cyoa
+;
+
+cyoa-bridge: hosptrader1-pick4
+	ricon
+	($ "text-block.16693624757422750562" i18n.id! "Who is going to get sent to the " 0 i18n.strlit! .. "BURN UNIT" 1 i18n.strlit! fbold .. "?" 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	' hosptrader1-go cyoa-team-choice
+;
+
+cyoa: hosptrader1
+	"cyoa-title.12020883321994759610" i18n.id! "Burn Unit" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.3601550102911055237" i18n.id! "WELCOME TO THE BURN UNIT
+	WHO IS GOING TO GET BURNED?" 0 i18n.strlit! fbold $) i18n.fmt cyoa-text!
+	basic-tone
+	choice( "choice-block.17855385625970035008" i18n.id! "Leave, make no eye contact" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+	team-count 3 > if
+		' hosptrader1-go 2 #cyoa-team-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: hosptrader1-pick4
+	else
+		' hosptrader1-go cyoa-team-choice
+	then
+;
+
+0 value ht2-1
+0 value ht2-2
+0 value ht2-3
+
+cyoa-choice: trade-h2-3
+	($ "text-block.6358135930301351833" i18n.id! Thegroup 0 i18n.arg! .. " buys the " 0 i18n.strlit! .. "MEDICAL MEGAPACK!" 1 i18n.strlit! fbold .. " That's a lot of potential healing!
+	" 2 i18n.strlit! .. "The Healing Spray XL even works on stubbed toes." 3 i18n.strlit! pbold $) i18n.fmt cyoa-text! goodfx
+	10 WEAPON_HEALSPRAY trunk.weapon+ 10 trunk-medical+ -15 trunk-food+ someicon ' ht2-3 ++
+;
+	
+cyoa-choice: trade-h2-2
+	($ "text-block.16502193703315068614" i18n.id! Thegroup 0 i18n.arg! .. " buys the " 0 i18n.strlit! .. "GOLDEN SCALPEL" 1 i18n.strlit! rbold .. ". It never breaks, and hits one zombie at a time extremely hard for a weapon that swings at maximum speed!" 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx ' ht2-2 ++
+	1 WEAPON_GOLDSCALP trunk.weapon+ -15 trunk-food+ picon
+;
+
+cyoa-choice: trade-h2-1
+	($ "text-block.2239693979297933830" i18n.id! Thegroup 0 i18n.arg! .. " buys a " 0 i18n.strlit! .. "BONESAW" 1 i18n.strlit! rbold .. ". It can hit two zombies with one slice, and hits hard for its speed." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx ' ht2-1 ++
+	1 WEAPON_BONESAW trunk.weapon+ -6 trunk-food+ picon
+;
+
+cyoa: hosptrader2
+	"cyoa-title.12616124015018474542" i18n.id! "Medical Supplies" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.8252759059846118006" i18n.id! "Welcome to " 0 i18n.strlit! pbold .. "The Final Hospital!" 1 i18n.strlit! rainbold .. " I'm selling some crucial medical supplies, to help you on your journey!" 2 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	ht2-3 1 < if
+		"cyoa-text.10529704200614059368" i18n.id! "Special deal today, one per group of visitors: My Medical Megapack contains 10 medical supplies, on top of a Healing Spray XL with 10 sprays!" 0 i18n.strlit! i18n.id@ pbold +crtext
+	then
+	basic-tone foodamt
+	trunk-food 6 < if
+		($ "text-block.7458276984624196980" i18n.id! Thegroup 0 i18n.arg! .. " lacks enough food to buy anything!" 0 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.7669903691823733782" i18n.id! "The trader gives " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " a complimentary " 1 i18n.strlit! .. "Bonesaw" 2 i18n.strlit! rbold .. " just for visiting!" 3 i18n.strlit! $) i18n.fmt +crtext goodfx 1 WEAPON_BONESAW trunk.weapon+ clear-cyoa
+	else
+		choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+		trunk-food 14 > ht2-3 1 < and if
+			choice( "choice-block.17213187335884366769" i18n.id! "Medical Megapack - 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-h2-3
+		then
+		trunk-food 14 > ht2-2 1 < and if
+			choice( "choice-block.17097040201432308666" i18n.id! "Golden Scalpel - 15 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-h2-2
+		then
+		trunk-food 5 > ht2-1 3 < and if
+			choice( "choice-block.4141911559211387260" i18n.id! "Bonesaw - 6 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: trade-h2-1
+		then
+	then
+;
+
+: issick? statmod{ .sick? } ; // The only time I ever use a sickness check, ever
+: hospital-superserum
+	' .strength++ foreach-team-char
+	' .fitness++ foreach-team-char 
+	' .vitality++ foreach-team-char 
+	' .dexterity++ foreach-team-char
+;
+
+cyoa-choice: hosptrader3-go
+
+	team-damage 0 = if
+		($ "text-block.12959343589847418503" i18n.id! Thegroup 0 i18n.arg! .. " gets a check-up, but there's nothing wrong with them. The doctor is visibly angry and insulted that you wasted their time, and scribbles something in a chart." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		morale++all
+	else
+		12 groupheal
+		($ "text-block.10310967336695199130" i18n.id! Thegroup 0 i18n.arg! .. " gets treatment for " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		team-damage 1 < if 
+			"cyoa-text-append.16327719202197818155" i18n.id! "all" 0 i18n.strlit! i18n.id@ +text 
+		else
+			"cyoa-text-append.8175248861322608996" i18n.id! "most" 0 i18n.strlit! i18n.id@ +text
+		then
+			"cyoa-text-append.13649888687491124001" i18n.id! " of their wounds." 0 i18n.strlit! i18n.id@ +text
+			"cyoa-text.17626808922530462760" i18n.id! "The doctor is incredibly disappointed and bored by your commonplace injuries." 0 i18n.strlit! i18n.id@ +crtext
+	then
+	
+	team-stack ' issick? stack-filter 0 > if 
+		"cyoa-text.3661840753258429419" i18n.id! "BUT WAIT! " 0 i18n.strlit! i18n.id@ rbold +crtext
+		($ "text-block.15039347010189064783" i18n.id! "The Troubled Genius Doctor detects an illness!
+		After about 44 minutes, the doctor comes to a an exciting conclusion: The illness was " 0 i18n.strlit! .. "COFFEE POISONING! " 1 i18n.strlit! fbold $) i18n.fmt +text
+		($ "text-block.6277780747959206144" i18n.id! "The doctor administers an experimental miracle superserum to " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. "! It doesn't cure the illness, but a single day of rest will do that, anyway." 1 i18n.strlit! $) i18n.fmt +text +cr hospital-superserum
+	then
+	
+	goodfx -5 trunk-food+ picon clear-cyoa
+;
+
+cyoa: hosptrader3
+	"cyoa-title.14558630350300123110" i18n.id! "Probably a Troubled Genius Doctor" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.4386050096666192523" i18n.id! "I've been treating nothing but zombie bites, some light burns, propane tank injuries, and stubbed toes for what feels like 6 years now.
+	Tell me you have any sort of disease. Ideally a dramatic mystery disease, but even something like food poisoning would be great at this point. Anything but another zombie bite!" 0 i18n.strlit! pbold $) i18n.fmt cyoa-text!
+	basic-tone +cr foodamt
+	trunk-food 5 < if
+		($ "text-block.12360990239384760797" i18n.id! Thegroup 0 i18n.arg! .. " lacks enough food for medical treatment!" 0 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.8857231031358213500" i18n.id! " The doctor takes pity on " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " and hands out some medical supplies." 1 i18n.strlit! rbold $) i18n.fmt +text goodfx 3 4 rnd trunk-medical+ clear-cyoa
+	else
+		choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+			solo if
+				choice( "choice-block.14455254616407261464" i18n.id! "Get injuries treated - 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: hosptrader3-go
+			else
+				choice( "choice-block.12666139226383486459" i18n.id! "Get the group's injuries treated - 5 food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: hosptrader3-go
+			then
+	then
+;
+
+0 value cleaninglady-meals
+
+: cleaninglady-amt cleaninglady-meals 20 * 10 + ;
+: cleaninglady-pay? trunk-food cleaninglady-amt 1 - > ;
+: cleaninglady-pay cleaninglady-amt -1 * trunk-food+ ;
+
+cyoa-choice: cleaninglady-meal-eat
+	cicon
+	($ "text-block.3510999216583394210" i18n.id! cname 0 i18n.arg! .. " is flooded with nostalgic flavors. At first, the entire meal seems to have a strange, stale aftertaste, but you'd have to be a fool to think that this wasn't intentional. It's all part of the subtle appeal of it, the masterful crafting of it not as a mere meal, but as a Total Food Experience!
+	There's even an extra jello! One Red flavor, one Yellow flavor! Incredible!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	vitality++ morale4+ cchar .fullheal ' cleaninglady-meals ++
+	goodfx
+;
+
+cyoa-bridge: cleaninglady-meal
+	solo if
+		soloer choosechar cleaninglady-meal-eat 
+	else
+		($ "text-block.6219660972778486154" i18n.id! "Who should get to eat the Hospital Cafeteria Food?" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		"cyoa-text.1057463233139588561" i18n.id! "THIS FOOD OF THE GODS WILL CONFER A BONUS TO MAXIMUM HEALTH, AND A MASSIVE MORALE RESTORE!" 0 i18n.strlit! i18n.id@ rbold +crtext
+			' cleaninglady-meal-eat cyoa-team-choice
+	then
+;
+
+cyoa-bridge: cleaninglady-meal-pay
+	cleaninglady-meal
+	cleaninglady-pay
+;
+
+cyoa-bridge: cleaninglady-recruit
+	ricon 4 recruitee .morale! clear-cyoa 0.25 recruitee .ai.wander_chance! 0 nearest .unseen!
+	"cyoa-title.6342859892591642976" i18n.id! "Cleaning Up" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.11368516150292795167" i18n.id! rname 0 i18n.arg! .. " spins her mop rapidly around her wrist.
+	" 0 i18n.strlit! .. "Time to clean up this mess!
+	" 1 i18n.strlit! pbold .. "Mop water soaks " 2 i18n.strlit! .. thegroup 1 i18n.arg! .. " pretty bad." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+	goodfx
+	
+	team-full? if
+		($ "text-block.16969063960431809675" i18n.id! "The group is full.
+		Who would you like to replace to make room for " 0 i18n.strlit! .. rname 0 i18n.arg! .. "?" 1 i18n.strlit! $) i18n.fmt +crtext
+		recruit-replace?
+	else
+		recruited
+		($ "text-block.18120130351112284362" i18n.id! "That seemed really easy." 0 i18n.strlit! $) i18n.fmt +text
+		most-charming if
+			choosechar ($ "text-block.13427568428879490878" i18n.id! cname 0 i18n.arg! .. " convinces " 0 i18n.strlit! .. rhim 1 i18n.arg! .. " a to sneak out some Hospital Food!" 1 i18n.strlit! $) i18n.fmt +crtext
+			choice( "choice-block.2345529694499073363" i18n.id! "GIVE ME THAT HOSPITAL FOOD" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: cleaninglady-meal
+		then
+	then
+	
+	// WEAPON_SHOTGUN recruitee .weaponb! 	20 LOOT_SHOTGUN_SHELL recruitee .lootamt!
+;
+		
+cyoa: cleaninglady
+	"cyoa-title.603647047275463391" i18n.id! "The Cafeteria Food Black Market" 0 i18n.strlit! i18n.id@ cyoa-title!
+	nearest .character@ choosechar cchar to recruitee ricon
+	($ "text-block.16393832496003108829" i18n.id! "There is a cleaning lady in here. She doesn't seem to actually be working. She sizes " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " up." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	cleaninglady-meals 0 > if
+		"Uh huh. Wow, you have a serious problem.
+		I can get you another one, but it will cost you."
+	else
+		"I know what you're REALLY here for. You've come all the way here for the hospital food.
+		I can sneak you the cafeteria meal you crave, for a price." 
+	then pbold +crtext +cr foodamt
+	cleaninglady-pay? if
+		choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+		choice( "choice-block.3684255829750366493" i18n.id! "Buy the Cafeteria Food - " 0 i18n.strlit! .. cleaninglady-amt 0 i18n.arg! .. " non-cafeteria food" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: cleaninglady-meal-pay
+		choice( "choice-block.15017092653488646430" i18n.id! "Refuse to do this on principle" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	else
+		choice( "choice-block.9344608685882989505" i18n.id! "Can't spare the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	then
+	choice( "choice-block.2138472720123968017" i18n.id! "Try to Recruit her" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: cleaninglady-recruit
+;
+
+0 value hospital-medical+
+
+: hospital-train-amt numhums 2 * hospital-medical+ 1 + * 1 + ; 
+: hospital-train-pay? trunk-food hospital-train-amt 1 - > notsolo notsolohuman and and ;
+: hospital-train-pay hospital-train-amt -1 * trunk-food+ ;
+
+: hospital-solo-amt hospital-medical+ 2 * 3 + ;
+: hospital-solo-pay? trunk-food hospital-solo-amt 1 - > ;
+: hospital-solo-pay hospital-solo-amt -1 * trunk-food+ ;
+
+cyoa-choice: hospital-medical-train
+	cchar .medical@ 6 < if
+		($ "text-block.5433869886561126283" i18n.id! cname 0 i18n.arg! .. " mostly gets a crash course in golf trivia. Somehow, this feels applicable to medical skill." 0 i18n.strlit! $) i18n.fmt goodfx
+	else
+		($ "text-block.13952053192203700280" i18n.id! cname 0 i18n.arg! .. " has already got their full medical degree from SHBU!
+		However, the Our Saint of the Hospital Bathroom University does not issue refunds." 0 i18n.strlit! $) i18n.fmt badfx
+	then cyoa-text! 
+	hospital-solo-pay medicalREV medical++ ' hospital-medical+ ++
+;
+
+cyoa-choice: hospital-medical-group
+	($ "text-block.7882442140515157230" i18n.id! "The entire group gets medical training! It's almost entirely a group pantomime of proper golfing technique." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	hospital-train-pay someicon
+	regiondef{ ' trade-medical-group! foreach-human-char } numhums ' hospital-medical+ +!
+;
+
+cyoa: hospital-medical-give
+	solohuman if
+		choosehuman hospital-medical-train
+	then;
+	"cyoa-text.15657350018312208559" i18n.id! "Who should get this vast medical knowledge?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' hospital-medical-train cyoa-human-choice
+;
+
+cyoa: hosptrainer
+	($ "text-block.10011110083611820160" i18n.id! "Saint Hospital Bathroom University" 0 i18n.strlit! $) i18n.fmt cyoa-title!
+	"cyoa-text.973183987538427492" i18n.id! "Feh! Doctors! Big deal! I can teach you everything you need to know about medicine, here in this bathroom, way better than in any quote-unquote 'UNIVERSITY'." 0 i18n.strlit! i18n.id@ pbold text!
+	"cyoa-text.14755841048220696364" i18n.id! "Spittle shoots out of their mouth when they say 'University'. You dimly wonder how long they've been in this bathroom, and if they've washed their hands." 0 i18n.strlit! i18n.id@ +crtext foodamt
+		hospital-solo-pay? not if
+			"cyoa-text.11874031500073697813" i18n.id! "You can't afford any more training." 0 i18n.strlit! i18n.id@ +crtext 
+		then;
+		choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice back-esc
+		hospital-solo-pay? if
+			choice( "choice-block.8068530524973668778" i18n.id! "Give " 0 i18n.strlit! .. hospital-solo-amt 0 i18n.arg! .. " food for single training" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: hospital-medical-give
+		then
+		hospital-train-pay? if
+			choice( "choice-block.8594004863802027307" i18n.id! "Give " 0 i18n.strlit! .. hospital-train-amt 0 i18n.arg! .. " food for group training" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: hospital-medical-group
+		then
+		
+;
+	
+}
+
+root{
+
+: hosp-magchance
+	20 %chance if
+		magazine 0 4 rnd cyoa{ to bookmagtype ' bookmag-get cyoa! } 50 health! -2 movex drift
+	then
+;
+
+}
+
+roomgen{
+
+
+: .ht1 args( ch ) 
+	21 <- ch .specialhead! 24 <- ch .specialbody! // Jerk head, Madsci body, Burn Unit
+;
+: .ht2 args( ch ) 
+	5 <- ch .hattype! 25 <- ch .glassestype! // Bandanna, Medical Supplies and Weapons
+;
+: .ht3 args( ch ) 
+	6 <- ch .hattype! 10 <- ch .torsotype! // Beanie, Black Jacket, Group Heal
+;
+
+: hosptradercommon
+	still-npc regiondef{ ' trader-event lt .events! 1 lt .timer! }
+	
+;
+
+: hospitaldecomain 1 5 rnd case
+	1 of hospitalshelfempty endof
+	2 of hospitalbed endof
+	3 of hospitalexam endof
+	4 of hospitalbedside endof
+	5 of wheelchair endof
+endcase -10 movey ;
+
+: hospitaldecoside 1 5 rnd case
+	1 of ivpole endof
+	2 of hospitalstool endof
+	3 of hospitalstepper endof
+	4 of hospitalcurtain endof
+	5 of stretcher endof
+endcase ;
+
+: hosptoilets
+	bathtoilet -1 movey 0.3 movex
+	stall -1 movey 1 movex
+	stall -1 movey -0.5 movex
+	bathtoilet -1 movey 2 movex
+	bathtoilet -1 movey -1.2 movex
+	stall -1 movey -2 movex
+	sink -1 movey -3 movex
+	sink -1 movey -4 movex
+	hosptradercommon 2 movey cyoa{ ' hosptrainer cyoa! }
+	hosp-magchance
+;
+
+: hosptrader1
+	hosptradercommon .ht1 cyoa{ ' hosptrader1 cyoa! }
+;
+
+: hosptrader2
+	hosptradercommon .ht2 cyoa{ ' hosptrader2 cyoa! }
+;
+
+: hosptrader3
+	hosptradercommon .ht3 cyoa{ ' hosptrader3 cyoa! }
+;
+
+: hosptrader4
+	hosptradercommon .cleanerify cyoa{ ' cleaninglady cyoa! }
+;
+
+		0 stack
+			' hosptrader1 shove
+			' hosptrader2 shove
+			' hosptrader3 shove
+			' hosptrader4 shove
+		value hosptrader-base
+		hosptrader-base shuffles var hosptrader-picker
+
+: hosptrader
+	hosptrader-picker depths 0= if hosptrader-base shuffles to hosptrader-picker then pops nip execute ;
+
+: hospbag
+	bag-me ;
+
+}
+
+locdef{
+
+location: tradehospital
+		max-rooms: 1
+		entry-tags: tradehospital
+		script: set-theme-hospital
+		pre-script: set-theme-hospital
+		post-script: nad 0 %zombs
+				
+		room-choice: tradehospital
+			room-weight: 10
+			room-count: 1
+			filter-only
+
+}
+				
+map{ regiondef{
+
+trade-camp-reset
+
+: site-setup
+
+	1 no_time!
+	12 14 rnd o'clock
+	
+	mission{ no-edge-spawns }
+	
+;
+
+	 region: specialcamp-7
+		
+		trade-mode
+
+		inside
+					
+		loc-choice: tradehospital
+			loc-weight: 99
+			loc-count: 1
+
+		post-script: site-setup
+} }

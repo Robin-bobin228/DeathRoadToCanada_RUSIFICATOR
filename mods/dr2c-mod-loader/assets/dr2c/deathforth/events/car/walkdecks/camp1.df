@@ -1,0 +1,147 @@
+
+
+cyoa{ road{ 
+
+: camp-pic
+	50 %chance if
+		image-camp-1
+	else
+		image-camp-2
+	then	
+;
+
+cyoa: walk-camp1
+	camp-pic
+	"cyoa-title.13647422451032861584" i18n.id! "RUFFIN IT" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.7574672392772429149" i18n.id! "" 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " finds a nice spot to camp for the night in the woods. Wind and rain move in during the night catching " 1 i18n.strlit! .. thegroup 1 i18n.arg! .. " by surprise. It is a miserable night with no car to retreat to." 2 i18n.strlit! $) i18n.fmt cyoa-text! morale2-all +cr fullcamp
+;
+cyoa: walk-camp2
+	image-cabin-in-woods
+	"cyoa-title.1293436581075672684" i18n.id! "ABANDONED LUCK" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.872989969031758214" i18n.id! "" 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " is fortunate to find an abandoned cabin in the woods to stay the night in. Shortly after setting up, a storm moved in. Lucky for " 1 i18n.strlit! .. ghim 1 i18n.arg! .. " that " 2 i18n.strlit! .. gthey 2 i18n.arg! .. " found the cabin in time." 3 i18n.strlit! $) i18n.fmt cyoa-text! morale++all +cr fullcamp
+;
+cyoa: walk-camp3
+	camp-pic
+	"cyoa-title.4876158837111130097" i18n.id! "JUST CAMPING" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.8404753845850519090" i18n.id! "" 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " decides to set up camp for the night and try to eat a meal." 1 i18n.strlit! $) i18n.fmt cyoa-text! +cr fullcamp
+;
+cyoa: walk-camp4
+	camp-pic
+	"cyoa-title.5198219464733440544" i18n.id! "PEACEFUL CAMP" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.14259448591748778826" i18n.id! "After a long hike " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " finds a nice clearing to set up camp. The weather is nice and " 1 i18n.strlit! .. thegroup 1 i18n.arg! .. " is able to rest peacefully." 2 i18n.strlit! $) i18n.fmt morale++all cyoa-text! +cr fullcamp
+;
+cyoa: walk-camp5
+	camp-pic
+	"cyoa-title.2724371538161536276" i18n.id! "BUGS AND CAMPING" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.9334141701968308507" i18n.id! "After a long walk " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " decides to set up camp. Unfortunately " 1 i18n.strlit! .. thegroup 1 i18n.arg! .. " is assaulted by mosquitoes during the night and " 2 i18n.strlit! .. gthey 2 i18n.arg! .. " get" 3 i18n.strlit! .. g1s 3 i18n.arg! .. " no sleep." 4 i18n.strlit! $) i18n.fmt cyoa-text! morale--all +cr tiredcamp
+;
+cyoa: walk-camp6
+	camp-pic
+	"cyoa-title.3770507770151054938" i18n.id! "LONG DAY" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.16293392449269898069" i18n.id! "After an entire day of walking " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " finds a safe camping spot. " 1 i18n.strlit! .. gHe 1 i18n.arg! .. " is very hungry, and " 2 i18n.strlit! .. gthey 2 i18n.arg! .. " eat" 3 i18n.strlit! .. g1s 3 i18n.arg! .. " an extra meal." 4 i18n.strlit! $) i18n.fmt cyoa-text! 
+	chowday +cr fullcamp
+;
+cyoa: walk-camp7
+	camp-pic
+	"cyoa-title.9547499059753774733" i18n.id! "ANT ATTACKS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.9309627592351424670" i18n.id! "After a hard day of looking for a car " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " finds a camping spot. During the night " 1 i18n.strlit! .. gtheyare 1 i18n.arg! .. " ATTACKED BY ANTS" 2 i18n.strlit! rbold .. " and must leave without sleep." 3 i18n.strlit! $) i18n.fmt cyoa-text! bitefx sting--all +cr tiredcamp
+;
+
+: walk-camp8-medcheck
+	most-paranoid trunk-gas 30 > and if choosechar
+		($ "text-block.17527365187194625425" i18n.id! cname 0 i18n.arg! .. ", thinking of the road ahead, does all " 0 i18n.strlit! .. che 1 i18n.arg! .. " can to save the extra gas." 1 i18n.strlit! $) i18n.fmt +crtext witsattREV sting--
+	else
+		bandit-gas
+	then
+	loyalest-pass trunk-medical 1 > and if
+		loyalest choosechar 
+		($ "text-block.2348411774052300070" i18n.id! cname 0 i18n.arg! .. ", thinking of others in need, does all " 0 i18n.strlit! .. che 1 i18n.arg! .. " can to save the medical supplies." 1 i18n.strlit! $) i18n.fmt +crtext loyaltyREV sting--
+	else
+		bandit-med
+	then
+;
+: walk-camp8-solocheck
+	solo if
+		($ "text-block.6808253211154387572" i18n.id! "Being alone, " 0 i18n.strlit! .. che 0 i18n.arg! .. " isn't able to grab anything else besides " 1 i18n.strlit! .. chis 1 i18n.arg! .. " own weapons." 2 i18n.strlit! $) i18n.fmt +crtext 
+	else
+		($ "text-block.13737149216114931806" i18n.id! "They grab what other supplies they can!" 0 i18n.strlit! $) i18n.fmt +crtext
+		walk-camp8-medcheck
+	then
+;
+
+cyoa-choice: walk-camp8-food
+	($ "text-block.9852004897843379054" i18n.id! Thegroup 0 i18n.arg! .. " manages to grab all the food before fleeing! " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	walk-camp8-solocheck
+	solo if
+		trunk.killer bandit-ammo
+	else
+		trunk.killer bandit-ammo2 // Maybe make this take half trunk weapons later
+	then +cr morale--all +cr tiredcamp
+;
+cyoa-choice: walk-camp8-ammo
+	($ "text-block.13836138732247741306" i18n.id! Thegroup 0 i18n.arg! .. " manages to grab all the ammo before fleeing! " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	walk-camp8-solocheck
+	solo if
+		trunk.killer bandit-food
+	else
+		trunk.killer bandit-food2 // half trunk later?
+	then +cr morale--all +cr tiredcamp
+;
+cyoa-choice: walk-camp8-weapons
+	($ "text-block.17289818598461541774" i18n.id! Thegroup 0 i18n.arg! .. " manages to grab all the weapons before fleeing! " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	walk-camp8-solocheck
+	solo if
+		bandit-ammofood
+	else
+		bandit-food2 bandit-ammo2
+	then +cr morale--all +cr tiredcamp
+;
+cyoa-choice: walk-camp8-bear
+	($ "text-block.364158677693532365" i18n.id! Thegroup 0 i18n.arg! .. ", ambushed by a bear while sleeping, decides to fight! Havoc ensues!" 0 i18n.strlit! $) i18n.fmt cyoa-text! someicon bandithurt
+	choosehuman alive? if 
+		($ "text-block.9301516498559753591" i18n.id! "The bear retreats! " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " is able to get back to sleep." 1 i18n.strlit! $) i18n.fmt +crtext +cr fullcamp
+	then
+
+;
+cyoa-choice: walk-camp8-flee
+	($ "text-block.10309145503431882537" i18n.id! Thegroup 0 i18n.arg! .. " runs and abandons the camp!" 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	walk-camp8-solocheck
+	trunk.killer bandit-ammofood
+	+cr morale--all +cr tiredcamp
+;
+cyoa-choice: walk-camp8-angry
+	($ "text-block.10496732342529008872" i18n.id! cname 0 i18n.arg! .. " rushes to the bear, jumps up a good height, and then thumps it in the nose as hard as " 0 i18n.strlit! .. che 1 i18n.arg! .. " can.
+	The bear freaks out and runs!
+	" 1 i18n.strlit! .. Thegroup 2 i18n.arg! .. " is able to go back to sleep." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	morale++all +cr fullcamp
+;
+
+cyoa-choice: walk-camp8-shoot
+	($ "text-block.8346273345242650437" i18n.id! cname 0 i18n.arg! .. " calmly retrieves one of " 0 i18n.strlit! .. chis 1 i18n.arg! .. " weapons and then calmy shoots the bear with it. No big deal!
+	" 1 i18n.strlit! .. Thegroup 2 i18n.arg! .. " eats an enormous feast that night, but sadly don't have the time to preserve much meat for later." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	12 trunk-food+ morale3+all sleep
+;
+
+cyoa: walk-camp8
+	camp-pic
+	"cyoa-title.10589398668016782004" i18n.id! "THAT BEAR STOLE MY STUFF" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.10811238772321325037" i18n.id! Thegroup 0 i18n.arg! .. "'s attempt at camping is interrupted by a very angry bear. " 0 i18n.strlit! .. gTheyare 1 i18n.arg! .. " forced to abandon the camp with little sleep, and must make a panicked decision about what to grab, " 1 i18n.strlit! .. "FAST." 2 i18n.strlit! rbold $) i18n.fmt cyoa-text! badfx 
+	trunk-food 1 > if
+		choice( "choice-block.5028206078634655658" i18n.id! "Get all the food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: walk-camp8-food
+	then
+	most-angrystrong if
+		charchoice( "choice-block.10609134907472105842" i18n.id! " punches bear in the nose" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: walk-camp8-angry
+	then
+	calmshot-check if
+		charchoice( "choice-block.9122175741387093251" i18n.id! " calmly blasts the bear" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: walk-camp8-shoot
+	then
+	anyammo? if
+		choice( "choice-block.2224916247000595970" i18n.id! "Grab all the ammo" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: walk-camp8-ammo
+	then 
+	trunk.count 0 > if
+		choice( "choice-block.4494471723719024291" i18n.id! "Grab the extra weapons" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: walk-camp8-weapons
+	then
+	choice( "choice-block.3810775616992162920" i18n.id! "Fight the deadly bear" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: walk-camp8-bear
+	choice( "choice-block.6920651158890724698" i18n.id! "Abandon everything" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: walk-camp8-flee
+;
+} }

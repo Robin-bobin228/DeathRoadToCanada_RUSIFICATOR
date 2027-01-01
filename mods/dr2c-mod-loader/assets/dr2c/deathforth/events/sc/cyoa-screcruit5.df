@@ -1,0 +1,192 @@
+// Nimbus Ordeal, Kaiju, Canada Day Beaver, July 4th
+
+cyoa{ road{
+
+cyoa-bridge: nimbus-recruit
+	ricon
+	($ "text-block.12051020801505240481" i18n.id! rname 0 i18n.arg! .. " climbs into the car. His ostentatious giant sword scrapes up against everything, destroying the upholstery." 0 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	team-count 3 > if
+		"cyoa-text.17052255358613887729" i18n.id! "Your party is full! Who should leave to make room?" 0 i18n.strlit! i18n.id@ +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: nimbus-scget
+	"cyoa-title.18111674468826459600" i18n.id! "Level Grinding Required" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee ricon	3 recruitee .morale! recruitee .nimbusify
+	($ "text-block.2649829459101916673" i18n.id! Thegroup 0 i18n.arg! .. " spots a hitchhiker near the road.
+	He wields a goofy enormous sword. It's obvious that it is way too big to swing effectively.
+	The man is also Level 1, Level 2 at best. He'll need some serious powerleveling if he's going to fight " 0 i18n.strlit! .. "Ultimate Ascended Bizarro-Krankor" 1 i18n.strlit! rainbold .. " at the end of this game." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.2969302983904933604" i18n.id! "Recruit him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: nimbus-recruit
+		choice( "choice-block.7421284493565187300" i18n.id! "Leave him be" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa-bridge: kaiju-recruit
+	ricon
+	($ "text-block.12237751204215815190" i18n.id! Thegroup 0 i18n.arg! .. " drives a few feet and almost runs over the monster. It turned out to be someone in a monster suit, stepping on a small cardboard city.
+	" 0 i18n.strlit! .. "Sorry, I'm stuck in this suit!" 1 i18n.strlit! pbold .. " She climbs into the car." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	team-count 3 > if
+		"cyoa-text.9627676874127432963" i18n.id! "There's no room in the team for this monster! Who should leave?" 0 i18n.strlit! i18n.id@ +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: kaiju-scget
+	"cyoa-title.12217325267133208941" i18n.id! "Giant Monster City" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee 3 recruitee .morale! recruitee .kaijuify
+	($ "text-block.461733156211837906" i18n.id! "A giant prehistoric monster is destroying the city!
+	It's stomping around, obliterating buildings. Who knows how many cans of food it's crushing?
+	You're the only one who can stop it!" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	"cyoa-text.12050919818476192671" i18n.id! "Your zombie forecast is:" 0 i18n.strlit! i18n.id@ pbold +crtext
+	($ "text-block.6897928922457822670" i18n.id! "SWARM SIZE: " 0 i18n.strlit! pbold .. "SOMEWHAT BIG" 1 i18n.strlit! fbold $) i18n.fmt +crtext
+	($ "text-block.7601434413557449754" i18n.id! "AGGRESSION: " 0 i18n.strlit! pbold .. "SUPER ANNOYED" 1 i18n.strlit! fbold $) i18n.fmt +crtext
+	($ "text-block.11522775418299459124" i18n.id! "CURRENT TIME: " 0 i18n.strlit! pbold .. "MONSTER TIME" 1 i18n.strlit! fbold $) i18n.fmt +crtext
+		choice( "choice-block.6865265528336242485" i18n.id! "No way, drive off" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.4741153569260000958" i18n.id! "Save the city!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: kaiju-recruit
+		
+;
+
+cyoa: july4-scget
+	"cyoa-title.16976833858237329663" i18n.id! "Happy America Day" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee ricon 4 recruitee .morale! recruitee .unclesamify
+	($ "text-block.10096996058145058881" i18n.id! rname 0 i18n.arg! .. " appears! He's the living personifaction of " 0 i18n.strlit! .. "AMERICA" 1 i18n.strlit! fbold .. ", which ceased existing years ago.
+	You feel " 2 i18n.strlit! .. "VAGUELY MORE PATRIOTIC" 3 i18n.strlit! rbold .. ", but not really.
+	Time to escape this zombie wasteland!" 4 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	// team-count 4 < if recruited then
+		choice( "choice-block.10138113720704770239" i18n.id! "Ask " 0 i18n.strlit! .. rname 0 i18n.arg! .. " to join" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit-yes
+		choice( "choice-block.3521229992508996171" i18n.id! "Flee towards Canada" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: beaver-scget
+	"cyoa-title.11345925961952727962" i18n.id! "Happy Canada Day" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee ricon 6 recruitee .morale! recruitee .beaverify
+	255 WEAPON_HOCKEY trunk.weapon+
+	($ "text-block.4967765620885705146" i18n.id! "Someone has filled your car full of hockey sticks! This must be some sort of " 0 i18n.strlit! .. "CANADA DAY" 1 i18n.strlit! rbold .. " prank!
+	Something stirs in the giant nest of hockey sticks. A large rodent pokes its head out of the pile." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	// team-count 4 < if recruited then
+		choice( "choice-block.10138113720704770239" i18n.id! "Ask " 0 i18n.strlit! .. rname 0 i18n.arg! .. " to join" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit-yes
+		choice( "choice-block.10642787580845482549" i18n.id! "Ignore Rodent" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa: feb14-scget
+	"cyoa-title.1473893727347490200" i18n.id! "Valentine's Day: This Time It's Personal" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee ricon 4 recruitee .morale! recruitee .cupidify
+	($ "text-block.8083676566285266946" i18n.id! rname 0 i18n.arg! .. " is here! He's the living personifaction of " 0 i18n.strlit! .. "ROMANCE" 1 i18n.strlit! fbold .. ". Just like the sort you see on those little heart-shaped chalk candies.
+	You feel " 2 i18n.strlit! .. "SLIGHTLY MORE ROMANTICAL" 3 i18n.strlit! rbold .. ", but not really." 4 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	// team-count 4 < if recruited then
+		choice( "choice-block.10138113720704770239" i18n.id! "Ask " 0 i18n.strlit! .. rname 0 i18n.arg! .. " to join" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: recruit-yes
+		choice( "choice-block.3126144399699027272" i18n.id! "Too mushy for me" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+// HALLOWEEN Event
+
+
+cyoa-choice: sans-test
+	"cyoa-title.2209204578824792426" i18n.id! "WHOAAAAAAAAAAAAAAAAAAAAAAAAA!" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.2699893623480458080" i18n.id! "Excellent choice! Here you go!" 0 i18n.strlit! i18n.id@ cyoa-text! goodfx
+	char-gen to recruitee recruitee .skelify
+	"Cameo Character" recruitee .name!
+	recruited
+;
+
+: sans2-test
+	sans-test ' .skelify foreach-team-char
+;
+
+cyoa-choice: halloween-cameos2
+	"cyoa-title.11577162172295141432" i18n.id! "EVEN BETTER CAMEOS" 0 i18n.strlit! i18n.id@ cyoa-title!
+
+	($ "text-block.9192257203314047586" i18n.id! "Don't worry! we have more cameos lined up! Lots more! " 0 i18n.strlit! .. "4 more!" 1 i18n.strlit! rainbold $) i18n.fmt cyoa-text! goodfx
+	
+	choice( "choice-block.16988784221787282371" i18n.id! "Freddie, the one from FNAF Part 12 [?]" 0 i18n.strlit! rbold $) i18n.fmt ($ swap )choice: sans-test
+	choice( "choice-block.18023402575107166710" i18n.id! "Your favorite cameo character from FNF" 0 i18n.strlit! rbold $) i18n.fmt ($ swap )choice: sans-test
+	choice( "choice-block.4627415098430443120" i18n.id! "The very often requested " 0 i18n.strlit! .. "SHREK from FNFAFNF 8" 1 i18n.strlit! rbold $) i18n.fmt ($ swap )choice: sans-test
+	choice( "choice-block.3996784139430919298" i18n.id! "Pick Sans after all, and regret not doing so sooner" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: sans2-test
+;
+
+cyoa-choice: halloween-cameos
+	"cyoa-title.5521901598011793006" i18n.id! "CAMEOS TIME" 0 i18n.strlit! i18n.id@ cyoa-title! picon
+
+	($ "text-block.8766624877054099288" i18n.id! "Crossover cameos from popular videogames???? " 0 i18n.strlit! .. "WHOAAAAAAAAAAAAAAAAAAAAA!" 1 i18n.strlit! rbold .. "
+	Finally! But choose wisely, because we'll only offer this one day a year! " 2 i18n.strlit! .. "On HALLOWEEN" 3 i18n.strlit! rainbold $) i18n.fmt cyoa-text! goodfx
+	
+	"cyoa-text.12856098459110990035" i18n.id! "DEVELOPER NOTE: We will update this every year so we're on the cutting edge of cameos" 0 i18n.strlit! i18n.id@ bbold +crtext
+	
+	choice( "choice-block.5949314608309451394" i18n.id! "Sans and Helvetica from Undertale" 0 i18n.strlit! rbold $) i18n.fmt ($ swap )choice: sans2-test
+	choice( "choice-block.7104414798482008452" i18n.id! "Amogus from Among Us" 0 i18n.strlit! rbold $) i18n.fmt ($ swap )choice: sans-test
+	choice( "choice-block.3653268599452710978" i18n.id! "Fall Guys I guess?" 0 i18n.strlit! rbold $) i18n.fmt ($ swap )choice: sans-test
+	choice( "choice-block.6545042672295713549" i18n.id! "Not good enough, I " 0 i18n.strlit! .. "NEED" 1 i18n.strlit! rbold .. " to see more options" 2 i18n.strlit! $) i18n.fmt ($ swap )choice: halloween-cameos2
+;
+
+cyoa-bridge: event-dracula
+	"cyoa-title.15724424347217021336" i18n.id! "Just Like in My Twilight Novels" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee ricon 4 recruitee .morale! recruitee .dracufy
+	($ "text-block.6049842638883584098" i18n.id! "Hey, it's Dracula! Hi, Dracula." 0 i18n.strlit! $) i18n.fmt text! "cyoa-text-append.6394168929345039377" i18n.id! " BLUHD! BLAUGH!" 0 i18n.strlit! i18n.id@ rbold +text
+	($ "text-block.12339997085768660207" i18n.id! pname 0 i18n.arg! .. " never thought " 0 i18n.strlit! .. phe 1 i18n.arg! .. "'d meet a celebrity! He doesn't mind doing some of his catchphrases." 1 i18n.strlit! $) i18n.fmt +crtext
+	recruitee .fitnessREV goodfx
+	($ "text-block.11538962044246338211" i18n.id! "Should " 0 i18n.strlit! .. pname 0 i18n.arg! .. " recruit " 1 i18n.strlit! .. rname 1 i18n.arg! .. "? He seems pretty lonely from being stuffed in a crypt for so long." 2 i18n.strlit! $) i18n.fmt +crtext
+	recruit-yesno
+;
+
+cyoa-choice: halloween-monsters
+	"cyoa-title.876865833783356021" i18n.id! "MONSTER TIME" 0 i18n.strlit! i18n.id@ cyoa-title!
+
+	($ "text-block.5362033182167487683" i18n.id! "You made the right choice! The candy from the " 0 i18n.strlit! .. "TREAT" 1 i18n.strlit! bbold .. " option was " 2 i18n.strlit! .. "EXTREMELY poisonous." 3 i18n.strlit! rbold .. "
+	Pick your favorite monster, as a reward:" 4 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	
+	choice( "choice-block.15215960721668814519" i18n.id! "A funny " 0 i18n.strlit! .. "clown" 1 i18n.strlit! rbold $) i18n.fmt ($ swap )choice: clown-test
+	choice( "choice-block.11210840749470598768" i18n.id! "MASON" 0 i18n.strlit! rbold .. ", the friendly monster" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: mason-test
+	choice( "choice-block.4204115390278225193" i18n.id! "G*RF" 0 i18n.strlit! rbold .. ", the Bane of Mondays" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: grf-test
+	choice( "choice-block.3335228596986859778" i18n.id! "DRACULA" 0 i18n.strlit! rbold .. ", a celebrity cameo" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: event-dracula
+;
+
+cyoa-choice: halloween-treat
+	"cyoa-title.12982560084435260753" i18n.id! "Halloween Candy" 0 i18n.strlit! i18n.id@ cyoa-title!
+
+	($ "text-block.14517319876015676087" i18n.id! "You made the right choice! If you picked any other option, I would have " 0 i18n.strlit! .. "destroyed all your characters, instantly!" 1 i18n.strlit! rbold .. " Here's your reward." 2 i18n.strlit! $) i18n.fmt cyoa-text! goodfx
+	"cyoa-text.16292537649482028433" i18n.id! "You got a single piece of hard candy.
+	It smells like the inside of a really old purse." 0 i18n.strlit! i18n.id@ bbold +crtext
+	1 trunk-food+
+	
+	choice( "choice-block.15036977883424662007" i18n.id! "THANKS " 0 i18n.strlit! .. "a lot Obama" 1 i18n.strlit! bbold $) i18n.fmt ($ swap )choice
+;
+
+
+cyoa-choice: halloween-hand2
+
+	($ "text-block.16876572911926241577" i18n.id! cname 0 i18n.arg! .. " loses " 0 i18n.strlit! .. chis 1 i18n.arg! .. " boring old hand and gets a " 1 i18n.strlit! .. "Chainsaw Hand!" 2 i18n.strlit! rainbold .. " This might be the most festive Halloween ever!" 3 i18n.strlit! $) i18n.fmt cyoa-text!
+	ctakeweapons WEAPON_CHAINHAND cchar .weapona! 1 cchar .weapon_nodropa!
+	cchar .trait@ "Specialist" $= if
+		($ "text-block.18389312923411281236" i18n.id! cname 0 i18n.arg! .. " feels INCREDIBLY smug!" 0 i18n.strlit! rainbold $) i18n.fmt +crtext
+		2 cchar .carrying.slot_count! morale4+
+	then goodfx
+
+	choice( "choice-block.5898286288735145915" i18n.id! "Happy Halloween!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+
+;
+
+cyoa-bridge: halloween-hand
+	"cyoa-title.1752455921107355646" i18n.id! "Chainsaw Hand" 0 i18n.strlit! i18n.id@ cyoa-title! picon
+	solohuman if
+		choosehuman cchar halloween-hand2
+	then;
+	"cyoa-text.3158750877690289127" i18n.id! "Nothing quite says Halloween like replacing your hand with a chainsaw!
+	Who do you want to give a chainsaw hand to?" 0 i18n.strlit! i18n.id@ text!
+	' halloween-hand2 cyoa-human-choice
+;
+
+cyoa: halloween-event
+	"cyoa-title.11333038175101401954" i18n.id! "Halloween SCARETACULAR" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.394985520085638254" i18n.id! "It's " 0 i18n.strlit! .. "HALLOWEEN!" 1 i18n.strlit! fbold .. " Get ready for a " 2 i18n.strlit! .. "SPOOKY" 3 i18n.strlit! fbold .. " experience!
+	You can pick from the following list of " 4 i18n.strlit! .. "TRICKS" 5 i18n.strlit! rbold .. ", or go for the safe, delicious, but boring option of a " 6 i18n.strlit! .. "TREAT." 7 i18n.strlit! bbold $) i18n.fmt cyoa-text! basic-tone
+
+		choice( "choice-block.9597267666333415991" i18n.id! "TRICK: " 0 i18n.strlit! rbold .. "Recruit a MONSTER" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: halloween-monsters
+		choice( "choice-block.8160759334248352956" i18n.id! "TRICK: " 0 i18n.strlit! rbold .. "Popular game cameo crossover!" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: halloween-cameos
+		choice( "choice-block.1386657725364820684" i18n.id! "TRICK: " 0 i18n.strlit! rbold .. "Get a CHAINSAW HAND" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: halloween-hand
+		choice( "choice-block.4670716022817771299" i18n.id! "Give me that " 0 i18n.strlit! .. "TREAT" 1 i18n.strlit! bbold $) i18n.fmt ($ swap )choice: halloween-treat
+
+;
+
+} }
+
+

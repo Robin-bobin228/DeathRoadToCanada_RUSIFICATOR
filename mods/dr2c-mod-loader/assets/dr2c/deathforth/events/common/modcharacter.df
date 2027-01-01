@@ -1,0 +1,3054 @@
+0 value .armor
+
+
+
+: .armor! swap lt .armor ;
+: .armor@ lt .armor ;
+
+
+// Mod Character 1
+
+: test-thing-events args( me teid )
+
+	<- teid THING_EVENT_SWING = if
+	
+	<- me ' .armor +!
+	.armor <- me .yellmsglong
+		
+	then;
+;
+
+: test-main-events ( teid ) args( chara eventid )
+
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+
+	<- chara .thing@ swap ( teid ) test-thing-events
+;
+
+: .text args( chara )
+    "Text" <- chara .name!
+	6 <- chara .shooting!
+	6 <- chara .fitness!
+	6 <- chara .strength!
+	.armor <- chara .job!
+	 6 <- chara .armor!
+	
+		
+		WEAPON_AR57 <- chara .weapona!
+	WEAPON_TEXT-Z <- chara .weaponb!
+	WEAPON_MDR5 <- chara .weaponc!
+	' test-main-events <- chara .main_events!
+;
+
+: test-thing-events-2 args( me teid )
+
+	<- teid THING_EVENT_SWING = if
+	
+	.armor <- me .yellmsglong
+		
+	then;
+;
+
+: test-main-events-2 ( teid ) args( chara eventid )
+
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+
+	<- chara .thing@ swap ( teid ) test-thing-events-2
+;
+
+: .text-2 args( chara )
+    "Text" <- chara .name!
+	6 <- chara .shooting!
+	6 <- chara .fitness!
+	6 <- chara .strength!
+
+	' test-main-events-2 <- chara .main_events!
+;
+
+
+
+: .test args( chara )
+    "Test" <- chara .name!
+	6 <- chara .shooting!
+	6 <- chara .fitness!
+	6 <- chara .strength!
+	"Test." <- chara .job!
+	<- chara .enemy_type
+		
+		WEAPON_MAGIC-DECREASOR <- chara .weapona!
+		WEAPON_MACHINEGUN <- chara .weaponb!
+		WEAPON_MAGIC-FLAME <- chara .weaponc!
+		 2 <- chara .stackedc!
+		 <- chara statmod{ MOD_FIRE <- chara .setmod }
+;
+
+// 袿姬
+
+: .keikiify  dup .thing@ args( chara keiki )
+    "埴安神袿姬" <- chara .name!
+	202 <- chara .specialtype!
+	1 <- chara .female!
+	2 <- chara .shooting!
+	4 <- chara .fitness!
+	4 <- chara .strength!
+	5 <- chara .composure!	
+	5 <- chara .loyalty!
+	4 <- chara .wits!
+	4 <- chara .attitude!
+	6 <- chara .mechanical!
+	2 <- chara .medical!
+	"创造者。" <- chara .job!
+	WEAPON_GRAVER <- chara .weapon_default!
+	WEAPON_CLAYFIGURINE <- chara .weaponb!
+;
+
+// 八云紫
+
+: yukari-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if beep
+		WEAPON_GAP <- chara .weaponc@ = if 5 <- chara .stackedc! then
+		WEAPON_YUKARIFAN <- chara .weaponb@ = if 3 <- chara .stackedb! then
+		then;
+;
+
+: .bayunzi args( chara )
+    "八云紫" <- chara .name!
+	200 <- chara .specialtype!
+	1 <- chara .female!
+	5 <- chara .shooting!
+	4 <- chara .fitness!
+	4 <- chara .strength!
+	4 <- chara .composure!	
+	2 <- chara .loyalty!
+	5 <- chara .wits!
+	4 <- chara .attitude!
+	0 <- chara .mechanical!
+	2 <- chara .medical!
+	1 STAT_DEXTERITY <- chara .bonus+
+	"她看起来上了年纪，但相当强壮。" <- chara .job!
+	WEAPON_YUKARIUMBRELLA <- chara .weapona!
+	WEAPON_YUKARIUMBRELLAEX <- chara .weapon_default!
+    WEAPON_YUKARIFAN <- chara .weaponb! 3 <- chara .stackedb!
+    WEAPON_YUKARIFAN <- chara .weapon_nodropb!
+    WEAPON_GAP <- chara .weaponc! 5 <- chara .stackedc!
+    WEAPON_GAP <- chara .weapon_nodropc!
+    ' yukari-main-events <- chara .main_events!
+;
+
+// 杖刀
+
+: mayumi-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if
+		WEAPON_BOW <- chara .weaponb@ = <- chara .stackedb@ 20 < and if 
+			<- chara .stackedb@ 29 > if 50 else <- chara .stackedb@ 20 + then <- chara .stackedb!
+		then
+	then;
+;
+
+: .omg args( chara )
+    "杖刀偶磨弓" <- chara .name!
+	201 <- chara .specialtype!
+	1 <- chara .female!
+	5 <- chara .shooting!
+	6 <- chara .fitness!
+	6 <- chara .strength!
+	6 <- chara .composure!	
+	6 <- chara .loyalty!
+	4 <- chara .wits!
+	4 <- chara .attitude!
+	0 <- chara .mechanical!
+	4 <- chara .medical!
+	"也许她其实是个陶偶。" <- chara .job!
+	WEAPON_OMGKATANA <- chara .weapona!
+	WEAPON_OMGKATANA <- chara .weapon_nodropa!
+	WEAPON_BOW <- chara .weaponb!
+	WEAPON_BOW <- chara .weaponb! 50 <- chara .stackedb!
+	WEAPON_BOW <- chara .weapon_nodropb!
+	' mayumi-main-events <- chara .main_events!
+;
+
+// 幽幽子
+
+: uuz-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if beep
+		WEAPON_UUZLANTERN <- chara .weaponc@ = if 1 <- chara .stackedc! then
+	then;
+;
+
+: .uuz args( chara )
+    "西行寺幽幽子" <- chara .name!
+	206 <- chara .specialtype!
+	1 <- chara .female!
+	4 <- chara .shooting!
+	4 <- chara .fitness!
+	4 <- chara .strength!
+	3 <- chara .composure!	
+	4 <- chara .loyalty!
+	4 <- chara .wits!
+	6 <- chara .attitude!
+	0 <- chara .mechanical!
+	0 <- chara .medical!
+	1 STAT_DEXTERITY <- chara .bonus+
+	"幽幽子想吃东西。" <- chara .job!
+	WEAPON_UUZ <- chara .weapon_default!
+	WEAPON_UUZLANTERN <- chara .weaponc! 
+	1 <- chara .stackedc!
+	WEAPON_UUZLANTERN <- chara .weapon_nodropc!
+	' uuz-main-events <- chara .main_events!
+	"Gourmand" <- chara .trait!
+;
+
+// 天子
+
+: .tenshi args( chara )
+    "比那名居天子" <- chara .name!
+	221 <- chara .specialtype!
+	1 <- chara .female!
+	4 <- chara .shooting!
+	6 <- chara .fitness!
+	6 <- chara .strength!
+	4 <- chara .composure!	
+	2 <- chara .loyalty!
+	4 <- chara .wits!
+	4 <- chara .attitude!
+	0 <- chara .mechanical!
+	0 <- chara .medical!
+	6 <- chara .vitality!
+	<- chara statmod{ .fireproof }
+	2 STAT_DEXTERITY <- chara .bonus+
+	"." <- chara .job!
+	WEAPON_FEIXIANG <- chara .weapon_default!
+	WEAPON_STONE <- chara .weaponc!
+	WEAPON_STONE <- chara .weapon_nodropc!
+
+;
+
+// 赤蛮奇
+
+: .cmq args( chara )
+    "赤蛮奇" <- chara .name!
+	217 <- chara .specialtype!
+	1 <- chara .female!
+	4 <- chara .shooting!
+	4 <- chara .fitness!
+	4 <- chara .strength!
+	3 <- chara .composure!	
+	2 <- chara .loyalty!
+	3 <- chara .wits!
+	4 <- chara .attitude!
+	0 <- chara .mechanical!
+	0 <- chara .medical!
+	
+	2 <- chara .头。off.y!
+	
+	1 STAT_DEXTERITY <- chara .bonus+
+	"." <- chara .job!
+	
+	WEAPON_HEAD <- chara .weapona!
+;
+
+// 河童
+
+: .hetong args( chara )
+    "河城荷取" <- chara .name!
+	208 <- chara .specialtype!
+	1 <- chara .female!
+	4 <- chara .shooting!
+	3 <- chara .fitness!
+	3 <- chara .strength!
+	4 <- chara .composure!	
+	2 <- chara .loyalty!
+	5 <- chara .wits!
+	4 <- chara .attitude!
+	6 <- chara .mechanical!
+	2 <- chara .medical!
+	2 STAT_DEXTERITY <- chara .bonus+
+	"坦率的朋友。" <- chara .job!
+	WEAPON_TURRETFLAME <- chara .weapona!
+	WEAPON_SFLAMETHROWER <- chara .weaponb!
+	WEAPON_TURRETRED <- chara .weaponc!
+
+;
+
+// 铃仙
+
+: lx-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if beep
+	<- chara .stackedc@ 15 > if
+	20 <- chara .stackedc!
+	else
+		<- chara .stackedc@ 5 + <- chara .stackedc!
+		then
+	then;
+;
+
+0 stack
+	' WEAPON_AA12 shove
+	' WEAPON_AA12 shove
+	' WEAPON_SNRIFLE shove
+	' WEAPON_SNRIFLE shove
+	' WEAPON_AUTOSHOT shove
+	' WEAPON_AUTOSHOT shove
+	' WEAPON_MINIGUN shove
+	' WEAPON_UZI shove
+	' WEAPON_AK47 shove
+	' WEAPON_UZI shove
+	' WEAPON_AK47 shove
+	' WEAPON_KSG shove
+	' WEAPON_FAL shove
+	' WEAPON_M16A4 shove
+	' WEAPON_VSS shove
+value lx-picker-base
+lx-picker-base shuffles var lx-picker
+
+: lx-pick lx-picker depths 0= if lx-picker-base shuffles to lx-picker then pops nip execute ;
+: .lingxian args( chara )
+    "铃仙·优昙华院·因幡" <- chara .name!
+	213 <- chara .specialtype!
+	1 <- chara .female!
+	6 <- chara .shooting!
+	3 <- chara .fitness!
+	3 <- chara .strength!
+	3 <- chara .composure!	
+	3 <- chara .loyalty!
+	3 <- chara .wits!
+	3 <- chara .attitude!
+	0 <- chara .mechanical!
+	4 <- chara .medical!
+	1 STAT_DEXTERITY <- chara .bonus+
+	"兔兔。" <- chara .job!
+	WEAPON_LXGUN <- chara .weaponc!
+	WEAPON_LXGUN <- chara .weapon_nodropc!
+	WEAPON_LXGUN <- chara .weaponc! 20 <- chara .stackedc!
+	lx-pick <- chara .weaponb! lx-pick <- chara .weapona!
+	' lx-main-events <- chara .main_events!
+;
+
+213 is-specialchar: .lingxian?
+
+// 射命丸文
+
+: .wen args( chara )
+    "射命丸文" <- chara .name!
+	214 <- chara .specialtype!
+	1 <- chara .female!
+	2 <- chara .shooting!
+	3 <- chara .fitness!
+	3 <- chara .strength!
+	4 <- chara .composure!	
+	3 <- chara .loyalty!
+	4 <- chara .wits!
+	3 <- chara .attitude!
+	0 <- chara .mechanical!
+	1 <- chara .medical!
+	3 STAT_DEXTERITY <- chara .bonus+
+	"乌鸦。" <- chara .job!
+	WEAPON_SWIND <- chara .weapona!
+	WEAPON_SWIND <- chara .weapon_nodropa!
+;
+
+214 is-specialchar: .wen?
+
+// 琪露诺
+
+: cirno-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if beep
+		WEAPON_ICEB <- chara .weaponc@ = if 3 <- chara .stackedc! then
+	then;
+;
+
+: .cirnoify args( chara )
+	220 <- chara .specialtype!
+	"琪露诺" <- chara .name!
+	0 <- chara .female!
+	3 <- chara .shooting!
+	2 <- chara .fitness!
+	2 <- chara .strength!
+	4 <- chara .composure!	
+	4 <- chara .loyalty!
+	0 <- chara .wits!
+	3 <- chara .attitude!
+	0 <- chara .mechanical!
+	0 <- chara .medical!
+	"." <- chara .job!
+	WEAPON_CIRNO <- chara .weapona!
+	WEAPON_CIRNO <- chara .weapon_nodropa!
+	WEAPON_CIRNO <- chara .weapona! 100 <- chara .stackeda!
+	WEAPON_ICEB <- chara .weaponc!
+	WEAPON_ICEB <- chara .weapon_nodropc!
+	WEAPON_ICEB <- chara .weaponc! 3 <- chara .stackedc!
+	' cirno-main-events <- chara .main_events!
+	
+;
+
+// 爱丽丝
+
+: shanghai-thing-events args( me teid )
+
+	<- me <- teid tempchar-thing-events
+
+	<- teid THING_EVENT_WAS_HIT = <- teid THING_EVENT_DIED = or if
+	    <- me .pos 5 + xyfart
+		   -1 lt .hitcheck.blast!
+
+		<- me .subtypeid@ if
+			0 <- me .character@ .party!
+			<- me silentkillit
+		then
+	then;
+;
+
+: shanghai-main-events ( teid ) args( chara eventid )
+
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if then;
+	
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+
+	<- chara .thing@ swap ( teid ) shanghai-thing-events
+;
+
+: .shanghai args( chara )
+
+	<- chara .stampcommon
+	0 <- chara .头。off.y!
+	<- chara .yestake 
+
+	1 <- chara .vitality!
+	1 <- chara .health!
+
+ 	216 <- chara .specialtype! 
+ 	
+ 	1 <- chara .carrying.slot_count!
+ 	
+ 	WEAPON_ALICE <- chara .weapona!
+	WEAPON_ALICE <- chara .weapon_nodropa!
+
+	"." <- chara .name!
+	"." <- chara .job!
+	
+	' shanghai-main-events <- chara .main_events!
+;
+
+216 is-specialchar: .shanghaistamp?
+
+: .tempsshanghai args( chara )
+	<- chara 70 85 tempstamp-init
+	<- chara .shanghai
+;
+
+: shanghaisummon args( alice )
+	new-npc lt .character@ .tempsshanghai
+	<- alice lt-to-thing drift
+;
+
+: alice-death args( me )
+
+	// Minumum of FIVE gerbils
+	5 for <- me shanghaisummon next
+
+	// And potentially lots more
+	begin 75 %chance while <- me shanghaisummon repeat
+;
+
+: alice-thing-events args( me teid )
+
+
+	<- teid THING_EVENT_SWING = if
+		<- me .action_cooldown@ if exit then
+		45 STAND_COOLDOWN * <- me .action_cooldown!
+		<- me shanghaisummon
+			then
+	<- teid THING_EVENT_DIED =  if
+	    <- me alice-death
+	then;
+;
+
+: alice-main-events ( teid ) args( chara eventid )
+
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+
+	<- chara .thing@ swap ( teid ) alice-thing-events
+;
+
+: .alice args( chara )
+
+	"爱丽丝·玛格特洛依德" <- chara .name!
+	215 <- chara .specialtype!
+	1 <- chara .female!
+	0 <- chara .shooting!
+	3 <- chara .fitness!
+	3 <- chara .strength!
+	4 <- chara .composure!	
+	4 <- chara .loyalty!
+	3 <- chara .wits!
+	5 <- chara .attitude!
+	0 <- chara .mechanical!
+	4 <- chara .medical!
+	3 <- chara .carrying.slot_count!
+	
+	0 <- chara .头。off.y!
+	
+	WEAPON_DOLLB <- chara .weaponb! 3 <- chara .stackedb!
+	"." <- chara .job!
+	
+	' alice-main-events <- chara .main_events!
+;
+
+// 八云蓝
+
+: chen-thing-events args( me teid )
+
+	<- me <- teid tempchar-thing-events
+
+	<- teid THING_EVENT_WAS_HIT = <- teid THING_EVENT_DIED = or if
+
+		<- me .subtypeid@ if
+			0 <- me .character@ .party!
+			<- me silentkillit
+		then
+	then;
+;
+
+: chen-main-events ( teid ) args( chara eventid )
+
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if then;
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+
+	<- chara .thing@ swap ( teid ) chen-thing-events
+;
+
+: .chen args( chara )
+
+	<- chara .stampcommon
+	0 <- chara .头。off.y!
+	<- chara .notake 
+	
+	<- chara .nocarry 
+	<- chara .noswap 
+	<- chara .nopickups
+
+	WEAPON_CLAW <- chara .weapon_default!
+	3 <- chara .vitality!
+	3 <- chara .health!
+
+ 	203 <- chara .specialtype! 
+ 	
+ 	0 <- chara .ai.loot_chance!
+
+
+	"猫。" <- chara .name!
+	"猫。" <- chara .job!
+	
+	' chen-main-events <- chara .main_events!
+;
+
+203 is-specialchar: .chenstamp?
+
+: .tempschen args( chara )
+	<- chara 40 45 tempstamp-init
+	<- chara .chen
+;
+
+: chensummon args( ran )
+	new-npc lt .character@ .tempschen
+	<- ran lt-to-thing drift
+;
+
+: ranpoof chensummon lt mission{ .smokepoof } ;
+
+: ran-thing-events args( me teid )
+
+	<- me .character@ .dead? if then;
+	<- teid THING_EVENT_SWING = if
+		<- me .action_cooldown@ if exit then
+		60 STAND_COOLDOWN * <- me .action_cooldown!
+		PURPLE 50 %chance if "凶恶喵叫" else "橙" then .. <- me .yellmsglong
+		<- me ranpoof
+	then;
+;
+
+: ran-main-events ( teid ) args( chara eventid )
+
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+
+	<- chara .thing@ swap ( teid ) ran-thing-events
+;
+
+: .ranify args( chara )
+
+	"八云蓝" <- chara .name!
+	205 <- chara .specialtype!
+	1 <- chara .female!
+	0 <- chara .shooting!
+	2 <- chara .fitness!
+	2 <- chara .strength!
+	6 <- chara .composure!	
+	6 <- chara .loyalty!
+	6 <- chara .wits!
+	6 <- chara .attitude!
+	4 <- chara .mechanical!
+	4 <- chara .medical!
+	3 <- chara .carrying.slot_count!
+	
+	
+	WEAPON_CLAW <- chara .weapon_default!
+	"狐狸。" <- chara .job!
+	
+	' ran-main-events <- chara .main_events!
+	statmod{ MOD_RAN <- chara .setmod }
+;
+
+// 杖刀生成
+
+: .clayfigurineify  dup .thing@ args( chara keiki )
+    "clayfigurine" <- chara .name!
+	201 <- chara .specialtype!
+	2 <- chara .shooting!
+	3 <- chara .fitness!
+	3 <- chara .strength!
+	-2 STAT_VITALITY <- chara .stat+ 
+	2 <- chara .health!
+	<- chara .party-familiar
+	1 <- chara .carrying.slot_count!
+	WEAPON_OMGKATANA <- chara .weapona!
+	WEAPON_OMGKATANA <- chara .weapon_nodropa!
+;
+
+: 头。-thing-events args( me teid )
+
+	<- teid THING_EVENT_DIED =  if
+	    <- me silentkillit
+	then;
+;
+
+: 头。-main-events ( teid ) args( chara eventid )
+
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+
+	<- chara .thing@ swap ( teid ) 头。-thing-events
+;
+
+// 赤蛮奇头
+
+: .头。 args( chara )
+    "头。" <- chara .name!
+	218 <- chara .specialtype!
+	2 <- chara .floatval!
+	25 <- chara .floatheight!
+	180 <- chara .floattoggle!
+	1 <- chara .female!
+	6 <- chara .shooting!
+	4 <- chara .fitness!
+	4 <- chara .strength!
+	3 <- chara .composure!	
+	2 <- chara .loyalty!
+	3 <- chara .wits!
+	4 <- chara .attitude!
+	0 <- chara .mechanical!
+	0 <- chara .medical!
+	1 <- chara .carrying.slot_count!
+	
+	
+	<- chara .nocarry 
+	<- chara .notake 
+	<- chara .noswap 
+	<- chara .nopickups
+	<- chara .party-familiar
+	
+	6 STAT_DEXTERITY <- chara .bonus+
+	"." <- chara .job!
+	WEAPON_CNMLGB <- chara .weapona! 1145141 <- chara .stackeda!
+	WEAPON_CNMLGB <- chara .weapon_nodropa!
+	 ' 头。-main-events <- chara .main_events!
+;
+
+// 小野冢小町
+
+: .xiaoding args( chara )
+    "小野冢小町" <- chara .name!
+	222 <- chara .specialtype!
+	1 <- chara .female!
+	4 <- chara .shooting!
+	5 <- chara .fitness!
+	5 <- chara .strength!
+	3 <- chara .composure!	
+	2 <- chara .loyalty!
+	3 <- chara .wits!
+	2 <- chara .attitude!
+	0 <- chara .mechanical!
+	0 <- chara .medical!
+	2 <- chara .头。off.y!
+	1 STAT_DEXTERITY <- chara .bonus+
+	"发呆。" <- chara .job!
+	WEAPON_XIAOSICKLE <- chara .weapona! 
+	WEAPON_XIAOSICKLE <- chara .weapon_nodropa!
+	WEAPON_SLOWRANGE <- chara .weaponb!
+;
+
+// 衣玖
+
+: yj-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if beep
+	        <- chara .stackedb@ 20 + <- chara .stackedb!
+			<- chara .stackedb@ 150 > if 150 <- chara .stackedb!
+			then
+			<- chara .stackedc@ 15 + <- chara .stackedc!
+			<- chara .stackedc@ 100 > if 100 <- chara .stackedc!
+			then
+	then;
+;
+
+: .yijiu args( chara )
+    "永江衣玖" <- chara .name!
+	223 <- chara .specialtype!
+	1 <- chara .female!
+	2 <- chara .shooting!
+	4 <- chara .fitness!
+	4 <- chara .strength!
+	5 <- chara .composure!	
+	4 <- chara .loyalty!
+	5 <- chara .wits!
+	4 <- chara .attitude!
+	0 <- chara .mechanical!
+	0 <- chara .medical!
+	2 <- chara .头。off.y!
+	1 STAT_DEXTERITY <- chara .bonus+
+	"鱼。" <- chara .job!
+	WEAPON_SPE-LIGHTNING <- chara .weapona! // 50 <- chara .stackeda!
+	WEAPON_GUSSET <- chara .weapon_default!
+	WEAPON_YIJIU <- chara .weaponb! 50 <- chara .stackedb!
+	WEAPON_YIJIU <- chara .weapon_nodropb!
+	WEAPON_LIGHTNING <- chara .weaponc! 20 <- chara .stackedc!
+	WEAPON_LIGHTNING <- chara .weapon_nodropc!
+	' yj-main-events <- chara .main_events!
+;
+
+// 诹访子
+
+: .zoufangzi args( chara )
+    "洩矢诹访子" <- chara .name!
+	224 <- chara .specialtype!
+	1 <- chara .female!
+	2 <- chara .shooting!
+	3 <- chara .fitness!
+	3 <- chara .strength!
+	3 <- chara .composure!	
+	4 <- chara .loyalty!
+	3 <- chara .wits!
+	5 <- chara .attitude!
+	0 <- chara .mechanical!
+	0 <- chara .medical!
+	"青蛙。" <- chara .job!
+	WEAPON_METALHOOP <- chara .weapon_default!
+	WEAPON_SMALL-STONE <- chara .weaponb! 5 <- chara .stackedb!
+;
+
+// 摩多罗
+
+: mdl-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if beep
+		WEAPON_DOOR <- chara .weaponc@ = if 2 <- chara .stackedc! then
+	then;
+;
+
+: .mdl args( chara )
+    "摩多罗隐岐奈" <- chara .name!
+	225 <- chara .specialtype!
+	1 <- chara .female!
+	2 <- chara .shooting!
+	3 <- chara .fitness!
+	3 <- chara .strength!
+	4 <- chara .composure!	
+	3 <- chara .loyalty!
+	3 <- chara .wits!
+	3 <- chara .attitude!
+	0 <- chara .mechanical!
+	0 <- chara .medical!
+	2 <- chara .头。off.y!
+	"轮椅。" <- chara .job!
+	WEAPON_FOURSEASONS <- chara .weapon_default!
+	WEAPON_DOOR <- chara .weaponc! 2 <- chara .stackedc!
+	WEAPON_DOOR <- chara .weapon_nodropc!
+	' mdl-main-events <- chara .main_events!
+;
+
+
+
+
+: foredoor-1 args( me eventid )
+	<- eventid THING_EVENT_OVERLAP = if
+		foredoore-1 0 = if then;
+		<- me .overlapper .typeid@ THING_HUMAN = if
+		
+		<- me .overlapper .cooldown@ if then;
+		
+			60 <- me .overlapper .cooldown!
+			mapidfore-1 <- me .overlapper .mapid!
+			mapidfore-1 curmapview!
+			forelastx-1 <- me .overlapper .pos.x!
+			forelasty-1 <- me .overlapper .pos.y!
+
+		then
+	then
+;
+ 
+ 
+: beforedoor
+		spawn
+		 particles32_base_id 65 + lt .spriteid!
+		 1 lt .walkover! 
+		 1000 lt .hitpoints! 
+		 1 lt .unseen! 
+		 lt .id@ to beforedoore 
+		 ' foredoor-1 lt .events! 
+		 lt immovable 
+		 10000 lt .mass! 
+		 1 lt .no_hit!
+;
+weapondef{ last to beforedoor }
+ 
+: beforedoor-1 args( me eventid )
+	<- eventid THING_EVENT_OVERLAP = if
+		beforedoore 0 = if then;
+		<- me .overlapper .typeid@ THING_HUMAN = if
+		
+		<- me .overlapper .cooldown@ if then;
+		
+			60 <- me .overlapper .cooldown!
+			mapidbefore <- me .overlapper .mapid!
+			mapidbefore curmapview!
+			beforelastx <- me .overlapper .pos.x!
+			beforelasty <- me .overlapper .pos.y!
+
+		then
+	then
+;
+ 
+ 
+: foredoor
+		spawn 
+		particles32_base_id 65 + lt .spriteid! 
+		1 lt .walkover! 
+		1000 lt .hitpoints! 
+		1 lt .unseen! 
+		lt .id@ to foredoore-1
+		' beforedoor-1 lt .events! 
+		lt immovable 
+		10000 lt .mass! 
+		1 lt .no_hit!
+;
+weapondef{ last to foredoor-spawn }
+
+
+
+: zun-thing-events args( me teid )
+   <- me .character@ .dead? if then;
+   <- me .character@ .specialtype@ 219 <> if then;
+		1 <- me .unseen!
+
+;
+
+
+// 清兰
+
+: .qinglan args( chara )
+    "清兰" <- chara .name!
+	226 <- chara .specialtype!
+	1 <- chara .female!
+	4 <- chara .shooting!
+	3 <- chara .fitness!
+	3 <- chara .strength!
+	4 <- chara .composure!	
+	5 <- chara .loyalty!
+	0 <- chara .wits!
+	3 <- chara .attitude!
+	0 <- chara .mechanical!
+	1 <- chara .medical!
+	
+	"笨蛋兔子。" <- chara .job!
+	WEAPON_RMALLET <- chara .weapona!
+	WEAPON_RMALLET <- chara .weapon_nodropa!
+;
+
+: zun-main-events ( teid ) args( chara eventid )
+
+	<- chara .party@ 0= if then;
+
+	<- eventid MAIN_EVENT_DRIVING_START = if
+	team-count 1 = if
+	road{ 999 to nearcanada-day }
+	road{ 10 to diff-scalar }
+	0 <- chara .morale!
+	1 <- chara .vitality!
+	0 <- chara .shooting!
+	0 <- chara .fitness!
+	0 <- chara .strength!
+	0 <- chara .composure!	
+	0 <- chara .loyalty!
+	0 <- chara .wits!
+	0 <- chara .attitude!
+	0 <- chara .mechanical!
+	0 <- chara .medical!
+	0 <- chara .unseen!
+	-6 STAT_MORALE <- chara .bonus+
+	-9999 trunk-food+ -9999 trunk-gas+
+	then
+	then;
+	
+	<- eventid MAIN_EVENT_MISSION_START = if beep
+	team-count 1 = if
+	<- chara silentkillit
+	then
+	then;
+
+	<- chara .thing@ swap ( teid ) zun-thing-events
+;
+
+// zun有特殊语言有chara stamode
+
+: .zun args( chara ) 
+	219 <- chara .specialtype!
+	"神主" <- chara .name!
+	0 <- chara .female!
+	3 <- chara .shooting!
+	2 <- chara .fitness!
+	2 <- chara .strength!
+	5 <- chara .composure!	
+	4 <- chara .loyalty!
+	5 <- chara .wits!
+	3 <- chara .attitude!
+	4 <- chara .mechanical!
+	2 <- chara .medical!
+	
+	<- chara .nocarry 
+	<- chara .notake 
+	<- chara .noswap 
+	<- chara .nopickups
+	
+	
+	"啤酒" <- chara .job!
+	' zun-main-events <- chara .main_events!
+	<- chara statmod{ MOD_BEER <- chara .setmod }
+;
+
+219 is-specialchar: .zun?
+
+: tempchar-thing-events args( me teid )
+	<- teid THING_EVENT_DIED = if 1 <- me .unseen! then;
+
+;
+
+: tempchar-main-events ( teid ) args( chara eventid )
+	<- eventid MAIN_EVENT_DRIVING_START = if 0 <- chara .party! then;
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+	<- chara .thing@ swap ( teid ) tempchar-thing-events
+;
+
+// Turrets (don't use tempchar-common shared logic)
+: .specialshared dup .thing@ args( st health chara me )
+	6 <- chara .shooting! <- chara .notake 
+	<- st <- chara .specialtype! <- health <- chara .vitality! <- health <- chara .health!
+	1 <- chara .carrying.slot_count!
+	60 300 330 rnd * <- me .timer!
+	
+	' tempchar-main-events <- chara .main_events!
+
+	-1 <- chara .breathescale!
+	1 <- me .anim.weapontop!
+	90 rndsign * <- me .move_angle!
+
+	1 <- me .ai.threat_mode!
+//	0 <- chara .ai.attack_level!
+//	8 <- me .weapon_state.off.y!
+
+	0 <- me .flammability!
+	1 <- me .subtypeid! // For non-human damage effects
+
+//	15 <- chara .ai.react_min!
+//	15 <- chara .ai.react_max!
+
+	0 <- chara .ai.react_min!
+	0 <- chara .ai.react_max!
+
+//	15 <- chara .ai.assess_min!
+//	15 <- chara .ai.assess_max!
+
+	0 <- chara .ai.assess_min!
+	0 <- chara .ai.assess_max!
+
+	160 <- chara .ai.shoot_dist!
+
+	0 <- chara .ai.wander_chance!
+	0 <- chara .ai.threat_threshold!
+	1 <- chara .ai.threat_respond_chance!
+	0 <- chara .ai.threat_relax_chance!
+	0 <- chara .ai.flee_dist!
+	0 <- chara .ai.flock_dist!
+
+	weapondef{ ' TURRET-OP } <- me .user_word!
+
+	-1 <- chara .bounceval!
+;
+
+: .flameturretify args( chara )
+	209 2 <- chara .specialshared
+	WEAPON_FLAMETURRETGUN <- chara .weapona!
+	1 <- chara .weapon_nodropa!
+	50 <- chara .stackeda!	
+;
+
+// Set up whatever character for PUKEYBALL
+// - set party/recruit if required 
+: new-tempchar new-npc 30 lt .fade! lt .character@ ;
+
+:noname new-tempchar .clayfigurineify
+; weapondef{ last to spawn-a-clayfigurine }
+
+:noname new-tempchar .头。
+; weapondef{ last to spawn-a-头。 }
+
+:noname new-tempchar .flameturretify
+; weapondef{ last to spawn-a-flameturret }
+
+
+// Mod Character 2
+
+// 咲夜
+
+: maid-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if beep
+		WEAPON_WANT <- chara .weaponb@ = if 3 <- chara .stackedb! then
+			WEAPON_SILVER <- chara .weapona@ = if 
+				<- chara .stackeda@ 1 + <- chara .stackeda!
+			<- chara .stackeda@ 4 > if 4 <- chara .stackeda! then
+		then
+	then;
+;
+
+: .maidify  args( chara )
+    "十六夜咲夜" <- chara .name!
+	134 <- chara .specialtype!
+	1 <- chara .female!
+	3 <- chara .shooting!
+	4 <- chara .fitness!
+	3 <- chara .strength!
+	5 <- chara .composure!	
+	6 <- chara .loyalty!
+	4 <- chara .wits!
+	6 <- chara .attitude!
+	2 <- chara .mechanical!
+	0 <- chara .medical!
+	"和某个家伙有些相似，但这是个完全原创的角色。" <- chara .job!
+    WEAPON_SPECIAL <- chara .weapon_default!
+    WEAPON_SILVER <- chara .weapona! 
+    WEAPON_SILVER <- chara .weapon_nodropa!
+    WEAPON_WANT <- chara .weaponb! 3 <- chara .stackedb!
+    WEAPON_WANT <- chara .weapon_nodropb!
+	' maid-main-events <- chara .main_events!
+;
+
+// 魔理沙
+: marisa-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if beep
+	   1 WEAPON_MUSHROOM trunk.weapon+
+	then;
+;
+
+: .magusify  args( chara )
+    "雾雨魔理沙" <- chara .name!
+	142 <- chara .specialtype!
+	1 <- chara .female!
+	4 <- chara .shooting!
+	3 <- chara .fitness!
+	3 <- chara .strength!
+	3 <- chara .composure!	
+	3 <- chara .loyalty!
+	4 <- chara .wits!
+	3 <- chara .attitude!
+	2 <- chara .mechanical!
+	0 <- chara .medical!
+	2 STAT_MORALE <- chara .bonus+
+	"和某个家伙有些相似，但这是个完全原创的角色。" <- chara .job!
+    WEAPON_NEW <- chara .weapona!
+	WEAPON_NEW <- chara .weapon_nodropa!
+    WEAPON_WITCH <- chara .weaponb!
+	' marisa-main-events <- chara .main_events!
+;
+
+// 椛
+: .wolfify  args( chara )
+    "犬走椛" <- chara .name!
+	141 <- chara .specialtype!
+	1 <- chara .female!
+	0 <- chara .shooting!
+	4 <- chara .fitness!
+	7 <- chara .strength!
+	3 <- chara .composure!	
+	5 <- chara .loyalty!
+	2 <- chara .wits!
+	5 <- chara .attitude!
+	0 <- chara .mechanical!
+	0 <- chara .medical!
+	"和某个家伙有些相似，但这是个完全原创的角色。" <- chara .job!
+	WEAPON_INUBA <- chara .weapona!
+	WEAPON_INUBA <- chara .weapon_nodropa!
+	WEAPON_SHIELD <- chara .weaponb!
+	WEAPON_SHIELD <- chara .weapon_nodropb!
+	<- chara statmod{ .explorer }
+	<- chara statmod{ .pathfinder }
+;
+
+// 空
+
+: hellcrow-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if beep
+		WEAPON_ABYSS <- chara .weaponb@ = if 2 <- chara .stackedb! then
+		0 <- chara .weaponb@ = if WEAPON_ABYSS <- chara .weaponb! then
+	then;
+;
+
+: .hellcrowify  args( chara )
+	1 <- chara .female!
+	2 <- chara .shooting!
+	3 <- chara .fitness!
+	5 <- chara .strength!
+	0 <- chara .composure!	
+	5 <- chara .loyalty!
+	0 <- chara .wits!
+	2 <- chara .attitude!
+	0 <- chara .mechanical!
+	0 <- chara .medical!
+    2 <- chara .carrying.slot_count!
+    WEAPON_THIRD <- chara .weapona!
+    WEAPON_THIRD <- chara .weapon_nodropa!	
+    WEAPON_ABYSS <- chara .weaponb! 2 <- chara .stackedb!
+    WEAPON_ABYSS <- chara .weapon_nodropb!
+	"灵乌路空" <- chara .name!
+    135 <- chara .specialtype!
+	' hellcrow-main-events <- chara .main_events!
+;
+
+// 灵梦
+
+: miko-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if beep
+		WEAPON_RUNE <- chara .weaponb@ = if 
+				<- chara .stackedb@ 20 + <- chara .stackedb!
+			<- chara .stackedb@ 200 > if 200 <- chara .stackedb! then
+		then
+	then;
+;
+
+: .mikoify  args( chara )
+    "博丽灵梦" <- chara .name!
+	133 <- chara .specialtype!
+	1 <- chara .female!
+	4 <- chara .shooting!
+	4 <- chara .fitness!
+	2 <- chara .strength!
+	0 <- chara .composure!	
+	2 <- chara .loyalty!
+	3 <- chara .wits!
+	0 <- chara .attitude!
+	0 <- chara .mechanical!
+	0 <- chara .medical!
+	1 STAT_DEXTERITY <- chara .bonus+
+	"和某个家伙有些相似，但这是个完全原创的角色。" <- chara .job!
+	WEAPON_YINYANG <- chara .weapona! 2 <- chara .stackeda!
+    WEAPON_YINYANG <- chara .weapon_nodropa!
+	WEAPON_RUNE <- chara .weaponb! 100 <- chara .stackedb!
+    WEAPON_RUNE <- chara .weapon_nodropb!
+	' miko-main-events <- chara .main_events!
+;
+
+// 以撒
+
+: isaac-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	WEAPON_FLOODS roadtrip-has-weapon? not if
+    <- chara .health@ 1 = if
+	WEAPON_FLOODS <- chara .weapona!
+	then
+	<- eventid MAIN_EVENT_DRIVING_START = if beep
+	road{ nearcanada-day 1 + road-trip-days - } 5 < if
+		WEAPON_MOM <- chara .weaponb!
+	then
+	then;
+	
+	then;
+;
+
+: .isaacify args( chara )
+	173 <- chara .specialtype!
+	"艾萨克" <- chara .name!
+	0 <- chara .female!
+	"游荡于世界各地，帮助他人，寻求救赎。" <- chara .job!
+	WEAPON_TEARS <- chara .weapona!
+	2 <- chara .stackeda!	
+	1 <- chara .weapon_nodropa!
+	6 <- chara .loyalty!
+	2 <- chara .carrying.slot_count!
+	3 <- chara .vitality!
+	3 <- chara .health!
+	' isaac-main-events <- chara .main_events!
+;
+
+// 亚瑟
+
+: .sarberify  args( chara )
+    "萨伯" <- chara .name!
+	153 <- chara .specialtype!
+	1 <- chara .female!
+	0 <- chara .shooting!
+	6 <- chara .fitness!
+	5 <- chara .strength!
+	0 <- chara .composure!
+	4 <- chara .composure!	
+	4 <- chara .floatval!
+	3 <- chara .wits!
+	3 <- chara .attitude!
+	"和某个家伙有些相似，但这是个完全原创的角色。" <- chara .job!
+	WEAPON_WINDE <- chara .weapona!
+	WEAPON_WINDE <- chara .weapon_nodropa!
+	WEAPON_CALIBUR <- chara .weaponb!
+	WEAPON_CALIBUR <- chara .weapon_nodropb!
+	WEAPON_AVAION <- chara .weaponc!
+	WEAPON_AVAION <- chara .weapon_nodropc! 1 <- chara .stackedc!
+	"Gourmand" <- chara .trait!
+;
+
+// 凯露
+
+: .cynify args( chara )
+	193 <- chara .specialtype!
+	"卡萝尔" <- chara .name!
+	0 <- chara .female!
+	"游荡于世界各地，帮助他人，寻求救赎。" <- chara .job!
+	WEAPON_CYCLAW <- chara .weapon_default!
+	3 <- chara .loyalty!
+	4 <- chara .fitness!
+	4 <- chara .strength!
+	1 <- chara .wits!
+	0 <- chara .attitude!
+;
+
+// 黑虎阿福
+
+: afu-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if beep
+		WEAPON_WYZFJ <- chara .weapona@ = if 5 <- chara .stackeda! then
+	then;
+;
+
+: .hakfooify args( chara )
+	159 <- chara .specialtype!
+	"哈克·傅" <- chara .name!
+	0 <- chara .female!
+	"游荡于世界各地，帮助他人，寻求救赎。" <- chara .job!
+    WEAPON_KUNG <- chara .weapon_default! 
+	WEAPON_WYZFJ <- chara .weapona! 5 <- chara .stackeda!
+	WEAPON_WYZFJ <- chara .weapon_nodropa!
+	3 <- chara .loyalty!
+	4 <- chara .fitness!
+	4 <- chara .strength!
+	2 <- chara .wits!
+	3 <- chara .attitude!
+	<- chara statmod{ .zombielifter }
+	statmod{ MOD_HAK <- chara .setmod }
+	' afu-main-events <- chara .main_events!
+;
+
+// 女巫
+
+: zgh-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if beep
+		WEAPON_ZGH <- chara .weaponc@ = if 5 <- chara .stackedc! then
+	then;
+;
+
+: .covenify  args( chara )
+    "科文" <- chara .name!
+	1 <- chara .female!
+	154 <- chara .specialtype!
+	7 <- chara .shooting!
+	3 <- chara .fitness!
+	3 <- chara .strength!
+	0 <- chara .composure!	
+	"一位金发少女，戴着复古墨镜，披着古怪的斗篷，还戴着巫师帽。" <- chara .job!
+	WEAPON_REMINGTON <- chara .weapona!
+	WEAPON_REMINGTON <- chara .weapon_nodropa!
+	WEAPON_LGBQ <- chara .weaponb!
+	WEAPON_LGBQ <- chara .weapon_nodropb!
+	WEAPON_ZGH <- chara .weaponc! 5 <- chara .stackedc!
+	WEAPON_ZGH <- chara .weapon_nodropc!
+	' zgh-main-events <- chara .main_events!
+;
+
+// 死神
+
+: .reaperify  args( chara )
+    "加布里尔·雷耶斯" <- chara .name!
+	143 <- chara .specialtype!
+	0 <- chara .female!
+	5 <- chara .shooting!
+	5 <- chara .fitness!
+	4 <- chara .strength!
+	0 <- chara .composure!
+    2 <- chara .attitude!	
+	"和某个家伙有些相似，但这是个完全原创的角色。" <- chara .job!
+    WEAPON_IRONCLAW <- chara .weapon_default!
+	WEAPON_SHADOWSTEP <- chara .weapona! 2 <- chara .stackeda!
+	WEAPON_HELL <- chara .weaponb! 
+	WEAPON_DIEX3 <- chara .weaponc! 
+	WEAPON_HELL <- chara .weapon_nodropb! 999 <- chara .stackedb!
+    WEAPON_DIEX3 <- chara .weapon_nodropc!
+;
+
+// 史莱姆
+
+: .silmeify args( chara )
+	<- chara .petify
+	20 <- chara .bodytype! // PUG
+	1.25 <- chara .bounceval!
+	-0.75 <- chara .breathescale!
+	<- chara .noweapon
+	<- chara .nocarry
+	1 <- chara .carrying.slot_count!	
+	WEAPON_SILME <- chara .weapon_default!
+	"是一团史莱姆。" <- chara .job!
+	-2 STAT_DEXTERITY <- chara .bonus+
+	skeletons_base_id 14 + <- chara .skeleton_spriteid!
+;
+
+: sandai-death-handler dup .thing@ args( chara thing )
+	// Don't die!
+	3 <- chara .health!
+	1 <- thing .hitpoints!
+	
+	<- chara .char-droploot
+	// Drop weapon word like .char-droploot?
+
+	0 <- chara .specialtype!
+	0 <- chara .special头。!
+	0 <- chara .specialbody!
+	1 <- chara .fitness!
+	1 <- chara .strength!
+
+	<- chara .silmeify
+
+	// Spit out 2 dogs
+	1 for
+		new-npc lt .character@ .silmeify		// Spawn a new npc and turn it into a dog
+		<- thing lt-to-thing				// Place it where we are
+		<- thing lt .follow					// And follow us
+		1 <- thing lt .nocollide!
+		1 <- thing lt .unseen!
+	    1 <- thing lt .no_hit!
+		-2 lt .vel.z!
+
+		team-count 4 > if
+		lt .character@ .recruit
+		then
+		
+		// - check if there is room in the group, and if so, lt .character@ .recruit the new dog
+		// - otherwise, special post-mission event?
+	next
+
+	<- thing .pos.z@ 8 - <- thing .pos.z!
+	-2 <- thing .vel.z!
+	36000 <- thing .angle! 
+
+	"啊，把它史莱姆化吧" <- thing statmod{ .yellmsglong }
+
+	// Don't do this again on death
+	0 <- chara .main_events!
+;
+
+: sandai-main-events args( chara eventid )
+
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+
+	// Thing events
+	( teid )
+
+	THING_EVENT_DIED ?( <- chara sandai-death-handler );
+
+;
+
+: .sandaiify args( chara )
+	2 <- chara .pet!
+	18 <- chara .bodytype!
+	"梅特" <- chara .name!
+	WEAPON_SILME <- chara .weapon_default!
+	1.25 <- chara .bounceval!
+	-0.75 <- chara .breathescale!
+	2 <- chara .carrying.slot_count!	
+	3 <- chara .composure!
+	3 <- chara .health!
+	2 <- chara .vitality!
+	<- chara .noweapon
+	<- chara .nocarry
+	" 是世界上最友善的史莱姆。" <- chara .job!
+	skeletons_base_id 14 + <- chara .skeleton_spriteid!
+	' sandai-main-events <- chara .main_events!
+;
+
+// 士兵76
+
+: .soldierify  args( chara )
+    "士兵：76" <- chara .name!
+	139 <- chara .specialtype!
+	0 <- chara .female!
+	5 <- chara .shooting!
+	5 <- chara .fitness!
+	5 <- chara .strength!
+	0 <- chara .composure!
+	2 <- chara .carrying.slot_count!	
+	"和某个家伙有些相似，但这是个完全原创的角色。" <- chara .job!
+	WEAPON_PULSE <- chara .weapona!
+	WEAPON_PULSE <- chara .weapon_nodropa!
+	WEAPON_SOLDIERGUN <- chara .weaponb!
+	WEAPON_SOLDIERGUN <- chara .weapon_nodropb!
+	statmod{ MOD_SWAP_ATTACK <- chara .setmod }
+;
+
+// 妖梦
+
+: .yaomengify 
+	158 over .specialtype!
+	WEAPON_HALF over .weapon_default!
+	12 over .floatval!
+	10 over .floatheight!
+	10 over .floattoggle!
+	2 over .fitness!
+	2 over .strength!
+	0 over .mechanical!
+	0 over .medical!
+	0 over .shooting!
+	0 over .wits!
+	0 over .attitude!
+	1 over .morale!
+	2 over .vitality!
+	2 over .health!
+	0.8 over .speed_bonus!
+
+	statmod{ dup .nocarry dup .notake dup .noswap dup .nopickups }
+	"现在变成了一具阴森又会跳舞的骷髅，多半又是闯祸了。" over .job!
+ drop ;
+
+: yaomengcat args( body )
+	new-npc lt .character@ .yaomengify
+	<- body lt .character@ .bodytype!
+	lt .character@ .default-ai-setup
+;
+
+: yaomengsummon args( lady )
+	1 8 rnd yaomengcat
+     lt .character@ .party-familiar
+	<- lady lt-to-thing drift // Put the cat near the cat lady
+;
+
+: yaomengsummonpoof yaomengsummon lt mission{ .smokepoof } ;
+
+: yaomeng-thing-events args( me teid )
+
+	<- me .character@ .dead? if then;
+
+	<- teid THING_EVENT_WAS_HIT = if
+		<- me .character@ .specialtype@ 31 <> if then;
+		RED "救救我，小猫咪们！" .. <- me .yellmsglong
+		<- me yaomengsummonpoof
+	then;
+;
+
+: yaomeng-main-events ( teid ) args( chara eventid )
+
+	<- chara .party@ 0= if then;
+
+	<- eventid MAIN_EVENT_MISSION_START = if <- chara .thing@ yaomengsummon then;
+	<- eventid MAIN_EVENT_DRIVING_START = if then;
+
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+
+	<- chara .thing@ swap ( teid ) yaomeng-thing-events
+;
+
+: .gardenerify  args( chara )
+    "魂魄妖梦" <- chara .name!
+	138 <- chara .specialtype!
+	1 <- chara .female!
+	0 <- chara .shooting!
+	6 <- chara .fitness!
+	3 <- chara .strength!
+	6 <- chara .composure!	
+	3 <- chara .loyalty!
+	3 <- chara .wits!
+	3 <- chara .attitude!
+	0 <- chara .mechanical!
+	0 <- chara .medical!
+	"和某个家伙有些相似，但这是个完全原创的角色。" <- chara .job!
+	WEAPON_YAMATO <- chara .weapona! 
+	WEAPON_YAMATO <- chara .weapon_nodropa!
+    WEAPON_LOUGUAN <- chara .weapon_nodropb!
+    WEAPON_LOUGUAN <- chara .weaponb!
+	' yaomeng-main-events <- chara .main_events!
+	statmod{ MOD_SWAP_ATTACK <- chara .setmod }
+;
+
+// 翠香
+
+defer onibig
+defer bigoni
+
+: cuix-thing-events args( me teid )
+	<- teid
+
+	THING_EVENT_TIMER ?(
+		<- me .character@ .specialtype@ 151 <> if then;
+		
+		<- me .character@ bigoni
+		3 <- me .mass!
+		5 <- me .rad.x!
+		0 <- me .rad.y!
+		
+		RED "我还要更多酒！" .. <- me .yellmsglong
+	);
+
+	THING_EVENT_THROW ?(
+		LOOT_MEDICAL pchar .lootamt@ 1 > if 
+			<- me .character@ .specialtype@ 151 <> if then;
+			<- me .character@ .specialmode@ 0 <> if then;
+			
+			-2 add-medical
+			
+			<- me .character@ onibig
+			3000 <- me .mass!
+			10 <- me .rad.x!
+			10 <- me .rad.y!
+			
+			RED "让事情变得简单点！" .. <- me .yellmsglong
+			
+			60 <- me .invincible_counter!
+			60 15 * <- me .timer! // 30 seconds, formerly 13
+		then;
+	);
+	
+	drop
+;
+
+: cuix-main-events ( teid ) args( chara eventid )
+	<- eventid MAIN_EVENT_MISSION_START = if
+		<- chara bigoni
+	then;
+	
+	<- eventid MAIN_EVENT_DRIVING_START = if
+		<- chara bigoni
+	then;
+
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+
+	<- chara .thing@ swap ( teid ) cuix-thing-events
+;
+
+: .cuixiangmescary 0 360 frnd args( angle )
+	.pos3 5 for
+		particle{ new 3dup pos3!
+			particles_base_id 0x 2c + spriteid! 0 360 frnd angle!
+			<- angle i 360 5 / * + anglexy 0.5 xymul vel!
+			1.75 scale!
+			60 ticks!
+			30 fade_out!
+			1 1 1 rgb! 
+		}
+	next
+	3drop
+;
+
+: .oniify  args( chara )
+	"伊吹萃香" <- chara .name!
+	"和某个家伙有些相似，但这是个完全原创的角色。" <- chara .job!
+	
+	151 <- chara .specialtype!
+	0 <- chara .specialmode!
+	1 <- chara .female!
+	4 <- chara .vitality!
+	4 <- chara .health!
+	-100 STAT_STRENGTH <- chara .stat+
+    // 100 STAT_STRENGTH <- chara .bonus!
+    <- chara .strengthREV
+	6 <- chara .fitness!
+	2 STAT_FITNESS <- chara .bonus+ 
+	0 <- chara .shooting!
+	2 <- chara .medical!
+	0 <- chara .mechanical!
+	3 <- chara .wits!
+	// -2 <- chara .composure!	
+	-2 STAT_COMPOSURE <- chara .bonus!
+	0 <- chara .loyalty!
+	
+	<- chara .zombielifter
+	<- chara .nocanshoot
+	
+	WEAPON_IBUKIHI <- chara .weapona!
+    WEAPON_IBUKIHI <- chara .weapon_nodropa!
+	
+	' cuix-main-events <- chara .main_events!
+;
+
+: .strength-bonus-increase  args( chara )
+	12 STAT_STRENGTH <- chara .bonus+ 
+;
+
+: .strength-bonus-decrease  args( chara )
+	-12 STAT_STRENGTH <- chara .bonus+ 
+;
+
+: .oniify-without-reset-stats
+	WEAPON_BIGIBUKIHI over .weapona@ = if
+		0 over .specialmode!
+		dup .strength-bonus-decrease
+		0 over .speed_bonus!
+		
+		WEAPON_IBUKIHI over .weapona!
+		WEAPON_IBUKIHI over .weapon_nodropa!
+	then
+	
+	drop
+;
+last to bigoni
+
+: .onify
+	dup .strength-bonus-increase
+	over .health@ 1+ over .health!
+	
+	over .thing@ if
+		over .thing@ .cuixiangmescary
+		15 over .thing@ .fade!
+	then
+	
+	drop
+;
+: .draconiify
+	dup .onify
+	
+	1 over .specialmode!
+	-0.25 over .speed_bonus!
+	
+	WEAPON_BIGIBUKIHI over .weapona!
+	WEAPON_BIGIBUKIHI over .weapon_nodropa!
+	
+	drop
+;
+last to onibig
+
+// 幽灵
+
+: .youlingify  args( chara )
+    "秋" <- chara .name!
+	2 <- chara .pet!
+	1 <- chara .female!
+	21 <- chara .bodytype! // PUG
+	0 <- chara .shooting!
+	0 <- chara .fitness!
+	0 <- chara .strength!
+	0 <- chara .composure!	
+	6 <- chara .floatval!
+	10 <- chara .floatheight!
+	5 <- chara .floattoggle!
+	0 <- chara .carrying.slot_count!	
+	<- chara .nocarry 
+	<- chara .noattack
+	<- chara .notake 
+	<- chara .noswap 
+	<- chara .nopickups
+	<- chara .noweapon
+	<- chara .nocanshoot
+	<- chara .nodropweapon
+	<- chara .swapspecial 
+	<- chara .atkspecial
+	0 <- chara .ai.loot_chance!
+	"一位金发少女，戴着复古墨镜，披着古怪的斗篷，还戴着巫师帽。" <- chara .job!
+;
+
+defer xiunvbat
+defer batxiunv
+
+: xiunv-thing-events args( me teid )
+
+	<- me .character@ .dead? if then;
+
+	<- teid THING_EVENT_TIMER = if
+		<- me .character@ batxiunv
+		1 <- me .nocollide!
+		1 <- me .unseen!
+	    1 <- me .no_hit!
+	then;
+
+	<- teid THING_EVENT_PUSH = if
+		<- me .character@ xiunvbat
+		60 <- me .invincible_counter!
+		1 <- me .nocollide!
+		1 <- me .unseen!
+	    1 <- me .no_hit!
+		60 1 * <- me .timer! // 7 seconds, formerly 13
+
+		// TODO: Drop weapons & set slot count to 1?
+	then;
+;
+
+: xiunv-main-events ( teid ) args( chara eventid )
+
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+
+	<- chara .thing@ swap ( teid ) xiunv-thing-events
+;
+
+: .xiunvufy args( chara )
+    "秋" <- chara .name!
+	2 <- chara .pet!
+	1 <- chara .female!
+	21 <- chara .bodytype! // PUG
+	0 <- chara .shooting!
+	0 <- chara .fitness!
+	0 <- chara .strength!
+	6 <- chara .composure!	
+	6 <- chara .floatval!
+	10 <- chara .floatheight!
+	5 <- chara .floattoggle!
+	1 <- chara .carrying.slot_count!	
+	<- chara .nocarry 
+	<- chara .noattack
+	<- chara .notake 
+	<- chara .noswap 
+	<- chara .nopickups
+	<- chara .noweapon
+	<- chara .nocanshoot
+	<- chara .nodropweapon
+	<- chara .swapspecial 
+	<- chara .atkspecial
+	' xiunv-main-events <- chara .main_events!
+	skeletons_base_id 3 + <- chara .skeleton_spriteid!
+	<- chara .thing@ if
+		<- chara .thing@ .poofmescary
+		0 <- chara .thing@ .fade!
+	then
+;
+
+last to batxiunv
+
+: .xiunvify
+
+	drop
+;
+
+: .xiunvubatify
+	dup .xiunvufy
+	dup .xiunvify
+	drop
+;
+
+last to xiunvbat
+
+// 帕秋莉
+
+: .alchemistify  args( chara )
+    "帕秋莉·诺蕾姬" <- chara .name!
+	140 <- chara .specialtype!
+	1 <- chara .female!
+	5 <- chara .shooting!
+	1 <- chara .fitness!
+	-3 <- chara .strength!
+	5 <- chara .composure!	
+	3 <- chara .loyalty!
+	7 <- chara .wits!
+	2 <- chara .attitude!
+	4 <- chara .mechanical!
+	0 <- chara .medical!
+	-1 STAT_DEXTERITY <- chara .stat+
+	"和某个家伙有些相似，但这是个完全原创的角色。" <- chara .job!
+	WEAPON_WATERBOOK <- chara .weapona!
+	WEAPON_WATERBOOK <- chara .weapon_nodropa!
+    WEAPON_FLAMEBOOK <- chara .weaponb!
+	WEAPON_FLAMEBOOK <- chara .weapon_nodropb!
+    WEAPON_FRETSAWBOOK <- chara .weaponc!
+	WEAPON_FRETSAWBOOK <- chara .weapon_nodropc!
+;
+
+// 蕾米莉亚
+
+defer lmlybat
+defer batlmly
+
+: lmly-thing-events args( me teid )
+
+	<- me .character@ .dead? if then;
+
+	<- teid THING_EVENT_TIMER = if
+		<- me .character@ .specialtype@ 145 <> if then;
+		<- me .character@ batlmly
+		0 <- me .nocollide!
+		RED "呸！" .. <- me .yellmsglong
+	then;
+
+	<- teid THING_EVENT_WAS_HIT = if
+		<- me .character@ .specialtype@ 144 <> if then;
+		<- me .character@ lmlybat
+		60 <- me .invincible_counter!
+		1 <- me .nocollide!
+		RED "现在我只想变成蝙蝠！" .. <- me .yellmsglong
+		60 7 * <- me .timer! // 7 seconds, formerly 13
+
+		// TODO: Drop weapons & set slot count to 1?
+	then;
+;
+
+: lmly-main-events ( teid ) args( chara eventid )
+
+	<- eventid MAIN_EVENT_MISSION_START = if <- chara batlmly then; // In case we're a bat
+	<- eventid MAIN_EVENT_DRIVING_START = if <- chara batlmly then; // In case we're a bat
+
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+
+	<- chara .thing@ swap ( teid ) lmly-thing-events
+;
+
+: .crimsonify  args( chara )
+    "蕾米莉亚·斯卡雷特" <- chara .name!
+	144 <- chara .specialtype!
+	1 <- chara .female!
+	2 <- chara .shooting!
+	4 <- chara .fitness!
+	4 <- chara .strength!
+	2 <- chara .composure!	
+	4 <- chara .loyalty!
+	3 <- chara .wits!
+	3 <- chara .attitude!
+	0 <- chara .mechanical!
+	10 <- chara .medical!
+	"和某个家伙有些相似，但这是个完全原创的角色。" <- chara .job!
+	WEAPON_GUNGNIR <- chara .weapona!
+	WEAPON_GUNGNIR <- chara .weapon_nodropa!
+	<- chara .nofloat
+	0 <- chara .speed_bonus!
+	' lmly-main-events <- chara .main_events!
+	skeletons_base_id 3 + <- chara .skeleton_spriteid!
+	<- chara .thing@ if
+	<- chara .thing@ .poofmescary
+	15 <- chara .thing@ .fade!
+	then
+;
+last to batlmly
+: .lmlyify
+	145 over .specialtype!
+	12 over .floatval!
+	10 over .floatheight!
+	10 over .floattoggle!
+	skeletons_base_id 4 + over .skeleton_spriteid!
+	drop
+;
+: .lmlyubatify
+	dup .crimsonify
+	dup .lmlyify
+	1 over .speed_bonus!
+	drop
+;
+last to lmlybat
+
+// 芙兰朵露
+
+defer fldlbat
+defer batfldl
+
+: fldl-thing-events args( me teid )
+
+	<- me .character@ .dead? if then;
+
+	<- teid THING_EVENT_TIMER = if
+		<- me .character@ .specialtype@ 148 <> if then;
+		<- me .character@ batfldl
+		0 <- me .nocollide!
+		RED "呸！" .. <- me .yellmsglong
+	then;
+
+	<- teid THING_EVENT_WAS_HIT = if
+		<- me .character@ .specialtype@ 147 <> if then;
+		<- me .character@ fldlbat
+		60 <- me .invincible_counter!
+		1 <- me .nocollide!
+		RED "现在我只想变成蝙蝠！" .. <- me .yellmsglong
+		60 7 * <- me .timer! // 7 seconds, formerly 13
+
+		// TODO: Drop weapons & set slot count to 1?
+	then;
+;
+
+: fldl-main-events ( teid ) args( chara eventid )
+
+	<- eventid MAIN_EVENT_MISSION_START = if <- chara batfldl then; // In case we're a bat
+	<- eventid MAIN_EVENT_DRIVING_START = if <- chara batfldl then; // In case we're a bat
+
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+
+	<- chara .thing@ swap ( teid ) fldl-thing-events
+;
+
+: .vampireify  args( chara )
+    "芙兰朵露·斯卡雷特" <- chara .name!
+	147 <- chara .specialtype!
+	1 <- chara .female!
+	2 <- chara .shooting!
+	4 <- chara .fitness!
+	8 <- chara .strength!
+	-5 <- chara .composure!	
+	0 <- chara .loyalty!
+	3 <- chara .wits!
+	-6 <- chara .attitude!
+	0 <- chara .mechanical!
+	0 <- chara .medical!
+	"和某个家伙有些相似，但这是个完全原创的角色。" <- chara .job!
+	WEAPON_EYE <- chara .weapon_default! 
+    WEAPON_LAEV <- chara .weapona! 
+    WEAPON_LAEV <- chara .weapon_nodropa!	
+	<- chara .nofloat
+	0 <- chara .speed_bonus!
+	' fldl-main-events <- chara .main_events!
+	skeletons_base_id 3 + <- chara .skeleton_spriteid!
+	<- chara .thing@ if
+	<- chara .thing@ .poofmescary
+	15 <- chara .thing@ .fade!
+	then		
+;
+
+last to batfldl
+
+: .fldlify
+	148 over .specialtype!
+	12 over .floatval!
+	10 over .floatheight!
+	10 over .floattoggle!
+	1 over .health!
+	1 over .vitality!
+	WEAPON_EXLAEV over .weaponb! 
+    WEAPON_EXLAEV over .weapon_nodropb!
+	skeletons_base_id 4 + over .skeleton_spriteid!
+	drop
+;
+: .fldlubatify
+	dup .fldlify
+	1 over .speed_bonus!
+	drop
+;
+last to fldlbat
+
+// 谜之声
+
+: .somify dup .thing@ args( chara som )
+    "索姆" <- chara .name!
+	161 <- chara .specialtype!
+	0 <- chara .female!
+	2 <- chara .shooting!
+	3 <- chara .fitness!
+	3 <- chara .strength!
+	6 <- chara .composure!	
+	3 <- chara .loyalty!
+	5 <- chara .wits!
+	6 <- chara .attitude!
+	3 <- chara .mechanical!
+	0 <- chara .medical!
+	3 STAT_VITALITY <- chara .stat+ 
+	6 <- chara .health!
+	statmod{ MOD_索姆 <- chara .setmod }
+	"有一头讨喜的头发，还有一双迷人的长腿。等等！那只是条米色裤子。" <- chara .job!
+	WEAPON_BALANCED <- chara .weapona!
+	WEAPON_BALANCED <- chara .weapon_nodropa!
+	WEAPON_HAIRMAN <- chara .weaponc!
+;
+
+: .毛发人ify dup .thing@ args( chara som )
+    "毛发人" <- chara .name!
+	164 <- chara .specialtype!
+	2 <- chara .shooting!
+	3 <- chara .fitness!
+	3 <- chara .strength!
+	-2 STAT_VITALITY <- chara .stat+ 
+	1 <- chara .health!
+	WEAPON_HABO <- chara .weapona!
+	WEAPON_HABO <- chara .weapon_nodropa!
+;
+
+// 青蛙
+
+: frog-thing-events args( me teid )
+	<- teid THING_EVENT_DIED = if 1 <- me .unseen! then;
+;
+
+: frog-main-events ( teid ) args( chara eventid )
+	<- chara .thing@ swap ( teid ) frog-thing-events
+;
+
+: .frogify dup .thing@ args( chara frog )
+	<- chara .petify
+	22 <- chara .bodytype!
+	1.5 <- chara .bounceval!
+	-0.95 <- chara .breathescale!
+	<- chara .notake
+	-2 STAT_VITALITY <- chara .stat+ 
+	-3 STAT_DEXTERITY <- chara .bonus+
+	1 <- chara .health!
+	0 <- chara .strength!
+	0 <- chara .fitness!
+	0.5 <- frog .scale.x!
+	0.5 <- frog .scale.y!
+	WEAPON_TONGUE <- chara .weapon_default!
+	0.01 <- frog .character@ .ai.wander_chance!
+	' frog-main-events <- chara .main_events!
+;
+
+// 兵玉
+
+: .古鱼ify dup .thing@ args( chara ? )
+    "古鱼" <- chara .name!
+	181 <- chara .specialtype!
+	2 <- chara .shooting!
+	3 <- chara .fitness!
+	3 <- chara .strength!
+	-2 STAT_VITALITY <- chara .stat+ 
+	1 <- chara .health!
+	0.8 <- chara .scale.body.x!
+	0.8 <- chara .scale.body.y!
+	0.8 <- chara .scale.头。.x!
+	0.8 <- chara .scale.头。.y!
+	WEAPON_BALLCLAW <- chara .weapona!
+	WEAPON_BALLCLAW <- chara .weapon_nodropa!
+;
+
+
+0 stack
+	' WEAPON_BALLRIFLE shove
+	' WEAPON_BALLSWORD shove
+	' WEAPON_BALLBOW shove
+	' WEAPON_BALLSWORD shove
+	' WEAPON_BALLBOW shove
+	' WEAPON_BALLSHOT shove
+	' WEAPON_BALLPIKE shove
+	' WEAPON_BALLPIKE shove
+	' WEAPON_BALLGUN shove
+	' WEAPON_BALLGUN shove
+	' WEAPON_BALLCANNON shove
+	' WEAPON_BALLCLAW shove
+	' WEAPON_BALLCLAW shove
+	' WEAPON_BALLCLAW shove
+	' WEAPON_BALLSPRAY shove
+	' WEAPON_BALLWAND shove
+value ball-picker-base
+ball-picker-base shuffles var ball-picker
+
+: ball-pick ball-picker depths 0= if ball-picker-base shuffles to ball-picker then pops nip execute ;
+
+: ball-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if
+		// change weapona
+		ball-pick <- chara .weapona!
+		WEAPON_BALLSWORD <- chara .weapona@ = if 
+			175 <- chara .specialtype! 
+			1 <- chara .stackeda!
+			"剑球" <- chara .name!
+			1 <- chara .weapon_nodropa!
+		then
+		WEAPON_BALLBOW <- chara .weapona@ = if 
+			176 <- chara .specialtype! 
+			70 <- chara .stackeda!
+			"弓球" <- chara .name!
+			1 <- chara .weapon_nodropa!
+		then
+		WEAPON_BALLSHOT <- chara .weapona@ = if 
+			175 <- chara .specialtype! 
+			45 <- chara .stackeda!
+			"霰弹球" <- chara .name!
+			1 <- chara .weapon_nodropa!
+		then
+		WEAPON_BALLPIKE <- chara .weapona@ = if 
+			177 <- chara .specialtype! 
+			1 <- chara .stackeda!
+			"刺剑球" <- chara .name!
+			1 <- chara .weapon_nodropa!
+		then
+		WEAPON_BALLGUN <- chara .weapona@ = if 
+			178 <- chara .specialtype! 
+			70 <- chara .stackeda!
+			"手枪球" <- chara .name!
+			1 <- chara .weapon_nodropa!
+		then
+		WEAPON_BALLCANNON <- chara .weapona@ = if 
+			180 <- chara .specialtype! 
+			35 <- chara .stackeda!
+			"炮球" <- chara .name!
+			1 <- chara .weapon_nodropa!
+		then
+		WEAPON_BALLWAND <- chara .weapona@ = if 
+			182 <- chara .specialtype! 
+			5 8 rnd <- chara .stackeda!
+			"暗球" <- chara .name!
+			1 <- chara .weapon_nodropa!
+		then
+		WEAPON_BALLSPRAY <- chara .weapona@ = if 
+			183 <- chara .specialtype! 
+			1 <- chara .stackeda!
+			"治疗球" <- chara .name!
+			2 <- chara .weapon_nodropa!
+		then
+		WEAPON_BALLCLAW <- chara .weapona@ = if 
+			181 <- chara .specialtype! 
+			1 <- chara .stackeda!
+			"骷髅球" <- chara .name!
+			1 <- chara .weapon_nodropa!
+		then
+		WEAPON_BALLRIFLE <- chara .weapona@ = if 
+			178 <- chara .specialtype! 
+			45 <- chara .stackeda!
+			"射击球" <- chara .name!
+			1 <- chara .weapon_nodropa!
+		then
+	then;
+;
+: .ballify args( chara )
+	179 <- chara .specialtype! 
+	// WEAPON_DAGGER <- chara .weapona!
+	1 <- chara .weapon_nodropa!
+	"新球" <- chara .name!
+	1 <- chara .bounceval!
+	0.8 <- chara .scale.body.x!
+	0.8 <- chara .scale.body.y!
+	0.8 <- chara .scale.头。.x!
+	0.8 <- chara .scale.头。.y!
+	50 %chance if 
+		4 <- chara .strength!
+		3 <- chara .fitness!
+		1 STAT_FITNESS
+	else 
+		3 <- chara .strength!
+		4 <- chara .fitness!
+		1 STAT_STRENGTH 
+	then <- chara .bonus!
+	3 <- chara .shooting!
+	0 <- chara .loyalty!
+	2 <- chara .carrying.slot_count!
+	' ball-main-events <- chara .main_events!
+	"带着一大堆箭矢和杂七杂八的武器，准备狠狠干一场。" <- chara .job!
+	
+;
+
+// 元素
+
+defer dnfbig
+defer bigdnf
+
+: dnf-thing-events args( me teid )
+	<- teid
+
+	THING_EVENT_TIMER ?(
+		<- me .character@ .specialtype@ 166 <> if then;
+		<- me .character@ bigdnf
+		RED "我需要更多魔法！" .. <- me .yellmsglong
+	);
+
+	THING_EVENT_THROW ?(
+		LOOT_MEDICAL pchar .lootamt@ 0 > if 
+		<- me .character@ .specialtype@ 165 <> if then;
+		<- me .character@ dnfbig
+		-2 add-medical
+		60 <- me .invincible_counter!
+		GREEN "使徒变身！" .. <- me .yellmsglong
+		60 20 * <- me .timer! // 30 seconds, formerly 13
+		then;
+
+		// TODO: Drop weapons & set slot count to 1?
+	);
+
+	drop
+;
+
+: dnf-main-events ( teid ) args( chara eventid )
+	
+	<- eventid MAIN_EVENT_MISSION_START = if <- chara bigdnf then; // In case we're a bat
+	<- eventid MAIN_EVENT_DRIVING_START = if <- chara bigdnf then; // In case we're a bat
+
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+
+	<- chara .thing@ swap ( teid ) dnf-thing-events
+;
+
+: .dnfify  args( chara )
+	"战斗法师" <- chara .name!
+	185 <- chara .specialtype!
+	1 <- chara .female!
+	0 <- chara .shooting!
+	0 <- chara .speed_bonus!
+	7 <- chara .strength!
+	5 <- chara .fitness!
+	185 <- chara .specialtype!
+	0 <- chara .speed_bonus!
+	0 <- chara .composure!	
+	0 <- chara .loyalty!
+	3 <- chara .wits!
+	0 <- chara .mechanical!
+	0 <- chara .medical!
+	<- chara .zombielifter
+	<- chara .nofloat
+	WEAPON_FF <- chara .weapona!
+    WEAPON_FF <- chara .weapon_nodropa!
+	WEAPON_WARY <- chara .weaponb!
+    WEAPON_WARY <- chara .weapon_nodropb!
+	WEAPON_EDCM <- chara .weaponc!
+    WEAPON_EDCM <- chara .weapon_nodropc!
+	"是个奇怪的法师，不爱用魔法战斗，反而更喜欢用拳头。" <- chara .job!
+	statmod{ MOD_DOULUO <- chara .setmod }
+	' dnf-main-events <- chara .main_events!
+	<- chara .thing@ if
+	<- chara .thing@ .poofmescary
+	15 <- chara .thing@ .fade!
+	then
+; 
+last to bigdnf
+
+: .dnify
+	2 over .floatval!
+	10 over .floatheight!
+	2 over .floattoggle!
+        1 over .stackedc!
+	drop
+;
+: .dracdnfify
+	dup .dnfify
+	dup .dnify
+        WEAPON_EXWARY over .weapona!
+        WEAPON_EXWARY over .weapon_nodropa!
+        WEAPON_ZJD over .weaponb!
+        WEAPON_ZJD over .weapon_nodropb!
+	' dnf-main-events over .main_events!
+	+1 over .speed_bonus!
+	185 over .specialtype!
+	186 over .specialtype!
+        
+	drop
+;
+last to dnfbig
+
+// 黑亚瑟
+
+: .alterify  args( chara )
+    "萨伯·黑化" <- chara .name!
+	187 <- chara .specialtype!
+	1 <- chara .female!
+	0 <- chara .shooting!
+	4 <- chara .fitness!
+	3 <- chara .strength!
+	0 <- chara .composure!
+	4 <- chara .composure!	
+	4 <- chara .floatval!
+	3 <- chara .wits!
+	3 <- chara .attitude!
+	"喜欢垃圾食品，也喜欢用黑光剑砍丧尸。" <- chara .job!
+	WEAPON_MORGAN <- chara .weapona!
+	WEAPON_MORGAN <- chara .weapon_nodropa!
+	WEAPON_EXMORGAN <- chara .weaponb!
+	WEAPON_EXMORGAN <- chara .weapon_nodropb!
+	"Gourmand" <- chara .trait!
+;
+
+// 黑岩
+
+0 stack
+	' WEAPON_BSAW shove
+	' WEAPON_BMINI shove
+	' WEAPON_BGRENADE shove
+	' WEAPON_IBMINI shove
+value brss-picker-base
+brss-picker-base shuffles var brss-picker
+
+: brss-pick brss-picker depths 0= if brss-picker-base shuffles to brss-picker then pops nip execute ;
+
+: brss-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_DRIVING_START = if
+		// change weaponc!
+		brss-pick <- chara .weaponc!
+		WEAPON_BSAW <- chara .weaponc@ = if
+			190 <- chara .specialtype!
+			"黑岩射手" <- chara .name!
+		then
+		WEAPON_BMINI <- chara .weaponc@ = if
+			188 <- chara .specialtype!
+			"黑岩射手" <- chara .name!
+		then
+		WEAPON_BGRENADE <- chara .weaponc@ = if
+			190 <- chara .specialtype!
+			"黑岩射手" <- chara .name!
+                then
+		WEAPON_IBMINI <- chara .weaponc@ = if 
+			189 <- chara .specialtype!
+			"疯狂的黑岩射手" <- chara .name!
+		then
+	then;
+;
+
+: .brsify args( chara )
+	190 <- chara .specialtype!
+	"BLACK ROCK SHOOTER" <- chara .name!
+	1 <- chara .female!
+	6 <- chara .shooting!
+	5 <- chara .strength!
+	5 <- chara .fitness!
+        0 <- chara .attitude!
+	7 <- chara .composure!	
+	4 <- chara .loyalty!
+	4 <- chara .wits!
+	WEAPON_BSWORD <- chara .weapona!
+	WEAPON_BCANNON <- chara .weaponb!
+	1 <- chara .weapon_nodropa! 1 <- chara .weapon_nodropb! 1 <- chara .weapon_nodropc!
+	"只想用那门大炮狠狠干架。" <- chara .job!
+	' brss-main-events <- chara .main_events!
+;
+
+// 罗德岛博士
+
+: dota-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	<- eventid MAIN_EVENT_MISSION_START = if beep
+		WEAPON_DRBAG roadtrip-has-weapon? not if
+			1 WEAPON_DRBAG <- chara .weapona!
+			WEAPON_DRBAG <- chara .weapon_nodropa!
+		then
+		WEAPON_DRBAG <- chara .weapona@ = if 
+			<- chara .stackeda@ 1 2 rnd + <- chara .stackeda!
+			<- chara .stackeda@ 10 > if 10 <- chara .stackeda! then
+			WEAPON_DRBAG <- chara .weapon_nodropa!
+		then
+	then;
+;
+
+: .urpoof 0 360 frnd args( angle )
+	dup	sfx{ thump 0.2 fx .s! 500 fx .r! 100 fx .filt! 0.95 fx .q! 0.5 pitch! .adjust-vol }
+
+	.pos3 6 for
+		particle{ new 3dup pos3!
+			particles32_base_id 3 + spriteid!
+			-1 *
+			0.25 1 frnd over * 8 * pos.x@ + pos.x!
+			-1 1 frnd 8 * pos.y@ + pos.y!
+			-0.25 -0.5 frnd vel.z!
+			0.99 grow!
+			0.9 1.1 frnd scale!
+			5 fade_in!
+			15 fade_out!
+			90 0 15 rnd + ticks!
+			1 clr.r!
+			1 clr.g!
+			1 clr.b!
+			0.25 -0.25 frnd vel.x!
+			i 2 * wait!
+		}
+	next
+	3drop
+;
+
+: .srpoof 0 360 frnd args( angle )
+	dup	sfx{ thump 0.2 fx .s! 500 fx .r! 100 fx .filt! 0.95 fx .q! 0.5 pitch! .adjust-vol }
+
+	.pos3 6 for
+		particle{ new 3dup pos3!
+			particles32_base_id 3 + spriteid!
+			-1 *
+			0.25 1 frnd over * 8 * pos.x@ + pos.x!
+			-1 1 frnd 8 * pos.y@ + pos.y!
+			-0.25 -0.5 frnd vel.z!
+			0.99 grow!
+			0.9 1.1 frnd scale!
+			5 fade_in!
+			15 fade_out!
+			90 0 15 rnd + ticks!
+			0.75 clr.r!
+			0.66 clr.g!
+			1 clr.b!
+			0.25 -0.25 frnd vel.x!
+			i 2 * wait!
+		}
+	next
+	3drop
+;
+
+: .ssrpoof 0 360 frnd args( angle )
+	dup	sfx{ thump 0.2 fx .s! 500 fx .r! 100 fx .filt! 0.95 fx .q! 0.5 pitch! .adjust-vol }
+
+	.pos3 6 for
+		particle{ new 3dup pos3!
+			particles32_base_id 3 + spriteid!
+			-1 *
+			0.25 1 frnd over * 8 * pos.x@ + pos.x!
+			-1 1 frnd 8 * pos.y@ + pos.y!
+			-0.25 -0.5 frnd vel.z!
+			0.99 grow!
+			0.9 1.1 frnd scale!
+			5 fade_in!
+			15 fade_out!
+			90 0 15 rnd + ticks!
+			1 clr.r!
+			1 clr.g!
+			0.65 clr.b!
+			0.25 -0.25 frnd vel.x!
+			i 2 * wait!
+		}
+	next
+	3drop
+;
+
+: .sssrpoof 0 360 frnd args( angle )
+	dup	sfx{ thump 0.2 fx .s! 500 fx .r! 100 fx .filt! 0.95 fx .q! 0.5 pitch! .adjust-vol }
+
+	.pos3 6 for
+		particle{ new 3dup pos3!
+			particles32_base_id 3 + spriteid!
+			-1 *
+			0.25 1 frnd over * 8 * pos.x@ + pos.x!
+			-1 1 frnd 8 * pos.y@ + pos.y!
+			-0.25 -0.5 frnd vel.z!
+			0.99 grow!
+			0.9 1.1 frnd scale!
+			5 fade_in!
+			15 fade_out!
+			90 0 15 rnd + ticks!
+			1 clr.r!
+			0.75 clr.g!
+			0.15 clr.b!
+			0.25 -0.25 frnd vel.x!
+			i 2 * wait!
+		}
+	next
+	3drop
+;
+
+9999 constant MRFZ_COOLDOWN
+
+: ur-thing-events args( me teid )
+	<- teid THING_EVENT_AI_ASSESS  = if
+			<- me .anim.counter@ if exit then
+		60 MRFZ_COOLDOWN * <- me .anim.counter!
+	<- me mission{ .urpoof }
+	then;
+	<- teid THING_EVENT_DIED = if 1 <- me .unseen! then;
+;
+
+: ur-main-events ( teid ) args( chara eventid )
+	<- eventid MAIN_EVENT_DRIVING_START = if 0 <- chara .party! then;
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+	<- chara .thing@ swap ( teid ) ur-thing-events
+;
+
+: sr-thing-events args( me teid )
+	<- teid THING_EVENT_AI_ASSESS  = if
+			<- me .anim.counter@ if exit then
+		60 MRFZ_COOLDOWN * <- me .anim.counter!
+	<- me mission{ .srpoof }
+	then;
+	<- teid THING_EVENT_DIED = if 1 <- me .unseen! then;
+;
+
+: sr-main-events ( teid ) args( chara eventid )
+	<- eventid MAIN_EVENT_DRIVING_START = if 0 <- chara .party! then;
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+	<- chara .thing@ swap ( teid ) sr-thing-events
+;
+
+: ssr-thing-events args( me teid )
+	<- teid THING_EVENT_AI_ASSESS  = if
+			<- me .anim.counter@ if exit then
+		60 MRFZ_COOLDOWN * <- me .anim.counter!
+	<- me mission{ .ssrpoof }
+	then;
+	<- teid THING_EVENT_DIED = if 1 <- me .unseen! then;
+;
+
+: ssr-main-events ( teid ) args( chara eventid )
+	<- eventid MAIN_EVENT_DRIVING_START = if 0 <- chara .party! then;
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+	<- chara .thing@ swap ( teid ) ssr-thing-events
+;
+
+: sssr-thing-events args( me teid )
+	<- teid THING_EVENT_AI_ASSESS  = if
+			<- me .anim.counter@ if exit then
+		60 MRFZ_COOLDOWN * <- me .anim.counter!
+	<- me mission{ .sssrpoof }
+	then;
+	<- teid THING_EVENT_DIED = if 1 <- me .unseen! then;
+;
+
+: sssr-main-events ( teid ) args( chara eventid )
+	<- eventid MAIN_EVENT_DRIVING_START = if 0 <- chara .party! then;
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+	<- chara .thing@ swap ( teid ) sssr-thing-events
+;
+
+
+
+
+: mrfzchar-thing-events args( me teid )
+	<- teid THING_EVENT_TIMER = if
+	then;
+	<- teid THING_EVENT_DIED = if 1 <- me .unseen! then;
+
+;
+
+: mrfzchar-main-events ( teid ) args( chara eventid )
+	<- eventid MAIN_EVENT_DRIVING_START = if 0 <- chara .party! then;
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+	<- chara .thing@ swap ( teid ) mrfzchar-thing-events
+;
+
+
+: .mrfzshared dup .thing@ args( st health chara me )
+	6 <- chara .shooting! <- chara .notake
+    5 <- chara .fitness!	
+	5 <- chara .strength!
+	<- chara .notake 
+	<- chara .nopickups
+	<- st <- chara .specialtype! <- health <- chara .vitality! <- health <- chara .health!
+	1 <- chara .carrying.slot_count!
+	60 300 330 rnd * <- me .timer!
+
+
+
+	90 rndsign * <- me .move_angle!
+
+	1 <- me .ai.threat_mode!
+	0 <- chara .ai.attack_level!
+
+	0 <- me .flammability!
+	1 <- me .subtypeid! // For non-human damage effects
+
+	0 <- chara .ai.react_min!
+	0 <- chara .ai.react_max!
+
+	0 <- chara .ai.assess_min!
+	0 <- chara .ai.assess_max!
+
+	160 <- chara .ai.shoot_dist!
+
+	0.002 <- chara .ai.wander_chance!
+	0 <- chara .ai.threat_threshold!
+	1 <- chara .ai.threat_respond_chance!
+	0 <- chara .ai.threat_relax_chance!
+	10 <- chara .ai.flee_dist!
+	1 <- chara .ai.flock_dist!
+
+	weapondef{ ' TURRET-OP } <- me .user_word!
+
+;
+
+: mrfzchar-common args( chara timer )
+	6 <- chara .loyalty!
+	<- timer <- chara .thing@ .timer!
+
+;
+
+: mrfzchar-common-2min 60 120 138 rnd * mrfzchar-common ;
+: mrfzchar-common-5min 60 300 330 rnd * mrfzchar-common ;
+
+
+: .xhlify args( chara )
+	171 3 <- chara .mrfzshared
+	WEAPON_FIERY <- chara .weapona!
+    50 <- chara .stackeda!	
+	1 <- chara .weapon_nodropa!
+	' sssr-main-events <- chara .main_events!
+;
+
+: .amyify args( chara )
+	166 3 <- chara .mrfzshared
+	' mrfzchar-main-events <- chara .main_events!
+	WEAPON_DONKEY <- chara .weapona!
+    500 <- chara .stackeda!	
+	1 <- chara .weapon_nodropa!
+	<- chara .party-familiar
+
+;
+
+: .axify args( chara )
+	168 3 <- chara .mrfzshared
+	WEAPON_AIRWATER <- chara .weapona!
+	WEAPON_SPAXE <- chara .weapon_default!
+	1 <- chara .weapon_nodropa!
+	' sr-main-events <- chara .main_events!
+;
+
+: .flify args( chara )
+	150 3 <- chara .mrfzshared
+	WEAPON_CSMT1 <- chara .weapona!
+	WEAPON_CSMT2 <- chara .weapon_default!
+	1 <- chara .weapon_nodropa!
+	0 <- chara .ai.wander_chance!
+	0 <- chara .ai.threat_threshold!
+	0 <- chara .ai.threat_respond_chance!
+	0 <- chara .ai.threat_relax_chance!
+	0 <- chara .ai.flee_dist!
+	0 <- chara .ai.flock_dist!
+	50 mass! 
+	' ssr-main-events <- chara .main_events!
+;
+
+: .ccdyify args( chara )
+	169 3 <- chara .mrfzshared
+	WEAPON_CROSSBOW <- chara .weapona!
+    80 <- chara .stackeda!	
+ 	1 <- chara .weapon_nodropa!
+	' ur-main-events <- chara .main_events!
+
+;
+
+: .ntsify args( chara )
+	167 3 <- chara .mrfzshared
+	WEAPON_WKDGUN <- chara .weapona!
+    80 <- chara .stackeda!	
+	1 <- chara .weapon_nodropa!
+	' sssr-main-events <- chara .main_events!
+;
+
+: .yhify args( chara )
+	170 3 <- chara .mrfzshared
+	WEAPON_CRSWORD <- chara .weapona!
+	1 <- chara .weapon_nodropa!
+	' sssr-main-events <- chara .main_events!
+;
+
+: .skdify args( chara )
+        174 3 <- chara .mrfzshared
+        WEAPON_STIRUP <- chara .weapona!
+        1 <- chara .weapon_nodropa!
+	' sssr-main-events <- chara .main_events!
+;
+
+: .tjnify args( chara )
+        191 3 <- chara .mrfzshared
+        WEAPON_QIZI <- chara .weapona!
+		<- chara .noattack
+		1 lt .unseen!
+		1 <- chara .stackeda!
+        1 <- chara .weapon_nodropa!
+	' sr-main-events <- chara .main_events!
+;
+
+: .monsterify args( chara )
+        149 3 <- chara .mrfzshared
+	    1 <- chara .specialmode!
+        WEAPON_MONSTER1 <- chara .weapona!
+	    WEAPON_MONSTER2 <- chara .weapon_default!
+        1 <- chara .weapon_nodropa!
+	    8 <- chara .floatheight!
+	    3 <- chara .floatval!
+		0.7 <- chara .scale.body.x!
+	    0.7 <- chara .scale.body.y!
+	    0.7 <- chara .scale.头。.x!
+	    0.7 <- chara .scale.头。.y!
+	    0 <- chara .ai.wander_chance!
+	' sssr-main-events <- chara .main_events!
+;
+
+: .kexify args( chara )
+        192 3 <- chara .mrfzshared
+        WEAPON_MONSTER <- chara .weapona!
+		WEAPON_HEALCLAW <- chara .weapon_default!
+        1 <- chara .weapon_nodropa!
+	    0 <- chara .ai.wander_chance!
+		' sssr-main-events <- chara .main_events!
+;
+
+: .xcaify args( chara )
+        194 3 <- chara .mrfzshared
+		2 <- chara .carrying.slot_count!
+        WEAPON_XC1 <- chara .weapona!
+        1 <- chara .weapon_nodropa!
+		WEAPON_BUTT <- chara .weapon_default!
+		' ur-main-events <- chara .main_events!
+;
+
+: .xcbify args( chara )
+        195 3 <- chara .mrfzshared
+		2 <- chara .carrying.slot_count!
+        WEAPON_XC2 <- chara .weapona!
+        1 <- chara .weapon_nodropa!
+		WEAPON_BUTT <- chara .weapon_default!
+		' ur-main-events <- chara .main_events!
+;
+
+: .xccify args( chara )
+        196 3 <- chara .mrfzshared
+		2 <- chara .carrying.slot_count!
+        WEAPON_XC3 <- chara .weapona!
+        1 <- chara .weapon_nodropa!
+		WEAPON_BUTT <- chara .weapon_default!
+		' ur-main-events <- chara .main_events!
+;
+
+: .tjzwify args( chara )
+        197 3 <- chara .mrfzshared
+        WEAPON_TJZW <- chara .weapona!
+        1 <- chara .weapon_nodropa!
+		' sssr-main-events <- chara .main_events!
+;
+
+
+0 stack
+
+
+	0 stack
+
+    ' .flify shove
+	' .flify shove
+    ' .tjnify shove
+    ' .axify shove
+    ' .axify shove
+    ' .axify shove
+    ' .amyify shove
+    ' .amyify shove
+    ' .amyify shove
+	' .ccdyify shove
+	' .ccdyify shove
+	' .ccdyify shove
+	' .ccdyify shove
+	' .ccdyify shove
+	' .xcaify shove
+	' .xcaify shove
+	' .xcaify shove
+	' .xcaify shove
+	' .xcaify shove
+	' .xcbify shove
+	' .xcbify shove
+	' .xccify shove
+    ' .xccify shove
+	' .xccify shove
+	' .xccify shove
+	' .xccify shove
+	' .xhlify shove
+	' .yhify shove
+	' .ntsify shove
+	' .skdify shove
+	' .kexify shove
+	' .tjzwify shove
+
+
+
+value mrfz-picker-base
+mrfz-picker-base shuffles var mrfz-picker
+
+: .mrfzpicker mrfz-picker depths 0= if mrfz-picker-base shuffles to mrfz-picker then pops nip execute ;
+
+: .mrfzify args( chara )
+	<- chara .mrfzpicker 
+	<- chara mrfzchar-common-5min
+;
+
+: .rtdoctorify  args( chara )
+    "RT医生" <- chara .name!
+	165 <- chara .specialtype!
+	0 <- chara .female!
+	2 <- chara .shooting!
+	2 <- chara .fitness!
+	2 <- chara .strength!
+	5 <- chara .composure!	
+	6 <- chara .loyalty!
+	4 <- chara .wits!
+	5 <- chara .attitude!
+	2 <- chara .mechanical!
+	1 <- chara .medical!
+	"和某个家伙有些相似，但这是个完全原创的角色。" <- chara .job!
+	WEAPON_DRBAG <- chara .weapona!
+	10 <- chara .stackeda!	
+	"Fireproof" <- chara .trait!
+	<- chara statmod{ .fireproof }
+	WEAPON_DRBAG <- chara .weapon_nodropa!
+	' dota-main-events <- chara .main_events!
+;
+
+: wind-main-events ( teid ) args( chara eventid )
+	<- chara .party@ 0= if then;
+	 trunk-food 8 <  and 50 %chance if
+	<- eventid MAIN_EVENT_DRIVING_START = if beep
+	    4 trunk-food+
+	   then
+	then;
+;
+
+// 早苗
+
+: .windify  args( chara )
+    "东风谷早苗" <- chara .name!
+	136 <- chara .specialtype!
+	1 <- chara .female!
+	4 <- chara .shooting!
+	4 <- chara .fitness!
+	2 <- chara .strength!
+	2 <- chara .composure!	
+	3 <- chara .loyalty!
+	4 <- chara .wits!
+	4 <- chara .attitude!
+	2 <- chara .mechanical!
+	2 <- chara .medical!
+	1 STAT_DEXTERITY <- chara .bonus+
+	"和某个家伙有些相似，但这是个完全原创的角色。" <- chara .job!
+	WEAPON_GOHEI <- chara .weapona!
+    WEAPON_GOHEI <- chara .weapon_nodropa!
+	' wind-main-events <- chara .main_events!
+;
+
+// 鱼
+
+: .fishify  args( chara )
+    "鱼" <- chara .name!
+	198 <- chara .specialtype!
+	3 <- chara .shooting!
+	4 <- chara .fitness!
+	3 <- chara .strength!
+	3 <- chara .composure!	
+	6 <- chara .loyalty!
+	3 <- chara .wits!
+	2 <- chara .attitude!
+	3 <- chara .mechanical!
+	2 <- chara .medical!
+	2 <- chara .carrying.slot_count!
+	"和某个家伙有些相似，但这是个完全原创的角色。" <- chara .job!
+	WEAPON_GUITAR <- chara .weapona! 
+    WEAPON_ROLLS <- chara .weapon_nodropb!
+    WEAPON_ROLLS <- chara .weaponb!
+	statmod{ MOD_SWAP_ATTACK <- chara .setmod }
+;
+
+// 恋
+
+defer wakelian
+defer sleeplian
+
+: lian-thing-events args( me teid )
+
+	<- me .character@ .dead? if then;
+	
+	<- teid THING_EVENT_TIMER = if
+		<- me .character@ .specialtype@ 163 <> if then;
+		<- me .character@ sleeplian
+		1 <- me .unseen!
+	    1 <- me .no_hit!
+		RED ". . ." .. <- me .yellmsglong
+	then;
+	
+	<- teid THING_EVENT_TIMER = if
+	    1 <- me .weapon_nodropa!
+	then;
+
+	<- teid THING_EVENT_PUSH = if
+		<- me .character@ .specialtype@ 162 <> if then;
+		1 <- me .unseen!
+	    1 <- me .no_hit!
+		// TODO: Drop weapons & set slot count to 1?
+	then;
+	
+	<- teid THING_EVENT_THROW = if
+		<- me .character@ .specialtype@ 162 <> if then;
+		0 <- me .unseen!
+	    0 <- me .no_hit!
+		<- me .character@ wakelian
+		RED "就在你身后！" .. <- me .yellmsglong
+		60 20 * <- me .timer! // 7 seconds, formerly 13
+		// TODO: Drop weapons & set slot count to 1?
+	then;
+;
+
+: lian-main-events ( teid ) args( chara eventid )
+
+	<- eventid MAIN_EVENT_MISSION_START = if <- chara sleeplian then; // In case we're a bat
+	<- eventid MAIN_EVENT_DRIVING_START = if <- chara sleeplian 
+	team-count 2 < if
+	0 <- chara .morale!
+	then
+	then; // In case we're a bat
+
+
+	<- chara .thing@ swap ( teid ) lian-thing-events
+;
+
+: .lianify  args( chara )
+    "古明地恋" <- chara .name!
+	162 <- chara .specialtype!
+	3 <- chara .shooting!
+	4 <- chara .fitness!
+	3 <- chara .strength!
+	3 <- chara .composure!	
+	6 <- chara .loyalty!
+	3 <- chara .wits!
+	2 <- chara .attitude!
+	3 <- chara .mechanical!
+	2 <- chara .medical!
+	2 <- chara .carrying.slot_count!
+	"和某个家伙有些相似，但这是个完全原创的角色。" <- chara .job!
+	1 <- chara .carrying.slot_count!	
+	<- chara .nocarry 
+	<- chara .notake 
+	<- chara .nopickups
+	1 <- chara .atkspecial
+	WEAPON_PHONEA <- chara .weapona!
+	1 <- chara  .stackeda!
+	1 <- chara .weapon_nodropa!
+	1 <- chara .swapspecial
+	statmod{ MOD_SWAP_ATTACK <- chara .setmod }
+	' lian-main-events <- chara .main_events!
+	50 %chance if  then;
+	WEAPON_PHONEB <- chara .weapona!
+	1 <- chara .weapon_nodropa!
+	drop
+;
+last to sleeplian
+
+: .gmdlify
+	163 over .specialtype!
+	2 over .carrying.slot_count!	
+	WEAPON_HEART over .weapona! 100 over .stackeda!
+	1 over .weapon_nodropa!
+	WEAPON_GMDL over .weaponb!
+	1 over .weapon_nodropb!
+	0 over .swapspecial
+
+	drop
+;
+: .wakegmdlify
+	dup .gmdlify
+	drop
+;
+last to wakelian
+
+// 妹红
+
+: mk-death-handler dup .thing@ args( chara thing )
+	// Don't die!
+	3 <- chara .health!
+	6 <- chara .vitality!
+	1 <- thing .hitpoints!
+	-1 STAT_MORALE <- chara .bonus+
+	"我死不了！！！" <- thing statmod{ .yellmsglong }
+;
+
+: mk-main-events args( chara eventid )
+
+	<- eventid MAIN_EVENT_MISSION_CHARACTER_THING_EVENT <> if then;
+
+	// Thing events
+	( teid )
+
+	THING_EVENT_DIED ?( <- chara mk-death-handler );
+
+;
+
+: .mokouify args( chara )
+	149 <- chara .specialtype!
+	"藤原妹红" <- chara .name!
+	0 <- chara .female!
+	3 <- chara .shooting!
+	5 <- chara .fitness!
+	5 <- chara .strength!
+	5 <- chara .composure!	
+	3 <- chara .loyalty!
+	3 <- chara .wits!
+	5 <- chara .attitude!
+	0 <- chara .mechanical!
+	3 <- chara .medical!
+	6 <- chara .vitality!
+	6 <- chara .health!
+	"完全不死。" <- chara .job!
+	WEAPON_FLAME-MK-B <- chara .weapona!
+	WEAPON_FLAME-MK-1 <- chara .weaponb!
+	1 STAT_MORALE <- chara .bonus+
+	
+	' mk-main-events <- chara .main_events!
+	1 <- chara .weapon_nodropa!
+	1 <- chara .weapon_nodropb!
+	
+	statmod{ MOD_SWAP_ATTACK <- chara .setmod }
+;
+
+
+: new-tempchar new-npc 30 lt .fade! lt .character@ ;
+
+:noname new-tempchar .毛发人ify
+; weapondef{ last to spawn-a-毛发人 }
+
+:noname new-tempchar .mrfzify
+; weapondef{ last to spawn-a-mrfz }
+
+:noname new-tempchar .monsterify
+; weapondef{ last to spawn-a-monster }
+
+:noname new-tempchar .古鱼ify
+; weapondef{ last to spawn-a-古鱼 }
+
+:noname new-tempchar .frogify
+; weapondef{ last to spawn-a-frog }
+
+
+
+
+// Common
+
+0 stack
+
+    ' .bayunzi shove
+    ' .keikiify shove
+    ' .omg shove
+    ' .cirnoify shove
+    ' .tenshi shove
+    ' .cmq shove
+    ' .ranify shove
+	' .alice shove
+	' .hetong shove
+	' .wen shove
+	' .xiaoding shove
+	' .yijiu shove
+	' .crimsonify shove
+	' .wolfify shove
+	' .mikoify shove
+	' .magusify shove
+	' .lianify shove
+	' .alchemistify shove
+	' .windify shove
+	' .oniify shove
+	' .gardenerify shove
+	' .zoufangzi shove
+	' .mdl shove
+	' .mokouify shove
+	' .qinglan shove
+
+value touhou-picker-base
+touhou-picker-base shuffles var touhou-picker
+
+: .touhoupicker touhou-picker depths 0= if touhou-picker-base shuffles to touhou-picker then pops nip execute ;
+
+: .touhouify args( chara )
+	<- chara .touhoupicker 
+;

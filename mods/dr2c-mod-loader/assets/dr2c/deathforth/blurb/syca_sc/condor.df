@@ -1,0 +1,61 @@
+	: CONDOR-oneline1 "colon-def.11537029145065080977" i18n.id! "STEPPPPPP RIGHT UP or don't, I don't care. It's not like its a big deal..." 0 i18n.strlit! ;
+	: CONDOR-oneline2 "colon-def.724925865107963822" i18n.id! "A CRACK OF THE WHIP SHALL MAKE THE BANDIT QUIT!" 0 i18n.strlit! ;
+	: CONDOR-oneline3 "colon-def.206752074468010201" i18n.id! "These RAPSCALLIONS do not know DISCIPLINE as I do." 0 i18n.strlit! ;
+	: CONDOR-oneline4 "colon-def.8183689944868192231" i18n.id! "Don't worry, I know I'm better than you." 0 i18n.strlit! ;
+	: CONDOR-oneline5 "colon-def.2586169127272533482" i18n.id! "BY JOVE I need the loo." 0 i18n.strlit! ;
+	: CONDOR-oneline6 "colon-def.11044111472701061817" i18n.id! "AND THE CONFECTIONARY STAND shall be open in approximately NEVER." 0 i18n.strlit! ;
+	: CONDOR-oneline7 "colon-def.2710818097139983015" i18n.id! "I'm so tired of performing all the time." 0 i18n.strlit! ;
+	: CONDOR-oneline8 "colon-def.13452210305799440508" i18n.id! "'The show must go on'...to heck with the damn show." 0 i18n.strlit! ;
+	: CONDOR-oneline9 "colon-def.2127400148050165310" i18n.id! "Blast, Spidey's spoiled the seat again." 0 i18n.strlit! ;
+	: CONDOR-oneline10 "colon-def.5328592333300221615" i18n.id! "The world seems so bent on pulling itself apart." 0 i18n.strlit! ;
+	: CONDOR-oneline11 "colon-def.4859225238466822402" i18n.id! "AND FOR MY NEXT TRICK...HANDLESS DRIVING" 0 i18n.strlit! ;
+	: CONDOR-oneline12 "colon-def.12004980704832734062" i18n.id! "AND FOR OUR FIRST ACT...BREAKING THE SPEED LIMIT" 0 i18n.strlit! ;
+	: CONDOR-oneline13 "colon-def.1185762569210694678" i18n.id! "PLEASE WELCOME TO THE STAGE...CRIPPLING SADNESS!" 0 i18n.strlit! ;
+	: CONDOR-oneline14 "colon-def.10348066741345030009" i18n.id! "At least the audiences are larger. A bit more dead than usual though." 0 i18n.strlit! ;
+	: CONDOR-oneline15 "colon-def.5371495613573142532" i18n.id! "Spidey's got a good taste for zombie. Which is great, since he won't eat me." 0 i18n.strlit! ;
+	: CONDOR-oneline16 "colon-def.15971016104559981860" i18n.id! "Wonder if I can whip zombies from the car..." 0 i18n.strlit! ;
+	: CONDOR-oneline17 "colon-def.4657239677232918596" i18n.id! "The plight of our audience is ours." 0 i18n.strlit! ;
+	: CONDOR-oneline18 "colon-def.698405307973100034" i18n.id! "A smidge of makeup might help. Also: showering." 0 i18n.strlit! ;
+	: CONDOR-oneline19 "colon-def.2773030888529515488" i18n.id! "Rather makes me miss my dress collection." 0 i18n.strlit! ;
+	: CONDOR-oneline20 "colon-def.4770782759380198764" i18n.id! "Cigarette? Just kidding, smoking is BANNED in my circus." 0 i18n.strlit! ;
+	: CONDOR-oneline21 "colon-def.13705551640079755699" i18n.id! "I feel so tired...like I could sleep a million years, and still not be rested." 0 i18n.strlit! ;
+
+	deck-new
+		card: CONDOR-oneline1
+		card: CONDOR-oneline2
+		card: CONDOR-oneline3
+		card: CONDOR-oneline4
+		card: CONDOR-oneline5
+		card: CONDOR-oneline6
+		card: CONDOR-oneline7
+		card: CONDOR-oneline8
+		card: CONDOR-oneline9
+		card: CONDOR-oneline10
+		card: CONDOR-oneline11
+		card: CONDOR-oneline12
+		card: CONDOR-oneline13
+		card: CONDOR-oneline14
+		card: CONDOR-oneline15
+		card: CONDOR-oneline16
+		card: CONDOR-oneline17
+		card: CONDOR-oneline18
+		card: CONDOR-oneline19
+		card: CONDOR-oneline20
+		card: CONDOR-oneline21
+	constant CONDOR-ONELINERS
+	CONDOR-ONELINERS var CONDOR-oneliners
+	CONDOR-ONELINERS shuffles to CONDOR-oneliners
+
+: CONDOR-oneliner
+	CONDOR-oneliners depths 0= if CONDOR-ONELINERS shuffles to CONDOR-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	21 cards: CONDOR-oneliner
+
+	constant BLURB-CONDOR-DECK
+	BLURB-CONDOR-DECK var blurb-CONDOR-deck
+	BLURB-CONDOR-DECK shuffles to blurb-CONDOR-deck

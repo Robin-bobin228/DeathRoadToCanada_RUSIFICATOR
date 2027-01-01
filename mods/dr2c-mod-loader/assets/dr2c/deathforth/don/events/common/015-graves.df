@@ -1,0 +1,85 @@
+cyoa{ road{ 
+
+(*
+------------------------------------------------------------------------------------------------------------------------
+	015 - "Three Graves" - Don Thacker
+	The group passes through an abandoned graveyard emptied but for three undesturbed graves. 
+	There's only time enough to search one.
+------------------------------------------------------------------------------------------------------------------------
+*)
+
+	cyoa-choice: don-common-graves-digup1
+		image-three-graves
+		($ "text-block.9580208925698723798" i18n.id! Thegroup 0 i18n.arg! .. " finds a collection of love letters from a soldier to his pining sweetheart. They are really touching!" 0 i18n.strlit! $) i18n.fmt  cyoa-text!
+		($ "text-block.12576995421768572259" i18n.id! "There's also a box full of canned herring and a box of stale candies wrapped in a golden bow." 0 i18n.strlit! $) i18n.fmt +crtext
+			10 trunk-food+ goodfx
+			morale2+all
+	;
+	
+	cyoa-choice: don-common-graves-digup2
+		someone choosechar
+		image-three-graves
+		($ "text-block.12668640155887954023" i18n.id! Thegroup 0 i18n.arg! .. " digs and digs and finds nothing of interest at all. What a waste of time." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		solo if
+		($ "text-block.9350574258762411733" i18n.id! "However, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " finds a big pack full of " 1 i18n.strlit! .. "medical supplies" 2 i18n.strlit! pbold .. " in a nearby outbuilding!" 3 i18n.strlit! $) i18n.fmt +crtext
+			9 trunk-medical+ goodfx
+		else
+		($ "text-block.1247690657608859558" i18n.id! "While everyone else was digging, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " found a gas can under some leaves, next to a " 1 i18n.strlit! .. "pile of skulls" 2 i18n.strlit! rbold .. "." 3 i18n.strlit! $) i18n.fmt +crtext
+			50 70 rnd trunk-gas+ goodfx
+		then
+		morale++all
+	;
+	
+	cyoa-choice: don-common-graves-digup3
+		image-three-graves
+		($ "text-block.1063736345183812320" i18n.id! Thegroup 0 i18n.arg! .. " digs up an oaken coffin with rivet brass handles and a plaque with the sentiment " 0 i18n.strlit! $) i18n.fmt cyoa-text!	
+		($ "text-block.2877795234460062664" i18n.id! "THERE'S NO FATE BUT WHAT YOU MAKE " 0 i18n.strlit! rbold $) i18n.fmt +text
+		($ "text-block.10195137180487016950" i18n.id! "engraved into it. The coffin is heavy but opens easily.
+		It's filled with " 0 i18n.strlit! .. "GUNS" 1 i18n.strlit! pbold .. ". A ton of " 2 i18n.strlit! .. "GUNS" 3 i18n.strlit! pbold .. "." 4 i18n.strlit! $) i18n.fmt +text goodfx
+		80 %chance if 
+			3 WEAPON_PISTOL trunk.weapon+
+			($ "text-block.13432590083550775089" i18n.id! "GOT 3 PISTOLS, " 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		else
+			2 WEAPON_DOLT trunk.weapon+
+			($ "text-block.5231089686732914100" i18n.id! "GOT 2 REVOLVERS, " 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		then
+		80 %chance if
+			2 WEAPON_SHOTGUN trunk.weapon+
+			($ "text-block.2081834029583916241" i18n.id! "2 SHOTGUNS" 0 i18n.strlit! rbold $) i18n.fmt +text
+		else
+			1 WEAPON_AUTOSHOT trunk.weapon+
+			($ "text-block.18232043379911976662" i18n.id! "AN AUTOSHOTGUN" 0 i18n.strlit! fbold $) i18n.fmt +text
+		then
+		($ "text-block.3384306244140706043" i18n.id! ", " 0 i18n.strlit! rbold $) i18n.fmt +text
+		80 %chance if
+			2 WEAPON_HUNTING trunk.weapon+
+			($ "text-block.16926617525133183266" i18n.id! "AND 2 HUNTING RIFLES!" 0 i18n.strlit! rbold $) i18n.fmt +text
+		else
+			80 %chance if
+				1 WEAPON_AK47 trunk.weapon+
+				($ "text-block.3776514552252664337" i18n.id! "AND AN ASSAULT RIFLE!" 0 i18n.strlit! fbold $) i18n.fmt +text
+			else
+				1 WEAPON_MINIGUN trunk.weapon+
+				($ "text-block.16352495807022262442" i18n.id! "AND A MINIGUN!!!" 0 i18n.strlit! fbold $) i18n.fmt +text
+			then
+		then		
+	;
+				
+	cyoa-choice: don-common-graves-screwthat
+		image-three-graves
+		($ "text-block.10620490724454600990" i18n.id! Thegroup 0 i18n.arg! .. " decides that maybe digging up graves during the " 0 i18n.strlit! .. "zombie apocalypse" 1 i18n.strlit! rbold .. " isn't the brightest idea and chooses instead to " 2 i18n.strlit! .. "GET A MOVE ON" 3 i18n.strlit! pbold .. "." 4 i18n.strlit! $) i18n.fmt cyoa-text!
+	;
+
+	cyoa: don-common-graves
+		image-three-graves
+		"cyoa-title.12818215155521950803" i18n.id! "Three Graves" 0 i18n.strlit! i18n.id@ cyoa-title! 
+		($ "text-block.5549517089203846375" i18n.id! Thegroup 0 i18n.arg! .. " passes through a graveyard. Nearly every grave has been dug up, most from the inside out. " 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	 	($ "text-block.13808112267200295481" i18n.id! "There are three graves, in a row, undisturbed with the names " 0 i18n.strlit! .. "--GRID" 1 i18n.strlit! pbold .. ", " 2 i18n.strlit! .. "NICHOLAS" 3 i18n.strlit! pbold .. " and " 4 i18n.strlit! .. "LUI--" 5 i18n.strlit! pbold .. ". " 6 i18n.strlit! $) i18n.fmt +crtext
+	 	// ($ "text-block.3815994630989056237" i18n.id! Thegroup 0 i18n.arg! .. " only has time to dig up one grave." 0 i18n.strlit! $) i18n.fmt +text
+
+		choice( "choice-block.7202542879234256801" i18n.id! "Dig up --GRID" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-graves-digup1
+		choice( "choice-block.16437281126930279328" i18n.id! "Dig up NICHOLAS" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-graves-digup2
+		choice( "choice-block.12220380277736182751" i18n.id! "Dig up LUI--" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-graves-digup3
+		choice( "choice-block.15489298383890063337" i18n.id! "Leave them be!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-graves-screwthat
+	;
+} }

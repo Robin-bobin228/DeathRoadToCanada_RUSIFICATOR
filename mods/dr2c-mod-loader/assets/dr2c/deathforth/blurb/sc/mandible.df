@@ -1,0 +1,142 @@
+	
+	
+	: SPEEDB-oneline1 "colon-def.13603417616834293928" i18n.id! "#CAR IS SLOW I AM FAST#" 0 i18n.strlit! ;
+	: SPEEDB-oneline2 "colon-def.2782218861981132274" i18n.id! "#2 SLOW#" 0 i18n.strlit! ;
+	: SPEEDB-oneline3 "colon-def.15162573104410528849" i18n.id! "#HONK HONK#" 0 i18n.strlit! ;
+	: SPEEDB-oneline4 "colon-def.6214030944967734054" i18n.id! "#VROOM#" 0 i18n.strlit! ;
+	: SPEEDB-oneline5 "colon-def.18262266436784671253" i18n.id! "#NEED 4 SPEED#" 0 i18n.strlit! ;
+	: SPEEDB-oneline6 "colon-def.12364519197225817334" i18n.id! "#GOTTA GO FAST#" 0 i18n.strlit! ;
+
+	deck-new
+		card: SPEEDB-oneline1
+		card: SPEEDB-oneline2
+		card: SPEEDB-oneline3
+		card: SPEEDB-oneline4
+		card: SPEEDB-oneline5
+		card: SPEEDB-oneline6
+	constant SPEEDB-ONELINERS
+	SPEEDB-ONELINERS var speedb-oneliners
+	SPEEDB-ONELINERS shuffles to speedb-oneliners
+
+: speedb-oneliner
+	speedb-oneliners depths 0= if SPEEDB-ONELINERS shuffles to speedb-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	6 cards: speedb-oneliner
+
+	constant BLURB-SPEEDB-DECK
+	BLURB-SPEEDB-DECK var blurb-speedb-deck
+	BLURB-SPEEDB-DECK shuffles to blurb-speedb-deck
+	
+	
+	
+	: PUNCHB-oneline1 "colon-def.6068122322182638697" i18n.id! "#MUST PUNCH#" 0 i18n.strlit! ;
+	: PUNCHB-oneline2 "colon-def.7170852386242201001" i18n.id! "#EXECUTE PUNCH DIRECTIVES#" 0 i18n.strlit! ;
+	: PUNCHB-oneline3 "colon-def.4198099820056094039" i18n.id! "#LIVE LOVE PUNCH#" 0 i18n.strlit! ;
+	: PUNCHB-oneline4 "colon-def.13302587297574254384" i18n.id! "#TIME 2 PUNCH#" 0 i18n.strlit! ;
+	: PUNCHB-oneline5 "colon-def.1573926716933985601" i18n.id! "#HUNCHIN FOR A PUNCHIN#" 0 i18n.strlit! ;
+	: PUNCHB-oneline6 "colon-def.15549002592233637579" i18n.id! "#PUNCH PUNCH PUNCH#" 0 i18n.strlit! ;
+
+	deck-new
+		card: PUNCHB-oneline1
+		card: PUNCHB-oneline2
+		card: PUNCHB-oneline3
+		card: PUNCHB-oneline4
+		card: PUNCHB-oneline5
+		card: PUNCHB-oneline6
+	constant PUNCHB-ONELINERS
+	PUNCHB-ONELINERS var punchb-oneliners
+	PUNCHB-ONELINERS shuffles to punchb-oneliners
+
+: punchb-oneliner
+	punchb-oneliners depths 0= if PUNCHB-ONELINERS shuffles to punchb-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	6 cards: punchb-oneliner
+
+	constant BLURB-PUNCHB-DECK
+	BLURB-PUNCHB-DECK var blurb-punchb-deck
+	BLURB-PUNCHB-DECK shuffles to blurb-punchb-deck
+	
+	
+	
+	: JACKHAM-oneline1 "colon-def.5716562125712205826" i18n.id! "I'm on break!" 0 i18n.strlit! ;
+	: JACKHAM-oneline2 "colon-def.3330228021749654960" i18n.id! "Still on break here." 0 i18n.strlit! ;
+	: JACKHAM-oneline3 "colon-def.9508114120776876953" i18n.id! "We were working on fixing the roads, but..." 0 i18n.strlit! ;
+	: JACKHAM-oneline4 "colon-def.1711177068218442952" i18n.id! "Construction? More like funstruction." 0 i18n.strlit! ;
+	: JACKHAM-oneline5 "colon-def.10137555925757238586" i18n.id! "It's a living." 0 i18n.strlit! ;
+	: JACKHAM-oneline6 "colon-def.7333805741356935576" i18n.id! "We should just get a bulldozer for these zombies." 0 i18n.strlit! ;
+	: JACKHAM-oneline7 "colon-def.416418087962725587" i18n.id! "Maybe there's a way to tape a chainsaw to my jackhammer?" 0 i18n.strlit! ;
+	: JACKHAM-oneline8 "colon-def.16276540340690081181" i18n.id! "A jackhammer is a chainsaw's dad, when you think about it." 0 i18n.strlit! ;
+
+	deck-new
+		card: JACKHAM-oneline1
+		card: JACKHAM-oneline2
+		card: JACKHAM-oneline3
+		card: JACKHAM-oneline4
+		card: JACKHAM-oneline5
+		card: JACKHAM-oneline6
+		card: JACKHAM-oneline7
+		card: JACKHAM-oneline8
+	constant JACKHAM-ONELINERS
+	JACKHAM-ONELINERS var jackham-oneliners
+	JACKHAM-ONELINERS shuffles to jackham-oneliners
+
+: jackham-oneliner
+	jackham-oneliners depths 0= if JACKHAM-ONELINERS shuffles to jackham-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	8 cards: jackham-oneliner
+
+	constant BLURB-JACKHAM-DECK
+	BLURB-JACKHAM-DECK var blurb-jackham-deck
+	BLURB-JACKHAM-DECK shuffles to blurb-jackham-deck
+	
+	
+	
+	: GOTH-oneline1 "colon-def.9536882451176230950" i18n.id! "Bela... Lugosi's... dead (undead undead)" 0 i18n.strlit! ;
+	: GOTH-oneline2 "colon-def.16268283174843819454" i18n.id! "I enjoy the bleak darkness of the zombocalypse." 0 i18n.strlit! ;
+	: GOTH-oneline3 "colon-def.4561162228421901892" i18n.id! "My favorite color: Grimdark Black." 0 i18n.strlit! ;
+	: GOTH-oneline4 "colon-def.17637234259012292193" i18n.id! "All of this is going straight into my dark poetry." 0 i18n.strlit! ;
+	: GOTH-oneline5 "colon-def.17266142404836788352" i18n.id! "This is exactly like my Tim Burton movies." 0 i18n.strlit! ;
+	: GOTH-oneline6 "colon-def.5044586090379398594" i18n.id! "It's hard to keep up on goth fashion with all the clothing stores destroyed." 0 i18n.strlit! ;
+	: GOTH-oneline7 "colon-def.4400573290300980615" i18n.id! "My second favorite color: Regular Black." 0 i18n.strlit! ;
+
+	deck-new
+		card: GOTH-oneline1
+		card: GOTH-oneline2
+		card: GOTH-oneline3
+		card: GOTH-oneline4
+		card: GOTH-oneline5
+		card: GOTH-oneline6
+		card: GOTH-oneline7
+	constant GOTH-ONELINERS
+	GOTH-ONELINERS var goth-oneliners
+	GOTH-ONELINERS shuffles to goth-oneliners
+
+: goth-oneliner
+	goth-oneliners depths 0= if GOTH-ONELINERS shuffles to goth-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	7 cards: goth-oneliner
+
+	constant BLURB-GOTH-DECK
+	BLURB-GOTH-DECK var blurb-goth-deck
+	BLURB-GOTH-DECK shuffles to blurb-goth-deck
+

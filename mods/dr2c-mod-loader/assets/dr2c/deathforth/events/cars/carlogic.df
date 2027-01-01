@@ -1,0 +1,329 @@
+// this is called after carstats.df
+events{ road{
+
+: car-lost-old
+	// 0 to car-working
+	0 vehicle.which!
+	walk-music
+	// temporary wear thingy
+	car-max-engine to car-engine
+	car-update-display
+	badfx
+	walk-day-pick
+	// OLD walk-day-chance
+;
+
+: car-boom
+	($ "汽车被毁了！
+		武器全部丢失！" rbold $) +cr +text
+	car-lost trunk.killer
+;
+
+: car-break
+	($ "汽车被毁！" rbold $) +cr +text
+	car-lost
+;
+
+: car-stolen
+	($ "车被偷了！" rbold $) +cr +text
+	car-lost
+;
+
+: car-abandon
+	($ "汽车被遗弃了！" rbold $) +cr +text
+	car-lost
+;
+
+: car-fullhealth
+	car-max-chassis to car-chassis
+;
+
+: car-fulltune
+	car-max-engine to car-engine
+;
+
+: car-gas+
+	trunk-gas+
+	trunk-gas 0 < if
+		0 LOOT_GAS trunk.loot!
+	then
+;
+
+: car-chassis+
+	' car-chassis +!
+	car-chassis car-max-chassis > if
+		car-fullhealth
+	then;
+	car-update-display
+	car-chassis 0 <= if
+		car-break
+	then
+;
+
+: car-armor+
+	dup ' car-max-chassis +!
+	dup car-chassis+
+	1 ' car-armor +!
+;
+
+: car-tune+
+	' car-engine +!
+	car-engine car-max-engine > if
+		car-fulltune
+	then
+;
+
+: car-megatune+
+	dup ' car-max-engine +!
+	dup car-tune+
+;
+
+: car-guzzle 10 car-mpg * car-armor + ;
+: guzzle-mpg
+	trunk-gas car-guzzle < if
+		trunk-gas
+	else
+		car-guzzle
+	then
+	"GUZZLE: " type dup print
+	-1 * trunk-gas+
+;
+
+// Logic for garage-choices
+
+: car-work-randnum
+	cchar .mechanical 7 < if 2 else 1.4 then // For over-max mechanical, get a tighter repair variance
+;
+
+: car-engine-rnd car-max-engine car-work-randnum / car-max-engine rnd ;
+: car-tune-rnd car-engine-rnd car-tune+ ;
+: car-tune-rnd-half car-engine-rnd 2 / car-tune+ ;
+
+: car-chassis-rnd car-max-chassis car-work-randnum / car-max-chassis rnd ;
+: car-weld-rnd car-chassis-rnd car-chassis+ ;
+: car-weld-rnd-half car-chassis-rnd 2 / car-chassis+ ;
+
+: mechanic-diff
+	cchar .mechanical car-repair -
+;
+: mechanic-silentrepair
+	mechanic-diff -1 > if car-tune-rnd car-weld-rnd else car-tune-rnd-half car-weld-rnd-half then
+;
+
+: mechanic-weldup // Combine with tuneup
+	mechanic-diff 1 > if
+		car-weld-rnd car-tune-rnd goodfx
+		($ cHe .. "很快就能熟练地修理汽车！" $)
+	then;
+	mechanic-diff -1 > if
+		car-weld-rnd car-tune-rnd
+		"修车只用了一天小部分的时间。"
+	then;
+	mechanic-diff -2 > if
+		car-weld-rnd-half car-tune-rnd-half
+		"修车用了将近一天，因为这很难。"
+	then;
+	($ cHe .. "不知道是什么" .. che .. "正在做，并浪费了一天的时间假装在车上工作。" $)
+;
+: mechanic-day?
+	mechanic-diff 2 < if
+		fullcamp
+	then
+;
+
+// Used to repair a car that's fully broken down
+: mechanic-repair? cchar .mechanical car-repair ;
+: mechanic-repair
+	car-engine-rnd to car-engine
+	1 ' car-repair +!
+;
+: car-tunecheck
+	mechanic-repair? > if
+		($ cname .. "很快就能把车修好！" $) +cr +text goodfx
+		mechanic-repair mechanicREV
+	then;
+	mechanic-repair? = if
+		mechanicroll if
+			($ cHe .. "不知怎么设法使汽车运转起来，但这需要一整天的时间。" $) +cr +text goodfx
+			cchar .mechanical@ 6 > if
+				($  "下次这辆车坏的时候，" .. cname .. "绝对无法修复。" rbold $) +crtext
+			else
+				($ "下次这辆车坏的时候，" .. cname .. "除非" rbold .. chis rbold .. "机械技能更高！" rbold $) +crtext
+			then
+			mechanic-repair
+		else
+			($ cHe .. "花了一天时间试图修理这辆车，但它不肯发动。" $) +cr +text car-abandon
+		then
+	else
+		($ cHe .. "在这辆车上浪费了一天时间，却完全没能修好。" $) +cr +text car-abandon
+	then mechanicREV +cr fullcamp
+;
+
+: car-strengthcheck
+	strengthroll if
+		($ cHe .. "当发动机轰鸣时，我和任何人一样感到惊讶！" $) +cr +text
+		mechanic-repair
+		car-chassis cchar .strength - 1 < if
+			"车没开多远就因被打的的部分着火了。" +cr +text
+		then
+		cchar .strength -1 * car-chassis+ strengthREV
+	then;
+		($ cHe .. "只是设法打碎了车里的一些东西和一些骨头" .. chis .. "手" $) +cr +text car-abandon morale-- strengthREV strength--
+;
+
+// Road block encounter common stuff
+
+: detour-roll
+	car-mpg 0 = if
+		"太有趣了，这车没有耗费一点油。" +cr +text
+		goodfx
+	then;
+	50 %chance if
+		($ gThey .. "迷路一整天，直到最后找到替代路线。" $)
+		+cr +text
+		trunk-gas 70 car-mpg * >= if
+			-55 -70 rnd car-mpg * car-gas+
+		else
+			bandit-gas
+		then
+		+cr fullcamp heal-event
+	else
+		"这耗费了少量汽油。" +cr +text
+		trunk-gas 30 car-mpg * >= if
+			-25 -30 rnd car-mpg * car-gas+
+		else
+			bandit-gas
+		then
+	then
+;
+
+: car-plowthrough
+	car-armor 0 > if
+		"汽车猛撞过障碍物，一些临时护甲剥落了。" +cr +text goodfx
+		-1 ' car-armor +!
+	else
+		-2 -3 rnd car-chassis+ badfx
+		car-chassis 0 > if
+			"车顺利通过，但受了点损伤。" +crtext
+		else
+			"车顺利通过，但承受了太多损伤以至于它沿着路走一小段距离就散架了。" +crtext
+		then
+	then
+;
+
+: car-jump
+	car-speed 2 < if
+		"车速太慢导致车立即翻转过来并燃烧起来。甚至没有扫除障碍。" +cr +text badfx
+		ouch2-all car-break
+	then;
+	car-speed 2 = if
+		"汽车差点做到了，但像铁砧一样沉了下去，撞到了地上。汽车的大块碎片飞向各个方向。
+		" +cr +text badfx
+		-2 -3 rnd car-chassis+
+		car-chassis 0 > if "车被磕了一下，但还能跑!" +crtext then
+	then;
+	car-speed 3 > if
+		"汽车用令人难以置信的速度开始飞行一段时间就像火箭助推器一样!这让人开心!" +cr +text goodfx morale2+all
+	then;
+	car-speed 2 > if
+		"汽车用较快的速度飞跃起来并成功越高障碍!" +cr +text goodfx
+	then;
+;
+
+// Option for shooting stuff in a frenzy, needs work later
+
+: car-shoot-ammo? trunk-bullet 0 > trunk-rifle-shell 0 > trunk-shotgun-shell 0 > or or ;
+: car-shoot-check trunk-bullet 29 > trunk-rifle-shell 20 > trunk-shotgun-shell 10 > and and ;
+: car-shoot // improve this later
+	trunk-bullet 0 > if -30 trunk-bullet+ then
+	trunk-rifle-shell 0 > if -20 trunk-rifle-shell+ then
+	trunk-shotgun-shell 0 > if -10 trunk-shotgun-shell+ then
+	trunk-bullet 0 < if
+		0 LOOT_BULLET trunk.loot!
+	then
+	trunk-shotgun-shell 0 < if
+		0 LOOT_SHOTGUN_SHELL trunk.loot!
+	then
+	trunk-rifle-shell 0 < if
+		0 LOOT_RIFLE_SHELL trunk.loot!
+	then
+;
+
+} }
+
+cyoa{ road{
+
+// Common used elements for road block encounters
+
+cyoa-choice: car-detour
+	($ Thegroup .. "决定绕道而行！这通常是个坏主意。" $) cyoa-text!
+	detour-roll
+;
+
+// Used to tune up a car in a garage, before it's broken
+: car-tuneup // partially combined with weldup now
+	car-engine car-max-engine >= if
+		"汽车运行起来像新的! "
+	else
+		car-engine 14 > if
+			"汽车运行起来的情况还好。 "
+		then
+		car-engine 15 < car-engine 7 > and if
+			"汽车曾经很好。 "
+		then
+		car-engine 8 < if
+			"汽车随时都有可能熄火. "
+		then
+	then
+	+crtext
+;
+cyoa-choice: car-weldup
+	($ cname .. "试着修理这辆车，希望它在抛锚前能再进一步。" $) cyoa-text!
+	mechanic-weldup +text
+	car-chassis car-max-chassis = if
+		"The car looks undamaged!"
+	else
+		car-chassis 3 < if
+			"汽车看起来仍是破烂的."
+		else
+			"汽车虽然破旧，但仍坚固."
+		then
+	then
+	car-tuneup
+	+text mechanicREV mechanic-diff -2 > if mechanic++ then +cr mechanic-day?
+;
+
+// Standard choices in every garage
+: garage-choices
+	mechanicest choosechar
+	choice( "汽车维修和调整" )choice: car-weldup
+	// choice( "完全调整" )choice: car-tuneup
+	choice( "驱走" )choice
+;
+
+cyoa: car-nogas
+	"气体不足" cyoa-title!
+	($ "这辆车完全没油了，滑行着停了下来。
+		" .. "汽车被遗弃了！" rbold $) cyoa-text! badfx car-lost
+;
+
+cyoa-choice: car-abandoned
+	($ "不失时机，" .. thegroup .. "决定弃车步行，直到他们找到一辆新车。" $) cyoa-text!
+	car-abandon
+;
+cyoa-choice: car-breakdown-punch
+	($ cname .. "打开汽车引擎盖，开始敲打。" $) cyoa-text! car-strengthcheck strengthREV
+;
+cyoa-choice: car-breakdown-fix
+	($ cname .. "打开汽车的引擎盖。" $) cyoa-text! car-tunecheck mechanicREV
+;
+cyoa: car-breakdown
+	"汽车故障" cyoa-title!
+	($ "这辆车因使用和滥用而坏了。它不会再启动了。" $) cyoa-text!
+		choice( "弃车" )choice: car-abandoned
+		mechanicest charchoice( "试图修复它" )choice: car-breakdown-fix
+		someone charchoice( "打汽车" )choice: car-breakdown-punch
+
+;
+
+} }

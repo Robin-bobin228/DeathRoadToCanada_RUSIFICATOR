@@ -1,0 +1,61 @@
+	: MERENJA-oneline1 "colon-def.6731528234983747784" i18n.id! "Bit of a departure from my original commission, I admit." 0 i18n.strlit! ;
+	: MERENJA-oneline2 "colon-def.19867725826972237" i18n.id! "If you kick me out of my own car, I'm gonna be pissed." 0 i18n.strlit! ;
+	: MERENJA-oneline3 "colon-def.6214757545226919433" i18n.id! "We need a better car with even more armor and guns." 0 i18n.strlit! ;
+	: MERENJA-oneline4 "colon-def.17760365087809702472" i18n.id! "And then came my ship, charging in from the fog..." 0 i18n.strlit! ;
+	: MERENJA-oneline5 "colon-def.9893811091165417224" i18n.id! "I did not care for the Admiral's pie." 0 i18n.strlit! ;
+	: MERENJA-oneline6 "colon-def.12210426409556113434" i18n.id! "Less ear-shattering booms, a lot more undead." 0 i18n.strlit! ;
+	: MERENJA-oneline7 "colon-def.9115490581241958612" i18n.id! "Want a can of eels?" 0 i18n.strlit! ;
+	: MERENJA-oneline8 "colon-def.13184488771601825747" i18n.id! "That's ADMIRAL Merenja Raven, to you." 0 i18n.strlit! ;
+	: MERENJA-oneline9 "colon-def.7252728632738691097" i18n.id! "Here, have this handbook. You can wipe your butt with it." 0 i18n.strlit! ;
+	: MERENJA-oneline10 "colon-def.11454854369464229604" i18n.id! "Need to find myself a chainsaw or two..." 0 i18n.strlit! ;
+	: MERENJA-oneline11 "colon-def.17093993118359195540" i18n.id! "Haha, you think zombies are bad? Try the open ocean." 0 i18n.strlit! ;
+	: MERENJA-oneline12 "colon-def.16824106909157845417" i18n.id! "Sure, this is bad, but not as bad as having your hull breached." 0 i18n.strlit! ;
+	: MERENJA-oneline13 "colon-def.8069681496472077463" i18n.id! "It - it doesn't matter how large my vessel was or wasn't!" 0 i18n.strlit! ;
+	: MERENJA-oneline14 "colon-def.7295587196961874667" i18n.id! "Best thing about the road? Less barnacles." 0 i18n.strlit! ;
+	: MERENJA-oneline15 "colon-def.4630935482383585796" i18n.id! "Hang on, I didn't realise we had heated seats!" 0 i18n.strlit! ;
+	: MERENJA-oneline16 "colon-def.6486443470959986761" i18n.id! "My old vessel even had sonar. They really thought of everything." 0 i18n.strlit! ;
+	: MERENJA-oneline17 "colon-def.496346712656997653" i18n.id! "What do you mean all your rivers have bridges across them?" 0 i18n.strlit! ;
+	: MERENJA-oneline18 "colon-def.15429865849184249852" i18n.id! "Wanderers are as wanderers be..." 0 i18n.strlit! ;
+	: MERENJA-oneline19 "colon-def.775143347103569576" i18n.id! "Shall I open a beer bottle?" 0 i18n.strlit! ;
+	: MERENJA-oneline20 "colon-def.4383472824712503936" i18n.id! "A good captain goes down with her ship. A better captain sinks the other ship first." 0 i18n.strlit! ;
+	: MERENJA-oneline21 "colon-def.7655461219812758023" i18n.id! "Need to attach some harpoons to this thing..." 0 i18n.strlit! ;
+
+	deck-new
+		card: MERENJA-oneline1
+		card: MERENJA-oneline2
+		card: MERENJA-oneline3
+		card: MERENJA-oneline4
+		card: MERENJA-oneline5
+		card: MERENJA-oneline6
+		card: MERENJA-oneline7
+		card: MERENJA-oneline8
+		card: MERENJA-oneline9
+		card: MERENJA-oneline10
+		card: MERENJA-oneline11
+		card: MERENJA-oneline12
+		card: MERENJA-oneline13
+		card: MERENJA-oneline14
+		card: MERENJA-oneline15
+		card: MERENJA-oneline16
+		card: MERENJA-oneline17
+		card: MERENJA-oneline18
+		card: MERENJA-oneline19
+		card: MERENJA-oneline20
+		card: MERENJA-oneline21
+	constant MERENJA-ONELINERS
+	MERENJA-ONELINERS var MERENJA-oneliners
+	MERENJA-ONELINERS shuffles to MERENJA-oneliners
+
+: MERENJA-oneliner
+	MERENJA-oneliners depths 0= if MERENJA-ONELINERS shuffles to MERENJA-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	21 cards: MERENJA-oneliner
+
+	constant BLURB-MERENJA-DECK
+	BLURB-MERENJA-DECK var blurb-MERENJA-deck
+	BLURB-MERENJA-DECK shuffles to blurb-MERENJA-deck

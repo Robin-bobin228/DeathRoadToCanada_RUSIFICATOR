@@ -1,0 +1,51 @@
+	: BOXER-oneline1 "colon-def.12755545773417052746" i18n.id! "One two... one two..." 0 i18n.strlit! ;
+	: BOXER-oneline2 "colon-def.3777023339422419771" i18n.id! "I'm brutal and ruthless!" 0 i18n.strlit! ;
+	: BOXER-oneline3 "colon-def.11493588481931257547" i18n.id! "You're not Alexander!" 0 i18n.strlit! ;
+	: BOXER-oneline4 "colon-def.17359208685189201527" i18n.id! "Float like a butterfly, sting like a bee..." 0 i18n.strlit! ;
+	: BOXER-oneline5 "colon-def.832312096511370237" i18n.id! "Coach, I'm ready for the championship!" 0 i18n.strlit! ;
+	: BOXER-oneline6 "colon-def.7826467606557103530" i18n.id! "Speed's what's important, speed wins, speed kills..." 0 i18n.strlit! ;
+	: BOXER-oneline7 "colon-def.8328466293605375827" i18n.id! "Gotta keep my training up." 0 i18n.strlit! ;
+	: BOXER-oneline8 "colon-def.7132158902130503051" i18n.id! "Who's sparring with me next?" 0 i18n.strlit! ;
+	: BOXER-oneline9 "colon-def.13073812293481721552" i18n.id! "Last fight seemed like the other guy was under the weight class..." 0 i18n.strlit! ;
+	: BOXER-oneline10 "colon-def.2921558421111689192" i18n.id! "Stick and move... stick and move..." 0 i18n.strlit! ;
+	: BOXER-oneline11 "colon-def.8332696332945503748" i18n.id! "I'm gonna punch that zombie!" 0 i18n.strlit! ;
+	: BOXER-oneline12 "colon-def.6922096416946185370" i18n.id! "It's all about the footwork!" 0 i18n.strlit! ;
+	: BOXER-oneline13 "colon-def.12935534474901595322" i18n.id! "What would coach have me do right now?" 0 i18n.strlit! ;
+	: BOXER-oneline14 "colon-def.16617954167121340641" i18n.id! "When I get out of this I'm so firing my Promotions Manager." 0 i18n.strlit! ;
+	: BOXER-oneline15 "colon-def.4534264694856746705" i18n.id! "This is all my Promotions Manager's fault!" 0 i18n.strlit! ;
+	: BOXER-oneline16 "colon-def.11662011342072474595" i18n.id! "I remember my first fight with 'Glass-Jaw Joe', I lost. " 0 i18n.strlit! ;
+
+	deck-new
+		card: BOXER-oneline1
+		card: BOXER-oneline2
+		card: BOXER-oneline3
+		card: BOXER-oneline4
+		card: BOXER-oneline5
+		card: BOXER-oneline6
+		card: BOXER-oneline7
+		card: BOXER-oneline8
+		card: BOXER-oneline9
+		card: BOXER-oneline10
+		card: BOXER-oneline11
+		card: BOXER-oneline12
+		card: BOXER-oneline13
+		card: BOXER-oneline14
+		card: BOXER-oneline15
+		card: BOXER-oneline16
+	constant BOXER-ONELINERS
+	BOXER-ONELINERS var boxer-oneliners
+	BOXER-ONELINERS shuffles to boxer-oneliners
+
+: boxer-oneliner
+	boxer-oneliners depths 0= if BOXER-ONELINERS shuffles to boxer-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	16 cards: boxer-oneliner
+
+	constant BLURB-BOXER-DECK
+	BLURB-BOXER-DECK var blurb-boxer-deck
+	BLURB-BOXER-DECK shuffles to blurb-boxer-deck

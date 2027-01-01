@@ -1,0 +1,61 @@
+	: BAYONET-oneline1 "colon-def.5062494113945989002" i18n.id! "BAYY-OH-NETTIIII!" 0 i18n.strlit! ;
+	: BAYONET-oneline2 "colon-def.9834597820184336492" i18n.id! "No such thing as driving too fast!~" 0 i18n.strlit! ;
+	: BAYONET-oneline3 "colon-def.6767740375265932521" i18n.id! "There were these vampires, once..." 0 i18n.strlit! ;
+	: BAYONET-oneline4 "colon-def.5014360444742764150" i18n.id! "Nobody keeps up with me!~" 0 i18n.strlit! ;
+	: BAYONET-oneline5 "colon-def.13857786284622283378" i18n.id! "PARRY THRUST SMASH BANG BANG BANG BANG!" 0 i18n.strlit! ;
+	: BAYONET-oneline6 "colon-def.1240089316587025589" i18n.id! "One time, my gun heels when off while sleeping." 0 i18n.strlit! ;
+	: BAYONET-oneline7 "colon-def.4527583726046832271" i18n.id! "I tied these heels on...my foot is one big blister." 0 i18n.strlit! ;
+	: BAYONET-oneline8 "colon-def.733268343123836661" i18n.id! "Curiously - I've never held an actual musket or bayonet." 0 i18n.strlit! ;
+	: BAYONET-oneline9 "colon-def.17274569941620814345" i18n.id! "Zombies! Why did it have to be zombies?!" 0 i18n.strlit! ;
+	: BAYONET-oneline10 "colon-def.9233831026029576007" i18n.id! "Look at what those zombies have done to my outfit. So impatient..." 0 i18n.strlit! ;
+	: BAYONET-oneline11 "colon-def.9220482222335678204" i18n.id! "You know what I need? Some heels without guns." 0 i18n.strlit! ;
+	: BAYONET-oneline12 "colon-def.2466618524019920909" i18n.id! "You know, I try to avoid doing this in my Sunday best." 0 i18n.strlit! ;
+	: BAYONET-oneline13 "colon-def.14198246515169749518" i18n.id! "Women of our caliber don't need invitations, darling." 0 i18n.strlit! ;
+	: BAYONET-oneline14 "colon-def.14001370848133565957" i18n.id! "One day, a kid offered to skip with me. Last time I EVER do that." 0 i18n.strlit! ;
+	: BAYONET-oneline15 "colon-def.14094069978384230760" i18n.id! "Whaaaaaat, you didn't like my choir performance?" 0 i18n.strlit! ;
+	: BAYONET-oneline16 "colon-def.5527171703708983627" i18n.id! "IT'S MY SYMPHONY OF DESTRUCTION!" 0 i18n.strlit! ;
+	: BAYONET-oneline17 "colon-def.1048070075328816600" i18n.id! "Try 4 wheels for size!~" 0 i18n.strlit! ;
+	: BAYONET-oneline18 "colon-def.9449439459901653268" i18n.id! "Do I smell like gunpowder to you yet?" 0 i18n.strlit! ;
+	: BAYONET-oneline19 "colon-def.15666054044948192851" i18n.id! "It's the witching hour~" 0 i18n.strlit! ;
+	: BAYONET-oneline20 "colon-def.2621046998473677171" i18n.id! "BAY-AHHH-NETTII!!!" 0 i18n.strlit! ;
+	: BAYONET-oneline21 "colon-def.9942368778636195341" i18n.id! "BAYYYYYOOOOONETTTTIIIIIII!" 0 i18n.strlit! ;
+
+	deck-new
+		card: BAYONET-oneline1
+		card: BAYONET-oneline2
+		card: BAYONET-oneline3
+		card: BAYONET-oneline4
+		card: BAYONET-oneline5
+		card: BAYONET-oneline6
+		card: BAYONET-oneline7
+		card: BAYONET-oneline8
+		card: BAYONET-oneline9
+		card: BAYONET-oneline10
+		card: BAYONET-oneline11
+		card: BAYONET-oneline12
+		card: BAYONET-oneline13
+		card: BAYONET-oneline14
+		card: BAYONET-oneline15
+		card: BAYONET-oneline16
+		card: BAYONET-oneline17
+		card: BAYONET-oneline18
+		card: BAYONET-oneline19
+		card: BAYONET-oneline20
+		card: BAYONET-oneline21
+	constant BAYONET-ONELINERS
+	BAYONET-ONELINERS var BAYONET-oneliners
+	BAYONET-ONELINERS shuffles to BAYONET-oneliners
+
+: BAYONET-oneliner
+	BAYONET-oneliners depths 0= if BAYONET-ONELINERS shuffles to BAYONET-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	21 cards: BAYONET-oneliner
+
+	constant BLURB-BAYONET-DECK
+	BLURB-BAYONET-DECK var blurb-BAYONET-deck
+	BLURB-BAYONET-DECK shuffles to blurb-BAYONET-deck

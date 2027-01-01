@@ -1,0 +1,97 @@
+cyoa{ road{ 
+
+(*
+------------------------------------------------------------------------------------------------------------------------
+	002 - "Jump it, Man!" - Don Thacker
+	Is that a giant fissure in the road or is EARTH JUST HAPPY TO SEE ME?
+	The group has a shot at making the sickest jump or the most bogue face-plant.
+------------------------------------------------------------------------------------------------------------------------
+*)
+
+// The group guns it
+cyoa-choice: don-common-jumpit-gunit
+	someicon
+	($ "text-block.8805602535741268213" i18n.id! cname 0 i18n.arg! .. " grabs the wheel and " 0 i18n.strlit! .. "pounds the gas pedal" 1 i18n.strlit! pbold .. "." 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	($ "text-block.3019948816157241432" i18n.id! "The car bolts forward, ripping a " 0 i18n.strlit! .. "howling screech" 1 i18n.strlit! rbold .. " into the sky." 2 i18n.strlit! $) i18n.fmt +crtext
+	morale++all
+	car-jump
+	(* 33 %chance if
+		someone choosechar 
+	 	($ "text-block.9945776024200231860" i18n.id! "The car bolts forward, ripping a " 0 i18n.strlit! .. "howling screech" 1 i18n.strlit! rbold .. " into the sky, and nails the buckled asphalt perfectly. " 2 i18n.strlit! $) i18n.fmt +crtext
+	 	($ "text-block.5923077262328870376" i18n.id! cname 0 i18n.arg! .. " screams as the car sails over the fissure and " 0 i18n.strlit! .. "totally sticks" 1 i18n.strlit! pbold .. " the landing. " 2 i18n.strlit! $) i18n.fmt +crtext 
+	 	
+	 	25 %chance if
+			($ "text-block.8882874403253393410" i18n.id! "What a totally radical jump!" 0 i18n.strlit! $) i18n.fmt +crtext goodfx morale2+all 
+		else
+	 		($ "text-block.17732310412370260645" i18n.id! "The car takes 2 damage. Bogue." 0 i18n.strlit! rbold $) i18n.fmt +crtext -2 car-chassis morale++all  	
+	 	then
+	else
+	  50 %chance if
+	    ($ "text-block.3794708461176105791" i18n.id! "The car slides out of control, hitting the buckled asphalt at an obscene angle and launching into the sky in a twirling pitch. " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " barely manages to leap out of the spinning mess and land on the other side of the fissure." 1 i18n.strlit! $) i18n.fmt +crtext
+	    ($ "text-block.8745615955996782170" i18n.id! "The car is lost to the " 0 i18n.strlit! .. "gaping maw" 1 i18n.strlit! pbold .. " of the Earth." 2 i18n.strlit! $) i18n.fmt +crtext car-break morale--all  
+	  else
+	    // KEPA: I want the car to fuck the jump and kill everyone but one random character
+		// You'll probably need to write different things if solo or not, I filled something in. 
+		solo if 
+			ouch2-
+		else
+			($ "text-block.8765003572227186479" i18n.id! "Everyone is killed except for " 0 i18n.strlit! .. cname 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt +crtext
+			cchar ' .kill foreach-team-char-except bitefx
+		then
+	  then
+	then *)
+;
+
+: don-common-jumpit-bail-fitcheck
+	dup .cfitness- if
+		dup .sting--
+		.morale--
+	then	
+;
+
+cyoa-choice: don-common-jumpit-bail
+	someicon
+	($ "text-block.10794242220772970548" i18n.id! cname 0 i18n.arg! .. " counts down from three and when " 0 i18n.strlit! .. che 1 i18n.arg! .. " hits one " 1 i18n.strlit! .. ghe 2 i18n.arg! .. " flings open the doors and leaps from the moving car!" 2 i18n.strlit! $) i18n.fmt cyoa-text!
+	// Changed to ghe, fits better. Before it was NAME versus the group, now it's he/she versus
+	// KEPA: I want to lose the car here
+	car-abandon
+	// KEPA: I want to text everyone's fitness, and if they are fit they can land come out of this unhurt, else they get ROAD RASH
+	' don-common-jumpit-bail-fitcheck foreach-team-char
+	// KEPA: I want a SUPER slim chance of them landing IN anther, different, car. SUPER slim. COOL IT level slim.
+	5 %chance if
+		($ "text-block.11428495856589717573" i18n.id! "Against all odds, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " managed to jump into the open door of a second car! The keys are in the ignition." 1 i18n.strlit! $) i18n.fmt +crtext morale++all
+		1 3 rnd case
+		1 of "cyoa-text.15279485614023689823" i18n.id! "The new car is a sturdy but gas guzzling SUV!" 0 i18n.strlit! i18n.id@ +crtext CAR_SUV get-car endof
+		2 of "cyoa-text.10038750857926287761" i18n.id! "It's a fast and easy to repair muscle car!" 0 i18n.strlit! i18n.id@ +crtext CAR_MUSCLE2 get-car endof
+		3 of "cyoa-text.14646243029833797031" i18n.id! "The new car is a fuel efficient hybrid!" 0 i18n.strlit! i18n.id@ +crtext CAR_HYBRID2 get-car endof
+		endcase
+	then
+;
+
+cyoa-choice: don-common-jumpit-brakes
+	someicon
+	($ "text-block.2519918598833531951" i18n.id! cname 0 i18n.arg! .. " kicks over and " 0 i18n.strlit! .. "slams on the brakes" 1 i18n.strlit! rbold .. "!" 2 i18n.strlit! $) i18n.fmt cyoa-text! bitefx
+	50 %chance if
+		($ "text-block.5425835238538440393" i18n.id! Thegroup 0 i18n.arg! .. " jams forward buckling all over the seats and dash like crumpled dolls." 0 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.17352324844818030461" i18n.id! "The car is fine but everything else hurts like hell." 0 i18n.strlit! $) i18n.fmt +crtext
+		// ($ "text-block.4876642745064318531" i18n.id! cname 0 i18n.arg! .. " feels pretty foolish." 0 i18n.strlit! $) i18n.fmt +crtext 
+		badfx sting--all morale--
+	else
+		($ "text-block.5960466275076218206" i18n.id! "The car careens out of control, hurling in a misdirected semi-circle and slams into a " 0 i18n.strlit! .. "chunk of buckled road" 1 i18n.strlit! rbold .. "." 2 i18n.strlit! $) i18n.fmt +crtext
+		($ "text-block.13751498674545482330" i18n.id! Thegroup 0 i18n.arg! .. " seems alright, but the car is damaged." 0 i18n.strlit! $) i18n.fmt +crtext -1 car-chassis+
+	then
+;
+
+// A fissure emerges!
+cyoa: don-common-jumpit
+	image-zombie-hoard-1 
+	"cyoa-title.8684496224797934353" i18n.id! "Jump it, Man!" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.7729022018025361203" i18n.id! "Suddenly, a " 0 i18n.strlit! .. "GIANT FISSURE" 1 i18n.strlit! rbold .. " erupts across the road ahead.
+	It's big. Super big. The asphalt buckles on either side, making for a pretty sick ramp. " 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone 
+		
+	choice( "choice-block.1659233995710931848" i18n.id! "GUN IT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-jumpit-gunit
+	choice( "choice-block.8156220622054588796" i18n.id! "Bail" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-jumpit-bail
+	choice( "choice-block.13069925482717461483" i18n.id! "Slam on the brakes" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-jumpit-brakes
+;
+
+} }

@@ -1,0 +1,915 @@
+
+// EYEBALL Update events
+
+cyoa{ road{ 
+
+// Future Toilet, based on a true story
+
+: common5-toilet-end ($ "text-block.10473535334287325055" i18n.id! "The future toilet emits a whirring noise and stops working." 0 i18n.strlit! $) i18n.fmt +crtext goodfx ;
+
+cyoa-choice: common5-toilet-water
+	($ "text-block.12525507971440531269" i18n.id! "The toilet sprays an enormous amount of water from a hidden bidet. This coats the room in water, but most of it hits " 0 i18n.strlit! .. cname 0 i18n.arg! .. " right in the eyes." 1 i18n.strlit! $) i18n.fmt text!
+	morale--
+	solo not if ($ "text-block.16025037023503486240" i18n.id! Theothersarename 0 i18n.arg! .. " delighted by this! " 0 i18n.strlit! $) i18n.fmt +crtext cchar ' .morale2+ foreach-team-char-except then
+	cchar .shooting@ 6 < if ($ "text-block.7853413441647935071" i18n.id! "But wait! The bidet water was medicated and pleasantly scented! " 0 i18n.strlit! .. cname 0 i18n.arg! .. "'s vision sharpens!" 1 i18n.strlit! $) i18n.fmt +crtext shooting++ then
+	most-hurt damage 0 > if ($ "text-block.8932030601443933746" i18n.id! Thegroup 0 i18n.arg! .. " is fully healed by the medicated bidet water!" 0 i18n.strlit! $) i18n.fmt +crtext ' .fullheal foreach-team-char then
+	common5-toilet-end
+;
+
+cyoa-blank: common5-toilet-note
+	"cyoa-title.24214435622943311" i18n.id! "Song of the Toilet" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.11825866900370297870" i18n.id! "The toilet plays beautiful music. The music has no words, yet conveys a strong and haunting message of hope." 0 i18n.strlit! i18n.id@ text!
+	morale4+all common5-toilet-end
+;
+
+cyoa-choice: common5-toilet-wings
+	"cyoa-text.5082523417286960071" i18n.id! "The toilet's lid opens and closes rapidly, with big WHOOMP sounds as the lid flings out gusts of air. The lid opens and closes about 30 times in a row, then stops." 0 i18n.strlit! i18n.id@ text!
+	($ "text-block.3271570598734028557" i18n.id! cname 0 i18n.arg! .. " is confused by the purpose of this function." 0 i18n.strlit! $) i18n.fmt +crtext
+	common5-toilet-end gstats{ 30 ' toilets-opened +! }
+;
+
+cyoa-choice: common5-toilet-butt
+	"cyoa-text.12943391948836593885" i18n.id! "The toilet seat starts to hum and glow slightly." 0 i18n.strlit! i18n.id@ text!
+	($ "text-block.1161927325787586395" i18n.id! cname 0 i18n.arg! .. " sits down. The eletronic toilet seat gives " 0 i18n.strlit! .. chim 1 i18n.arg! .. " a powerful gluteal" 1 i18n.strlit! .. "*" 2 i18n.strlit! pbold .. " massage, as the toilet repeatedly chants in different languages:" 3 i18n.strlit! $) i18n.fmt +crtext
+	"cyoa-text.10641457771419954594" i18n.id! "THE GLUTES ARE THE KEY TO FITNESS
+	THE GLUTES ARE THE KEY TO STRENGTH
+	THE GLUTES ARE THE KEY TO POWER
+	THE GLUTES ARE THE CENTER OF LIFE" 0 i18n.strlit! i18n.id@ bbold +crtext
+	morale++ strength++ fitness++ common5-toilet-end
+	"cyoa-text.10164510899695181163" i18n.id! "*Vocabulary note: Gluteal means 'butt'" 0 i18n.strlit! i18n.id@ pbold +crtext
+;
+
+cyoa: common5-toilet-rare
+	"cyoa-title.12574865072003170161" i18n.id! "Toilet of the Past's Future" 0 i18n.strlit! i18n.id@ cyoa-title! choosehuman cicon
+	($ "text-block.14746761446094159170" i18n.id! Thegroup 0 i18n.arg! .. " discovers something incredible while exploring a house: An actual working toilet. Everyone has been doing their business in the woods.
+	The toilet has a futuristic control panel full of buttons. " 0 i18n.strlit! .. cname 1 i18n.arg! .. " feels compelled to press one, and chooses the button labelled with a picture of:" 1 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.7714677529485152888" i18n.id! "Jets of Water?" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-toilet-water
+		choice( "choice-block.15009298313814705978" i18n.id! "Musical Notes" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-toilet-note
+		choice( "choice-block.13416109737914604904" i18n.id! "Wings Flapping" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-toilet-wings
+		choice( "choice-block.8700773270295456157" i18n.id! "A Butt?" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-toilet-butt
+;
+
+// Long Line
+
+: common5-line-camp ($ "text-block.9181041435178781022" i18n.id! "With the day wasted, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " has to set up camp." 1 i18n.strlit! $) i18n.fmt +crtext +cr fullcamp 1 calendar-day+ ;
+: common5-line-shop ($ "text-block.10341225642293406042" i18n.id! "The shop is a trendy upscale grocery store. Most of the fancier items have rotted to mush, but there's still some loot." 0 i18n.strlit! $) i18n.fmt +crtext
+	8 12 rnd trunk-food+ 4 6 rnd trunk-medical+ goodfx ;
+
+cyoa-choice: common5-line-pick
+	
+	cdog? if
+		($ "text-block.3846191176527036976" i18n.id! cname 0 i18n.arg! .. " scampers towards the line and then passes it completely.
+		Hours later, " 0 i18n.strlit! .. cname 1 i18n.arg! .. " returns with a stick in " 1 i18n.strlit! .. chis 2 i18n.arg! .. " mouth." 2 i18n.strlit! $) i18n.fmt text!
+		1 WEAPON_TREEBRANCH trunk.weapon+
+		morale2+ cchar morale--all-except goodfx
+		common5-line-camp
+	then;
+	
+	ccat? if
+		($ "text-block.2849105549570631852" i18n.id! cname 0 i18n.arg! .. " rushes into the shop, avoiding the line. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " emerges carrying a dead rodent, possibly a gerbil?" 1 i18n.strlit! $) i18n.fmt text!
+		2 trunk-food+ morale2+ goodfx
+	then;
+	
+	cpet? if
+		($ "text-block.4854591832283912999" i18n.id! cname 0 i18n.arg! .. " lies down for a little break. As an animal, " 0 i18n.strlit! .. che 1 i18n.arg! .. " either doesn't understand the concept of a line, or pretends not to." 1 i18n.strlit! $) i18n.fmt text!
+		morale++ goodfx
+	then;
+	
+	cchar oblivious? if
+		($ "text-block.4030419596878520037" i18n.id! cname 0 i18n.arg! .. " skips the line completely. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " didn't notice there was a line at all, or zombies." 1 i18n.strlit! $) i18n.fmt text!
+		witsREV attitudeREV common5-line-shop
+	then;
+	
+	ctemper- if
+		cloyalty- if
+			($ "text-block.6539123094167545015" i18n.id! cname 0 i18n.arg! .. " just goes ahead and skips the line completely. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " does NOT play by the rules!" 1 i18n.strlit! $) i18n.fmt text!
+			morale++ aholeREV common5-line-shop
+		then;
+		($ "text-block.2888269756298495857" i18n.id! cname 0 i18n.arg! .. " lasts about a minute in the line before losing " 0 i18n.strlit! .. chis 1 i18n.arg! .. " temper!" 1 i18n.strlit! $) i18n.fmt text!
+		cstrength+ if
+			"cyoa-text.4061794165211162225" i18n.id! "WAITING IN LINE IS FOR NERDS!" 0 i18n.strlit! i18n.id@ rbold +crtext
+			($ "text-block.15098621811420434049" i18n.id! cHe 0 i18n.arg! .. " starts speed-punching all the zombies in the line until they explode. There's too many to punch so " 0 i18n.strlit! .. che 1 i18n.arg! .. " gets tired and stumbles away, sweating. What a workout!" 1 i18n.strlit! $) i18n.fmt +crtext
+			rageREV fitness++ fitnessREV morale++ goodfx
+		then;
+		($ "text-block.9960496666631527669" i18n.id! cHe 0 i18n.arg! .. " starts attacking the zombie in front of " 0 i18n.strlit! .. chim 1 i18n.arg! .. ". The other zombies eventually notice and start attacking. " 1 i18n.strlit! .. cname 2 i18n.arg! .. " is forced to run!" 2 i18n.strlit! $) i18n.fmt +crtext
+		sting-- bitefx temperREV 
+	then;
+	
+	ctemper+ if
+		($ "text-block.16410658259453313665" i18n.id! cname 0 i18n.arg! .. " patiently waits in the long line. It moves forward very slowly, but " 0 i18n.strlit! .. che 1 i18n.arg! .. " calmly waits it out." 1 i18n.strlit! $) i18n.fmt text!
+		temperREV 
+		common5-line-shop common5-line-camp
+	then;
+	
+	($ "text-block.14142401112166510059" i18n.id! cname 0 i18n.arg! .. " waits in line. It inches forward, to " 0 i18n.strlit! .. cname 1 i18n.arg! .. "'s great irritation." 1 i18n.strlit! $) i18n.fmt text!
+	attitude+roll if 
+		($ "text-block.15427836687275500968" i18n.id! cname 0 i18n.arg! .. " tries to think about this positively. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " manages to endure and get inside the store!" 1 i18n.strlit! $) i18n.fmt +crtext
+		attitudeREV morale-- common5-line-shop
+	else
+		($ "text-block.9301638246458154923" i18n.id! "After hours of this, the zombies turn on " 0 i18n.strlit! .. cname 0 i18n.arg! .. " due to " 1 i18n.strlit! .. chis 1 i18n.arg! .. " constant whining. " 2 i18n.strlit! .. cHe 2 i18n.arg! .. " is forced to flee!" 3 i18n.strlit! $) i18n.fmt +crtext
+		morale2- sting-- bitefx 
+	then temperREV common5-line-camp
+;
+
+cyoa-bridge: common5-line-pick4
+	"cyoa-text.11973020221376163146" i18n.id! "Choose who gets to wait in the zombie line:" 0 i18n.strlit! i18n.id@ text!
+	' common5-line-pick cyoa-team-choice 
+;
+
+cyoa-blank: common5-line
+	"cyoa-title.8938912719627336770" i18n.id! "Still Having to Wait in Line" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.5326933543610002597" i18n.id! Thegroup 0 i18n.arg! .. " runs into a horde of zombies. They're completely docile, just waiting outside of a shop in a big single-file line. Every zombie is staring straight ahead." 0 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.16873550683415956560" i18n.id! "Ignore this weirdness" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	solo if
+		"cyoa-text.14893011430032197731" i18n.id! "The shop's sign is faded out and can't be read." 0 i18n.strlit! i18n.id@ +crtext
+		soloer charchoice( "choice-block.18350158506491274322" i18n.id! ": Wait in line" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-line-pick
+	then;
+	"cyoa-text.9156326035777574633" i18n.id! "You can send someone to join the line, to solve this mystery. It looks like it could be a long wait." 0 i18n.strlit! i18n.id@ +crtext
+	team-count 3 > if
+		' common5-line-pick 2 #cyoa-team-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-line-pick4
+	else
+		' common5-line-pick 3 #cyoa-team-choice
+	then	
+;
+
+// Rock throwing
+
+cyoa-choice: common5-rock-throw
+	($ "text-block.5414799188034254385" i18n.id! cname 0 i18n.arg! .. " is compelled to throw a rock at the hapless zombie." 0 i18n.strlit! $) i18n.fmt text!
+	cchar oblivious? if
+		($ "text-block.11988766157655898594" i18n.id! cHe 0 i18n.arg! .. " keeps accidentally throwing the rock in ways that make it return to " 0 i18n.strlit! .. chim 1 i18n.arg! .. ". First it was straight up, then the next few times it hit the fence. This goes on for several hours.
+		" 1 i18n.strlit! .. cname 2 i18n.arg! .. " eventually throws the rock over the fence, just barely. " 2 i18n.strlit! .. cHe 3 i18n.arg! .. " is nearly dead from exhaustion by then." 3 i18n.strlit! $) i18n.fmt +crtext
+		morale3- sting-- cchar morale--all-except fitness++ strength++ fitnessREV strengthREV witsattREV
+		common5-line-camp
+	then;
+	strength+roll if
+		($ "text-block.5450482009950712995" i18n.id! cHe 0 i18n.arg! .. " puts all " 0 i18n.strlit! .. chis 1 i18n.arg! .. " might into a mighty downward throw. The rock misses the zombie, but obliterates a small garden gnome." 1 i18n.strlit! $) i18n.fmt +crtext
+		strengthREV morale++all goodfx
+		33 stpick if choosechar ($ "text-block.1867904798250822425" i18n.id! cname 0 i18n.arg! .. " realizes that this is very offensive to " 0 i18n.strlit! .. chim 1 i18n.arg! .. "!" 1 i18n.strlit! $) i18n.fmt +crtext morale4- badfx then
+	then;
+	cfitness+ if
+		($ "text-block.15414100970808321315" i18n.id! cHe 0 i18n.arg! .. " performs a throw with perfect form. The rock sails gracefully through the air. It misses the zombie by far, but what a nice throw!" 0 i18n.strlit! $) i18n.fmt +crtext
+		fitnessREV morale2+ cchar morale++all-except goodfx
+	then;
+	($ "text-block.12616133241617270543" i18n.id! cHe 0 i18n.arg! .. " not only misses, but performs a really embarassing throw. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " stumbles and nearly falls over the fence and off the cliff." 1 i18n.strlit! $) i18n.fmt +crtext badfx strengthREV fitnessREV morale-- cchar morale++all-except
+;
+
+cyoa: common5-rock
+	"cyoa-title.16538519109224566243" i18n.id! "The Perfect Rock" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.11862162968096021580" i18n.id! Thegroup 0 i18n.arg! .. " finds a perfect throwing rock on the ground. It is next to a low fence guarding a big fall. At the bottom of this drop is a single zombie, standing there, staring at nothing in particular." 0 i18n.strlit! $) i18n.fmt text!
+	solohuman if choosehuman
+		($ "text-block.14885474471282561182" i18n.id! cname 0 i18n.arg! .. " feels a burning desire to throw the rock at this zombie." 0 i18n.strlit! $) i18n.fmt +crtext
+		choice( "choice-block.1737468754517591633" i18n.id! "Leave zombie alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		cchar charchoice( "choice-block.4206661466642059845" i18n.id! ": Throw rock!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-rock-throw
+	else
+		"cyoa-text.6916661731825238776" i18n.id! "It's too good to pass up. Someone MUST throw that rock at this zombie:" 0 i18n.strlit! i18n.id@ +crtext
+		' common5-rock-throw cyoa-human-choice
+	then
+;
+
+// Drag Race
+
+cyoa-choice: common5-drag-race
+	vehicle.which@ 1 < if
+		($ "text-block.11066647537871228556" i18n.id! Thegroup 0 i18n.arg! .. " doesn't have a car right now, so it's not a very close race." 0 i18n.strlit! $) i18n.fmt text!
+		"cyoa-text.13036258241599583810" i18n.id! "I WIN, NERDS!" 0 i18n.strlit! i18n.id@ rbold +crtext morale3-all badfx
+	then;
+	($ "text-block.9832492749268004003" i18n.id! "The race begins! Both drivers " 0 i18n.strlit! .. "FLOOR IT!" 1 i18n.strlit! fbold $) i18n.fmt text!
+	car-speed 2 < if
+		($ "text-block.11271139621797658142" i18n.id! Thegroup 0 i18n.arg! .. "'s slow car had no chance at all in this race." 0 i18n.strlit! $) i18n.fmt +crtext badfx morale3-all
+	then;
+	car-speed 2 = if
+		($ "text-block.13768997286294993607" i18n.id! Thegroup 0 i18n.arg! .. "'s car is too slow, and is left far behind." 0 i18n.strlit! $) i18n.fmt +crtext badfx morale--all
+	then;
+	car-speed 3 > if
+		"cyoa-text.1298087362251811943" i18n.id! "Your car easily wins the race, leaving the other driver in the dust." 0 i18n.strlit! i18n.id@ +crtext goodfx morale4+all
+	then;
+	car-speed 2 > if
+		"cyoa-text.4029673180151883432" i18n.id! "Your car barely wins the race. The other driver gives a thumbs up." 0 i18n.strlit! i18n.id@ +crtext morale2+all goodfx
+	then;
+;
+
+cyoa-choice: common5-drag-ignore
+	vehicle.which@ 0 > if
+		"cyoa-text.1954573294385688588" i18n.id! "YOU CAN'T DO THAT! YOU CAN'T IGNORE A DRAG RACE CHALLENGE!" 0 i18n.strlit! i18n.id@ rbold text!
+		car-armor 0 > if
+			($ "text-block.6568653169962003659" i18n.id! "The driver bumps into " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. "'s car, but just bounces right off the armor.
+			The driver's car careens off the road and crashes into a ditch." 1 i18n.strlit! .. Thegroup 1 i18n.arg! .. " is very amused by this." 2 i18n.strlit! $) i18n.fmt +crtext morale3+all goodfx
+		then;
+		($ "text-block.12426583898747464586" i18n.id! "The driver bumps into " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. "'s car, sending it into a spin." 1 i18n.strlit! $) i18n.fmt +crtext
+		-1 car-chassis+
+		car-chassis 0 > if 
+			($ "text-block.3952174252416797651" i18n.id! "The car takes minor damage, and " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " gets hurt." 1 i18n.strlit! $) i18n.fmt +crtext sting--all bitefx
+		else
+			($ "text-block.5708509607417806588" i18n.id! "The battered car couldn't take that stress. It stops running." 0 i18n.strlit! $) i18n.fmt +crtext badfx
+		then
+	else
+		"cyoa-text.14853024682870560691" i18n.id! "FINE, BE THAT WAY! I'LL BE BACK WHEN YOU HAVE A CAR!" 0 i18n.strlit! i18n.id@ rbold text!
+		($ "text-block.9635925426462609319" i18n.id! "The driver " 0 i18n.strlit! .. "PEELS OUT!" 1 i18n.strlit! fbold $) i18n.fmt +crtext
+	then
+
+;
+
+cyoa-choice: common5-drag-ram
+	($ "text-block.8176669189451342109" i18n.id! "Before the drag race can start, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " plows " 1 i18n.strlit! .. ghis 1 i18n.arg! .. " car into the opponent's car." 2 i18n.strlit! $) i18n.fmt text!
+	car-armor 0 > if
+		"cyoa-text.6845993409651537822" i18n.id! "Your armored car obliterates the fast but flimsy vehicle, the armor doesn't even get scratched." 0 i18n.strlit! i18n.id@ +crtext
+	else
+		-2 car-chassis+ bitefx
+		car-chassis 0 > if
+			"cyoa-text.6012982798758951864" i18n.id! "Both cars take damage, but the opponent's vehicle takes a lot more. You win the race!" 0 i18n.strlit! i18n.id@ +crtext
+		else
+			"cyoa-text.2444581236574708426" i18n.id! "Both cars are damaged enough to no longer drive. That makes the race a tie!" 0 i18n.strlit! i18n.id@ +crtext
+		then 
+	then
+	($ "text-block.9916977100452324843" i18n.id! "The annoying driver runs away, screaming " 0 i18n.strlit! .. "CHEATER! " 1 i18n.strlit! rbold .. Thegroup 0 i18n.arg! .. " siphons some gas from his wreckage." 2 i18n.strlit! $) i18n.fmt +crtext
+	morale++all 30 40 rnd trunk-gas+ goodfx
+;
+
+cyoa-choice: common5-drag-rules
+	($ "text-block.2181245563305307571" i18n.id! cname 0 i18n.arg! .. " isn't clear on the rules of drag racing." 0 i18n.strlit! $) i18n.fmt text!
+	"cyoa-text.6608325206161696459" i18n.id! "THE ONLY RULE OF DRAG RACING... IS THAT THERE ARE NO RULES!" 0 i18n.strlit! i18n.id@ rbold +crtext
+	"cyoa-text.16728138093930279272" i18n.id! "The driver then goes on to ramble on about a long list of drag racing rules. " 0 i18n.strlit! i18n.id@ +crtext
+	most-ahole if choosechar
+		($ "text-block.1569188312950917854" i18n.id! "During this, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " goes ahead and siphons all the gas from the driver's car." 1 i18n.strlit! $) i18n.fmt +text 80 120 rnd trunk-gas+ aholeREV
+	else
+		($ "text-block.2005836526210233781" i18n.id! "At around rule 60, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " slowly drives away while the driver keeps talking." 1 i18n.strlit! $) i18n.fmt +text
+	then goodfx
+;
+
+cyoa: common5-drag
+	"cyoa-title.5975036064281852864" i18n.id! "FAAF 15: Gotta Go Fast" 0 i18n.strlit! i18n.id@ cyoa-title! someicon
+	($ "text-block.131041547157533262" i18n.id! "A fast and fancy car pulls up to you dramatically. The driver shouts from his window:" 0 i18n.strlit! $) i18n.fmt text!
+	"cyoa-text.1865566722023171662" i18n.id! "ON THE DEATH ROAD, THE ONLY WAY TO SURVIVE IS TO BE FAST. AND ALSO FURIOUS." 0 i18n.strlit! i18n.id@ rbold +crtext
+	"cyoa-text.16392883818303648505" i18n.id! "He challenges you to a drag race." 0 i18n.strlit! i18n.id@ +crtext
+		choice( "choice-block.1651614852628501714" i18n.id! "Ignore lunatic" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-drag-ignore
+	vehicle.which@ 0 > if
+		choice( "choice-block.9638879100758494052" i18n.id! "Ram into his car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-drag-ram
+	then
+	choice( "choice-block.6518700122055082208" i18n.id! "Accept challenge" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-drag-race
+	most-oblivious if
+		charchoice( "choice-block.4373789089414194686" i18n.id! ": Ask for rules" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-drag-rules
+	then
+;
+
+// Radio Station
+
+cyoa-choice: common5-radiodj-siphon
+	($ "text-block.16832721902632577113" i18n.id! Thegroup 0 i18n.arg! .. " siphons the gas out of the generator. There wasn't much left, but every little bit helps.
+	The radio station's power shuts down." 0 i18n.strlit! $) i18n.fmt text! 15 30 rnd trunk-gas+ goodfx
+;
+
+0 value DJ-PICK
+
+cyoa-choice: common5-radiodj-pick
+
+	// This should be expanded later for lots of possible stuff
+
+	cdog? if
+		($ "text-block.5911482399634425867" i18n.id! cname 0 i18n.arg! .. " says something along the lines of " 0 i18n.strlit! .. "BARK!" 1 i18n.strlit! rbold .. " or maybe " 2 i18n.strlit! .. "BORK?" 3 i18n.strlit! rbold .. "
+		Here's hoping that it confused a lot of people listening to their radios." 4 i18n.strlit! $) i18n.fmt text!
+		morale++ goodfx
+	then;
+	
+	cpet? if
+		($ "text-block.10252256685170656662" i18n.id! cname 0 i18n.arg! .. " attacks the microphone!
+		The microphone is destroyed!
+		" 0 i18n.strlit! .. cname 1 i18n.arg! .. " is very pleased about getting rid of this threat." 1 i18n.strlit! $) i18n.fmt text! bitefx morale2+ strengthREV fitnessREV
+	then;
+	
+	cchar oblivious? if
+		($ "text-block.10906213575197328442" i18n.id! cname 0 i18n.arg! .. " turns the microphone on by accident, then blurts out a lot of embarassing personal facts.
+		This includes some useful information to bandits, such as location and current amount of supplies." 0 i18n.strlit! $) i18n.fmt text!
+		witsattREV cchar morale2-all-except
+	then;
+	
+	cchar grating? if
+		($ "text-block.10013542732610362024" i18n.id! cname 0 i18n.arg! .. " repeatedly shrieks " 0 i18n.strlit! .. "COOL IT!" 1 i18n.strlit! fbold .. " into the microphone.
+		After eleven of these shrieks, the radio equipment shorts out and the generator lights on fire." 2 i18n.strlit! $) i18n.fmt text! witsattREV morale++ cchar morale2-all-except 11 to cool-it
+	then;
+	
+	cchar paranoid? if
+		($ "text-block.8222882077553070287" i18n.id! cname 0 i18n.arg! .. " broadcasts a long, nearly breathless rant about how the zombie apocalypse was created by the government.
+		The project was codenamed " 0 i18n.strlit! .. "PROJECT: DINGUS" 1 i18n.strlit! bbold .. " and the intended goal was to serve as a smokescreen for making jorts" 2 i18n.strlit! .. "*" 3 i18n.strlit! rbold .. " illegal.
+		FINALLY, the truth has been revealed!" 4 i18n.strlit! $) i18n.fmt text! witsattREV morale3+ cchar morale--all-except
+		"cyoa-text.6833195439562744243" i18n.id! "* Note: Jorts mean 'jean shorts'." 0 i18n.strlit! i18n.id@ rbold +crtext
+	then;
+	
+	cloyalty- if
+		($ "text-block.15110882002699566064" i18n.id! cname 0 i18n.arg! .. " broadcasts a helpful message:" 0 i18n.strlit! $) i18n.fmt text!
+		cchar ahole? if
+			"cyoa-text.8381510098778497955" i18n.id! "CIVILIZATION HAS ENDED!
+			LIE, CHEAT, STEAL GAS FROM TOILETS!
+			HOMEWORK SUCKS!!!" 0 i18n.strlit! i18n.id@ rbold +crtext
+			"cyoa-text.2691024996477887065" i18n.id! "The last line of this tirade is yelled so loud that the microphone emits feedback." 0 i18n.strlit! i18n.id@ +crtext
+			aholeREV morale2+
+			cchar ' .loyalty-- foreach-team-char-except
+		else
+			"cyoa-text.11607306653785889396" i18n.id! "EVERYONE BUT ME
+			... IS A NERD!" 0 i18n.strlit! i18n.id@ rbold +crtext
+			loyaltyREV morale++
+		then cchar morale--all-except
+	then;
+
+	cchar .hiskill-stack depths 0= if 0 else shuffles pops then to DJ-PICK drop
+	
+	DJ-PICK STAT_MEDICAL = if
+		cchar .medical 3 > if
+			($ "text-block.1000754934956259492" i18n.id! cname 0 i18n.arg! .. " knows that " 0 i18n.strlit! .. chis 1 i18n.arg! .. " message can save lives, and desperately rattles off as much practical medical knowledge as " 1 i18n.strlit! .. che 2 i18n.arg! .. " can in a short time.
+			Maybe this can help someone." 2 i18n.strlit! $) i18n.fmt text!
+			medicalREV morale++
+			' .medical++ foreach-team-char
+		then;
+		cchar .medical 3 < if
+			($ "text-block.1069546339807567138" i18n.id! cname 0 i18n.arg! .. " proudly spouts as much medical knowledge as " 0 i18n.strlit! .. che 1 i18n.arg! .. " can in a short time.
+			It's all really bad advice that makes anyone that hears it actually worse off." 1 i18n.strlit! $) i18n.fmt text!
+			medicalREV morale2+
+			cchar ' .medical-- foreach-team-char-except
+		then; medicalREV
+	then
+	
+	DJ-PICK STAT_MECHANICAL = if
+		cchar .mechanical 3 > if
+			($ "text-block.10356050142379814019" i18n.id! cname 0 i18n.arg! .. " broadcasts a short impromptu talk show that is a crash course in car repair. It's informative and entertaining.
+			Maybe this can help someone." 0 i18n.strlit! $) i18n.fmt text!
+			mechanicREV morale++
+			' .mechanic++ foreach-team-char
+		then;
+		cchar .mechanical 3 < if
+			($ "text-block.2449635775464123543" i18n.id! cname 0 i18n.arg! .. " rambles on about repairing sweet cars and 'crafting level 3 lighting-flame-chainsaws' until the power runs out.
+			Anyone that hears this actually gets worse at repairing things." 0 i18n.strlit! $) i18n.fmt text!
+			mechanicREV morale2+
+			cchar ' .mechanic-- foreach-team-char-except
+		then; mechanicREV
+	then
+	
+	DJ-PICK STAT_FITNESS = if
+		cfitness+ if
+			($ "text-block.17430985287125780229" i18n.id! cname 0 i18n.arg! .. " creates an intense radio calisthenics show. Whoever is listening joins in with the exercises.
+			The total combined sweat from this could fill up a bathtub." 0 i18n.strlit! $) i18n.fmt text!
+			fitnessREV morale2+
+			' .fitness++ foreach-team-char
+		then;
+	then
+	
+	DJ-PICK STAT_SHOOTING = if
+		cshooting+ if
+			($ "text-block.12797283988848841124" i18n.id! cname 0 i18n.arg! .. " broadcasts some very effective tips and theories on zombie shooting.
+			During the show, " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " even comes up with some new trick shots." 1 i18n.strlit! $) i18n.fmt text!
+			shootingREV morale++
+			' .shooting++ foreach-team-char		
+		then;	
+	then
+
+	DJ-PICK STAT_STRENGTH = if
+		cstrength+ if
+			($ "text-block.10515960138651699638" i18n.id! cname 0 i18n.arg! .. " reads a poem that " 0 i18n.strlit! .. che 1 i18n.arg! .. " wrote about how much " 1 i18n.strlit! .. che 2 i18n.arg! .. " loves being strong.
+			The Four Spirits of Swoleness hear this sweet poem, and they confer their blessing!" 2 i18n.strlit! $) i18n.fmt text!
+			strengthREV morale++
+			' .strength++ foreach-team-char		
+		then;	
+	then
+	
+	cchar charming? if
+		($ "text-block.9465143040115743753" i18n.id! cname 0 i18n.arg! .. " can't come up with anything else, so " 0 i18n.strlit! .. che 1 i18n.arg! .. " sings a song.
+		It's a great performance, sure to become a new post-zombocalpyic hit single!" 1 i18n.strlit! $) i18n.fmt text! witsattREV morale2+all
+	then;
+		
+	($ "text-block.2664552255226104622" i18n.id! cname 0 i18n.arg! .. " can't think of anything to say, and stays silent even as the power runs out." 0 i18n.strlit! $) i18n.fmt text! badfx morale--
+;
+
+cyoa-bridge: common5-radiodj-pick4
+	"cyoa-text.14399982678205974758" i18n.id! "Who gets to be the radio DJ?" 0 i18n.strlit! i18n.id@ text!
+	' common5-radiodj-pick cyoa-team-choice
+;
+
+cyoa: common5-radiodj
+	"cyoa-title.15504701947825347556" i18n.id! "Death Road Radio" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.10161562053857952883" i18n.id! Thegroup 0 i18n.arg! .. " finds a radio station. The broadcasting equipment is hooked up to a gas generator with a small amount of fuel left. There's enough power to get out one message to anyone that may hear it. " 0 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.365704084098688474" i18n.id! "Siphon generator" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-radiodj-siphon
+	solo if
+		soloer charchoice( "choice-block.15330788148761569571" i18n.id! ": Send a message" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-radiodj-pick
+	then;
+	"cyoa-text.17054149591983902470" i18n.id! "Who should send out the message?" 0 i18n.strlit! i18n.id@ +crtext
+	team-count 3 > if
+		' common5-radiodj-pick 2 #cyoa-team-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-radiodj-pick4
+	else
+		' common5-radiodj-pick 3 #cyoa-team-choice
+	then	
+;
+
+// Mysterious Radio Signal
+
+: common5-signal-win
+	"cyoa-text.4657399534993253553" i18n.id! "The message warns that the base has been abandoned, but they hid a stash of ammo to help other survivors.
+	The stash turns out to be nearby!" 0 i18n.strlit! i18n.id@ +crtext morale++all ammosearch2
+	solohuman if witsREV else ' .witsREV foreach-team-char // wits-total is for the whole team instead of just humans, oddly... may change this later
+		wits-total 17 > if
+			"cyoa-text.13675118553358663456" i18n.id! "The team decodes an additional ultra-secret message:" 0 i18n.strlit! i18n.id@ +crtext
+			char-gen to recruitee ricon
+			($ "text-block.14750139146172695097" i18n.id! "We also ditched " 0 i18n.strlit! .. recruitee .name@ 0 i18n.arg! .. ", " 1 i18n.strlit! .. rhe 1 i18n.arg! .. " was a real nerd.
+			You can recruit " 2 i18n.strlit! .. rhim 2 i18n.arg! .. " if you are desperate." 3 i18n.strlit! $) i18n.fmt bbold bbold +crtext
+			recruit-yesno
+		then
+	then
+;
+
+cyoa-blank: common5-signal-decode
+	solohuman if
+		choosehuman ($ "text-block.6566931931216260568" i18n.id! cname 0 i18n.arg! .. " tries to figure the code out by " 0 i18n.strlit! .. chim 1 i18n.arg! .. "self..." 1 i18n.strlit! $) i18n.fmt text!
+		cwits+ if common5-signal-win then;
+	else
+		"cyoa-text.16151469193534265736" i18n.id! "The team puts their heads together to figure out the code..." 0 i18n.strlit! i18n.id@ text!
+		wits-total 10 > if common5-signal-win then;
+	then
+	"cyoa-text.11600928172012301449" i18n.id! "The message says something like " 0 i18n.strlit! i18n.id@ +crtext "cyoa-text-append.16767038296681115253" i18n.id! "DRINK MORE OVALTUMS" 0 i18n.strlit! i18n.id@ bbold +text
+	"cyoa-text.252559575090473259" i18n.id! "It's just nonsense! What a waste of time!" 0 i18n.strlit! i18n.id@ +crtext morale--all
+;
+
+cyoa-blank: common5-signal-drive
+	($ "text-block.16729068755775016375" i18n.id! Thegroup 0 i18n.arg! .. " attempts to drive to the signal by listening for the radio broadcast as it gets weaker or stronger. This takes quite a bit of time." 0 i18n.strlit! $) i18n.fmt text!
+	car-mpg 0 = if
+		"cyoa-text.4012440261958265516" i18n.id! "Funny enough, this car takes no gas." 0 i18n.strlit! i18n.id@ +crtext
+		goodfx
+	else		
+		trunk-gas 70 car-mpg * >= if
+			-55 -70 rnd car-mpg * car-gas+ 
+		else
+			bandit-gas
+		then
+	then +cr fullcamp heal-event
+	($ "text-block.13766070983789406926" i18n.id! gThey 0 i18n.arg! .. " find" 0 i18n.strlit! .. g1s 1 i18n.arg! .. " a prepper bunker that is still playing the message. Everyone left in a hurry, leaving behind a stash of supplies.
+	" 1 i18n.strlit! $) i18n.fmt +crtext homesearch2 ammosearch2
+;
+
+cyoa-choice: common5-signal-gov
+	"cyoa-text.1822449758636436653" i18n.id! "THIS IS AN OBVIOUS TRAP SET BY THE GOVERNMENT.
+	THE SECRET ZOMBIE GOVERNMENT!" 0 i18n.strlit! i18n.id@ pbold text!
+	($ "text-block.328936094878280918" i18n.id! gHe 0 i18n.arg! .. " wastes no time in " 0 i18n.strlit! .. "PEELING OUT" 1 i18n.strlit! fbold .. " of there!
+	" 2 i18n.strlit! .. cname 1 i18n.arg! .. " is quite relieved to have escaped." 3 i18n.strlit! $) i18n.fmt +crtext morale2+ witsattREV
+;
+
+cyoa: common5-signal
+	"cyoa-title.17519772610472147528" i18n.id! "Mysterious Radio Signal" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.5250260413053585829" i18n.id! Thegroup 0 i18n.arg! .. " finds a strange repeating message on the radio. It's a series of short bursts of music, beeps, spoken numbers, and haunting slide whistle noises. There's also a kazoo in there.
+	What could it all mean?" 0 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.4730678160534584066" i18n.id! "Ignore it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.1553763417625910006" i18n.id! "Decipher message" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-signal-decode
+		choice( "choice-block.4089363330486272151" i18n.id! "Drive to signal" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-signal-drive
+		most-paranoid if
+			charchoice( "choice-block.2495921821200405176" i18n.id! ": THIS IS A TRAP!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-signal-gov
+		then
+;
+
+// Repair Shop repair
+
+cyoa-choice: common5-repair-pick
+	($ "text-block.9583521472594609705" i18n.id! cname 0 i18n.arg! .. " spends a day trying to fix something in the junk pile... " 0 i18n.strlit! $) i18n.fmt text!
+	cchar .mechanical@ case
+		0 of ($ "text-block.14543880132166282473" i18n.id! cHe 0 i18n.arg! .. " accidentally gets a lot of cuts, scrapes, and bruises. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " learns about repair, the hard way." 1 i18n.strlit! $) i18n.fmt +text endof
+		1 of ($ "text-block.4309275757777320551" i18n.id! cHe 0 i18n.arg! .. " takes a broken tennis racket and turned it into a " 0 i18n.strlit! .. "Level 2 Ultra Ergonomic Tennis Racket of the Whale" 1 i18n.strlit! bbold .. ". This is exactly the same as a regular tennis racket." 2 i18n.strlit! $) i18n.fmt +text 1 WEAPON_TENNIS trunk.weapon+ endof
+		2 of ($ "text-block.9346129781789587226" i18n.id! cHe 0 i18n.arg! .. " turns a useless Rusted Machete into a useful or at least usable " 0 i18n.strlit! .. "Rusty Machete" 1 i18n.strlit! bbold .. ". It's a clear improvement." 2 i18n.strlit! $) i18n.fmt +text 1 WEAPON_MACHETE1 trunk.weapon+ endof
+		3 of ($ "text-block.10827733854277058473" i18n.id! cHe 0 i18n.arg! .. " reinforced a splintered bat with nails and metal to make a " 0 i18n.strlit! .. "Spiked Bat" 1 i18n.strlit! bbold .. "! It's great until it breaks!" 2 i18n.strlit! $) i18n.fmt +text 1 WEAPON_SPIKEDBAT trunk.weapon+ endof
+		4 of ($ "text-block.8404146585239747625" i18n.id! cHe 0 i18n.arg! .. " sharpens a dull " 0 i18n.strlit! .. "Branch Trimmer" 1 i18n.strlit! bbold .. "! It's a decent if slightly awkward weapon that won't break on you!" 2 i18n.strlit! $) i18n.fmt +text 1 WEAPON_BRANCHTRIM trunk.weapon+ endof // This was a sturdy machete until I chickened out
+		5 of ($ "text-block.16756493689969373050" i18n.id! cHe 0 i18n.arg! .. " gets a broken " 0 i18n.strlit! .. "Leaf Blower" 1 i18n.strlit! bbold .. " working again! Send zombies flying like leaves!" 2 i18n.strlit! $) i18n.fmt +text 1 WEAPON_BLOWER trunk.weapon+ endof
+		6 of ($ "text-block.16081717535761439074" i18n.id! cHe 0 i18n.arg! .. " restores a faulty " 0 i18n.strlit! .. "Weed Whacker" 1 i18n.strlit! bbold .. "! It's like a slightly wimpy son to the chainsaw! To make up for the lack of power, it's much more gas efficient." 2 i18n.strlit! $) i18n.fmt +text 1 WEAPON_WHACKER trunk.weapon+ endof
+	endcase mechanicREV mechanic++
+	+cr fullcamp heal-event
+;
+
+cyoa-bridge: common5-repair-pick4
+	"cyoa-text.6065346316776008471" i18n.id! "Who should spend a day repairing junk?" 0 i18n.strlit! i18n.id@ text!
+	' common5-repair-pick cyoa-human-choice
+
+;
+
+cyoa: common5-repair
+	"cyoa-title.1065271148336755515" i18n.id! "Repair Shop Repair" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.14938440260827076332" i18n.id! Thegroup 0 i18n.arg! .. " finds a repair shop. There's a tiny bit of gas, plus a lot of broken garbage. There could be something good here, if you know how to fix it." 0 i18n.strlit! $) i18n.fmt text!
+	10 16 rnd trunk-gas+
+		choice( "choice-block.4405327424587195613" i18n.id! "Ignore junk" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	solohuman if choosehuman cchar charchoice( "choice-block.12365662323645931576" i18n.id! ": Repair junk" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-repair-pick "cyoa-text.6701506854512950925" i18n.id! "You could spend a day repairing things in here." 0 i18n.strlit! i18n.id@ +crtext then;
+	"cyoa-text.16684909733810331445" i18n.id! "Pick someone to spend a day repairing junk:" 0 i18n.strlit! i18n.id@ +crtext
+	numhums 3 > if
+		' common5-repair-pick 2 #cyoa-human-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-repair-pick4
+	else
+		' common5-repair-pick cyoa-human-choice
+	then
+;
+
+// Health Food Store healing
+
+0 stack
+	"shove.3598327640534234191" i18n.id! "thinks the food is fine." 0 i18n.strlit! i18n.id@ shove
+	"shove.9540268451449359357" i18n.id! "doesn't mind the horrid food." 0 i18n.strlit! i18n.id@ shove
+	"shove.4809562338829710210" i18n.id! "has a positive attitude about this slop!" 0 i18n.strlit! i18n.id@ shove
+	"shove.11492882796984295353" i18n.id! "is trying to keep an open mind." 0 i18n.strlit! i18n.id@ shove
+	"shove.3650763135411993629" i18n.id! "pretends that it's junk food instead." 0 i18n.strlit! i18n.id@ shove
+	"shove.10028328107084911448" i18n.id! "successfully ignores the food." 0 i18n.strlit! i18n.id@ shove
+	"shove.16961554135932710892" i18n.id! "thinks about curry." 0 i18n.strlit! i18n.id@ shove
+	"shove.142759024364496744" i18n.id! "focuses on the health benefits." 0 i18n.strlit! i18n.id@ shove
+	"shove.951310699315780165" i18n.id! "tries to block out the smell." 0 i18n.strlit! i18n.id@ shove
+	"shove.2678891208678182748" i18n.id! "has eaten worse food, possibly." 0 i18n.strlit! i18n.id@ shove
+	"shove.13406362846010726351" i18n.id! "mentally blocks out the disgust." 0 i18n.strlit! i18n.id@ shove
+	"shove.5407519716443101781" i18n.id! "resists feeling any emotion right now!" 0 i18n.strlit! i18n.id@ shove
+value common5-healthfood-line-base
+common5-healthfood-line-base shuffles var common5-healthfood-line
+
+: common5-healthfood-say
+	common5-healthfood-line depths 0= if common5-healthfood-line-base shuffles to common5-healthfood-line then pops nip
+;
+
+: common5-healthfood-stat args( @ )
+	<- @ .cattitude+ if
+		($ "text-block.7574415655198597232" i18n.id! <- @ .colourname 0 i18n.arg! .. " " 0 i18n.strlit! .. common5-healthfood-say 1 i18n.arg! $) i18n.fmt +crtext 
+	else
+		<- @ .cattitude- if
+			<- @ .morale2-
+		else
+			<- @ .morale--
+		then
+	then <- @ .attitudeREV <- @ .health++
+	
+;
+
+cyoa-blank: common5-healthfood-go
+ ($ "text-block.4955182487480596796" i18n.id! Thegroup 0 i18n.arg! .. " loots the gross health food, picking what " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " can live with.
+  This turns out to be not that much of the food in total." 1 i18n.strlit! $) i18n.fmt text!
+  4 6 rnd trunk-food+
+  ' common5-healthfood-stat foreach-team-char
+  ($ "text-block.6274518510796752535" i18n.id! Thegroup 0 i18n.arg! .. " feels healthier just looking at the gross food!" 0 i18n.strlit! $) i18n.fmt +crtext
+;
+
+cyoa: common5-healthfood
+	"cyoa-title.12682109706413637791" i18n.id! "Health Food Havoc" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.1580393270834635154" i18n.id! Thegroup 0 i18n.arg! .. " finds a health food store. It seems like no one bothered to loot it because the food was disgusting.
+	Most of the food seems to be rotting anyway. Or maybe it's not, it could be that the food is supposed to look and smell like this." 0 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.13666277794521259305" i18n.id! "Ignore for morale reasons" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: morale++all
+		choice( "choice-block.3159837966925873304" i18n.id! "Loot the gross food" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-healthfood-go
+;
+
+// The Swole-O-Flex
+
+0 value common5-swoloflex@
+
+: common5-swoloflex-go
+	common5-swoloflex@ 1 < if
+		"cyoa-text.17296086071923366584" i18n.id! "The machine starts its patented automated total-body bodybuilding regiment..." 0 i18n.strlit! i18n.id@ text!
+		($ "text-block.16756175077779529367" i18n.id! cname 0 i18n.arg! .. "'s body makes audible snapping and crunching sounds! How horrifying!" 0 i18n.strlit! $) i18n.fmt rbold +crtext
+		strength++ ouch-- 1 to common5-swoloflex@ bitefx
+	else
+		($ "text-block.6796371999526462683" i18n.id! "The machine clamps " 0 i18n.strlit! .. cname 0 i18n.arg! .. " in place for its innovative gymnastics simulator..." 1 i18n.strlit! $) i18n.fmt text!
+		($ "text-block.1907926988453677110" i18n.id! "A high-tension cable snaps free and whips around! There's no time to react to it!" 0 i18n.strlit! $) i18n.fmt rbold +crtext
+		fitness++ ouch-- 0 to common5-swoloflex@ bitefx
+	then
+;
+
+cyoa-choice: common5-swoloflex-again
+	($ "text-block.2183606041110855919" i18n.id! cname 0 i18n.arg! .. " finishes " 0 i18n.strlit! .. chis 1 i18n.arg! .. " workouts, no matter the cost!" 1 i18n.strlit! $) i18n.fmt text!
+	common5-swoloflex-go
+	dead? if
+		($ "text-block.16216506808729324642" i18n.id! "A little speaker on the machine says " 0 i18n.strlit! .. "NO PAIN NO GAIN!" 1 i18n.strlit! rbold $) i18n.fmt +crtext
+	then;
+;
+
+cyoa-bridge: common5-swoloflex-pick
+	($ "text-block.16415392776044815829" i18n.id! cname 0 i18n.arg! .. " uses the innovative Swolo-O-Flex personal exercise system..." 0 i18n.strlit! $) i18n.fmt text!
+	common5-swoloflex-go
+	dead? if
+		($ "text-block.13161013411443938512" i18n.id! "A little speaker on the machine says " 0 i18n.strlit! .. "NO REFUNDS!" 1 i18n.strlit! rbold $) i18n.fmt +crtext
+	then;
+		choice( "choice-block.6178391226529221315" i18n.id! "Avoid further injury" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.15308487062029351964" i18n.id! "Finish workout!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-swoloflex-again
+;
+
+cyoa-bridge: common5-swoloflex-pick4
+	"cyoa-text.10486349522559136645" i18n.id! "Who should get maimed or killed by the Swole-O-Flex?" 0 i18n.strlit! i18n.id@ rbold text!
+	' common5-swoloflex-pick cyoa-human-choice
+;
+
+cyoa: common5-swoloflex
+	"cyoa-title.9234732233089774459" i18n.id! "Swole-O-Flex" 0 i18n.strlit! i18n.id@ cyoa-title!
+	0 1 rnd to common5-swoloflex@
+	($ "text-block.17421749574990823347" i18n.id! Thegroup 0 i18n.arg! .. " stumbles upon a " 0 i18n.strlit! .. "Swole-O-Flex Home Strength and Fitness Machine [tm]" 1 i18n.strlit! bbold .. "!
+		You don't see these much anymore after all the lawsuits against it and the government ordered recalls." 2 i18n.strlit! $) i18n.fmt text!
+		// The company that made it went out of business shortly before the zombocalypse hit. - Extra text
+		choice( "choice-block.607229074634172571" i18n.id! "Stay away from it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	solohuman if choosehuman cchar charchoice( "choice-block.16992640378355110628" i18n.id! ": Use Swole-O-Flex" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-swoloflex-pick "cyoa-text.3206412031064938547" i18n.id! "Using this will hurt." 0 i18n.strlit! i18n.id@ rbold +crtext then;
+	"cyoa-text.1181890499684546868" i18n.id! "Pick someone to use Swole-O-Flex and probably get killed:" 0 i18n.strlit! i18n.id@ rbold +crtext
+	numhums 3 > if
+		' common5-swoloflex-pick 2 #cyoa-human-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-swoloflex-pick4
+	else
+		' common5-swoloflex-pick cyoa-human-choice
+	then
+;
+
+// Gnome Challenge Conduct Rare
+
+defer common5-gnomerepeat
+: common5-gnome-back choice( "choice-block.10335699275911193696" i18n.id! "BACK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-gnomerepeat ;
+
+cyoa-choice: common5-gnome-no
+	"cyoa-text.13901318138190209457" i18n.id! "All the challenges sound awful." 0 i18n.strlit! i18n.id@ text! ricon
+	($ "text-block.1144730532908621317" i18n.id! "The gnome shrieks " 0 i18n.strlit! .. "WHATEVER, NERDS!" 1 i18n.strlit! rbold .. " and then waddles away in a huff." 2 i18n.strlit! $) i18n.fmt +crtext
+	($ "text-block.13332012160617494525" i18n.id! Thegroup 0 i18n.arg! .. " is relieved that this is all over." 0 i18n.strlit! $) i18n.fmt +crtext morale++all goodfx
+;
+
+0 stack
+	"shove.8206478480590328960" i18n.id! " chuckles quietly." 0 i18n.strlit! i18n.id@ shove
+	"shove.10419384729781547892" i18n.id! " doesn't feel much different, just kind of smug." 0 i18n.strlit! i18n.id@ shove
+	"shove.7993971702389155619" i18n.id! " shrugs, rolls eyes." 0 i18n.strlit! i18n.id@ shove
+	"shove.3192090105231709678" i18n.id! " tries not to laugh." 0 i18n.strlit! i18n.id@ shove
+value common5-gnome-line-base
+common5-gnome-line-base shuffles var common5-gnome-line
+
+: common5-gnome-say	common5-gnome-line depths 0= if common5-gnome-line-base shuffles to common5-gnome-line then pops nip ;
+
+: common5-gnome-morale-stat args( @ )
+	<- @ .trait@ "Civilized" $= if
+		($ <- @ .colourname .. common5-gnome-say $) +crtext
+		<- @ .morale3+
+	then
+	<- @ .shooting++ <- @ .mechanic++ <- @ .medical++ <- @ .strength++ <- @ .fitness++
+	<- @ .vitality++ -3 STAT_MORALE <- @ .bonus!
+;
+
+cyoa-blank: common5-gnome-morale-go
+	"cyoa-text.17573568655853485870" i18n.id! "CAN YOU SURVIVE THE SADNESS?" 0 i18n.strlit! i18n.id@ rbold text! goodfx
+	' common5-gnome-morale-stat foreach-team-char
+;
+
+cyoa-bridge: common5-gnome-morale
+	"cyoa-text.5409010009489518429" i18n.id! "BE CURSED BY ULTIMATE EMO SADNESS!" 0 i18n.strlit! i18n.id@ rbold text! ricon
+	($ "text-block.14898276446833161367" i18n.id! "Choosing this will make " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. "'s maximum morale be 3 lower than normal. In exchange, " 1 i18n.strlit! .. gthey 1 i18n.arg! .. " will get:" 2 i18n.strlit! $) i18n.fmt +crtext
+	"cyoa-text.10244154531873890675" i18n.id! "+ An extra point added to maximum health!
+	+ One point in all skills, up to each maximum!" 0 i18n.strlit! i18n.id@ bbold +crtext
+	common5-gnome-back
+	choice( "choice-block.6604718860927809366" i18n.id! "Accept Challenge!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-gnome-morale-go
+;
+
+: common5-gnome-melee1 "cyoa-text.12342711959662709033" i18n.id! "Got the WHAMMER!" 0 i18n.strlit! i18n.id@ bbold +crtext 1 WEAPON_MEGASPIKEDBAT trunk.weapon+ ;
+: common5-gnome-melee2 "cyoa-text.9855563624057964321" i18n.id! "Got a STRONG CLEAVER!" 0 i18n.strlit! i18n.id@ bbold +crtext 1 WEAPON_SCLEAVER trunk.weapon+ ;
+: common5-gnome-melee3 "cyoa-text.12408265293409445965" i18n.id! "Got a WOODEN CLUB!" 0 i18n.strlit! i18n.id@ bbold +crtext 1 WEAPON_WOODCLUB trunk.weapon+ ;
+: common5-gnome-melee4 "cyoa-text.14717616465774843305" i18n.id! "Got a MIGHTY CLAYMORE!" 0 i18n.strlit! i18n.id@ fbold +crtext 1 WEAPON_CLAYMORE trunk.weapon+ ;
+: common5-gnome-melee5 "cyoa-text.801686149445556886" i18n.id! "Got a HALBERD!" 0 i18n.strlit! i18n.id@ fbold +crtext 1 WEAPON_HALBERD trunk.weapon+ ;
+
+0 stack
+	' common5-gnome-melee1 shove
+	' common5-gnome-melee2 shove
+	' common5-gnome-melee3 shove
+	' common5-gnome-melee4 shove
+	' common5-gnome-melee5 shove
+value common5-gnome-meleewep-base
+common5-gnome-meleewep-base shuffles var common5-gnome-meleewep
+
+: common5-gnome-givemelee common5-gnome-meleewep depths 0= if common5-gnome-meleewep-base shuffles to common5-gnome-meleewep then pops nip execute ;
+
+cyoa-blank: common5-gnome-shoot-go
+	"cyoa-text.417518180439439950" i18n.id! "NO MORE GUNS OR CHAINSAWS! ENJOY YOUR CHALLENGE!" 0 i18n.strlit! i18n.id@ rbold text! goodfx
+	' .nocanshoot foreach-team-char
+	team-count-alive for common5-gnome-givemelee next
+;
+
+cyoa-choice: common5-gnome-shoot
+	"cyoa-text.10954961436715296791" i18n.id! "GUNS AND CHAINSAWS ARE TOO LOUD! I HATE THEM!" 0 i18n.strlit! i18n.id@ rbold text! ricon
+	($ "text-block.8034658319341635193" i18n.id! "Choosing this will make " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " no longer capable of shooting guns or using chainsaws or similar weapons. In exchange, you will get " 1 i18n.strlit! $) i18n.fmt +crtext
+	"cyoa-text-append.8961251601638596954" i18n.id! "one random high quality melee weapon for each member of your group!
+	Possible weapons: Wooden Club, The Whammer, Sturdy Cleaver, Mighty Claymore, Halberd" 0 i18n.strlit! i18n.id@ bbold +text
+	common5-gnome-back
+	choice( "choice-block.6604718860927809366" i18n.id! "Accept Challenge!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-gnome-shoot-go
+;
+
+: common5-gnome-firearm1 "cyoa-text.8748013943417738070" i18n.id! "Got an UZI!" 0 i18n.strlit! i18n.id@ bbold +crtext 1 WEAPON_UZI trunk.weapon+ 80 trunk-bullet+ ;
+: common5-gnome-firearm2 "cyoa-text.3841401277239517317" i18n.id! "Got an ASSAULT RIFLE!" 0 i18n.strlit! i18n.id@ bbold +crtext 1 WEAPON_AK47 trunk.weapon+ 50 trunk-rifle-shell+ ;
+: common5-gnome-firearm3 "cyoa-text.1205412900499334076" i18n.id! "Got a MINIGUN!" 0 i18n.strlit! i18n.id@ fbold +crtext 1 WEAPON_MINIGUN trunk.weapon+ 100 trunk-rifle-shell+ ;
+: common5-gnome-firearm4 "cyoa-text.16885517824838358049" i18n.id! "Got an AUTOMATIC SHOTGUN!" 0 i18n.strlit! i18n.id@ bbold +crtext 1 WEAPON_AUTOSHOT trunk.weapon+ 30 trunk-shotgun-shell+ ;
+: common5-gnome-firearm5 "cyoa-text.12890687421837429282" i18n.id! "Got a RIFLED SLUG SHOTGUN!" 0 i18n.strlit! i18n.id@ bbold +crtext 1 WEAPON_SLUG trunk.weapon+ 30 trunk-shotgun-shell+ ;
+
+0 stack
+	' common5-gnome-firearm1 shove
+	' common5-gnome-firearm2 shove
+	' common5-gnome-firearm3 shove
+	' common5-gnome-firearm4 shove
+	' common5-gnome-firearm5 shove
+value common5-gnome-firearm-base
+common5-gnome-firearm-base shuffles var common5-gnome-firearm
+
+: common5-gnome-givefirearm common5-gnome-firearm depths 0= if common5-gnome-firearm-base shuffles to common5-gnome-firearm then pops nip execute ;
+
+cyoa-blank: common5-gnome-melee-go
+	"cyoa-text.8863401365712846386" i18n.id! "MELEE WEAPONS ARE FORBIDDEN FOREVER! GOOD LUCK!" 0 i18n.strlit! i18n.id@ rbold text! goodfx
+	' .atkspecial foreach-team-char
+	team-count-alive for common5-gnome-givefirearm next
+;
+
+cyoa-choice: common5-gnome-melee
+	"cyoa-text.18358169457968030327" i18n.id! "WHO NEEDS MELEE WEAPONS WHEN YOU HAVE FRIENDSHIP?" 0 i18n.strlit! i18n.id@ rbold text! ricon
+	($ "text-block.12487742935372360064" i18n.id! "Choosing this will make " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " no longer capable of melee attacks. In exchange, you will get " 1 i18n.strlit! $) i18n.fmt +crtext
+	"cyoa-text-append.3287735524948538123" i18n.id! "one random high quality firearm for each member of your group, with ammo!
+	Possible guns: Uzi, Assault Rifle, Automatic Shotgun, Slug Shotgun, Minigun" 0 i18n.strlit! i18n.id@ bbold +text
+	common5-gnome-back
+	choice( "choice-block.6604718860927809366" i18n.id! "Accept Challenge!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-gnome-melee-go
+;
+
+cyoa: common5-gnome-rare
+	"cyoa-title.16065419281236339080" i18n.id! "Challenge Mode" 0 i18n.strlit! i18n.id@ cyoa-title! char-gen to recruitee ricon recruitee .gnomify2
+	($ "text-block.11477665495038444668" i18n.id! "During a moment's peace, a gnome shows up and starts shrieking.
+	" 0 i18n.strlit! .. "I'M CNOMEY THE CHALLENGE CONDUCT GNOME!" 1 i18n.strlit! rbold .. "
+	It gives you the choice of an extra challenge, in exchange for a " 2 i18n.strlit! .. "FABULOUS REWARD!" 3 i18n.strlit! rainbold $) i18n.fmt text!
+		choice( "choice-block.5659732269136609593" i18n.id! "No thanks" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-gnome-no
+		choice( "choice-block.155472543883471123" i18n.id! "No Melee Attacks" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-gnome-melee
+		choice( "choice-block.12771524102842796461" i18n.id! "No Shooting/Chainsaw" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-gnome-shoot
+		choice( "choice-block.673937163368177600" i18n.id! "Max Morale Penalty" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-gnome-morale
+;
+
+' common5-gnome-rare to common5-gnomerepeat
+
+// Cursed Ancient Chest
+
+0 value common5-chest@
+
+cyoa-choice: common5-chest-rare-
+
+;
+
+: common5-chest-weapon
+	common5-chest@ case
+	0 of "Pirate Cutlass" endof
+	1 of "Mighty Claymore" endof
+	2 of "Sturdy Cleaver" endof
+	endcase rbold
+;
+
+: common5-chest-weaponpick
+	common5-chest@ case
+		0 of WEAPON_CUTLASS endof
+		1 of WEAPON_CLAYMORE endof
+		2 of WEAPON_SCLEAVER endof
+	endcase cchar
+;
+
+cyoa-choice: common5-chest-pick
+	($ "text-block.16293470140966336717" i18n.id! cname 0 i18n.arg! .. " picks up the " 0 i18n.strlit! .. common5-chest-weapon 1 i18n.arg! .. "!
+	It fuses to " 1 i18n.strlit! .. chis 2 i18n.arg! .. " hands, preventing the use of any other weapon!" 2 i18n.strlit! $) i18n.fmt text!
+	ctakeweapons 1 cchar .carrying.slot_count!
+	common5-chest-weaponpick .weapona! 1 cchar .weapon_nodropa!
+	cchar .trait@ "Specialist" $= if
+		($ "text-block.673044872655771943" i18n.id! cname 0 i18n.arg! .. " feels naturally familiar with this weapon somehow, and also feels just a little smug." 0 i18n.strlit! $) i18n.fmt +crtext strength++ fitness++ morale++ goodfx
+	then; goblin-laugh
+;
+
+cyoa-bridge: common5-chest-pick4
+	solohuman if
+		choosehuman common5-chest-pick
+	then;
+	($ "text-block.5224429486926796710" i18n.id! "Who should be given the incredibly cursed " 0 i18n.strlit! .. common5-chest-weapon 0 i18n.arg! .. "?" 1 i18n.strlit! $) i18n.fmt text!
+	"cyoa-text.16221065716166498375" i18n.id! "WARNING: The weapon will be locked to the character, and the character will be reduced to one carrying slot!" 0 i18n.strlit! i18n.id@ rbold +crtext
+	' common5-chest-pick cyoa-human-choice
+;
+
+cyoa-choice: common5-chest-book
+	solohuman if
+		choosehuman ($ "text-block.12966273411440226772" i18n.id! cname 0 i18n.arg! .. " reads the " 0 i18n.strlit! .. "Dingusnomicon!" 1 i18n.strlit! rbold $) i18n.fmt text!
+	else
+		($ "text-block.16998840013495269785" i18n.id! "Everyone takes turns reading the " 0 i18n.strlit! .. "Dingusnomicon!" 1 i18n.strlit! rbold $) i18n.fmt text!	
+	then
+	($ "text-block.6973702285713721390" i18n.id! "It's an evil, ancient book covered in eyes and mouths. It keeps doing little bites and also shouts " 0 i18n.strlit! .. "'nerd'" 1 i18n.strlit! fbold .. " in a thousand different forgotten languages." 2 i18n.strlit! $) i18n.fmt +crtext
+	morale--all sting--all bitefx
+	"cyoa-text.3861100377082645196" i18n.id! "The book imparts its FORBIDDEN KNOWLEDGE!" 0 i18n.strlit! i18n.id@ bbold +crtext
+	' rewardevent-random foreach-human-char
+	choosehuman cchar rewardevent-random
+;
+
+0 value common5-lootweapon@
+
+: common5-lootweapon-name
+	common5-lootweapon@ case
+		0 of "Knight Sword" endof
+		1 of "Bardiche" endof
+		2 of "Medieval Axe" endof
+		3 of "Sturdy Machete" endof
+		4 of "Rapier" endof
+		5 of "Halberd" endof
+		6 of "Morning Star" endof
+	endcase rbold
+;
+
+: common5-lootweapon-pick
+	1 common5-lootweapon@ case
+		0 of WEAPON_KNIGHT endof
+		1 of WEAPON_BARDICHE endof
+		2 of WEAPON_MEDIEVAL endof
+		3 of WEAPON_MACHETE2 endof
+		4 of WEAPON_RAPIER endof
+		5 of WEAPON_HALBERD endof
+		6 of WEAPON_MORNING endof
+	endcase trunk.weapon+
+;
+
+cyoa-choice: common5-chest-loot
+	0 6 rnd to common5-lootweapon@
+	($ "text-block.11949958522998070204" i18n.id! Thegroup 0 i18n.arg! .. " finds a cache of very old weapons! While sorting through unusable junk, " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " run" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " into a lot of problems with splinters and tiny, bitey spiders." 2 i18n.strlit! $) i18n.fmt text!
+	morale--all sting--all bitefx
+	($ "text-block.2953845146332653449" i18n.id! gThey 0 i18n.arg! .. " take some useful weapons, including a " 0 i18n.strlit! .. common5-lootweapon-name 1 i18n.arg! .. "!" 1 i18n.strlit! $) i18n.fmt +crtext
+	common5-lootweapon-pick
+	1 30 %chance if WEAPON_WOODCLUB else 50 %chance if WEAPON_GAUNTLET else WEAPON_DAGGER then then trunk.weapon+ 1 WEAPON_DAGGER trunk.weapon+ 
+;
+
+cyoa-choice: common5-chest-basket
+	($ "text-block.13175112445668778424" i18n.id! Thegroup 0 i18n.arg! .. " found a Goblin Gift Basket!" 0 i18n.strlit! $) i18n.fmt text!
+	homesearch2 ammosearch2 morale++all
+	($ "text-block.4247055436542943337" i18n.id! "The gift basket is mildly cursed! Now " 0 i18n.strlit! .. cname 0 i18n.arg! .. " feels obligated to buy a gift for the unseen and possibly nonexistent goblins!" 1 i18n.strlit! $) i18n.fmt +crtext goblin-laugh
+;
+
+: common5-chest-flash
+	common5-chest@ case
+	0 of "Pirate Cutlass" endof // CUTLASS
+	1 of "Mighty Claymore" endof // CLAYMORE
+	2 of "Sturdy Cleaver" endof // SCLEAVER
+	endcase fbold
+;
+
+cyoa: common5-chest-rare
+	"cyoa-title.1198315889295565291" i18n.id! "Cursed Treasure" 0 i18n.strlit! i18n.id@ cyoa-title! someicon
+	0 2 rnd to common5-chest@
+	($ "text-block.15819736920687145708" i18n.id! Thegroup 0 i18n.arg! .. " looks for supplies in a creepy cabin and uncovers a hidden basement with an ancient treasure!" 0 i18n.strlit! $) i18n.fmt text!
+	"cyoa-text.16494073533988092257" i18n.id! "Warning: Red choices have a penalty of morale loss and nonfatal damage! The" 0 i18n.strlit! i18n.id@ rbold +crtext "cyoa-text-append.16855294969091603640" i18n.id! " flashing " 0 i18n.strlit! i18n.id@ fbold +text "cyoa-text-append.16654791943579396149" i18n.id! "choice will set the character you give the weapon to down to one locked slot!" 0 i18n.strlit! i18n.id@ rbold +text
+		choice( "choice-block.17812258243966220208" i18n.id! "Goblin Gift Basket" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-chest-basket
+		choice( "choice-block.10740889825825318403" i18n.id! "The Dingusnomicon" 0 i18n.strlit! rbold $) i18n.fmt ($ swap )choice: common5-chest-book
+		choice( "choice-block.10155606030366591699" i18n.id! "Long Lost Weapons" 0 i18n.strlit! rbold $) i18n.fmt ($ swap )choice: common5-chest-loot
+		choice( common5-chest-flash )choice: common5-chest-pick4
+;
+
+// Hand Replacement
+
+cyoa-choice: common5-hand-pick
+	($ "text-block.17850767756552811299" i18n.id! nursename 0 i18n.arg! .. " attempts to prepare the room for surgery." 0 i18n.strlit! $) i18n.fmt text!
+	teamnurse .medicalREV
+	($ "text-block.411423253699618910" i18n.id! cname 0 i18n.arg! .. " loses " 0 i18n.strlit! .. chis 1 i18n.arg! .. " boring old hand and gets a " 1 i18n.strlit! .. "Chainsaw Hand!" 2 i18n.strlit! rainbold .. " This modified chainsaw is more efficient!" 3 i18n.strlit! $) i18n.fmt +crtext
+	ctakeweapons WEAPON_CHAINHAND cchar .weapona! 1 cchar .weapon_nodropa!
+	cchar .trait@ "Specialist" $= if
+		($ "text-block.18389312923411281236" i18n.id! cname 0 i18n.arg! .. " feels INCREDIBLY smug!" 0 i18n.strlit! rainbold $) i18n.fmt +crtext
+		2 cchar .carrying.slot_count! morale4+
+	then
+	teamnurse .cmedical+ teamnurse .medical statroll or if
+		"cyoa-text.4696124799124610278" i18n.id! "The surgery went well!" 0 i18n.strlit! i18n.id@ +crtext goodfx
+	else
+		"cyoa-text.17894015336611357014" i18n.id! "The surgery was very clumsy." 0 i18n.strlit! i18n.id@ +crtext strength-- sting-- badfx
+	then
+	1 WEAPON_DSHOTGUN trunk.weapon+ // Putting this here just so that it can be given last in -loot
+	choice( "choice-block.17065745780185521928" i18n.id! "Groovy" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+cyoa-bridge: common5-hand-pick4
+	"cyoa-text.12993123181539899372" i18n.id! "Who do you want to give a chainsaw hand to?" 0 i18n.strlit! i18n.id@ text!
+	' common5-hand-pick cyoa-human-choice
+;
+
+cyoa-choice: common5-hand-loot
+	($ "text-block.5314590329582759432" i18n.id! "Instead of going through with the hand replacement surgery, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " loots all the medical supplies in the room. There's even a Healing Spray!" 1 i18n.strlit! $) i18n.fmt text!
+		9 trunk-medical+ 3 WEAPON_HEALSPRAY trunk.weapon+ goodfx
+	mechanicest choosechar cmechanic+ if
+		($ "text-block.18210837583346579129" i18n.id! cname 0 i18n.arg! .. " manages to convert the chainsaw hand into a normal wieldable chainsaw!" 0 i18n.strlit! $) i18n.fmt +crtext
+		mechanicREV 1 WEAPON_CHAINSAW trunk.weapon+ mechanicREV
+	else
+		"cyoa-text.4398320697126146163" i18n.id! "The chainsaw hand was designed for arm-mounted use only, so it is left behind." 0 i18n.strlit! i18n.id@ +crtext
+	then 1 WEAPON_DSHOTGUN trunk.weapon+
+;
+
+cyoa: common5-hand-rare
+	"cyoa-title.9774611331919670582" i18n.id! "Hand Upgrade" 0 i18n.strlit! i18n.id@ cyoa-title!
+	medicalest to teamnurse
+	($ "text-block.13725028551050340162" i18n.id! Thegroup 0 i18n.arg! .. " finds a makeshift surgery room. In one corner is a skeleton with a double barrel shotgun and prosthetic chainsaw hand, both empty.
+	Chainsaw hand? That seems like a good idea!" 0 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.17550392651004147269" i18n.id! "Loot supplies instead" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-hand-loot
+	solohuman if
+		choosehuman cchar charchoice( "choice-block.16578327273078372077" i18n.id! ": Replace Hand" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-hand-pick 
+		"cyoa-text.9672766855537246105" i18n.id! "Chainsaws are better than hands." 0 i18n.strlit! i18n.id@ +crtext then;
+	"cyoa-text.7883126025183651442" i18n.id! "Replace someone's hand with a chainsaw:" 0 i18n.strlit! i18n.id@ +crtext
+	numhums 3 > if
+		' common5-hand-pick 2 #cyoa-human-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common5-hand-pick4
+	else
+		' common5-hand-pick cyoa-human-choice
+	then
+;
+
+} }
+
+// Blank
+(*
+cyoa-choice: common5--
+
+;
+
+cyoa: common5-
+	"cyoa-title.7610740842974171016" i18n.id! " " 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.15801628374258362215" i18n.id! " " 0 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.210545438009727287" i18n.id! " " 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.210545438009727287" i18n.id! " " 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+*)

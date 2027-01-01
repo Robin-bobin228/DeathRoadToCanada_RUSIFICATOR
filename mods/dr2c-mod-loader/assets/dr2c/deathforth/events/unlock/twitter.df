@@ -1,0 +1,78 @@
+
+gstats{
+
+: twitter-tally
+	twitter-1 twitter-2 twitter-f + +
+;
+
+// Increase this number as more unlocks are added
+: twitter-twitsleft
+	3 twitter-tally -
+;
+
+}
+	
+defer twitterback	
+
+: followusthing
+	gstats{ twitter-twitsleft } 0 > if
+		($ "text-block.7097878090648760845" i18n.id! "Follow us for news and for " 0 i18n.strlit! .. "ZOMBO POINTS" 1 i18n.strlit! fbold .. "!" 2 i18n.strlit! $) i18n.fmt +crtext
+	then
+;
+
+cyoa-blank: twitter-zombop
+	gstats{ 5 ' zombo-point +! save }
+	"cyoa-text.3173917002954012683" i18n.id! "The blue chicken thing looked pleased!" 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.4017498776493957219" i18n.id! "5 ZOMBO POINTS earned!" 0 i18n.strlit! i18n.id@ rainbold +crtext
+	zombopfull? if
+		zombo-point ZOMBOP_CAP > if 
+			"cyoa-text.5295839293672165574" i18n.id! "You are over the maximum for Zombo Points!
+			Spend your excess ZP before starting a new game!" 0 i18n.strlit! i18n.id@ fbold +crtext
+		else
+			zombopfull rbold +crtext
+		then
+	then
+;
+
+: rocketcat-twitter
+	gstats{ twitter-1 } 1 < if
+		gstats{ 1 to twitter-1 }
+		twitter-zombop
+	then
+	"http://www.twitter.com/rocketcatgames/" openurl
+;
+
+: rocketcat-facebook
+	gstats{ twitter-f } 1 < if
+		gstats{ 1 to twitter-f }
+		twitter-zombop
+	then
+	"http://www.facebook.com/rocketcatgames/" openurl
+;
+
+: madgarden-twitter
+	gstats{ twitter-2 } 1 < if
+		gstats{ 1 to twitter-2 }
+		twitter-zombop
+	then
+	"http://www.twitter.com/madgarden/" openurl
+;
+		
+cyoa-blank: twitterbird gstats{
+	"cyoa-title.157803387756729628" i18n.id! "SOCIAL MEDIA CHICKEN" 0 i18n.strlit! i18n.id@ cyoa-title!
+
+	"cyoa-text.16616262275197733448" i18n.id! "It's some kind of blue bird. It squawks:" 0 i18n.strlit! i18n.id@ text!
+	"cyoa-text.3873014189210730098" i18n.id! "Read updates from Rocketcat Games on Twitter or Facebook for Death Road news and upcoming games!
+	Read Madgarden's Twitter for real Canadian Wisdom!" 0 i18n.strlit! i18n.id@ bbold +crtext
+	
+	followusthing
+	
+	choice( "choice-block.10283639314915228773" i18n.id! "Leave for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	choice( "choice-block.11623789341719337103" i18n.id! "Rocketcat Twitter" 0 i18n.strlit! gstats{ twitter-1 } 1 < if fbold then $) i18n.fmt ($ swap )choice: rocketcat-twitter
+	choice( "choice-block.12604190093514719154" i18n.id! "Madgarden Twitter" 0 i18n.strlit! gstats{ twitter-2 } 1 < if fbold then $) i18n.fmt ($ swap )choice: madgarden-twitter
+	choice( "choice-block.13071478952073628288" i18n.id! "Rocketcat Facebook" 0 i18n.strlit! gstats{ twitter-f } 1 < if fbold then $) i18n.fmt ($ swap )choice: rocketcat-facebook
+	
+} ;
+	
+' twitterbird to twitterback
+

@@ -1,0 +1,24 @@
+
+cyoa{ road{
+
+cyoa: dsyp-despair
+	bully choosechar cicon
+
+		"cyoa-title.16087878755745348897" i18n.id! "DSYP" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.3336974209014030919" i18n.id! cname 0 i18n.arg! .. " raises his arms to the heavens in despair.
+		He just committed the ultimate mistake.
+		" 0 i18n.strlit! .. "He p**ped his pants." 1 i18n.strlit! rbold .. "
+		There's no redemption for this one." 2 i18n.strlit! $) i18n.fmt cyoa-text! 
+		solo if 
+			($ "text-block.7036495518908116546" i18n.id! "His only consolation was that no one was around to see it.
+			" 0 i18n.strlit! .. "THE TRIP TO CANADA IS OVER" 1 i18n.strlit! rbold $) i18n.fmt +cr +text
+		else
+			($ "text-block.6696426345986841559" i18n.id! "He runs away before anyone else notices.
+			" 0 i18n.strlit! .. cname 0 i18n.arg! .. " has left the team!" 1 i18n.strlit! $) i18n.fmt +cr +text
+		then
+		decruit-bad
+;
+
+} }
+
+

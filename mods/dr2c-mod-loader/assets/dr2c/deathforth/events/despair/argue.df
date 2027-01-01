@@ -1,0 +1,128 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+cyoa{ road{
+
+cyoa-choice: argue-rant-shutup
+	($ "text-block.14500638596771242738" i18n.id! Everyone 0 i18n.arg! .. " tells " 0 i18n.strlit! .. cname 1 i18n.arg! .. " to shut it." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	50 %chance if
+		($ "text-block.14939531246284072812" i18n.id! cHe 0 i18n.arg! .. " doesn't take this well, and leaves the group in a huff." 0 i18n.strlit! $) i18n.fmt +crtext
+		decruit-bad-silent-takeweapons morale++all
+	else
+		($ "text-block.14726070790250085362" i18n.id! cHe 0 i18n.arg! .. " gets quiet after " 0 i18n.strlit! .. everyone 1 i18n.arg! .. " tells " 1 i18n.strlit! .. chim 2 i18n.arg! .. " to stop talking, but " 2 i18n.strlit! .. che 3 i18n.arg! .. " isn't very happy about it." 3 i18n.strlit! $) i18n.fmt +crtext
+		morale-- cchar morale++all-except
+	then
+;
+
+: argue-rant-ignore? args( vic ) 
+	<- vic oblivious? if
+		($ "text-block.6311130057858238478" i18n.id! <- vic .colourname 0 i18n.arg! .. " ignores " 0 i18n.strlit! .. bhim 1 i18n.arg! .. " just fine." 1 i18n.strlit! $) i18n.fmt +crtext
+		<- vic .witsREV <- vic .attitudeREV
+	else
+		<- vic .morale--
+	then
+;
+
+cyoa-choice: argue-rant-ignore
+	($ "text-block.10765452037461865926" i18n.id! Everyone 0 i18n.arg! .. " tries to ignore " 0 i18n.strlit! .. cname 1 i18n.arg! .. ", but " 1 i18n.strlit! .. che 2 i18n.arg! .. " keeps going and going." 2 i18n.strlit! $) i18n.fmt cyoa-text! bully ' argue-rant-ignore? foreach-team-char-except
+	($ "text-block.16507480508200966808" i18n.id! bname 0 i18n.arg! .. " continues to rant, and ends up feeling a little better." 0 i18n.strlit! $) i18n.fmt +crtext
+	morale++
+;
+
+cyoa: argue-rant
+	despair-start-victim!
+	"cyoa-title.6921669853804973895" i18n.id! "Giant Rant" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13553271606161201804" i18n.id! cname 0 i18n.arg! .. " decides to blow off steam by delivering a seemingly endless rant to " 0 i18n.strlit! .. everyone 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.7586664639208224830" i18n.id! "Try to ignore it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: argue-rant-ignore
+		choice( "choice-block.3359772791658010430" i18n.id! "Tell " 0 i18n.strlit! .. bname 0 i18n.arg! .. " to shut up" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: argue-rant-shutup
+		bully-charm?
+		bully-sprayit?
+	(* most-charming if	- GAVE UP ON THIS because it kept picking the bully and couldn't do a working alt
+		charchoice( "choice-block.3666139312893606147" i18n.id! " talks " 0 i18n.strlit! .. bname 0 i18n.arg! .. " down" 1 i18n.strlit! $) i18n.fmt ($ swap )choice: bully-charm
+	then
+	most-grating if
+		charchoice( "choice-block.10547685975905097365" i18n.id! ": SAY IT DON'T SPRAY IT" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: bully-sprayit
+	then *) 
+;
+
+cyoa-choice: argue-car-go
+	($ "text-block.6841685371354492569" i18n.id! vname 0 i18n.arg! .. " and " 0 i18n.strlit! .. cname 1 i18n.arg! .. " keep arguing, and by the end of it everyone feels worse." 1 i18n.strlit! $) i18n.fmt cyoa-text! morale--all badfx
+;
+
+cyoa-choice: argue-car-fast
+	($ "text-block.7351895953727036485" i18n.id! cname 0 i18n.arg! .. " gets agitated by the argument and drives steadily faster. The argument ends abruptly when " 0 i18n.strlit! .. che 1 i18n.arg! .. " accidentally rams into a flagpole." 1 i18n.strlit! $) i18n.fmt cyoa-text! -2 car-chassis+ bitefx
+;
+
+cyoa-choice: argue-car-stop
+	($ "text-block.1810612323323552274" i18n.id! "The group stops the car and sets up camp near the road, so that " 0 i18n.strlit! .. cname 0 i18n.arg! .. " and " 1 i18n.strlit! .. vname 1 i18n.arg! .. " can get some space. This works, but it wastes a day." 2 i18n.strlit! $) i18n.fmt cyoa-text! +cr fullcamp heal-event 1 calendar-day+
+;
+
+cyoa-choice: argue-car-obliv
+	($ "text-block.16911695123624904266" i18n.id! cname 0 i18n.arg! .. " tunes " 0 i18n.strlit! .. bname 1 i18n.arg! .. " out after awhile, and it's like the argument never happened for " 1 i18n.strlit! .. chim 2 i18n.arg! .. ".
+	" 2 i18n.strlit! .. bname 3 i18n.arg! .. " gets even less happy." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+		bully .morale-- badfx
+;
+
+cyoa: argue-car
+	despair-start-victim!
+	"cyoa-title.7276037337554885899" i18n.id! "Road Trip Arguement" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.14784249157014743897" i18n.id! "While driving the car, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " gets into a big arguement with " 1 i18n.strlit! .. vname 1 i18n.arg! .. "." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.9605701536116735854" i18n.id! "Keep driving and arguing" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: argue-car-go
+		choice( "choice-block.3847379968793658825" i18n.id! "Take a break for a day" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: argue-car-stop
+		bully-charm?
+		bully-sprayit?
+		victim oblivious? if
+			victim charchoice( "choice-block.5170839371058760619" i18n.id! " doesnt hear " 0 i18n.strlit! .. bname 0 i18n.arg! $) i18n.fmt ($ swap )choice: argue-car-obliv
+		then	
+		bully charchoice( "choice-block.16708249106001143365" i18n.id! " drives faster" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: argue-car-fast		
+;
+
+cyoa: argue-insults
+	despair-start-victim!
+	"cyoa-title.12256518373357815591" i18n.id! "Bullying" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.14507839861414078443" i18n.id! cname 0 i18n.arg! .. " snaps and starts yelling insults at " 0 i18n.strlit! .. vname 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	victim .ctemper- if
+		victim angrystrong? nonfatal and if
+			($ "text-block.3987541113721505132" i18n.id! vname 0 i18n.arg! .. " responds by punching " 0 i18n.strlit! .. bname 1 i18n.arg! .. " in the face." 1 i18n.strlit! $) i18n.fmt +crtext sting-- victim .strengthREV
+		else
+			($ "text-block.4514527995302820693" i18n.id! vname 0 i18n.arg! .. " yells back and it turns into a huge fight." 0 i18n.strlit! $) i18n.fmt +crtext
+		then
+		morale2- victim .morale2- victim .temperREV
+	then;
+	victim charming? if
+			($ "text-block.9648966223465923993" i18n.id! vname 0 i18n.arg! .. " remains diplomatic while being insulted, but it still gets to " 0 i18n.strlit! .. victim xhim 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt +crtext morale++ victim .morale-- victim .witsREV victim .attitudeREV
+	then;
+	victim oblivious? if
+		($ "text-block.12171584682699945137" i18n.id! vname 0 i18n.arg! .. " was thinking of something else during all the insults, and didn't really hear any of them." 0 i18n.strlit! $) i18n.fmt +crtext morale++ victim .witsREV victim .attitudeREV
+	then;
+	victim grating? if
+			($ "text-block.5106401278459549341" i18n.id! vname 0 i18n.arg! .. " insults " 0 i18n.strlit! .. cname 1 i18n.arg! .. " right back, except much more effectively." 1 i18n.strlit! $) i18n.fmt +crtext morale2- victim .morale2+ victim .witsREV victim .attitudeREV
+	then;
+	victim paranoid? if
+			($ "text-block.9348334697723997536" i18n.id! vname 0 i18n.arg! .. " is very resentful of this, and plans revenge for later." 0 i18n.strlit! $) i18n.fmt +crtext victim .loyalty-- victim .witsREV victim .attitudeREV
+	then
+	($ "text-block.16260978676468596093" i18n.id! cname 0 i18n.arg! .. " feels very slightly better about " 0 i18n.strlit! .. chim 1 i18n.arg! .. "self." 1 i18n.strlit! $) i18n.fmt +crtext
+	morale++ victim .morale2-
+;
+
+cyoa: group-haze-no
+"cyoa-title.14626448985716107791" i18n.id! "Driving Off the Death Road" 0 i18n.strlit! i18n.id@ cyoa-title! soloer choosechar
+($ "text-block.2607380906458901527" i18n.id! "The team finally gives up. They retreat to an unknown fate.
+The journey to Canada is at an end." 0 i18n.strlit! $) i18n.fmt cyoa-text! 0 cyoa-image-icon! 1 500 tone
+	clear-streak delete-the-game
+	choice( "choice-block.9985075256820161006" i18n.id! "DANG IT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: quit-to-title 
+;
+
+cyoa: group-haze
+	"cyoa-title.6622359405640487009" i18n.id! "Fatal Argument" 0 i18n.strlit! i18n.id@ cyoa-title!
+	despair-start!
+	($ "text-block.13436024057608326766" i18n.id! Thegroup 0 i18n.arg! .. " spends so much effort arguing with each other that they don't notice they've driven into the middle of an overwhelming sea of zombies. A building is nearby, but it seems hopeless..." 0 i18n.strlit! $) i18n.fmt cyoa-text! badfx
+		group-haze-siege
+		choice( "choice-block.197629962157205992" i18n.id! "Give up on the journey to Canada" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: group-haze-no
+;
+
+} }
+
+

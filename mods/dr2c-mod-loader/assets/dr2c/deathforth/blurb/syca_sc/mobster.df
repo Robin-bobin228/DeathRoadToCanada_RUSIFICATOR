@@ -1,0 +1,61 @@
+: MOBSTER-oneline1 "那是我和死亡公路帮……在2016年的夏天。" ;
+: MOBSTER-oneline2 "枪放下。草莓酸奶带走。" ;
+: MOBSTER-oneline3 "操心什么僵尸。国税局那边怎么办？" ;
+: MOBSTER-oneline4 "我有的是车！大部分是红色的。其实全是红色的……" ;
+: MOBSTER-oneline5 "这事儿最好别耽搁太久。" ;
+: MOBSTER-oneline6 "这以前是我的地盘。好吧，以前不是，但现在是了。" ;
+: MOBSTER-oneline7 "明白？明白了。" ;
+: MOBSTER-oneline8 "现在我来了，你什么都不用担心了。" ;
+: MOBSTER-oneline9 "你闻到条子的味儿了吗？" ;
+: MOBSTER-oneline10 "僵尸AI需要收拾一下。你懂我意思吧？" ;
+: MOBSTER-oneline11 "这些僵尸，真是让我丢尽了脸。" ;
+: MOBSTER-oneline12 "'黑帮'这词儿，含义可太重了。" ;
+: MOBSTER-oneline13 "唐·卡尔看着一天比一天糟。所以他们才让他当了头儿。" ;
+: MOBSTER-oneline14 "哎————。哎！" ;
+: MOBSTER-oneline15 "哎————！好好看路！" ;
+: MOBSTER-oneline16 "这些僵尸竟然悬赏要我命！要我命！我可是老大！" ;
+: MOBSTER-oneline17 "仔细听我说……" ;
+: MOBSTER-oneline18 "我们应该一把火烧了加拿大，领保险金。" ;
+: MOBSTER-oneline19 "用不了多久，我们就能把那帮加拿大人摆平。" ;
+: MOBSTER-oneline20 "我们酿点私酒吧。" ;
+: MOBSTER-oneline21 "嗯……这可能是个搞走私的好机会。" ;
+
+	deck-new
+		card: MOBSTER-oneline1
+		card: MOBSTER-oneline2
+		card: MOBSTER-oneline3
+		card: MOBSTER-oneline4
+		card: MOBSTER-oneline5
+		card: MOBSTER-oneline6
+		card: MOBSTER-oneline7
+		card: MOBSTER-oneline8
+		card: MOBSTER-oneline9
+		card: MOBSTER-oneline10
+		card: MOBSTER-oneline11
+		card: MOBSTER-oneline12
+		card: MOBSTER-oneline13
+		card: MOBSTER-oneline14
+		card: MOBSTER-oneline15
+		card: MOBSTER-oneline16
+		card: MOBSTER-oneline17
+		card: MOBSTER-oneline18
+		card: MOBSTER-oneline19
+		card: MOBSTER-oneline20
+		card: MOBSTER-oneline21
+	constant MOBSTER-ONELINERS
+	MOBSTER-ONELINERS var MOBSTER-oneliners
+	MOBSTER-ONELINERS shuffles to MOBSTER-oneliners
+
+: MOBSTER-oneliner
+	MOBSTER-oneliners depths 0= if MOBSTER-ONELINERS shuffles to MOBSTER-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	21 cards: MOBSTER-oneliner
+
+	constant BLURB-MOBSTER-DECK
+	BLURB-MOBSTER-DECK var blurb-MOBSTER-deck
+	BLURB-MOBSTER-DECK shuffles to blurb-MOBSTER-deck

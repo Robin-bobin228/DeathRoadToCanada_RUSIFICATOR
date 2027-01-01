@@ -1,0 +1,254 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+// uses road.df
+
+// uses paul/building-pick-layout-test.df
+
+uses events/city/region/special-lots.df
+// uses events/block/blocktestlayout.df
+
+cyoa{ road{
+
+// : specialmission regiondef{ special-lot-setup-example } premission ;
+
+\ city rework here also 
+: easycity-picker
+	0 stack
+		"shove.3791726379557075259" i18n.id! "events/city/region/easy/easy-burb-vary-3x3.df" 0 i18n.strlit! i18n.id@ shove
+		"shove.1055751835039510874" i18n.id! "events/city/region/easy/easy-aparts-1row.df" 0 i18n.strlit! i18n.id@ shove
+		// "shove.5789902359557940586" i18n.id! "events/city/region/easy/easy-aparts-mid-2x3.df" 0 i18n.strlit! i18n.id@ shove
+		"shove.11727622665935673253" i18n.id! "events/city/region/easy/easy-burb-3x2.df" 0 i18n.strlit! i18n.id@ shove
+		"shove.12765847833217842702" i18n.id! "events/city/region/easy/easy-burb-4x2.df" 0 i18n.strlit! i18n.id@ shove
+		"shove.17081921606220616821" i18n.id! "events/stomach/syca_easycitytest.df" 0 i18n.strlit! i18n.id@ shove 
+		"shove.10542564090065913783" i18n.id! "events/stomach/syca_easycitytest1.df" 0 i18n.strlit! i18n.id@ shove 
+		"shove.14141658343788784863" i18n.id! "events/stomach/syca_easycitytest2.df" 0 i18n.strlit! i18n.id@ shove 
+		"shove.17198309372456316741" i18n.id! "events/stomach/syca_easycitytest3.df" 0 i18n.strlit! i18n.id@ shove 
+	shuffles pops nip
+;
+
+: citylayout1 "events/city/region/burb-narrow-3x3.df" ;
+: citylayout2 "events/city/region/aparts-mid-3x3.df" ;
+: citylayout3 "events/city/region/aparts-vary-4x3.df" ;
+: citylayout4 "events/city/region/aparts-narrow-4x3.df" ;
+: citylayout5 "events/city/region/aparts-wide-3x3.df" ;
+: citylayout6 "events/city/region/mix-vary-3x3.df" ;
+: citylayout7 "events/city/region/aparts-vary-3x4.df" ;
+: citylayout8 "events/city/region/burb-vary-3x4.df" ;
+: citylayout9 "events/city/region/mix-3x4.df" ;
+: citylayout10 "events/city/region/aparts-vary-2x4.df" ;
+: citylayout11 "events/city/region/burb-vary-2x4.df" ;
+: citylayout12 "events/city/region/mix-4x2.df" ;
+: citylayout13 "events/city/region/aparts-vary-4x2.df" ;
+: citylayout14 "events/city/region/mixed-vary-5x2.df" ;
+: citylayout15 "events/city/region/suburb-vary-5x2.df" ;
+: citylayout16 "events/city/region/mixed-rnd-3x2.df" ;
+: citylayout17 "events/city/region/burb-vary-3x2.df" ;
+: citylayout18 "events/city/region/burb-1row.df" ;
+
+\ STOMACH & TRACHEA : CITY REWORK
+
+: syca_citylayout1 "events/stomach/syca_citytest.df" ;
+: syca_citylayout2 "events/stomach/syca_citytest1.df" ;
+: syca_citylayout3 "events/stomach/syca_citytest2.df" ;
+: syca_citylayout4 "events/stomach/syca_citytest3.df" ;
+: syca_citylayout5 "events/stomach/syca_citytest4.df" ;
+: syca_citylayout6 "events/stomach/syca_citytest5.df" ;
+: syca_citylayout7 "events/stomach/syca_citytest6.df" ;
+: syca_citylayout8 "events/stomach/syca_citytest7.df" ;
+: syca_citylayout9 "events/stomach/syca_citytest8.df" ;
+: syca_citylayout10 "events/stomach/syca_citytest9.df" ;
+: syca_citylayout11 "events/stomach/syca_citytest10.df" ;
+: syca_citylayout12 "events/stomach/syca_citytest11.df" ;
+: syca_citylayout13 "events/stomach/syca_citytest12.df" ;
+: syca_citylayout14 "events/stomach/syca_citytest13.df" ;
+: syca_citylayout15 "events/stomach/syca_citytest14.df" ;
+: syca_citylayout16 "events/stomach/syca_citytest15.df" ;
+: syca_citylayout17 "events/stomach/syca_citytest16.df" ;
+: syca_citylayout18 "events/stomach/syca_citytest17.df" ;
+
+
+
+	deck-new
+		card: citylayout1
+		card: citylayout2
+		card: citylayout3
+		card: citylayout4
+		card: citylayout5
+		card: citylayout6
+		card: citylayout7
+		card: citylayout8
+		card: citylayout9
+		card: citylayout10
+		card: citylayout11
+		card: citylayout12
+		card: citylayout13
+		card: citylayout14
+		card: citylayout15
+		card: citylayout16
+		card: citylayout17
+		card: citylayout18
+		card: syca_citylayout1
+		card: syca_citylayout2
+		card: syca_citylayout3
+		card: syca_citylayout4
+		card: syca_citylayout5
+		card: syca_citylayout6
+		card: syca_citylayout7
+		card: syca_citylayout8
+		card: syca_citylayout9
+		card: syca_citylayout10
+		card: syca_citylayout11
+		card: syca_citylayout12
+		card: syca_citylayout13
+		card: syca_citylayout14
+		card: syca_citylayout15
+		card: syca_citylayout16
+		card: syca_citylayout17
+		card: syca_citylayout18
+	constant CITYLAYOUT-DECK
+	CITYLAYOUT-DECK var citylayout-deck
+	CITYLAYOUT-DECK shuffles to citylayout-deck
+	
+: citylayoutdeck 
+	citylayout-deck depths 0= if CITYLAYOUT-DECK shuffles to citylayout-deck then
+	drawcard ;
+
+cyoa: easycity1
+	"cyoa-title.11676238780603210250" i18n.id! "Afternoon Raid" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.14458773639965416686" i18n.id! Thegroup 0 i18n.arg! .. " spots an infested city from the road. Scouting it from afar, " 0 i18n.strlit! .. ghe 1 i18n.arg! .. " has to decide whether to fight under the noon sun for supplies." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.9 1.1 frnd 12 1 zforecast
+	($ "text-block.681414941865041352" i18n.id! "From a distance, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " sees something of interest:" 1 i18n.strlit! $) i18n.fmt +crtext
+	easycity-picker $load-region
+		lot-draw
+;
+
+cyoa: easycity2
+	"cyoa-title.10081545491049573803" i18n.id! "Early Morning Zombies" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.4735262679191882936" i18n.id! Thegroup 0 i18n.arg! .. " spies a city from a distance. There's more undead than usual, but it's early in the day so they should be groggy. At least at first." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.1 1.3 frnd 7 9 frnd 0 zforecast
+	($ "text-block.2904701492661468435" i18n.id! "When driving into the city, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " spots something:" 1 i18n.strlit! $) i18n.fmt +crtext
+	easycity-picker $load-region
+		lot-draw
+;
+
+cyoa: easycity3
+	"cyoa-title.9800587305378333889" i18n.id! "Light Rain" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.9733930609317762301" i18n.id! Thegroup 0 i18n.arg! .. " reaches a city as it starts to rain. The drizzle seems to rile up the local zombies." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.9 10 15 frnd 2 zforecast
+	0.1 0.2 frnd weather! -0.5 0.5 frnd wind_force! 
+	($ "text-block.6965848021901470521" i18n.id! "When driving into the city, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " discovers:" 1 i18n.strlit! $) i18n.fmt +crtext
+	easycity-picker $load-region
+		lot-draw
+;
+
+cyoa: easycity4
+	"cyoa-title.9266845906687262782" i18n.id! "Fear the Night" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.10410939426466121504" i18n.id! Thegroup 0 i18n.arg! .. " drives into a city as it starts to get dark. Try not to lose track of time. Things can get bad after the sun sets." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.8 17 18 frnd 0 zforecast 
+	($ "text-block.17823875207713026922" i18n.id! "When driving into the city, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " finds:" 1 i18n.strlit! $) i18n.fmt +crtext
+	easycity-picker $load-region
+		lot-draw
+;
+
+cyoa: easycity5
+	"cyoa-title.11146269372670457074" i18n.id! "Quick Looting" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.12749682209515328295" i18n.id! Thegroup 0 i18n.arg! .. " drives through a city that hasn't been completely over-run. You should look for supplies to stock up for the journey." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.9 1.1 frnd 10 16 frnd 0 1 rnd zforecast
+	($ "text-block.2904701492661468435" i18n.id! "When driving into the city, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " spots something:" 1 i18n.strlit! $) i18n.fmt +crtext
+	easycity-picker $load-region
+		lot-draw
+;
+
+cyoa: normcity1
+	"cyoa-title.7442571879219258207" i18n.id! "Bustling City" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.322165377115653697" i18n.id! Thegroup 0 i18n.arg! .. " finds a city in the afternoon. The dead swarm over it. They're idle now, but they will notice you soon enough." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.3 1.7 frnd 11 15 frnd 0 zforecast
+	citylayoutdeck $load-region
+		lot-draw
+;
+
+cyoa: normcity2
+	"cyoa-title.3022776295668076022" i18n.id! "Crowded City" 0 i18n.strlit! i18n.id@ cyoa-title! 0 to cyoaicon cyoaicon
+	someicon
+	($ "text-block.703977622610217349" i18n.id! Thegroup 0 i18n.arg! .. " sees a city in the distance, with zombies crowding the streets. Getting back alive may be difficult." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.5 1.8 frnd 8 14 frnd 1 zforecast
+	citylayoutdeck $load-region
+		lot-draw
+;
+
+cyoa: normcity3
+	"cyoa-title.8376746308005254489" i18n.id! "City Before Dusk" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.17646738880515271942" i18n.id! Thegroup 0 i18n.arg! .. " is travelling close to nightfall and sees a city in the distance. The zombies grow more aggressive as the sun sets." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.8 1 frnd 18 20 frnd 1 2 rnd zforecast
+	citylayoutdeck $load-region
+		lot-draw
+;
+
+cyoa: normcity4
+	"cyoa-title.15200703497908540081" i18n.id! "Quiet City" 0 i18n.strlit! i18n.id@ cyoa-title! 0 to cyoaicon cyoaicon
+	someicon
+	($ "text-block.808604618283399782" i18n.id! Thegroup 0 i18n.arg! .. " explores a fairly quiet city. This is a good chance to resupply in relative safety." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	0.8 1.1 frnd 8 16 frnd 0 zforecast
+	citylayoutdeck $load-region
+		lot-draw
+;
+
+cyoa: normcity5
+	"cyoa-title.1398321941529242286" i18n.id! "Rush Hour" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.2628974895243165828" i18n.id! "The zombies in this city have stirred. They are already aggressive as " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " arrives." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 16 17 frnd 2 zforecast
+	citylayoutdeck $load-region
+		lot-draw
+;
+
+cyoa: normcity6
+	"cyoa-title.7171633678879779678" i18n.id! "City in the Rain" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.11851399685126153995" i18n.id! "It has started to rain over this city. The zombies become more aggressive in response, for reasons that have not been explained." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 7 15 frnd 2 zforecast
+	0.4 1 frnd weather! -1 1 frnd wind_force!
+	citylayoutdeck $load-region
+		lot-draw
+;
+
+cyoa: normcity7
+	"cyoa-title.3210135929489426114" i18n.id! "City in the Storm" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.4945879998229001130" i18n.id! "A storm descends on " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. ". In the pouring rain, the zombies of this city search for the living!" 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 13 17 frnd 3 zforecast
+	1 1.5 frnd weather! -2 2 frnd wind_force!
+	citylayoutdeck $load-region
+		lot-draw
+;
+
+cyoa: normcity8
+	"cyoa-title.7128234647308160551" i18n.id! "City Outskirts" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.8554360400182041367" i18n.id! Thegroup 0 i18n.arg! .. " drives into the outskirts of a city. Zombies mill around, but they haven't seemed to notice the car yet." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1 1.3 frnd 9 16 frnd 0 1 rnd zforecast
+	citylayoutdeck $load-region
+		lot-draw
+;
+
+cyoa: normcity9
+	"cyoa-title.17390782573002121222" i18n.id! "Waking the City" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon
+	($ "text-block.813718241884689487" i18n.id! Thegroup 0 i18n.arg! .. " drives into a new city. Noises from the car have already started to draw attention from the undead." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.2 1.5 frnd 7 9 frnd 2 zforecast
+	citylayoutdeck $load-region
+		lot-draw
+;
+
+} }
+
+
+

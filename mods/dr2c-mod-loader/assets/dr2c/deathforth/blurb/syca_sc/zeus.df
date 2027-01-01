@@ -1,0 +1,61 @@
+	: ZEUS-oneline1 "colon-def.12055766985014432578" i18n.id! "MAN SUPPOSES...ZEUS DISPOSES." 0 i18n.strlit! ;
+	: ZEUS-oneline2 "colon-def.6770779981785390678" i18n.id! "OF ALL OF MOUNT OLYMPUS, I'M THE KINGPIN." 0 i18n.strlit! ;
+	: ZEUS-oneline3 "colon-def.666336363743433037" i18n.id! "QUICKER WITH THE BOLTS THAN USAIN!" 0 i18n.strlit! ;
+	: ZEUS-oneline4 "colon-def.7079307418313662734" i18n.id! "A CURSE UPON...oh, wait, that's not my domain." 0 i18n.strlit! ;
+	: ZEUS-oneline5 "colon-def.17909370205256476796" i18n.id! "A SCORE OF MORTAL PROGENY...no, wait, not my domain." 0 i18n.strlit! ;
+	: ZEUS-oneline6 "colon-def.14194163113110247055" i18n.id! "ON THE FIRST DAY OF...nevermind, not my followship." 0 i18n.strlit! ;
+	: ZEUS-oneline7 "colon-def.3310021544625044166" i18n.id! "THUNDERRRRRRRRRSTRUCK!" 0 i18n.strlit! ;
+	: ZEUS-oneline8 "colon-def.18086621891903291661" i18n.id! "ATTACK!" 0 i18n.strlit! ;
+	: ZEUS-oneline9 "colon-def.2392840585170478889" i18n.id! "DO YOU KNOW MY SON, MARS? SORRY FOR YOUR LOSS IF SO" 0 i18n.strlit! ;
+	: ZEUS-oneline10 "colon-def.18252245975067232998" i18n.id! "I CHISELLED THESE ABS MYSELF." 0 i18n.strlit! ;
+	: ZEUS-oneline11 "colon-def.7960129791894459875" i18n.id! "PERFECTION IS WHATEVER I REST MY GAZE UPON." 0 i18n.strlit! ;
+	: ZEUS-oneline12 "colon-def.4022723554854724363" i18n.id! "WHEN YOU GET TO RIVER STYX...TELL MY DOG HE'S STINKY." 0 i18n.strlit! ;
+	: ZEUS-oneline13 "colon-def.9366299041463364747" i18n.id! "WANT TO GET MARRIED? NO? OK." 0 i18n.strlit! ;
+	: ZEUS-oneline14 "colon-def.17455040803166355429" i18n.id! "WANT TO DATE? NO? OK." 0 i18n.strlit! ;
+	: ZEUS-oneline15 "colon-def.13570292496981612177" i18n.id! "COME BACK TO MY PLACE WITH ME. IT'S LTIERALLY HEAVEN." 0 i18n.strlit! ;
+	: ZEUS-oneline16 "colon-def.12625281578684094796" i18n.id! "THESE ZOMBIES WOULD SLAY THEIR OWN MAKER?" 0 i18n.strlit! ;
+	: ZEUS-oneline17 "colon-def.5079052071609328346" i18n.id! "NOBODY WILL EVER BELIEVE YOU." 0 i18n.strlit! ;
+	: ZEUS-oneline18 "colon-def.10501996229833184703" i18n.id! "I DON'T NEED FOOD...BUT I SURE DO WANT FOOD." 0 i18n.strlit! ;
+	: ZEUS-oneline19 "colon-def.3483379533582058297" i18n.id! "LESS ZOMBIES...MORE WOMEN!" 0 i18n.strlit! ;
+	: ZEUS-oneline20 "colon-def.3191074453456062331" i18n.id! "IF YOU'RE EVER TEMPTED, DON'T GO TO VALHALLA. IT SUCKS." 0 i18n.strlit! ;
+	: ZEUS-oneline21 "colon-def.15310164837108460163" i18n.id! "IF YOU THINK I'M HORRIBLE, YOU SHOULD MEET ODIN." 0 i18n.strlit! ;
+
+	deck-new
+		card: ZEUS-oneline1
+		card: ZEUS-oneline2
+		card: ZEUS-oneline3
+		card: ZEUS-oneline4
+		card: ZEUS-oneline5
+		card: ZEUS-oneline6
+		card: ZEUS-oneline7
+		card: ZEUS-oneline8
+		card: ZEUS-oneline9
+		card: ZEUS-oneline10
+		card: ZEUS-oneline11
+		card: ZEUS-oneline12
+		card: ZEUS-oneline13
+		card: ZEUS-oneline14
+		card: ZEUS-oneline15
+		card: ZEUS-oneline16
+		card: ZEUS-oneline17
+		card: ZEUS-oneline18
+		card: ZEUS-oneline19
+		card: ZEUS-oneline20
+		card: ZEUS-oneline21
+	constant ZEUS-ONELINERS
+	ZEUS-ONELINERS var ZEUS-oneliners
+	ZEUS-ONELINERS shuffles to ZEUS-oneliners
+
+: ZEUS-oneliner
+	ZEUS-oneliners depths 0= if ZEUS-ONELINERS shuffles to ZEUS-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	21 cards: ZEUS-oneliner
+
+	constant BLURB-ZEUS-DECK
+	BLURB-ZEUS-DECK var blurb-ZEUS-deck
+	BLURB-ZEUS-DECK shuffles to blurb-ZEUS-deck

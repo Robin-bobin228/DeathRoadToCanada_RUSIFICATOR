@@ -1,0 +1,128 @@
+// Change one $add-rooms to $load-rooms if you want to edit them in the room editor directly, but change it back to $add-rooms when done
+
+"../deathforth/rooms/eyeball.txt" $add-rooms
+"events/inner/officeloc.df" $load // Pretty much just for the office counter
+
+// Uncomment below for easy testing with "events/rareloc/dmv.df" $load-region to-mission in hack.df
+// Also see final lines for turning regiondef on for testing
+
+// "../deathforth/rooms/restroom.txt" $add-rooms
+
+cyoa{
+
+: dmv-cool-namer args( chara )
+	"Cool " <- chara .name@ $cat <- chara .name!
+;
+
+: dmv-text-1
+	($ "text-block.18282641512058243690" i18n.id! cname 0 i18n.arg! .. "'s name is now " 0 i18n.strlit! $) i18n.fmt text!
+;
+
+: dmv-text-2
+	($ "text-block.12507751357602296805" i18n.id! cname 0 i18n.arg! .. "! The driver's license says so! It's legally binding!" 0 i18n.strlit! $) i18n.fmt +text clear-cyoa
+;
+
+: dmv-text-badname
+	cchar dsyp? if
+		($ "text-block.15272548771307496175" i18n.id! cname 0 i18n.arg! .. " doesn't really mind the name too much. It's kind of fitting!" 0 i18n.strlit! $) i18n.fmt +crtext goodfx
+		morale++ vitality++ statmod{ -5 to dsyp-farted }
+	then;
+	($ "text-block.751893410386655618" i18n.id! cname 0 i18n.arg! .. " instantly forms a massive chip on " 0 i18n.strlit! .. chis 1 i18n.arg! .. " shoulder. " 1 i18n.strlit! .. cHe 2 i18n.arg! .. " enters a permanent state of simmering rage!" 2 i18n.strlit! $) i18n.fmt +crtext strength++ fitness++ morale-- temper-- badfx
+;
+
+cyoa-choice: dmv-machine-1
+	dmv-text-1 "Smellbert" pchar .name! dmv-text-2
+	"cyoa-text.3616490060014039821" i18n.id! "What a completely awful new name!" 0 i18n.strlit! i18n.id@ +crtext dmv-text-badname
+;
+
+cyoa-choice: dmv-machine-2
+	dmv-text-1 "Fartfart" pchar .name! dmv-text-2
+	($ "text-block.9383855208176493815" i18n.id! "This is still better than " 0 i18n.strlit! .. chis 0 i18n.arg! .. " previous name." 1 i18n.strlit! $) i18n.fmt +crtext dmv-text-badname
+;
+
+cyoa-choice: dmv-machine-3
+	dmv-text-1 "Harry Ham" pchar .name! dmv-text-2
+	$( cname .. " was the most popular name for centuries in the Late Medieval era, for both girls and boys. It was thought that it provided a blessing of good health." $) +crtext
+	vitality++ goodfx
+;
+
+cyoa-choice: dmv-machine-4
+	dmv-text-1 pchar dmv-cool-namer dmv-text-2
+	($ "text-block.11726453093453420452" i18n.id! cname 0 i18n.arg! .. " feels way past cool with " 0 i18n.strlit! .. chis 1 i18n.arg! .. " new name!" 1 i18n.strlit! $) i18n.fmt +crtext
+	morale3+ goodfx
+;
+
+cyoa-bridge: dmv-machine-go
+	"cyoa-text.5324743340350402011" i18n.id! "What should the name be on the driver's license?" 0 i18n.strlit! i18n.id@ text!
+	choice( "choice-block.14039079153176424023" i18n.id! "Smellbert" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: dmv-machine-1
+	choice( "choice-block.4618959538428613110" i18n.id! "Fartfart" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: dmv-machine-2
+	choice( "choice-block.16418565421247635135" i18n.id! "Harry Ham" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: dmv-machine-3
+	choice( "choice-block.16034152487093875813" i18n.id! "Cool " 0 i18n.strlit! .. pchar .name@ 0 i18n.arg! $) i18n.fmt ($ swap )choice: dmv-machine-4
+;
+
+cyoa: dmv-machine
+	"cyoa-title.9872819817082599287" i18n.id! "A License... to Drive" 0 i18n.strlit! i18n.id@ cyoa-title! picon!
+	"cyoa-text.4799711535299806208" i18n.id! "I can't believe you skipped the line! Very rude!
+	This is a machine used to print driver's licenses.
+	It can print one final license before running out of supplies." 0 i18n.strlit! i18n.id@ text!
+	($ "text-block.1216672792341206189" i18n.id! pname 0 i18n.arg! .. " could use a new one, " 0 i18n.strlit! .. phis 1 i18n.arg! .. " license is about to expire!" 1 i18n.strlit! $) i18n.fmt +crtext
+		choice( "choice-block.11070205079144097281" i18n.id! "Leave it for now" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.7244472787684625821" i18n.id! "Print new license" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: dmv-machine-go
+;
+
+}
+
+map{ roomgen{ : dmv-machine hospitalmachine swolebolt cyoa{ ' dmv-machine cyoa! } ; } }
+
+locdef{
+		
+location: dmv
+		max-rooms: 4
+		entry-tags: dmvstart
+		pre-script: set-theme-office
+		script: set-theme-office
+				
+		: dmvdoors
+			random-door "dmvend" only-with-door
+			random-door "restroom" only-with-door
+			random-door "restroom" only-with-door
+		;
+		
+		room-choice: dmvstart
+			room-weight: 80
+			room-count: 1
+			room-script: nad
+			room-post-script: dmvdoors 5diff %zombs
+			
+		room-choice: dmvend
+			room-weight: 1
+			room-count: 1
+			room-script: nad
+			room-post-script: 10diff %zombs
+			filter-only
+			
+		room-choice: restroom
+			room-weight: 1
+			room-count: 2
+			room-script: nad
+			room-post-script: 20diff %zombs
+			filter-only
+			
+}
+
+// Comment the (* and *) lines out for easy testing, see line 6
+// Remove the comments you add before actually putting them in the city generator
+(*
+regiondef{			
+
+	region: dmv
+		script: timeofday o'clock
+
+		inside
+					
+		loc-choice: dmv 
+		loc-weight: 99 
+		loc-count: 1
+
+}
+*)

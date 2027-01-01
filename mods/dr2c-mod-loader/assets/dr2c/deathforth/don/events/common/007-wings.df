@@ -1,0 +1,51 @@
+cyoa{ road{ 
+
+(*
+------------------------------------------------------------------------------------------------------------------------
+	007 - "Wings for DAYS" - Don Thacker
+	The group happens onto a cargo container full of freshly cooked chicken wings.
+	So they win, right?
+------------------------------------------------------------------------------------------------------------------------
+*)
+
+: ouch-wings-all args( chara )
+	<- chara isfireproof? if
+		($ "text-block.17176346934234766925" i18n.id! <- chara .name@ pbold 0 i18n.arg! .. " is loving this sauce!" 0 i18n.strlit! $) i18n.fmt +crtext
+		<- chara .morale2+
+	else
+		<- chara .ouch--
+	then
+;
+
+// GET THOSE WINGS!
+cyoa-choice: don-common-wings-get
+    image-crate-of-wings
+	($ "text-block.17343552812344311139" i18n.id! Thegroup 0 i18n.arg! .. " approaches the cargo container. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " open" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " the door and GIANT AMOUNTS of boiling hot sauce pours out in a tidal wave." 2 i18n.strlit! $) i18n.fmt text!
+		' ouch-wings-all foreach-team-char
+	choosehuman alive? if
+		($ "text-block.2048580368699014288" i18n.id! Thegroup 0 i18n.arg! .. " takes what " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " figure" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " " 2 i18n.strlit! .. gthey 3 i18n.arg! .. " can eat before the chicken wings spoil on the road. It was all worth it!" 3 i18n.strlit! $) i18n.fmt +crtext
+			team-count 8 * trunk-food+ goodfx morale3+all
+	else
+		($ "text-block.9331563706274381615" i18n.id! "Yet another case of super spicy chicken wings causing deaths! You never hear about this due to the " 0 i18n.strlit! .. "BIG CHICKEN" 1 i18n.strlit! rbold .. " industry." 2 i18n.strlit! $) i18n.fmt +crtext
+	then
+;
+
+// Leave the wings. Man that sucks.
+cyoa-choice: don-common-wings-leave
+    ($ "text-block.7377206006846011938" i18n.id! Thegroup 0 i18n.arg! .. " decides it's too risky, even for wings." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+    ($ "text-block.17469681533236565487" i18n.id! "Man, they sure smelled good, though." 0 i18n.strlit! $) i18n.fmt +crtext
+;
+
+// The group comes across an overturned cargo container. OF WINGS.
+cyoa: don-common-wings
+    image-crate-of-wings
+    "cyoa-title.5297203008734012902" i18n.id! "Wings for DAYS!" 0 i18n.strlit! i18n.id@ cyoa-title!
+    ($ "text-block.10650770218336676747" i18n.id! Thegroup 0 i18n.arg! .. " finds a " 0 i18n.strlit! .. "strange looking cargo container" 1 i18n.strlit! pbold .. " flipped onto its side, lying in the middle of the road. " 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+    ($ "text-block.12708597242635415053" i18n.id! "It's got a valved exhaust port sticking out of it, venting steam and the smell of " 0 i18n.strlit! .. "fresh hot wings" 1 i18n.strlit! fbold .. ". " 2 i18n.strlit! $) i18n.fmt +crtext
+
+    choice( "choice-block.12169379636044813046" i18n.id! "GET WINGS - WARNING: HOT" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-wings-get
+    choice( "choice-block.1859557691749008556" i18n.id! "Leave it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-wings-leave
+;
+
+
+} }

@@ -1,0 +1,88 @@
+
+voc{ textfill
+
+: job-maker args( chara )
+	0 stack
+		($ "text-block.11486556769852357621" i18n.id! "clucks " 0 i18n.strlit! .. <- chara xhis 0 i18n.arg! .. " tongue a lot." 1 i18n.strlit! $) i18n.fmt shove
+		"shove.8239491274162378393" i18n.id! "was really well suited for the post-apocalypse. Mostly due to being a jerk." 0 i18n.strlit! i18n.id@ shove
+		"shove.4913285296678066534" i18n.id! "keeps looking around nervously." 0 i18n.strlit! i18n.id@ shove
+		($ "text-block.2848374166425906155" i18n.id! "claims " 0 i18n.strlit! .. <- chara xhe 0 i18n.arg! .. " was once a celebrity." 1 i18n.strlit! $) i18n.fmt shove
+		"shove.8432332336552113210" i18n.id! "is covered in dirt." 0 i18n.strlit! i18n.id@ shove
+		"shove.917565644894223117" i18n.id! "smells funny. Not ha-ha funny." 0 i18n.strlit! i18n.id@ shove
+		"shove.18167135267526094326" i18n.id! "really hogs space in the car." 0 i18n.strlit! i18n.id@ shove
+		"shove.1999171390895066444" i18n.id! "has a noble bearing." 0 i18n.strlit! i18n.id@ shove
+		"shove.5286687295225788641" i18n.id! "never seems to sweat." 0 i18n.strlit! i18n.id@ shove
+		"shove.2519481521093636184" i18n.id! "sweats copiously." 0 i18n.strlit! i18n.id@ shove
+		($ "text-block.1086830474301676564" i18n.id! "snores, but then denies that " 0 i18n.strlit! .. <- chara xhe 0 i18n.arg! .. " snores." 1 i18n.strlit! $) i18n.fmt shove
+		"shove.7565607689338077638" i18n.id! "has a beady stare." 0 i18n.strlit! i18n.id@ shove
+		"shove.10979516989929516486" i18n.id! "doesn't hold eye contact." 0 i18n.strlit! i18n.id@ shove
+		"shove.17200038529348608541" i18n.id! "is a secret nerd." 0 i18n.strlit! i18n.id@ shove
+		"shove.11113560444417387437" i18n.id! "runs in a vaguely silly manner." 0 i18n.strlit! i18n.id@ shove
+		"shove.16787121838990502833" i18n.id! "really hates canned food." 0 i18n.strlit! i18n.id@ shove
+		"shove.4559790414224906152" i18n.id! "hopes to see a real life moose." 0 i18n.strlit! i18n.id@ shove
+		"shove.2389236006836439711" i18n.id! "seems unusually calm." 0 i18n.strlit! i18n.id@ shove
+		"shove.1744667475554010627" i18n.id! "keeps chewing gum." 0 i18n.strlit! i18n.id@ shove
+		($ "text-block.17340776423120869377" i18n.id! "claims " 0 i18n.strlit! .. <- chara xhe 0 i18n.arg! .. " was a top-secret supersoldier." 1 i18n.strlit! $) i18n.fmt shove
+		"shove.15861881555971403013" i18n.id! "is always spouting pop culture quotes." 0 i18n.strlit! i18n.id@ shove
+		"shove.6569377688659633640" i18n.id! "always seems a little distracted." 0 i18n.strlit! i18n.id@ shove
+		"shove.12941935367785864774" i18n.id! "claims to know an ancient anti-zombie martial art." 0 i18n.strlit! i18n.id@ shove
+		"shove.8975966459435993928" i18n.id! "isn't sure about this whole Canada idea, but is here anyway." 0 i18n.strlit! i18n.id@ shove
+		"shove.1465378336511317414" i18n.id! "is, unknown to anyone, allergic to everything in Canada." 0 i18n.strlit! i18n.id@ shove
+		($ "text-block.16029795394316629824" i18n.id! "claims " 0 i18n.strlit! .. <- chara xhe 0 i18n.arg! .. " was a star athlete." 1 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.16328760850567382603" i18n.id! "twiddles " 0 i18n.strlit! .. <- chara xhis 0 i18n.arg! .. " thumbs near constantly." 1 i18n.strlit! $) i18n.fmt shove
+		"shove.3932247866500059477" i18n.id! "has a beautiful singing voice." 0 i18n.strlit! i18n.id@ shove
+		"shove.504163077270813233" i18n.id! "can't stop talking about bacon." 0 i18n.strlit! i18n.id@ shove
+		"shove.4274424613373723471" i18n.id! "misses hot water heaters most of all." 0 i18n.strlit! i18n.id@ shove
+		"shove.9228844397559386689" i18n.id! "doesn't mind zombies but REALLY hates ghosts." 0 i18n.strlit! i18n.id@ shove
+		"shove.3396792259861473928" i18n.id! "is terrified of skeletons, but somehow manages to get by." 0 i18n.strlit! i18n.id@ shove
+		"shove.6233883752790082372" i18n.id! "hopes to find a flamethrower." 0 i18n.strlit! i18n.id@ shove
+		($ "text-block.11522703490374339693" i18n.id! "likes to talk about " 0 i18n.strlit! .. <- chara xhis 0 i18n.arg! .. " favorite canned foods." 1 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.3974206230702317902" i18n.id! "feels like luck will soon be on " 0 i18n.strlit! .. <- chara xhis 0 i18n.arg! .. " side!" 1 i18n.strlit! $) i18n.fmt shove
+		"shove.6492610420709735133" i18n.id! "claims to be a chainsaw expert." 0 i18n.strlit! i18n.id@ shove
+		"shove.3767467877166004062" i18n.id! "wants to find the perfect katana." 0 i18n.strlit! i18n.id@ shove
+		"shove.8041513139160773946" i18n.id! "likes bones, likes wood chunks, hates being eaten." 0 i18n.strlit! i18n.id@ shove
+		"shove.11241338762405349606" i18n.id! "is afraid of chickens." 0 i18n.strlit! i18n.id@ shove
+		"shove.16146459287212126858" i18n.id! "is going to make it to Canada this time." 0 i18n.strlit! i18n.id@ shove
+		($ "text-block.3915205662459287753" i18n.id! "keeps going over " 0 i18n.strlit! .. <- chara xhis 0 i18n.arg! .. " contingency plans." 1 i18n.strlit! $) i18n.fmt shove
+		"shove.11448923129083048000" i18n.id! "believes in Santa." 0 i18n.strlit! i18n.id@ shove
+		"shove.9495623386123843136" i18n.id! "doesn't smell bad, which is rare in the zombopocalypse." 0 i18n.strlit! i18n.id@ shove
+		"shove.14394469431267147599" i18n.id! "hopes to drive to Canada in a fancy car." 0 i18n.strlit! i18n.id@ shove
+		"shove.6333014138396063308" i18n.id! "hates it when it rains." 0 i18n.strlit! i18n.id@ shove
+		($ "text-block.1140976062151437534" i18n.id! "says " 0 i18n.strlit! .. <- chara xhe 0 i18n.arg! .. " was a famous videogame streamer." 1 i18n.strlit! $) i18n.fmt shove
+		($ "text-block.2462321889313354693" i18n.id! "practices " 0 i18n.strlit! .. <- chara xhis 0 i18n.arg! .. " zombie exercises every morning." 1 i18n.strlit! $) i18n.fmt shove
+		"shove.5213018797884389665" i18n.id! "plans to train an army of anti-zombie dogs." 0 i18n.strlit! i18n.id@ shove
+		($ "text-block.6764962179657888411" i18n.id! "writes about " 0 i18n.strlit! .. <- chara xhis 0 i18n.arg! .. " adventures, when " 1 i18n.strlit! .. <- chara xhe 1 i18n.arg! .. "'s not busy." 2 i18n.strlit! $) i18n.fmt shove
+		"shove.9306215195646212249" i18n.id! "is making a song about this trip to Canada." 0 i18n.strlit! i18n.id@ shove
+		($ "text-block.10480716923719487322" i18n.id! "is drawing a comic book about " 0 i18n.strlit! .. <- chara xhis 0 i18n.arg! .. " life." 1 i18n.strlit! $) i18n.fmt shove
+		"shove.17339860140136028393" i18n.id! "has a haircut that is so last season." 0 i18n.strlit! i18n.id@ shove
+		"shove.4760619918115371011" i18n.id! "wears pants that are no longer in style." 0 i18n.strlit! i18n.id@ shove
+		// "shove.11253947220197265663" i18n.id! "" 0 i18n.strlit! i18n.id@ shove
+	shuffles pops nip
+;
+
+: blahblah menu_selected_charid #character args( chara )
+	// "cyoa-text-append.15404328656104368008" i18n.id! "HI I'M " 0 i18n.strlit! i18n.id@ +text +purple <- chara .name@ +text +white "cyoa-text-append.12185697421075777515" i18n.id! " OK UR DUMB." 0 i18n.strlit! i18n.id@ +text
+	// "cyoa-text-append.7993850136469545573" i18n.id! " I LIKE " 0 i18n.strlit! i18n.id@ +text +red <- chara .seed@ 1 & if "CATS?" else "DOGS!" then +text +white "cyoa-text-append.2687767429633330492" i18n.id! " SO THERE." 0 i18n.strlit! i18n.id@ +text
+	<- chara .trait@ $len 0= not if
+		"cyoa-text-append.13549236037506671698" i18n.id! "TRAIT: " 0 i18n.strlit! i18n.id@ +text +purple <- chara .trait@ i18n.code-strlit! +text 
+		+white "cyoa-text-append.7310782945586398937" i18n.id! " PERK: " 0 i18n.strlit! i18n.id@ +text +purple <- chara .perk@ i18n.code-strlit! +text +white +cr
+	then
+	<- chara .weapona@ <- chara .weaponb@ <- chara .weaponc@ + + 0 > if
+		"cyoa-text-append.10862986914599570325" i18n.id! "HOLDING:" 0 i18n.strlit! i18n.id@ +text 0
+		<- chara .weapona@ if "cyoa-text-append.13074789152224749467" i18n.id! " " 0 i18n.strlit! i18n.id@ +text +purple <- chara .weapona@ weaponid$ i18n.code-strlit! +text 1+ then
+		<- chara .weaponb@ if dup if ", " else " " then +text +purple <- chara .weaponb@ weaponid$ i18n.code-strlit! +text 1+ then
+		<- chara .weaponc@ if dup if ", " else " " then +text +purple <- chara .weaponc@ weaponid$ i18n.code-strlit! +text then
+		drop
+		+cr
+	then +cr
+	<- chara .job@ $len 0= if
+		<- chara job-maker <- chara .job!
+	then
+	<- chara .job@ $len 0= not if
+		<- chara .colourname +text "cyoa-text-append.13074789152224749467" i18n.id! " " 0 i18n.strlit! i18n.id@ +text <- chara .job@ +text
+	then
+;
+
+last to textfill-stats-tab
+
+}

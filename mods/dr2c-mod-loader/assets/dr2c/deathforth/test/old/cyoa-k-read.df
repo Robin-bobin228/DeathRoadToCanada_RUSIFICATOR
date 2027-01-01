@@ -1,0 +1,162 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+cyoa{ road{
+
+// Magazines: Popular After the Apocalypse
+
+cyoa-choice: magazine1-butts
+	"cyoa-title.6579335382822776675" i18n.id! "Dissapointment" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.7338593161785559851" i18n.id! "" 0 i18n.strlit! i18n.id@ cyoa-text!
+	solo not if ($ "text-block.454254908693982716" i18n.id! "This weird choice of reading offends " 0 i18n.strlit! .. theothers 0 i18n.arg! .. " of the group. Undeterred, " 1 i18n.strlit! $) i18n.fmt +text then
+	($ "text-block.15217306051123024621" i18n.id! cname 0 i18n.arg! .. " kicks back and reads Giant Butts Monthly. It turns out to be a dry medical journal with a misleading name." 0 i18n.strlit! $) i18n.fmt +text 2 400 tone
+		attitude-- medical++ cchar morale--all-except
+;
+
+cyoa-choice: magazine1-guns
+	"cyoa-title.16556538951806998735" i18n.id! "American G*U*N*S" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.12489017499831689411" i18n.id! "The magazine is full of gun pictures, gun info, gun tips, and bizarre hyper-patriotic rants. " 0 i18n.strlit! .. cname 0 i18n.arg! .. " absorbs all of these things." 1 i18n.strlit! $) i18n.fmt cyoa-text! 1 400 tone
+		temper-- shooting++
+;
+
+cyoa-choice: magazine1-mech
+	"cyoa-title.6686904323025973968" i18n.id! "Turnkey & Good2Go" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.1442398063478412133" i18n.id! "This was THE car magazine before society exploded. The insightful articles have a calming effect on " 0 i18n.strlit! .. cname 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt cyoa-text! 2 300 tone
+		temper++ mechanic++
+;
+
+cyoa-choice: magazine1-cats
+	"cyoa-title.14477649189531296281" i18n.id! "-cat videos pictures-" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.17967756129185427093" i18n.id! "It's what the title says, just pictures of cat videos. It was pointless in better times, but got really popular after the internet went down." 0 i18n.strlit! i18n.id@ cyoa-text! goodfx
+		morale++ attitude++
+;
+
+cyoa: magazine1-cyoa
+	"cyoa-title.3986229172992727910" i18n.id! "Magazines: Popular after the Apocalypse" 0 i18n.strlit! i18n.id@ cyoa-title!
+	choosehuman cicon
+	($ "text-block.554330229294272826" i18n.id! Thegroup 0 i18n.arg! .. " tries to loot a grocery store, but it has been picked absolutely clean. " 0 i18n.strlit! .. cname-He 1 i18n.arg! .. " finds a magazine rack, and decides to grab one to read." 1 i18n.strlit! .. "
+	Pick a magazine:" 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.18196580511857825759" i18n.id! "American G*U*N*S" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: magazine1-guns
+		choice( "choice-block.3551396691583451394" i18n.id! "Turnkey & Good2Go" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: magazine1-mech
+		choice( "choice-block.15398868960691829448" i18n.id! "-cat videos pictures-" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: magazine1-cats
+		choice( "choice-block.3586207362738747552" i18n.id! "GIANT BUTTS MONTHLY" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: magazine1-butts
+;
+
+// END Magazines: Popular after the Apocalpyse
+
+// Dentist Office
+
+: magazine2-loot morale++ 2 LOOT_FOOD trunk.loot+ 2 3 rnd LOOT_MEDICAL trunk.loot+ ;
+
+cyoa-choice: magazine2-glu
+	"cyoa-title.9160552364338757076" i18n.id! "Uplifting Anecdotes" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.6015114392551030907" i18n.id! cname 0 i18n.arg! .. " realizes that this magazine has always been corny, but still enjoys the optimistic stories. One story is about a cat that saves its owner from choking at a buffet. Inspirational." 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 300 tone attitude++ magazine2-loot
+;	
+cyoa-choice: magazine2-sci
+	"cyoa-title.11340087270747770882" i18n.id! "Questionable Science" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.12493907214318616793" i18n.id! cname 0 i18n.arg! .. " feels pessimistic about the magazine's prediction of flying hovercars in a few years, now that civilization is more or less destroyed. It was still a pretty entertaining magazine." 0 i18n.strlit! $) i18n.fmt cyoa-text! 1 300 tone attitude-- magazine2-loot
+;
+cyoa-choice: magazine2-celeb
+	"cyoa-title.17534552369499995656" i18n.id! "Celebrity News" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13226404518152686896" i18n.id! "This magazine was always incredibly mean, possibly moreso now that most of the people in this are now eaten. " 0 i18n.strlit! .. cname 0 i18n.arg! .. " is a slightly worse person for even reading it." 1 i18n.strlit! $) i18n.fmt cyoa-text! 2 300 tone loyalty-- wits-- morale2+ magazine2-loot
+;	
+cyoa: magazine2-cyoa
+	"cyoa-title.10796464742764669224" i18n.id! "Dentist Office" 0 i18n.strlit! i18n.id@ cyoa-title!
+	choosehuman cicon
+	($ "text-block.14571270663224082210" i18n.id! Thegroup 0 i18n.arg! .. " loots a dentist office, finding some left over medical supplies and many technically edible tubes of toothpaste. " 0 i18n.strlit! .. cname-He 1 i18n.arg! .. " goes to the waiting room and grabs a magazine from their sparse selection." 1 i18n.strlit! .. "
+	Pick a magazine:" 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.3186952916887092439" i18n.id! "Glurge for the Sensitive Soul" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: magazine2-glu
+		choice( "choice-block.7603722554468323608" i18n.id! "Questionable Science" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: magazine2-sci
+		choice( "choice-block.13132981775007734277" i18n.id! "CELEBZ news" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: magazine2-celeb
+;
+
+// END Dentist Office
+
+// Prepper Magazine - Person Pick CYOA if you have people, Instant Result if you don't.
+
+: mag3roll 30 %chance if .medical++ else 50 %chance if .shooting++ else .mechanic++ then then ;
+: mag3share cyoa-good-dialog "cyoa-text.16448676244588215380" i18n.id! "Everyone passes around the magazine, reading what articles appeal to them. Like always, eventually someone gets peanut butter stains all over the mag, to the point where it becomes unreadable." 0 i18n.strlit! i18n.id@ cyoa-text! 
+	' mag3roll foreach-team-char someone 100 LOOT_GAS trunk.loot+ ; 
+
+: mag3solo shooting++ medical++ mechanic++ 100 LOOT_GAS trunk.loot+ ;
+: mag3result cyoa-good-dialog
+	($ "text-block.2204532317981851780" i18n.id! "This was a hypothetical, at the time, zombie apocalypse special issue. " 0 i18n.strlit! .. cname 0 i18n.arg! .. " closely studies the firearm tips, emergency medicine article, and unusual but effective common repair tricks." 1 i18n.strlit! $) i18n.fmt cyoa-text! cicon mag3solo
+;
+
+cyoa-bridge: mag3share-pick 
+	someicon
+	"cyoa-text.3118193239100173009" i18n.id! "Who should read Preppared Preppers Magazine?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' mag3result cyoa-team-choice
+;
+
+: magazine3-cyoa
+	cyoa-start "cyoa-title.16744740590622988850" i18n.id! "Prepared Preppers Magazine" 0 i18n.strlit! i18n.id@ cyoa-title! 
+	0 to cyoaicon cyoaicon
+	($ "text-block.6989881647894361284" i18n.id! Thegroup 0 i18n.arg! .. " siphons gas from some abandoned vehicles, and then spots a magazine in one of the cars. It's an issue of Prepared Preppers, the special edition, in mint condition! " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	solo if 
+		soloer choosechar ($ "text-block.13714579633771728309" i18n.id! cHe 0 i18n.arg! .. " studies its now justified wisdom." 0 i18n.strlit! $) i18n.fmt +text 
+		mag3solo goodfx
+	then;
+	+cr "cyoa-text-append.4920125354688879465" i18n.id! "Who gets to read it?" 0 i18n.strlit! i18n.id@ +text basic-tone 
+	team-count 3 > if
+		choice( "choice-block.11022826393716555966" i18n.id! "Pick someone to read it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: mag3share-pick 
+	else
+		' mag3result 3 #cyoa-team-choice
+	then
+	choice( "choice-block.175855760624721536" i18n.id! "Share with everyone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: mag3share 
+; 
+
+// END Prepper Magazine
+
+// Burnt Library
+
+cyoa-choice: books-are-for-nerds 
+	"cyoa-title.14166667226806678587" i18n.id! "BOOKS ARE FOR NERDS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	cpet? if
+		($ "text-block.10517841818588732403" i18n.id! cname 0 i18n.arg! .. " leaps up, snatches the book in " 0 i18n.strlit! .. chis 1 i18n.arg! .. " jaws, and " 1 i18n.strlit! .. "SHREDS IT TO PIECES" 2 i18n.strlit! rbold .. " as " 3 i18n.strlit! .. che 2 i18n.arg! .. " shakes the book side to side. Take THAT, nerd." 4 i18n.strlit! $) i18n.fmt 
+	else
+		($ "text-block.17501313410646231940" i18n.id! cname 0 i18n.arg! .. " grabs the book and " 0 i18n.strlit! .. "tears it in half" 1 i18n.strlit! rbold .. " while grunting a lot. " 2 i18n.strlit! .. "
+		YEAH THAT'S WHAT I THINK ABOUT BOOKS." 3 i18n.strlit! pbold $) i18n.fmt 
+	then cyoa-text! goodfx
+	morale2+ temper-- strength++ attitude++ cchar morale--all-except
+;
+: book1-helproll 50 %chance if .attitude++ else .temper++ then ;
+: book1-mechroll 50 %chance if .mechanic++ then ;
+cyoa-choice: book1-improve
+	"cyoa-title.3496229211189762487" i18n.id! "Change Your Life Via Positivity" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.183520232147261820" i18n.id! Thegroup 0 i18n.arg! .. " learns a lot about the power of staying positive!" 0 i18n.strlit! $) i18n.fmt cyoa-text! 1 300 tone
+		attitude++ temper++ morale++ cchar ' book1-helproll foreach-team-char-except
+;
+cyoa-choice: book1-mechanic
+	"cyoa-title.15538389501367896756" i18n.id! "Encyclopedia of Tinkering" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.3877137357656593376" i18n.id! "This book is full of information about repairing or modifying lots of everyday things. It's also probably heavy enough to kill someone with. Bonus!" 0 i18n.strlit! i18n.id@ cyoa-text! 2 300 tone
+		mechanic++ cchar ' book1-mechroll foreach-team-char-except
+;
+cyoa-choice: book1-morale
+	"cyoa-title.6461947856664238257" i18n.id! "Dr. Dink's Rhyme Time" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.11712422756896510900" i18n.id! "This book is full of colorful pictures and is great for children of all ages and " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " really enjoys having something, anything, new to read." 1 i18n.strlit! $) i18n.fmt cyoa-text! goodfx morale2+ cchar morale++all-except
+;
+: book1-swole 
+	// cchar angrystrong-revealed? not if then;	cchar angrystrong? if
+		most-angrystrong if
+			charchoice( "choice-block.16753654069197336040" i18n.id! ": BOOK RAGE" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: books-are-for-nerds
+	then
+;
+cyoa: book1-cyoa
+	"cyoa-title.6594600648240181704" i18n.id! "Burnt Library" 0 i18n.strlit! i18n.id@ cyoa-title!
+	choosehuman cicon
+	($ "text-block.18227830438779581701" i18n.id! Thegroup 0 i18n.arg! .. " encounters a library in a town that seems to have mostly burnt down. " 0 i18n.strlit! .. cname-He 1 i18n.arg! .. " finds a single book that avoided being really damaged by the fire.
+	What was the book?" 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		book1-swole
+		choice( "choice-block.9538842543853144152" i18n.id! "Gigantic repair manual" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: book1-mechanic
+		choice( "choice-block.16371269827769876299" i18n.id! "Self-help book on positivity" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: book1-improve
+		choice( "choice-block.10669224019472240062" i18n.id! "Rhyming children's book" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: book1-morale
+;
+
+// END Burnt Library
+
+} }
+
+

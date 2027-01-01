@@ -1,0 +1,96 @@
+
+cyoa{ road{
+
+cyoa-choice: camp1-boring-run
+	chumany? if 
+		($ "text-block.14446961790963060580" i18n.id! cname 0 i18n.arg! .. " decides that the spot looks TOO safe and " 0 i18n.strlit! .. ghe 1 i18n.arg! .. " ends up PEELING OUT of there, fast, without eating or sleeping.
+		" 1 i18n.strlit! .. cname 2 i18n.arg! .. "'s feels smug in knowing " 2 i18n.strlit! .. che 3 i18n.arg! .. " avoided that threat." 3 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.17920866528580602861" i18n.id! cname 0 i18n.arg! .. " decides that there's DANGER AFOOT so " 0 i18n.strlit! .. che 1 i18n.arg! .. " starts barking at nothing and then never, ever stops until well into the next morning." 1 i18n.strlit! $) i18n.fmt
+	then cyoa-text! 
+	cchar ' .morale-- foreach-team-char-except morale++ witsattREV attitude-- nosleep badfx ;
+cyoa-choice: camp1-boring-eat
+	($ "text-block.355052505890810861" i18n.id! Thegroup 0 i18n.arg! .. " sets up camp in this boring but safe looking spot.
+	" 0 i18n.strlit! $) i18n.fmt cyoa-text! fullcamp ;
+cyoa: camp1-boring
+	camp-pic
+	"cyoa-title.14557929560243629873" i18n.id! "Boring Stop" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.5606713855386992616" i18n.id! Thegroup 0 i18n.arg! .. " finds an empty spot along the road that looks as good for camping as any.
+	" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		most-paranoid if
+				"cyoa-text-append.7497494090533806602" i18n.id! "The weather is clear and there's no sign of danger in any direction." 0 i18n.strlit! i18n.id@ +text
+				choice( "choice-block.5744050875754280460" i18n.id! "Eat and Rest" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp1-boring-eat
+				charchoice( "choice-block.13870813967274385896" i18n.id! ": Can't fool me!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp1-boring-run
+		then;
+		fullcamp
+;
+
+: campstoryreveal dup .temperREV dup .attitudeREV dup .witsREV dup .loyaltyREV ;
+cyoa-choice: camp1-story-tell
+	solo if
+	($ "text-block.6545078854488731167" i18n.id! soloname 0 i18n.arg! .. " swaps stories with pals and it's a very morale-boosting team-building experience despite everyone else being imaginary.
+	" 0 i18n.strlit! .. soloname 1 i18n.arg! .. " forgets all about the marshmallows, and they get left behind!" 1 i18n.strlit! $) i18n.fmt cyoa-text! soloer .morale3+ +cr fullcamp then;
+	($ "text-block.16863493592775319833" i18n.id! Thegroup 0 i18n.arg! .. " swaps stories about themselves. They learn a lot about each other, but forget all about the marshmallows!" 0 i18n.strlit! $) i18n.fmt cyoa-text! 
+	' campstoryreveal foreach-team-char +cr fullcamp ;
+cyoa-choice: camp1-story-eat
+	($ "text-block.9633690291253414455" i18n.id! Thegroup 0 i18n.arg! .. " sets up camp, then eats a huge bag of marshmallows instead of eating dinner. There's even some left over!" 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 LOOT_FOOD trunk.loot+ +cr sleep goodfx ;
+cyoa: camp1-story
+	camp-pic
+	"cyoa-title.5990222778152342912" i18n.id! "Old Campground" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someone choosechar
+	($ "text-block.18380517465369997868" i18n.id! Thegroup 0 i18n.arg! .. " finds an abandoned campground with a fire pit. " 0 i18n.strlit! .. cname-He 1 i18n.arg! .. " even finds an old, somewhat stale extra-large pack of marshmallows!
+	" 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+				choice( "choice-block.16783463776576402634" i18n.id! "Eat Marshmallows" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp1-story-eat
+				choice( "choice-block.13881146534638639293" i18n.id! "Tell Stories" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp1-story-tell
+;
+
+cyoa: camp1-quick
+	"cyoa-title.5130833419582560549" i18n.id! "Quick Stop" 0 i18n.strlit! i18n.id@ cyoa-title! camp-pic
+	($ "text-block.18133333579984530419" i18n.id! "After a long drive, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " finds a safe place to camp. The night passes with no incidents.
+	" 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone fullcamp
+;
+
+cyoa: camp1-passout
+	"cyoa-title.11912467747715035149" i18n.id! "Passing Out" 0 i18n.strlit! i18n.id@ cyoa-title! camp-pic
+	($ "text-block.12049969410306494230" i18n.id! "Exhausted after an extra long drive, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " scouts out a camping spot and falls asleep immediately after.
+	" 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone fullcamp
+;
+
+cyoa-choice: camp1-gas-no
+	"cyoa-title.14498956563252742855" i18n.id! "Darn It" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.16986725652024791276" i18n.id! " Next morning, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " goes to siphon the cars, but notices a large horde of zombies approaching and the gas has to be abandoned.
+	" 1 i18n.strlit! $) i18n.fmt cyoa-text! fullcamp
+;
+cyoa-choice: camp1-gas-get
+	"cyoa-title.13251479147803736232" i18n.id! "Gassy Night" 0 i18n.strlit! i18n.id@ cyoa-title!
+	cpet? if
+		($ "text-block.16829222885567506542" i18n.id! cname 0 i18n.arg! .. " tries to siphon some gas, but finds that " 0 i18n.strlit! .. chis 1 i18n.arg! .. " body structure is really poorly suited for it." 1 i18n.strlit! $) i18n.fmt cyoa-text! morale-- sleep
+	else
+		($ "text-block.14234885278183838599" i18n.id! cname 0 i18n.arg! .. " siphons the gas, but accidentally swallows a bit and gets really, really sick that night instead of sleeping." 0 i18n.strlit! $) i18n.fmt cyoa-text! 40 70 rnd trunk-gas+ sleep-except morale2-
+	then	
+	+cr chowtime 
+;
+
+cyoa-bridge: camp1-gas-get4
+	someicon
+	"cyoa-text.15322043097689693854" i18n.id! "Who should siphon out the gas?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' camp1-gas-get cyoa-team-choice
+;
+
+cyoa: camp1-gas
+	image-abandoned-cars
+	"cyoa-title.1210604119006771302" i18n.id! "Night Siphon" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.718464275987712389" i18n.id! Thegroup 0 i18n.arg! .. " sets up camp late. On the nearby highway is a bunch of abandoned cars. They're broken, but many should have a little bit of gas.
+	Would you like to send someone to siphon out the gas?" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		team-count 3 > if
+			' camp1-gas-get 2 #cyoa-team-choice
+			choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp1-gas-get4
+		else
+			' camp1-gas-get 3 #cyoa-team-choice
+		then
+		choice( "choice-block.283895005836387234" i18n.id! "Wait until morning" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp1-gas-no			
+;
+
+} }
+
+

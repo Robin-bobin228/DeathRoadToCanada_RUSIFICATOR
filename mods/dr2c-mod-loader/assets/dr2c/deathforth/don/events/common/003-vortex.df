@@ -1,0 +1,153 @@
+cyoa{ road{ 
+
+(*
+------------------------------------------------------------------------------------------------------------------------
+	003 - "The Tetrographic Vortex" - Don Thacker
+	A small geometrically impossible vortex opens in front of the car.
+	Is it a portal? A gravity well? A dimensional rift? A pizza?
+------------------------------------------------------------------------------------------------------------------------
+*)
+
+// TODO: Use actual counts for body parts
+: char-reroll args( char )
+	0 3 rnd <- char .bodytype!
+	0 45 rnd <- char .hairtype!
+	0 15 rnd <- char .torsotype!
+	0 15 rnd <- char .legstype!	
+	0 11 rnd <- char .headtype!
+	0 1 rnd <- char .female!
+	0 6 rnd <- char .wits!
+	0 6 rnd <- char .composure!
+	0 6 rnd <- char .attitude!
+	2 6 rnd <- char .morale!
+	0 6 rnd <- char .loyalty!
+	2 6 rnd <- char .fitness!
+	2 6 rnd <- char .mechanical!
+	2 6 rnd <- char .medical!
+	2 6 rnd <- char .shooting!
+	2 6 rnd <- char .strength!
+
+;
+
+: revname args( char )
+	<- char .name@ $reverse <- char .name!
+;
+
+: don-vortex-extra // If your CALCULATOR is 5 or 6 wits, get bonus stats for the person you throw in
+strengthREV fitnessREV shootingREV
+33 %chance if
+	 strength++
+else
+	50 %chance if
+		 fitness++
+	else
+		 shooting++
+	then 
+then
+
+	50 %chance if
+		vitality++
+	else
+		dexterity++
+	then 
+
+;
+
+: don-common-vortex-namechange // Just a way to save retyping things in bonus and toss
+	cchar revname
+	($ "text-block.5483126391156740355" i18n.id! cHe 0 i18n.arg! .. " is now " 0 i18n.strlit! .. cname 1 i18n.arg! .. "!" 1 i18n.strlit! $) i18n.fmt +crtext
+	cchar char-reroll
+;
+
+cyoa-choice: don-common-vortex-drivethrough
+	($ "text-block.11504139472797795949" i18n.id! cname 0 i18n.arg! .. " puts the pedal to the metal and DRIVES ON THROUGH!" 0 i18n.strlit! $) i18n.fmt cyoa-text! car-plowthrough
+	' char-reroll foreach-team-char
+	' revname foreach-team-char
+	($ "text-block.18263830536026653417" i18n.id! Thegroup 0 i18n.arg! .. " emerges back on the road a moment later, like nothing happened. Yet " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " feel" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " different..." 2 i18n.strlit! pbold $) i18n.fmt +crtext goblin-laugh
+;
+
+cyoa-choice: don-common-vortex-bonus
+	($ "text-block.13944142192390713504" i18n.id! "NOW YOU'VE DONE IT
+	" 0 i18n.strlit! .. cname 0 i18n.arg! .. " re-emerges, feeling new and amazing!" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	don-common-vortex-namechange don-vortex-extra goodfx
+;
+
+cyoa-choice: don-common-vortex-toss
+	($ "text-block.3668154008734064975" i18n.id! "NOW YOU'VE DONE IT
+	" 0 i18n.strlit! .. cname 0 i18n.arg! .. " re-emerges, changed." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	don-common-vortex-namechange goblin-laugh
+;
+
+cyoa-bridge: don-common-vortex-bonus4
+	someicon
+	"cyoa-text.17050810231628853308" i18n.id! "Who should be OPTIMALLY tossed into the vortex?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' don-common-vortex-bonus cyoa-team-choice
+;
+
+cyoa-bridge: don-common-vortex-toss4
+	someicon
+	"cyoa-text.3274648384115542771" i18n.id! "Who should be tossed into the vortex?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' don-common-vortex-toss cyoa-team-choice
+;
+	
+cyoa-bridge: don-common-vortex-calculate
+	($ "text-block.3189839581488620881" i18n.id! "ACCORDING TO " 0 i18n.strlit! .. cname 0 i18n.arg! .. "'s CALCULATIONS you could chuck someone in here and it would change them, probably not even in a fatal way!" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	cwits+ if
+	($ "text-block.15844444840918398180" i18n.id! cHe 0 i18n.arg! .. " crunches some extra numbers and figures out the optimal way to toss someone in!" 0 i18n.strlit! $) i18n.fmt +crtext goodfx
+	then
+	basic-tone
+	cwits+ if
+		team-count 3 > if
+			' don-common-vortex-bonus 2 #cyoa-team-choice
+			choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-vortex-bonus4
+		else
+			' don-common-vortex-bonus 3 #cyoa-team-choice
+		then
+	else
+		team-count 3 > if
+			' don-common-vortex-toss 2 #cyoa-team-choice
+			choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-vortex-toss4
+		else
+			' don-common-vortex-toss 3 #cyoa-team-choice
+		then
+	then
+	choice( "choice-block.6760728406610504099" i18n.id! "Don't mess with that portal" 0 i18n.strlit! $) i18n.fmt ($ swap )choice		
+;
+	
+cyoa-choice: don-common-vortex-fight
+	cpet? if
+		($ "text-block.8851179582742378553" i18n.id! cname 0 i18n.arg! .. " tries to bite the portal and then slides right into it.
+		" 0 i18n.strlit! .. cHe 1 i18n.arg! .. " reappears moments later, with a strange new intelligence." 1 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.561988635288729769" i18n.id! cname 0 i18n.arg! .. " takes a swing and then falls into the portal in the same smooth motion.
+		" 0 i18n.strlit! .. cHe 1 i18n.arg! .. " reappears moments later, now much more furry. At least, it's probably " 1 i18n.strlit! .. chim 2 i18n.arg! .. "?" 2 i18n.strlit! $) i18n.fmt 
+	then cyoa-text! cchar revname attitudeREV 
+	cpet? if
+		cchar .dogtosuperdog	
+	else
+		cchar .doggify
+		10 %chance if
+			($ "text-block.13071758220939345811" i18n.id! cname 0 i18n.arg! .. " keeps " 0 i18n.strlit! .. chis 1 i18n.arg! .. " human intelligence!" 1 i18n.strlit! $) i18n.fmt +crtext
+			cchar .dogtosuperdog
+		then
+	then goodfx
+	
+
+;	
+
+// A vortex opens in front of the car
+cyoa: don-common-vortex
+	image-vortex
+	"cyoa-title.10242339940210675112" i18n.id! "The Tetrographic Vortex" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someone choosechar
+	($ "text-block.17312446775599805354" i18n.id! Thegroup 0 i18n.arg! .. " notices a " 0 i18n.strlit! .. "geometrically impossible vortex" 1 i18n.strlit! fbold .. " forming in front of the moving car.
+	It hovers a few feet in front of the bumper at speed, humming ominously." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	choice( "choice-block.5277030524251438117" i18n.id! "Drive through it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-vortex-drivethrough
+	smartest charchoice( "choice-block.16981492370241540813" i18n.id! ": CALCULATE its VECTORS" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-vortex-calculate
+	choice( "choice-block.11012187012148853125" i18n.id! "Don't mess with it!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+	angriest-pass if
+		angriest charchoice( "choice-block.11755128560867548963" i18n.id! ": Fight it!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: don-common-vortex-fight
+	then
+	;
+
+} }

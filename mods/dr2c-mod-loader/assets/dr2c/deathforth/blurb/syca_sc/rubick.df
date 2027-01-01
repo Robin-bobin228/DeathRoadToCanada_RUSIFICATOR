@@ -1,0 +1,61 @@
+	: RUBICK-oneline1 "colon-def.11782796731010059093" i18n.id! "What wonders shall I see this day?" 0 i18n.strlit! ;
+	: RUBICK-oneline2 "colon-def.1936197402127682183" i18n.id! "SOOO...YOU CAN DRIVE THE CAR? WONDERFUL." 0 i18n.strlit! ;
+	: RUBICK-oneline3 "colon-def.3632926033368233665" i18n.id! "Where shall I go next? Ultimyr University? Canada? Hmm..." 0 i18n.strlit! ;
+	: RUBICK-oneline4 "colon-def.2858457097279838327" i18n.id! "Oh, if I had father's skill in construction..." 0 i18n.strlit! ;
+	: RUBICK-oneline5 "colon-def.1498487939755597527" i18n.id! "No, the mask does not come off." 0 i18n.strlit! ;
+	: RUBICK-oneline6 "colon-def.8993549521020311428" i18n.id! "Do you mind if I copy the steering wheel?" 0 i18n.strlit! ;
+	: RUBICK-oneline7 "colon-def.11993657851624249066" i18n.id! "I'm coming, Canadians! Wait for me!" 0 i18n.strlit! ;
+	: RUBICK-oneline8 "colon-def.8352462083059894403" i18n.id! "My thirst for knowledge cannot be quenched." 0 i18n.strlit! ;
+	: RUBICK-oneline9 "colon-def.14988448486300451838" i18n.id! "No sorcery lies beyond my grasp." 0 i18n.strlit! ;
+	: RUBICK-oneline10 "colon-def.13951237084824677707" i18n.id! "I am no thief. I merely borrow. The police...disagree." 0 i18n.strlit! ;
+	: RUBICK-oneline11 "colon-def.2910598400134233666" i18n.id! "Hmmm. What a test this shall be..." 0 i18n.strlit! ;
+	: RUBICK-oneline12 "colon-def.1829459720507304968" i18n.id! "Mind if I copy your hair? I'm missing some." 0 i18n.strlit! ;
+	: RUBICK-oneline13 "colon-def.8246859174500390999" i18n.id! "No no no, it's not 'counterfeit' money, it's..." 0 i18n.strlit! ;
+	: RUBICK-oneline14 "colon-def.4335701234834416422" i18n.id! "Excellent idea!" 0 i18n.strlit! ;
+	: RUBICK-oneline15 "colon-def.5251573921914609748" i18n.id! "I could cast a portal, but where's the fun in that?" 0 i18n.strlit! ;
+	: RUBICK-oneline16 "colon-def.13154992303886785320" i18n.id! "What is this...'music' that keeps playing?" 0 i18n.strlit! ;
+	: RUBICK-oneline17 "colon-def.2502761299455959416" i18n.id! "WHO is the ulimate magus? That's right. I am." 0 i18n.strlit! ;
+	: RUBICK-oneline18 "colon-def.9893125424295334403" i18n.id! "What's mine is mine and what's yours is also mine." 0 i18n.strlit! ;
+	: RUBICK-oneline19 "colon-def.2451180940429475170" i18n.id! "I had the strangest dream, that I was standing in a river..." 0 i18n.strlit! ;
+	: RUBICK-oneline20 "colon-def.10050348206981099064" i18n.id! "We'd best hope we don't find the anti-magus. He's a real jerk." 0 i18n.strlit! ;
+	: RUBICK-oneline21 "colon-def.9188589330242022338" i18n.id! "Zombies everywhere, Obama, no games...I almost feel bad." 0 i18n.strlit! ;
+
+	deck-new
+		card: RUBICK-oneline1
+		card: RUBICK-oneline2
+		card: RUBICK-oneline3
+		card: RUBICK-oneline4
+		card: RUBICK-oneline5
+		card: RUBICK-oneline6
+		card: RUBICK-oneline7
+		card: RUBICK-oneline8
+		card: RUBICK-oneline9
+		card: RUBICK-oneline10
+		card: RUBICK-oneline11
+		card: RUBICK-oneline12
+		card: RUBICK-oneline13
+		card: RUBICK-oneline14
+		card: RUBICK-oneline15
+		card: RUBICK-oneline16
+		card: RUBICK-oneline17
+		card: RUBICK-oneline18
+		card: RUBICK-oneline19
+		card: RUBICK-oneline20
+		card: RUBICK-oneline21
+	constant RUBICK-ONELINERS
+	RUBICK-ONELINERS var RUBICK-oneliners
+	RUBICK-ONELINERS shuffles to RUBICK-oneliners
+
+: RUBICK-oneliner
+	RUBICK-oneliners depths 0= if RUBICK-ONELINERS shuffles to RUBICK-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	deck-new
+	21 cards: RUBICK-oneliner
+
+	constant BLURB-RUBICK-DECK
+	BLURB-RUBICK-DECK var blurb-RUBICK-deck
+	BLURB-RUBICK-DECK shuffles to blurb-RUBICK-deck

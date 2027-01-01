@@ -1,0 +1,164 @@
+	: CAT-oneline1 "colon-def.11370748802152092931" i18n.id! "MEOW!" 0 i18n.strlit! ;
+	: CAT-oneline2 "colon-def.733376460343048089" i18n.id! "MEW! MEW!" 0 i18n.strlit! ;
+	: CAT-oneline3 "colon-def.16725850289922620534" i18n.id! "HISS!" 0 i18n.strlit! ;
+	: CAT-oneline4 "colon-def.9449046033493568143" i18n.id! "ROOOOOOORW!" 0 i18n.strlit! ;
+
+	deck-new
+		card: CAT-oneline1
+		card: CAT-oneline2
+		card: CAT-oneline3
+		card: CAT-oneline4
+	constant CAT-ONELINERS
+	CAT-ONELINERS var cat-oneliners
+	CAT-ONELINERS shuffles to cat-oneliners
+
+	: CAT-emote1 "colon-def.5465363975587780514" i18n.id! " starts coughing up a hairball." 0 i18n.strlit! ;
+	: CAT-emote2 "colon-def.12741635031782570714" i18n.id! " tries to lie down comfortably, but is too big." 0 i18n.strlit! ;
+	: CAT-emote3 "colon-def.13122976699802089666" i18n.id! " purrs." 0 i18n.strlit! ;
+	: CAT-emote4 "colon-def.9742266469225835090" i18n.id! " sheds copious amounts of fur." 0 i18n.strlit! ;
+	: CAT-emote5 "colon-def.13806759173215584654" i18n.id! " claws up the interior." 0 i18n.strlit! ;
+	: CAT-emote6 "colon-def.10438212949661541309" i18n.id! " menaces with murderous intent." 0 i18n.strlit! ;
+	: CAT-emote7 ($ "text-block.17768435613271279795" i18n.id! " squints " 0 i18n.strlit! .. chis 0 i18n.arg! .. " eyes as " 1 i18n.strlit! .. chis 1 i18n.arg! .. " tail flicks around." 2 i18n.strlit! $) i18n.fmt ;
+	: CAT-emote8 "colon-def.3856176190402437300" i18n.id! " sits completely still and stares at nothing." 0 i18n.strlit! ;
+	: CAT-emote9 "colon-def.15641761932115441487" i18n.id! " hisses randomly." 0 i18n.strlit! ;
+	: CAT-emote10 "colon-def.18124379277671055845" i18n.id! " falls asleep." 0 i18n.strlit! ;
+	: CAT-emote11 ($ "text-block.5677849962979911176" i18n.id! " starts grooming " 0 i18n.strlit! .. chim 0 i18n.arg! .. "self." 1 i18n.strlit! $) i18n.fmt ;
+	: CAT-emote12 "colon-def.3631307157637144396" i18n.id! " whines." 0 i18n.strlit! ;
+
+
+	deck-new
+		card: CAT-emote1
+		card: CAT-emote2
+		card: CAT-emote3
+		card: CAT-emote4
+		card: CAT-emote5
+		card: CAT-emote6
+		card: CAT-emote7
+		card: CAT-emote8
+		card: CAT-emote9
+		card: CAT-emote10
+		card: CAT-emote11
+		card: CAT-emote12
+	constant CAT-EMOTES
+	CAT-EMOTES var cat-emotes
+	CAT-EMOTES shuffles to cat-emotes
+	
+: cat-oneliner
+	cat-oneliners depths 0= if CAT-ONELINERS shuffles to cat-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+: cat-emote
+	cat-emotes depths 0= if CAT-EMOTES shuffles to cat-emotes then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. cat-emotes drawcard $) txt
+	then
+;
+
+	deck-new
+	12 cards: cat-emote
+	4 cards: cat-oneliner
+
+	constant BLURB-CAT-DECK
+	BLURB-CAT-DECK var blurb-cat-deck
+	BLURB-CAT-DECK shuffles to blurb-cat-deck
+	
+// Generic pet emotes as a failsafe
+	
+	: PET-emote1 "colon-def.17993618314125090279" i18n.id! " slowly ruins the interior of the car." 0 i18n.strlit! ;
+	: PET-emote2 "colon-def.10385934872555008045" i18n.id! " gets everything steadily more filthy." 0 i18n.strlit! ;
+	: PET-emote3 "colon-def.11449700019153606580" i18n.id! " takes up valuable resources and should be eaten." 0 i18n.strlit! ;
+	: PET-emote4 "colon-def.3575303112007493290" i18n.id! " acts all lazy." 0 i18n.strlit! ;
+	: PET-emote5 "colon-def.1790199618445468815" i18n.id! " is sort of cute but not really." 0 i18n.strlit! ;
+		
+	deck-new
+		card: PET-emote1
+		card: PET-emote2
+		card: PET-emote3
+		card: PET-emote4
+		card: PET-emote5
+	constant PET-EMOTES
+	PET-EMOTES var pet-emotes
+	PET-EMOTES shuffles to pet-emotes
+	
+	: pet-emote
+	pet-emotes depths 0= if PET-EMOTES shuffles to pet-emotes then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. pet-emotes drawcard $) txt
+	then
+;
+	
+	deck-new
+	5 cards: pet-emote
+	
+	constant BLURB-PET-DECK
+	BLURB-PET-DECK var blurb-pet-deck
+	BLURB-PET-DECK shuffles to blurb-pet-deck
+	
+// Goat Emotes
+
+	: GOAT-emote1 "colon-def.723643593449947273" i18n.id! " bleats." 0 i18n.strlit! ;
+	: GOAT-emote2 "colon-def.6747188983390824486" i18n.id! " thrashes around in its seat." 0 i18n.strlit! ;
+	: GOAT-emote3 "colon-def.4091327372386994595" i18n.id! " eats part of the upholstery." 0 i18n.strlit! ;
+	: GOAT-emote4 "colon-def.10132570647239251294" i18n.id! " stares at things with its weird eye." 0 i18n.strlit! ;
+	: GOAT-emote5 "colon-def.4973040424682068775" i18n.id! " does goat things." 0 i18n.strlit! ;
+		
+	deck-new
+		card: GOAT-emote1
+		card: GOAT-emote2
+		card: GOAT-emote3
+		card: GOAT-emote4
+		card: GOAT-emote5
+	constant GOAT-EMOTES
+	GOAT-EMOTES var goat-emotes
+	GOAT-EMOTES shuffles to goat-emotes
+	
+	: goat-emote
+	goat-emotes depths 0= if GOAT-EMOTES shuffles to goat-emotes then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. goat-emotes drawcard $) txt
+	then
+;
+	
+	deck-new
+	5 cards: goat-emote
+	
+	constant BLURB-GOAT-DECK
+	BLURB-GOAT-DECK var blurb-goat-deck
+	BLURB-GOAT-DECK shuffles to blurb-goat-deck
+	
+// Pig Emotes
+
+	: PIG-emote1 "colon-def.5745729654610688814" i18n.id! " oinks." 0 i18n.strlit! ;
+	: PIG-emote2 "colon-def.342510311151119049" i18n.id! " sits in its seat quietly." 0 i18n.strlit! ;
+	: PIG-emote3 "colon-def.10690926449937622125" i18n.id! " squeals a little." 0 i18n.strlit! ;
+	: PIG-emote4 "colon-def.12022870130967328560" i18n.id! " snorts for a bit." 0 i18n.strlit! ;
+	: PIG-emote5 "colon-def.1267479679457390560" i18n.id! " waggles its ears." 0 i18n.strlit! ;
+		
+	deck-new
+		card: PIG-emote1
+		card: PIG-emote2
+		card: PIG-emote3
+		card: PIG-emote4
+		card: PIG-emote5
+	constant PIG-EMOTES
+	PIG-EMOTES var pig-emotes
+	PIG-EMOTES shuffles to pig-emotes
+	
+	: pig-emote
+	pig-emotes depths 0= if PIG-EMOTES shuffles to pig-emotes then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. pig-emotes drawcard $) txt
+	then
+;
+	
+	deck-new
+	5 cards: pig-emote
+	
+	constant BLURB-PIG-DECK
+	BLURB-PIG-DECK var blurb-pig-deck
+	BLURB-PIG-DECK shuffles to blurb-pig-deck
+	
+	

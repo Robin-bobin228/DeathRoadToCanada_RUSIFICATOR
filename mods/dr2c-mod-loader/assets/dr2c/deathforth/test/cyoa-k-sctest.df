@@ -1,0 +1,75 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+cyoa{ road{
+
+// Character recruit words I haven't put in the below yet are as follows:
+//   boxer-test dogman-test jerk-test clown-test catlady-test gnomey-test cleaner-test knight-test
+
+cyoa: gimmechar3b
+	"cyoa-title.6648515079517427504" i18n.id! "The Specialest Guest" 0 i18n.strlit! i18n.id@ cyoa-title! 0 to cyoaicon cyoaicon
+	($ "text-block.4473819401642014818" i18n.id! "PICK A SPECIAL CHARACTER" 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+
+		choice( "choice-block.5115842033272874324" i18n.id! "Roller Derbyist" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: roller-test
+		choice( "choice-block.18154025926016218096" i18n.id! "G*RF" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: grf-test
+		choice( "choice-block.6512435235185046333" i18n.id! "Mad Scientist" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: madsci-test
+		choice( "choice-block.6322343120560678398" i18n.id! "Anime Girl" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: anime-test
+;
+
+cyoa: gimmechar3
+	"cyoa-title.11143537142010465532" i18n.id! "Special Guest 3" 0 i18n.strlit! i18n.id@ cyoa-title! 0 to cyoaicon cyoaicon
+	($ "text-block.4473819401642014818" i18n.id! "PICK A SPECIAL CHARACTER" 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+
+		choice( "choice-block.18221453825584358142" i18n.id! "Ninja" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: ninja-test
+		choice( "choice-block.11102811966179686012" i18n.id! "Horsemann" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: horse-test
+		choice( "choice-block.13979684159018538962" i18n.id! "Valkyrie" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: valk-test
+		choice( "choice-block.13486761807055313703" i18n.id! "More options..." 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimmechar3b
+;
+
+
+cyoa: gimmechar2b
+	"cyoa-title.16548149995070215540" i18n.id! "Even Specialer Guest" 0 i18n.strlit! i18n.id@ cyoa-title! 0 to cyoaicon cyoaicon
+	($ "text-block.4473819401642014818" i18n.id! "PICK A SPECIAL CHARACTER" 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+
+		choice( "choice-block.8253981196595014070" i18n.id! "Ridiculous Fishing" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: billy-test
+		choice( "choice-block.12208078109089279724" i18n.id! "Octodad" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: octodad-test
+		choice( "choice-block.7810968433224048621" i18n.id! "Sumo" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: sumo-test
+		choice( "choice-block.3490756182930243542" i18n.id! "Turkey" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: turkey-test
+
+;
+
+cyoa: gimmechar2
+	"cyoa-title.7674285952800571697" i18n.id! "Special Guest 2" 0 i18n.strlit! i18n.id@ cyoa-title! 0 to cyoaicon cyoaicon
+	($ "text-block.4473819401642014818" i18n.id! "PICK A SPECIAL CHARACTER" 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+
+		choice( "choice-block.1930046059130188985" i18n.id! "DSYP" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: dsyp-test
+		choice( "choice-block.16872053082022398435" i18n.id! "Rambeux" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: ramb-test
+		choice( "choice-block.13171388461902270117" i18n.id! "Hockey Mask" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: mason-test
+		choice( "choice-block.13486761807055313703" i18n.id! "More options..." 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimmechar2b
+;
+
+cyoa: gimmechar1b
+	"cyoa-title.3900970414022198690" i18n.id! "A Very Special Episode of DR2C" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13462356954879816125" i18n.id! "PICK SOMEONE ELSE" 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+	
+		choice( "choice-block.7332859923618163101" i18n.id! "Alvis" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: alvis-test
+		choice( "choice-block.15194803796689612664" i18n.id! "Santa" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: santa-test
+		choice( "choice-block.2355095396674115474" i18n.id! "L*nk" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: lnk-test
+		choice( "choice-block.14150809023798340702" i18n.id! "Debutante" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: debutante-test
+;
+
+cyoa: gimmechar1
+	"cyoa-title.18075583832295373581" i18n.id! "Special Guest" 0 i18n.strlit! i18n.id@ cyoa-title! 0 to cyoaicon cyoaicon
+	($ "text-block.4473819401642014818" i18n.id! "PICK A SPECIAL CHARACTER" 0 i18n.strlit! $) i18n.fmt cyoa-text! 2 500 tone
+
+		choice( "choice-block.12354357983225571946" i18n.id! "Fencer" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: fencer-test
+		choice( "choice-block.1241952236718927658" i18n.id! "Wrestler" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: wrestler-test
+		choice( "choice-block.14492335466767753299" i18n.id! "TLB" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: TLB-test
+		choice( "choice-block.13486761807055313703" i18n.id! "More options..." 0 i18n.strlit! $) i18n.fmt ($ swap )choice: gimmechar1b
+;
+
+} }
+
+

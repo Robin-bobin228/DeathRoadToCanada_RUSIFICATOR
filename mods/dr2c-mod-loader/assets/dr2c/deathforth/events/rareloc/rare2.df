@@ -1,0 +1,59 @@
+cyoa{ road{
+
+cyoa: rare2-draculagrave
+	"cyoa-title.17097605569959290278" i18n.id! "Spooky Graveyard" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.10225842706155706954" i18n.id! Thegroup 0 i18n.arg! .. " drives past a graveyard. There's not many zombies there, yet it feels " 0 i18n.strlit! .. "ominous to a cartoonish extent" 1 i18n.strlit! rbold .. ". Faintly, off to the north, spooky goblin laughter can be heard." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	goblin-laugh sfx{ 60 delay! 0.5 scale! }
+	1.7 25 0 1 rnd zforecast
+	"events/rareloc/cemetery.df" $load-region
+		choice( "choice-block.4407960628112436763" i18n.id! "Search for Goblin" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: rare2-inferno
+	"RAGING INFERNO!" fbold cyoa-title!
+	($ "text-block.3605431407838255910" i18n.id! Thegroup 0 i18n.arg! .. " runs into a large house that is both swarmed and on fire. What could have caused this so recently? The answer must be inside.
+	" 0 i18n.strlit! .. "WARNING:" 1 i18n.strlit! rainbold .. " CONTENTS MAY BE HOT" 2 i18n.strlit! rbold $) i18n.fmt cyoa-text! basic-tone
+	1.7 1.8 frnd 19 20 rnd 1 3 rnd zforecast
+	"events/inner/region/infernohouse.df" $load-region
+		choice( "choice-block.8725424167421001210" i18n.id! "Dive into fire" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: rare2-farm
+	"cyoa-title.17270486933526318509" i18n.id! "Gothic Farm" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee 16 recruitee .specialtype! ricon
+	($ "text-block.17836685724926181997" i18n.id! Thegroup 0 i18n.arg! .. " sees a farm swarmed by an angry horde. Two old-fashioned farmers run into their house. They could still be saved!" 0 i18n.strlit! $) i18n.fmt text! basic-tone
+	2.3 12 17 rnd 3 4 rnd zforecast // former 2.6
+	3 to farmtype
+	"events/exterior/farm.df" $load-region
+		choice( "choice-block.8761584852235849300" i18n.id! "Try to save them!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: rare2-ghostmansion
+	"cyoa-title.8653713958227570909" i18n.id! "Haunted Mansion" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.9241355292369983296" i18n.id! Thegroup 0 i18n.arg! .. " runs into a super spooky mansion. It is dark and, no question, it's haunted. You might get to talk to some " 0 i18n.strlit! .. "GHOSTS!
+	WARNING:" 1 i18n.strlit! fbold .. " FLASHLIGHT RECOMMENDED! VERY DANGEROUS!" 2 i18n.strlit! rbold $) i18n.fmt cyoa-text! basic-tone
+	1.7 1.8 frnd 24 1 3 rnd zforecast
+	1 to mansiontype
+	"events/inner/mansion.df" $load-region
+		choice( "choice-block.11456465939000313304" i18n.id! "Explore Mansion" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: rare2-caveman
+	"cyoa-title.7696753417869469028" i18n.id! "Frozen Friend" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13038619907060573348" i18n.id! Thegroup 0 i18n.arg! .. " is driving down a warm forest road when " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " spot" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " an out of place patch of snow.
+	Whatever is causing the snow is also " 2 i18n.strlit! .. "attracting a lot of zombies!" 3 i18n.strlit! rbold .. " Bring some guns! Bring your ammo!" 4 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.5 10 18 rnd 1 3 rnd zforecast
+	1 to mansiontype
+	"events/exterior/region/frozen.df" $load-region
+		choice( "choice-block.6268781660450404643" i18n.id! "Explore snowy area" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+} }
+
+
+

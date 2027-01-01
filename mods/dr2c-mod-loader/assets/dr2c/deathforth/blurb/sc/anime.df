@@ -1,0 +1,39 @@
+	: ANIME-oneline1 "colon-def.9874412907826566961" i18n.id! "I wonder what the rest of LOVE BEAM SQUADRON is doing right now?" 0 i18n.strlit! ;
+	: ANIME-oneline2 "colon-def.4726806821546592241" i18n.id! "Will senpai ever notice me now that everyone is undead?" 0 i18n.strlit! ;
+	: ANIME-oneline3 "colon-def.11134381831268080408" i18n.id! "None of these zombies are kawaii at all." 0 i18n.strlit! ;
+	: ANIME-oneline4 "colon-def.15346204174424673844" i18n.id! "Never give up!" 0 i18n.strlit! ;
+	: ANIME-oneline5 "colon-def.4047435960440907773" i18n.id! "Keep it up team! Let's make a difference!" 0 i18n.strlit! ;
+	: ANIME-oneline6 "colon-def.15452762535137032540" i18n.id! "Let's all keep up our positive attitude!" 0 i18n.strlit! ;
+	: ANIME-oneline7 "colon-def.12721242156539052536" i18n.id! "The power to blow things apart was within you, all along!" 0 i18n.strlit! ;
+	: ANIME-oneline8 "colon-def.5545097996687709805" i18n.id! "I can bet Queen Darkspore is behind all of this." 0 i18n.strlit! ;
+	: ANIME-oneline9 "colon-def.443638115079969127" i18n.id! "Love and Peace!" 0 i18n.strlit! ;
+	: ANIME-oneline10 "colon-def.4682950355911723560" i18n.id! "We'll succeed by the power of my LOVE BEAM!" 0 i18n.strlit! ;
+
+	deck-new
+		card: ANIME-oneline1
+		card: ANIME-oneline2
+		card: ANIME-oneline3
+		card: ANIME-oneline4
+		card: ANIME-oneline5
+		card: ANIME-oneline6
+		card: ANIME-oneline7
+		card: ANIME-oneline8
+		card: ANIME-oneline9
+		card: ANIME-oneline10
+	constant ANIME-ONELINERS
+	ANIME-ONELINERS var anime-oneliners
+	ANIME-ONELINERS shuffles to anime-oneliners
+
+: anime-oneliner
+	anime-oneliners depths 0= if ANIME-ONELINERS shuffles to anime-oneliners then
+	blurbslot 0= if
+		drawcard rainbold blurbsay
+	then
+;
+
+	deck-new
+	10 cards: anime-oneliner
+
+	constant BLURB-ANIME-DECK
+	BLURB-ANIME-DECK var blurb-anime-deck
+	BLURB-ANIME-DECK shuffles to blurb-anime-deck

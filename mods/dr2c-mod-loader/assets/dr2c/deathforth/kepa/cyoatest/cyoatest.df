@@ -1,0 +1,542 @@
+: .open 1 swap .open! ;
+: .close 0 swap .open! ;
+
+
+// TESTFOOD
+
+: test1 8 1500 tone ;
+: testloot 1 LOOT_FOOD addloot ;
+: give-food
+	cyoa-start
+		"cyoa-title.9603266261561662764" i18n.id! "Yo, BRO" 0 i18n.strlit! i18n.id@ cyoa-title!
+		"cyoa-text.1413162334806407564" i18n.id! "Do you want some chow?" 0 i18n.strlit! i18n.id@ cyoa-text!
+		cyoa-add-choice
+			' testloot cyoa-choice-handler!
+		cyoa-add-choice
+			"choice.11558055876769574989" i18n.id! "Nah" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+	cyoa-show
+;
+: does-nothing
+	cyoa-start
+		"cyoa-title.13084271222352663390" i18n.id! "BIG WOOP" 0 i18n.strlit! i18n.id@ cyoa-title!
+		"cyoa-text.517003834505749332" i18n.id! "It didn't do much." 0 i18n.strlit! i18n.id@ cyoa-text!
+		cyoa-add-choice
+			"choice.13778297255872929517" i18n.id! "Dang." 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+	cyoa-show
+;
+: cyoa-test
+	cyoa-start
+	"cyoa-title.5136395677535054626" i18n.id! "Hey, FOO" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.4052542621457970634" i18n.id! "Do you want to click a button." 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice
+		"choice.11536731228691634858" i18n.id! "What?" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' test1 cyoa-choice-handler!
+	cyoa-add-choice
+		"choice.7527019852486940158" i18n.id! "No, but I'm hungry." 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' give-food cyoa-choice-handler!
+	cyoa-add-choice
+		"choice.4274957349240676779" i18n.id! "Sure." 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' does-nothing cyoa-choice-handler!
+	cyoa-show
+;
+: cyoa-test-fridge cyoa-test .open clear-cyoa ;
+: cyoa-fridge fridge noloot ' cyoa-test-fridge cyoa! ; 
+
+// TOILETS
+
+// TEST
+: gimme 1 LOOT_COUNT 1- rnd 1 3 rnd addloot ;
+
+: toiletsaying "colon-def.451993490873683297" i18n.id! 50 %chance if "Gross." 0 i18n.strlit! else "OH COME ON" 1 i18n.strlit! then i18n.id@ ;
+: toilet-cyoa nearest ( DUP WAS REMOVED HERE ) .open toiletsaying player .say clear-cyoa ;
+// : toilet-cyoa get-loot-act ;
+// : noloot LOOT_BULLET loot! 3 amount! ;
+: test-toilet-cyoa toilet noloot ' toilet-cyoa cyoa! ;
+
+: zomb-toilet-act nearest dup .open .tpos anchor! 10 zombs
+	"OH CRAP" player .say clear-cyoa ;
+: death-toilet toilet noloot ' zomb-toilet-act cyoa! ;
+
+// WISHING TOILET
+
+: toiletwishA
+	cyoa-start
+		"cyoa-title.2080277206462667960" i18n.id! "Riches and Gold" 0 i18n.strlit! i18n.id@ cyoa-title!
+		"cyoa-text.10566565105530991473" i18n.id! "Gold coins start raining from the ceiling. You're rich!
+		Then you realize it's just garbage and zombie parts raining down as the roof collapses." 0 i18n.strlit! i18n.id@ cyoa-text!
+		nearest dup .open .tpos anchor! 10 zombs
+	cyoa-show
+;
+: toiletwishB
+	cyoa-start
+		"cyoa-title.13424315972887016787" i18n.id! "The Terrible Curse of Immortality" 0 i18n.strlit! i18n.id@ cyoa-title!
+		"cyoa-text.16677465311627364565" i18n.id! "You stare in horror as your skin turns to stone, trapping you in place forever as a statue.
+		No wait, it just kind of turned your skin gray." 0 i18n.strlit! i18n.id@ cyoa-text!
+		cyoa-add-choice
+			"choice.17377644883968234245" i18n.id! "Well, whatever." 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+			// Turn the character that opened the CYOA gray for rest of game, maybe heal up to max health.
+	cyoa-show
+;
+: toiletwishC
+	cyoa-start
+		"cyoa-title.17324507890191046907" i18n.id! "The Power of Friendship" 0 i18n.strlit! i18n.id@ cyoa-title!
+		"cyoa-text.5554768402293742657" i18n.id! "The genie blushes. I DIDN'T KNOW THAT ANYONE CARED. The being starts following you around." 0 i18n.strlit! i18n.id@ cyoa-text!
+		// I want this one to replace the usually decorative genie that's spawned, and then have it follow you around, punching zombies.
+	cyoa-show
+;
+: toiletwishD
+	cyoa-start
+		"cyoa-title.4027511625954969735" i18n.id! "The Shocking Answer" 0 i18n.strlit! i18n.id@ cyoa-title!
+		"cyoa-text.2180415850445279413" i18n.id! "YEAH PRETTY MUCH says the genie. Then it just kind of hovers around, staring at you." 0 i18n.strlit! i18n.id@ cyoa-text!
+		nearest dup .open .tpos anchor! 20 zombs
+	cyoa-show
+;
+: cyoa-toiletwish
+	cyoa-start
+	"cyoa-title.5947308131094289671" i18n.id! "The Wishing Toilet" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.13618254632956973884" i18n.id! "When you open the toilet, a magical genie emerges. THANKS FOR FREEING ME FROM THE TOILET, it says. NOW MAKE A WISH.
+	You decide to wish for:" 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice
+		"choice.5124376372837453032" i18n.id! "I vant... to bee rich" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' toiletwishA cyoa-choice-handler!
+	cyoa-add-choice
+		"choice.8897021812052224505" i18n.id! "Immortality" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' toiletwishB cyoa-choice-handler!
+	cyoa-add-choice
+		"choice.3825199762426416802" i18n.id! "Friendship" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' toiletwishC cyoa-choice-handler!
+	cyoa-add-choice
+		"choice.10819910585965994152" i18n.id! "Are you one of those ahole genies?" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' toiletwishD cyoa-choice-handler!
+	cyoa-show
+;
+: cyoa-wishing-toilet cyoa-toiletwish .open clear-cyoa ;
+: wishing-toilet toilet noloot ' cyoa-wishing-toilet cyoa! ; 
+
+// PIGOUT FRIDGE
+
+: poutloot 3 LOOT_FOOD addloot ;
+: poutfridgeA
+	cyoa-start
+	"cyoa-title.2292260974402718628" i18n.id! "Pastryfest" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.15225482754188541844" i18n.id! "You stuff yourself with pastries. You feel pretty good about this decision.
+	You feel very full." 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice	
+		"choice.4368252518194993659" i18n.id! "Urg so full" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+	// I'd like to make this increase morale for both characters, but make their sprites 30% wider for rest of game.
+	cyoa-show
+;
+: poutfridgeB
+	cyoa-start
+	"cyoa-title.8255385571064405473" i18n.id! "Sugary Mush" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.2413057118196959325" i18n.id! "You jam some pastries into a plastic bag. It turns into a sticky ball of pastry filling, but it should still be edible later." 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice
+		' poutloot cyoa-choice-handler!
+	cyoa-show
+;
+: cyoa-poutfridge
+	cyoa-start
+	"cyoa-title.5149224271365917804" i18n.id! "Delicious Fridge" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.14007348125360018291" i18n.id! "This fridge is full of delicous pastries! Their containers are flimsy, and you know they will be smushed if you try to carry them back.
+	Would you like to:" 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice
+		"choice.15939940221922425105" i18n.id! "Eat a bunch of them right now" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' poutfridgeA cyoa-choice-handler!
+	cyoa-add-choice
+		"choice.18279909918747876297" i18n.id! "Try to cram some in backpack" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' poutfridgeB cyoa-choice-handler!
+	cyoa-show
+;
+: cyoa-pigout-fridge cyoa-poutfridge .open clear-cyoa ;
+: pigout-fridge fridge noloot ' cyoa-pigout-fridge cyoa! ; 
+
+// ZOMBMEAT FRIDGE
+
+: zfridgeloot 7 LOOT_FOOD addloot ;
+: zombfridgeA1
+	cyoa-start
+	"cyoa-title.6995396207132129846" i18n.id! "Unexpected Bounty" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.787109074483706020" i18n.id! "Sickened with yourself, you pack some of the zombie meat. You'll have to come up with a good lie later for how you got this meat." 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice	
+		' zfridgeloot cyoa-choice-handler!
+	// Add a bunch of food, take some morale away from party characters, but also add a flag for an event that happens some random amount of nights later
+	cyoa-show
+;
+: zombfridgeA2
+	cyoa-start
+	"cyoa-title.17387813512055371158" i18n.id! "Food Bites Back" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.13871265612426407943" i18n.id! "As you take some meat, one of the zombies starts moving! Stumbling back, you notice that more have crept up behind you!" 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice	
+		' testloot nearest dup .open .tpos anchor! 5 zombs cyoa-choice-handler!
+	cyoa-show
+;
+: zfridgeroll 66 %chance if zombfridgeA1 else zombfridgeA2 then ;
+: zombfridgeB
+	cyoa-start
+	"cyoa-title.2865810438016381740" i18n.id! "Better Left Alone" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.5710946330589268258" i18n.id! "You pretend you didn't see any of this. Knowing you weren't desperate enough to eat zombie meat makes you feel a little better about things." 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice
+		"choice.12626562047208758322" i18n.id! "Could be worse" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+	// Later add a tiny morale bonus.
+	cyoa-show
+;
+: cyoa-zombfridge
+	cyoa-start
+	"cyoa-title.15405234594048940703" i18n.id! "Zombie Meat Fridge" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.16215395846461885128" i18n.id! "The fridge is full of zombies that someone cut up and stuffed in here. You have a horrible thought, that some of it actually looks like it could pass for normal meat.
+	Would you like to:" 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice
+		"choice.1819211549343189309" i18n.id! "Pack some up, tell no one later" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' zfridgeroll cyoa-choice-handler!
+	cyoa-add-choice
+		"choice.10843535537548821960" i18n.id! "Ignore it!" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' zombfridgeB cyoa-choice-handler!
+	cyoa-show
+;
+: cyoa-zomb-fridge cyoa-zombfridge .open clear-cyoa ;
+: zomb-fridge fridge noloot ' cyoa-zomb-fridge cyoa! ; 
+
+// LOVE TESTER
+
+: ltestskill ;
+: ltestgas 50 LOOT_GAS addloot ;
+: ltestnames 1 5 rnd case 1 of "a HUNKY STUD" endof 2 of "an ULTRA BABE" endof 3 of "a DATE HAVER" endof 4 of "a POWER WAIF" endof 5 of "a HANDSOME LAD" endof endcase ;
+: ltestbad 1 5 rnd case 1 of "a FART BUTT" endof 2 of "an ICEY DINK" endof 3 of "a SMELLY JERK" endof 4 of "a DINGUS" endof 5 of "a COLD FISH" endof endcase ;
+: lovetestend "colon-def.3250038231699326843" i18n.id! 50 %chance if "Then the Love Tester emits plumes of smoke, right before it explodes." 0 i18n.strlit! else "The Love Tester makes a horrible grinding noise, then explodes." 1 i18n.strlit! then i18n.id@ ;
+: ltestbreak 1 3 rnd case
+1 of "smashing the machine with a melee weapon." cyoa-text-append 1 LOOT_BULLET addloot ltestskill "Strength" endof
+2 of "pulling out a gun and blasting the machine apart." cyoa-text-append 2 LOOT_BULLET addloot ltestskill "Shooting" endof
+3 of "prying open a panel and ripping out cables and circuit boards." cyoa-text-append 3 LOOT_BULLET addloot ltestskill "Mechanics" endof endcase ;
+// For ltestbreak, currently just using rnd case but I want it to check to see what skills the target doesn't have maxed, then pick one at random to increase. Also check if that character has a gun/melee weapon.
+: lovetestboom ;
+// Need a line named "lovetestboom" that makes the love tester object break apart/send the piece flying.
+: ltestuse1
+	cyoa-start
+	"The Love Tester declares that NAME is " cyoa-text-append ltestnames cyoa-text-append cyoa-text-cr2
+	lovetestend cyoa-text-append cyoa-text-cr2 "NAME feels a bit more confident and gains 5 morale!" cyoa-text-append
+	cyoa-add-choice	
+		"choice.6110738568310258333" i18n.id! "NICE" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+	// Add a handler that increases morale for the person that used it
+	cyoa-show
+;
+: ltestuse2
+	cyoa-start
+	"The Love Tester declares that NAME is " cyoa-text-append ltestbad cyoa-text-append cyoa-text-cr2
+	"NAME screams in rage at this accusation while " cyoa-text-append ltestbreak cyoa-text-cr2 "NAME lost 15 morale, but gained 1 in " cyoa-text-append ltestskill cyoa-text-append
+	// Add a handler that decreases morale for the person that used it, while adding 1 point in a skill.
+	// If a skill is full, pick a different skill. If ALL skills are full, provide a different message?
+	cyoa-show
+;
+: ltestsmash1
+	cyoa-start
+	"cyoa-text.17250406494658960428" i18n.id! "NAME shouts I DON'T NEED ANYBODY and proceeds to bust the machine into parts. NAME takes some of the scrap, as a souvenier of this accomplishment.
+	Received 2 scrap metal!" 0 i18n.strlit! i18n.id@ cyoa-text!
+	// Picks a random character out of your duo to use for the name. Or just uses your only character, if solo. Adds scrap metal to loot.
+	cyoa-show
+;
+: ltestsmash2
+	cyoa-start
+	"cyoa-text.1649905227030076500" i18n.id! "NAME delivers a clumsy kick to the side of the machine, which mostly causes a lot of pain in NAME's foot. A panel falls off, revealing that these old love testers run on tiny gas engines!
+	Siphoned 50 units of gas! NAME lost 10 morale!" 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice
+		' ltestgas cyoa-choice-handler!
+	// After it picks someone for the name, it then reduces that character's morale by 10.
+	cyoa-show
+;
+: lovetestsmashroll 50 %chance if ltestsmash1 else ltestsmash2 then ;
+: lovetestuseroll 50 %chance if ltestuse2 else ltestuse1 then ;
+: cyoa-lovetest
+	cyoa-start
+	"cyoa-title.10225204764267368635" i18n.id! "Love Tester" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.13105856513018756814" i18n.id! "You have come across a working personality tester vending machine. Its sign says LOVE TESTER, but there are no instructions or even a coin slot.
+	You decide to:" 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice
+		"choice.1900915591727261929" i18n.id! "Have [NAME1] use it." 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+	// I want this to let you pick one of two characters in your mission party, while filling in their names. Then the result works on the character you picked.
+		' lovetestuseroll cyoa-choice-handler!
+	cyoa-add-choice
+		"choice.16876552691222231485" i18n.id! "Have [NAME2] use it." 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+	// This won't show up if you're solo instead of in a duo.
+		' lovetestuseroll cyoa-choice-handler!
+	cyoa-add-choice
+		"choice.10243233461987318120" i18n.id! "Smash it!" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' lovetestsmashroll cyoa-choice-handler!
+	cyoa-show
+;
+: cyoa-love-tester cyoa-lovetest clear-cyoa ;
+: love-tester fridge noloot ' cyoa-love-tester cyoa! ; 
+
+// GUN SAFE
+
+: safebat baseball 5 LOOT_FOOD addloot ;
+: safespatula spatula 5 LOOT_FOOD addloot ;
+: safeplacehold1 50 LOOT_GAS addloot ;
+: safeplacehold2 6 LOOT_GAS addloot 5 LOOT_MEDICAL addloot ;
+: safeblowt blowtorch 20 LOOT_GAS addloot ;
+: saferifle rifle 40 LOOT_RIFLE_SHELL addloot ;
+: safeshot shotgun 30 LOOT_SHOTGUN_SHELL addloot ;
+: saferevo dolt 50 LOOT_BULLET addloot ;
+: safeuzi uzi 30 LOOT_BULLET addloot ;
+
+: gunsafe4 1 2 rnd case 
+1 of "choice.9622740019811062220" i18n.id! "AK-47 but no ammo" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ' ak47 endof 
+2 of "choice.6811898734908150046" i18n.id! "50 units of gas" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ' safeplacehold1 endof endcase ;
+: gunsafe3 1 2 rnd case
+1 of "choice.4193544302629045945" i18n.id! "Blowtorch and 20 units gas" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ' safeblowt endof 
+2 of "choice.8679275559811475236" i18n.id! "6 units of gas and 5 medical" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ' safeplacehold2 endof endcase ;
+: gunsafe2 1 3 rnd case 
+1 of "choice.9142057518657769213" i18n.id! "Spatula and 5 cans of food" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ' safespatula endof 
+2 of "choice.8973459392669307722" i18n.id! "Rifle and 40 ammo" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ' saferifle endof
+3 of "choice.169712821700545167" i18n.id! "Shotgun and 30 shells" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ' safeshot endof endcase ;
+: gunsafe1 1 3 rnd case 
+1 of "choice.15200067770140114199" i18n.id! "Baseball Bat" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ' safebat endof 
+2 of "choice.11350835812671773780" i18n.id! "Revolver and 50 bullets" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ' saferevo endof
+3 of "choice.17782327791245528026" i18n.id! "Uzi and 30 bullets" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ' safeuzi endof endcase ;
+// Need example of good way to spawn the weapons just south of the safe
+: cyoa-gunsafe
+	cyoa-start
+	"cyoa-title.7586616320752223027" i18n.id! "CYOW: Choose Your Own Weapon" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.15784530796610898633" i18n.id! "You spin the dial on the safe and pull the handle. By some miracle, it opens up, revealing a weapon someone took great pains to stash away.
+	You find a shiny new:" 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice
+		gunsafe2 cyoa-choice-handler!
+	cyoa-add-choice
+		gunsafe1 cyoa-choice-handler!
+	cyoa-add-choice
+		gunsafe3 cyoa-choice-handler!
+	cyoa-add-choice
+		gunsafe4 cyoa-choice-handler!	
+	cyoa-show
+;
+: cyoa-gun-safe cyoa-gunsafe .open clear-cyoa ;
+: gun-safe fridge noloot ' cyoa-gun-safe cyoa! ; 
+
+// WEIRD SAFE
+
+: safe50ammo 50 LOOT_BULLET addloot 50 LOOT_RIFLE_SHELL addloot 50 LOOT_SHOTGUN_SHELL addloot ;
+: safechain chainsaw 100 LOOT_GAS addloot ;
+: safechair 20 for chair scatter next ;
+: safeskel 20 for skelscat next ;
+
+: weirdsafe3 "choice.4291307612596331488" i18n.id! "Chainsaw and 100 units gas" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ' safechain ;
+: weirdsafe2 1 2 rnd case 
+1 of "choice.1412235097092229891" i18n.id! "30 chairs" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ' safechair endof 
+2 of "choice.12679118298145334875" i18n.id! "50 of all ammo types" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ' safe50ammo endof endcase ;
+: weirdsafe1 1 2 rnd case 
+1 of "choice.17245958308941747668" i18n.id! "Wrench" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ' wrench endof 
+2 of "choice.3531690327812086909" i18n.id! "Sledgehammer" 0 i18n.strlit! i18n.id@ cyoa-choice-text! ' sledge endof endcase ;
+// Need example of good way to spawn the weapons just south of the safe
+: cyoa-weirdsafe
+	cyoa-start
+	"cyoa-title.7586616320752223027" i18n.id! "CYOW: Choose Your Own Weapon" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.15573199750224527618" i18n.id! "The safe looks really strange to you, but you can't quite place why. It bursts open on its own as you approach it.
+	Suddenly, something spills out of the safe:" 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice
+		 "choice.15818193469192059072" i18n.id! "20 skeletons" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		 ' safeskel "AUGH SKELETONS" player .say cyoa-choice-handler!
+	cyoa-add-choice
+		weirdsafe1 cyoa-choice-handler!
+	cyoa-add-choice
+		weirdsafe2 cyoa-choice-handler!
+	cyoa-add-choice
+		weirdsafe3 cyoa-choice-handler!	
+	cyoa-show
+;
+: cyoa-weird-safe cyoa-weirdsafe .open clear-cyoa ;
+: weird-safe fridge noloot ' cyoa-weird-safe cyoa! ; 
+
+// GACHAPON
+
+: gachafood1 2 LOOT_FOOD addloot ;
+: gachafood2 3 LOOT_FOOD addloot ;
+: gachatoys1 ;
+: gachabullet 48 LOOT_BULLET addloot ;
+: gachaooze "AUUUUUUUUUGH MUTAGENIC OOZE!!!" player .say ;
+: gachamegaooze "AUUUUUUUGH COLLECTOR'S OOZE!!!" player .say ;
+: gachar ;
+: gacharpills "pills." cyoa-text-append 6 LOOT_MEDICAL addloot gachar "6 units of medical supply." ;
+: gacharbullets "bullets." cyoa-text-append 48 LOOT_BULLET addloot gachar "48 bullets." ;
+// BUG: Getting a pistol or uzi from the gun-safe IMMEDIATELY after getting this seems to give way more bullets than it should.
+: gacharesource 50 %chance if gacharpills else gacharbullets then ;
+: gachafstat ;
+: gachastr "SWOLE" cyoa-text-append 1 LOOT_BULLET addloot gachafstat "strength" ;
+: gachafit "FLEXIBLE" cyoa-text-append 1 LOOT_BULLET addloot gachafstat "fitness" ;
+: gachashoot "DEADEYE" cyoa-text-append 1 LOOT_BULLET addloot gachafstat "shooting skill" ;
+: gachafigurine 33 %chance if gachastr else 50 %chance if gachafit else gachashoot then then ;
+: gachacoin "AAA" ;
+// : gachacoin "NAME inserts a quarter and twists the knob. The capsules in the machine all come pouring out." ;
+// BUG: The longer gachacoin seems to crash the game with gachamega1 and gachamega3. "AAA" gachacoin doesn't.
+: gachabreak "colon-def.7923991917080655948" i18n.id! 50 %chance if "The machine's dome shatters, revealing the plastic capsules inside." 0 i18n.strlit! else "The machine cracks open, giving access to all the capsules." 1 i18n.strlit! then i18n.id@ ;
+
+: gachamega1
+	"The capsules are all full of MUTAGENIC OOZE that open and splatter on NAME. OH MY GOD, yells NAME, THIS OOZE IS A DISCONTINUED LIMITED EDITION! A COLLECTORS ITEM!!!
+	NAME's strength is permanently boosted by 1!" cyoa-text-append
+	cyoa-add-choice
+		' gachamegaooze cyoa-choice-handler!
+	// Adds 1 strength to this character. If strength is maxed, add a point of fitness instead. If that's also maxed, do nothing.
+	cyoa-show
+;
+: gachamega2
+	"The capsules each contained a few " cyoa-text-append gacharesource
+	" What kind of children's toy dispenser is this?
+	Got " cyoa-text-append gachar cyoa-text-append
+	cyoa-show
+;
+: gachamega3
+	"The capsules are all full of DUDEBROS Figurines. NAME finds an ultra-rare limited edition MR " cyoa-text-append gachafigurine
+	" figure for the collection!
+	NAME's morale goes up by 10 and NAME's " cyoa-text-append gachafstat cyoa-text-append " is permanently boosted by 1!" cyoa-text-append
+	cyoa-add-choice
+		"choice.15974623673764289719" i18n.id! "VERY NICE" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+	cyoa-show
+;
+: gacha1
+	"The capsules contain rubber balls, tiny plastic novelty spiders, fake barf, and so on. Nice!
+	Everyone gains 5 morale!" cyoa-text-append
+	cyoa-add-choice
+		"choice.12840970016542674269" i18n.id! "THANKS FOR THIS BOUNTY" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' gachatoys1 cyoa-choice-handler!
+	// Food and morale 
+	cyoa-show
+;
+: gacha2
+	"The capsules mostly contain chocalatey candies. The added up amount is a sweet trove of deliciousness.
+	Got 3 units of food! Everyone gains 5 morale!" cyoa-text-append
+	cyoa-add-choice
+		' gachafood2 cyoa-choice-handler!
+	// Food and morale 
+	cyoa-show
+;
+: gacha3
+	"The capsules are all full of MUTAGENIC OOZE. This used to be really popular with kids before the government recalled it.
+	It turns NAME1 green, but does nothing else." cyoa-text-append
+	cyoa-add-choice
+		' gachaooze cyoa-choice-handler!
+	// Turns the character you used to open it green.
+	cyoa-show
+;
+: gacha4
+	"The capsules are all full of gumballs. NAME collects them, just in case everyone gets desperate enough to subsist on a huge amount of gum.
+	Got 2 units of food!" cyoa-text-append
+	cyoa-add-choice
+		' gachafood1 cyoa-choice-handler!
+	// After it picks someone for the name, it then reduces that character's morale by 10.
+	cyoa-show
+;
+: gachaspecial cyoa-start gachacoin cyoa-text-append cyoa-text-cr2 1 3 rnd case 1 of gachamega1 endof 2 of gachamega2 endof 3 of gachamega3 endof endcase ;
+: gacharoll cyoa-start gachabreak cyoa-text-append cyoa-text-cr2 1 4 rnd case 1 of gacha1 endof 2 of gacha2 endof 3 of gacha3 endof 4 of gacha4 endof endcase ;
+: cyoa-gachapon
+	cyoa-start
+	"cyoa-title.8016174634820734031" i18n.id! "Prize Capsule Machine" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.3277006289531758316" i18n.id! "It's a toy capsule vending machine. The sign is scratched out, so there's no telling what's actually inside the capsules until you open one.
+	You decide to:" 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice
+		"choice.12468272871623209777" i18n.id! "Smash it open!" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' gacharoll cyoa-choice-handler!
+	cyoa-add-choice
+		"choice.17774128110007990766" i18n.id! "Insert a quarter." 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+	// Check if you have a quarter, get it from a previous CYOA event. If you don't have one, replaces this with a "push machine over" option that is the same as "smash it open".
+		' gachaspecial cyoa-choice-handler!
+	cyoa-show
+;
+: cyoa-gacha-pon cyoa-gachapon clear-cyoa ;
+: gacha-pon fridge noloot ' cyoa-gacha-pon cyoa! ; 
+
+// STRANGE COMPUTER
+
+// Too much text, gets cut off for Strangehack1 and 2.
+: strangehack1 
+	cyoa-start
+	"cyoa-text.14396968925750451313" i18n.id! "This program has been a closely guarded secret for over 30 years, and is still hidden on every computer.
+	A tiny and crudely drawn bodybuilder goes through his entire routine. SWOLE.BAS exercises *for* the hacker.
+	NAME gets 10 morale and 1 extra point of strength!" 0 i18n.strlit! i18n.id@ cyoa-text!
+	// If full on strength, give different message and 15 morale instead.
+	cyoa-show
+; 
+: strangehack2 
+	cyoa-start
+	"cyoa-text.883022413152818352" i18n.id! "Of course the *regular* internet went down after civilization died off... but the Secret Hacker's Cyberspace internet is still alive and well.
+	You browse www.friendlydads.SHC for the latest tips on grilling and firearms maintenance.
+	Two hours pass! NAME gets 10 morale and 1 extra shooting skill! " 0 i18n.strlit! i18n.id@ cyoa-text!
+	// If shooting skill is maxed, get 15 morale instead.
+	cyoa-show
+;
+: strangehack3 
+	cyoa-start
+	"cyoa-text.6747957612512647548" i18n.id! "You do a SSHL/TCUP reverse loop into the Secret Hacker's Cyberspace and download the savvy hacker's favorite: ANARCHYGUIDE.TXT. Brushing up on it refreshes some of your skills!
+	Four hours pass! NAME gets 1 point in Mechanics and Shooting!" 0 i18n.strlit! i18n.id@ cyoa-text!
+	// Random selection of skills to give one point in
+	cyoa-show
+;  
+: strangehack4 
+	cyoa-start
+	"cyoa-text.4977039778330512119" i18n.id! "> ALL STATS FOR NAME INCREASED TO MAXIMUM
+	> UNRECOVERABLE MEMORY CORRUPTION DETECTED
+	> ENDING PROGRAM" 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice
+	"choice.1875718458776641372" i18n.id! "??????" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+	// Increases that character's stats to max, but adds a flag that makes the character have worse "glitch effects" until they glitch out of existence.
+	cyoa-show
+; 
+: strangecomphack 
+	cyoa-start
+	"cyoa-title.224608795500536961" i18n.id! "WELCOME TO THE HACKZ ZONE" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.4304366258213643647" i18n.id! "After navigating a complex 3d maze full of wireframe SECURITY-PROGRAMS, you've successfully hacked the mainframe.
+	You've made more commands available:" 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice
+		"choice.1831563056299433314" i18n.id! "SWOLE.BAS" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' strangehack1 cyoa-choice-handler!
+	cyoa-add-choice
+		"choice.12364793095960270611" i18n.id! "BROWSE INTERNET" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' strangehack2 cyoa-choice-handler!
+	cyoa-add-choice
+		"choice.6779676208347979784" i18n.id! "ANARCHYGUIDE.TXT" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' strangehack3 cyoa-choice-handler!
+	cyoa-add-choice
+		"choice.16435444326596695792" i18n.id! "DR2CHACKZ.EXE" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+	// Check for the even higher wits for the last two choices, or possibly flags for COMPUTER HACKER as a character background
+		' strangehack4 cyoa-choice-handler!
+	cyoa-show
+;
+: oldpcend cyoa-text-append cyoa-text-cr2 "NAME and NAME's morale goes up by 5!" cyoa-text-append cyoa-show 1 LOOT_BULLET addloot ;
+: oldpcdesc cyoa-start "NAME and NAME plays an old computer game. It's a welcome distraction, but an hour swiftly passes." cyoa-text-append cyoa-text-cr2 ;
+// MAKE AN HOUR PASS
+: oldpcdesc1 oldpcdesc "The game let you control a snake that ate numbers. Each time you ate a number, the snake got longer." oldpcend ;
+: oldpcdesc2 oldpcdesc "The game had you type in numbers to determine the trajectory that a monkey used to throw a banana." oldpcend ;
+: oldpcdesc3 oldpcdesc "The game had you make a car change lanes to avoid crashing into donkeys. There was only one button." oldpcend ;
+// NOTE: IF the descriptions get any longer than they are now, the game crashes when trying to load them.
+: cyoa-strangecomputer
+	cyoa-start
+	"cyoa-title.15769830018165402925" i18n.id! "Strange Computer" 0 i18n.strlit! i18n.id@ cyoa-title!
+	"cyoa-text.8693991892363929414" i18n.id! "It's a bulky, old computer that has been forgotten by time. Somehow, it seems to be running with no visible power source.
+	You stumble to use the computer and find some programs:" 0 i18n.strlit! i18n.id@ cyoa-text!
+	cyoa-add-choice
+		"choice.3834642940990115187" i18n.id! "NIBBLES.BAS" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' oldpcdesc1 cyoa-choice-handler!
+	cyoa-add-choice
+		"choice.3833928880712618584" i18n.id! "GORILLA.BAS" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' oldpcdesc2 cyoa-choice-handler!
+	// Look into a way to only show 2 options, picked randomly from a list of 4?
+	cyoa-add-choice
+		"choice.14211790282346283441" i18n.id! "DONKEY.BAS" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+		' oldpcdesc3 cyoa-choice-handler!
+	cyoa-add-choice
+		"choice.2680546776902715336" i18n.id! "[USE ELITE HACKING SKILLZ]" 0 i18n.strlit! i18n.id@ cyoa-choice-text!
+	// Check for the highest WITS stat in your party. Add extra options if it's high enough.
+		' strangecomphack cyoa-choice-handler!
+	cyoa-show
+;
+: cyoa-strange-computer cyoa-strangecomputer clear-cyoa ;
+: strange-computer fridge noloot ' cyoa-strange-computer cyoa! ;
+
+: cyoatest1 zomb-fridge ;
+: cyoatest2 love-tester ;
+: cyoatest3 pigout-fridge ;
+: cyoatest4 wishing-toilet ;
+: cyoatest5 gun-safe ;
+: cyoatest6 weird-safe ;
+: cyoatest7 gacha-pon ;
+: cyoatest8 strange-computer ;
+
+load? kepa/cyoatest/testregion.df
+load? kepa/cyoatest/testlocation.df

@@ -1,0 +1,459 @@
+
+0 value rangerp
+0 value rangero
+0 value rangerg
+0 value rangerb
+
+0 value hazmat1
+0 value hazmata
+0 value hazmatb
+
+0 value mystfactory
+0 value museumtype
+
+0 value junkpal1
+0 value junkpal2
+
+cyoa{ road{
+
+// Lab Office
+cyoa: rare1-lab
+	"cyoa-title.432223827175318446" i18n.id! "Ominous Laboratory" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.17175309990816753411" i18n.id! Thegroup 0 i18n.arg! .. " drives past an office complex. The sign says " 0 i18n.strlit! .. "OMNI-BIO-CORP LABS" 1 i18n.strlit! rbold .. ", which sounds way too evil to be a real company." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.7 8 18 rnd 1 2 rnd zforecast // former 2.5, 2
+	"events/rareloc/region/laboffice.df" $load-region
+		choice( "choice-block.218704519153136410" i18n.id! "Investigate Office" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+// Cabin Bunker
+
+cyoa: rare1-bunker
+	// image-cabin-in-woods
+	"cyoa-title.1604786132890655204" i18n.id! "Concrete Bunker" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.9939838890773151124" i18n.id! Thegroup 0 i18n.arg! .. " sees a monstrous army of zombs near a forest road! They are milling around a small concrete structure jutting from the ground." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	2.4 12 16 rnd 0 zforecast // former 3.5, 2.4
+	"events/rareloc/region/bunker.df" $load-region
+		choice( "choice-block.10462399759923641229" i18n.id! "Check it out" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+// Junkyard Pals
+
+cyoa: junkpalsrescue
+	"cyoa-title.16428796873925090119" i18n.id! "Junkyard Rescue" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.4819273807872275092" i18n.id! Thegroup 0 i18n.arg! .. " escapes the junkyard!" 0 i18n.strlit! $) i18n.fmt text! goodfx
+	junkpal1 0= not if
+		0 junkpal1 .party!
+		junkpal1 .alive? if
+			($ "text-block.14467699136481392646" i18n.id! "Clem" 0 i18n.strlit! pbold .. " survives, and shows some great repair tips while he fixes up the car!" 1 i18n.strlit! $) i18n.fmt +crtext
+			car-weld-rnd car-tune-rnd
+			' .mechanic++ foreach-team-char
+		else
+			($ "text-block.14304291945050218283" i18n.id! "Clem" 0 i18n.strlit! pbold .. " did not escape with you." 1 i18n.strlit! $) i18n.fmt +crtext
+			morale--all
+		then
+	then
+	junkpal2 0= not if
+		0 junkpal2 .party!
+		junkpal2 .alive? if
+			($ "text-block.658049835980154799" i18n.id! "You rescued " 0 i18n.strlit! .. "Leonard" 1 i18n.strlit! pbold .. ". In thanks, he gives " 2 i18n.strlit! .. thegroup 0 i18n.arg! .. " some shooting tips!" 3 i18n.strlit! $) i18n.fmt +crtext
+			30 trunk-rifle-shell+
+			' .shooting++ foreach-team-char
+		else
+			($ "text-block.13390261988201341078" i18n.id! "Leonard" 0 i18n.strlit! pbold .. "'s adventures have ended." 1 i18n.strlit! $) i18n.fmt +crtext
+			morale--all
+		then
+	then
+;
+
+cyoa: rare1-junk
+	"cyoa-title.6113454300130654783" i18n.id! "Junkyard Pals" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee 67 recruitee .specialtype! ricon
+	($ "text-block.337075062565505589" i18n.id! Thegroup 0 i18n.arg! .. " sees two people get trapped in a junkyard by a massive crowd of zombies. They could be saved from their fates, if you distract the horde!" 0 i18n.strlit! $) i18n.fmt text! basic-tone
+	2 12 16 rnd 3 zforecast // former 2.6
+	"events/rareloc/region/junkpals.df" $load-region
+		choice( "choice-block.9230487116487247739" i18n.id! "Save them!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+// Fishing
+
+cyoa: rare1-fish
+	"cyoa-title.3369901526033136495" i18n.id! "Fishing Cabins" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.12156044453293721042" i18n.id! Thegroup 0 i18n.arg! .. " notices a small row of fishing cabins past a river. Let's go fishing! You're out of luck if underwater creatures are having their own zombie apocalypse." 0 i18n.strlit! $) i18n.fmt text! basic-tone
+	1.3 8 18 rnd 1 2 rnd zforecast
+	"events/rareloc/region/fishing.df" $load-region
+		choice( "choice-block.425845259788169615" i18n.id! "Try fishing" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+// Museum
+
+cyoa: rare1-museum
+	"cyoa-title.6164525653913973533" i18n.id! "Museum Field Trip" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon 0 3 rnd to museumtype
+	($ "text-block.762304641019738137" i18n.id! Thegroup 0 i18n.arg! .. " drives close to a museum. It must have been popular, as the undead are " 0 i18n.strlit! .. "out in droves." 1 i18n.strlit! rbold .. " Signs and banners outside advertise the " 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	museumtype case
+		0 of "MALL KATANAS OF THE UNITED STATES" endof
+		1 of "CALL OF GUNS MODERN GUNFARE 20" endof
+		2 of "MEDIEVAL AXES AND ARMS" endof
+		3 of "SNACK FOODS OF THE KNOWN WORLD" endof
+	endcase rbold +text "cyoa-text-append.13136801390164032759" i18n.id! " exhibit." 0 i18n.strlit! i18n.id@ +text
+	2 8 18 rnd 1 2 rnd zforecast
+	"events/rareloc/region/museum.df" $load-region
+		choice( "choice-block.6125014390057365361" i18n.id! "Visit Museum" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+// Mystery Factory
+
+cyoa: rare1-factory
+	"cyoa-title.16706972411705783585" i18n.id! "Mystery Factory" 0 i18n.strlit! i18n.id@ cyoa-title!
+	someicon 0 6 rnd to mystfactory
+	\ stomach
+	\ why yes,, i do love rolling a rare loc only to get umbrellas!!!!  NOT ANYMORE
+	($ "text-block.17851762351030365507" i18n.id! Thegroup 0 i18n.arg! .. " spots a factory whose signs have rusted to nothing. The zombies are " 0 i18n.strlit! .. "swarming" 1 i18n.strlit! rbold .. " over the whole place. There's probably some of whatever the factory made left inside, whatever that was." 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.5 8 18 rnd 1 2 rnd zforecast // former 1.8
+	"events/rareloc/region/industry.df" $load-region
+		choice( "choice-block.13383311418655289580" i18n.id! "Investigate Factory" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+// Sacrificial Altar
+
+cyoa: rare1-altar
+	"cyoa-title.12785665770120955678" i18n.id! "Malicious House" 0 i18n.strlit! i18n.id@ cyoa-title!
+	
+	($ "text-block.5362852366779448322" i18n.id! Thegroup 0 i18n.arg! .. " runs into a house at the end of a cul-de-sac. It radiates an " 0 i18n.strlit! .. "OVERWHELMING" 1 i18n.strlit! rbold .. " sense of dread and malice.
+	There might be a can of food inside!" 2 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.6 8 18 rnd 0 1 rnd zforecast // former 2.3
+	"events/rareloc/region/altar.df" $load-region
+		choice( "choice-block.214869691207197569" i18n.id! "Investigate House" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+// Giant Pig Car
+
+cyoa: rare1-hotdog
+	"cyoa-title.13504282846907335242" i18n.id! "Giant Animal" 0 i18n.strlit! i18n.id@ cyoa-title!
+	
+	($ "text-block.7741290833526814861" i18n.id! Thegroup 0 i18n.arg! .. " sees a gigantic animal on the side of the road, in the middle of a bunch of stores. Maybe it is a hallucination? Or some sort of trap?" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	2.3 8 18 rnd 0 1 rnd zforecast
+	"events/rareloc/region/hotdog.df" $load-region
+		choice( "choice-block.5871577015392267832" i18n.id! "Investigate Animal" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+// Hermit
+
+cyoa: rare1-hermit
+	// image-cabin-in-woods
+	char-gen to recruitee 2 recruitee .specialtype! ricon
+	"cyoa-title.5476375047465396613" i18n.id! "Neighborly Visit" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.6576196057647224754" i18n.id! "While trying to drive away from a big horde, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " takes a detour through the deep woods. After taking a wrong turn, they spot a cabin. There's smoke coming from the chimney!" 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	3 12 16 rnd 1 siegecast // 2.2
+	"events/rareloc/region/hermit.df" $load-region
+		choice( "choice-block.10462399759923641229" i18n.id! "Check it out" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+// Alien Car
+
+cyoa: rare1-ufo
+	"cyoa-title.14733661855232973884" i18n.id! "The Truth Is Out There" 0 i18n.strlit! i18n.id@ cyoa-title!
+		char-gen to recruitee 51 recruitee .specialtype! ricon
+		($ "text-block.4739190768460367865" i18n.id! "While driving through the woods, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " SEES A UFO AMIDST THE TREES! WHOAAAAAAA!!!!" 1 i18n.strlit! rbold .. "
+		Watch out! There's something moving near it!" 2 i18n.strlit! $) i18n.fmt cyoa-text!
+		2.8 14 19 rnd 2 siegecast // untouched
+		"events/rareloc/region/alien.df" $load-region
+		choice( "choice-block.15404841785893014667" i18n.id! "Investigate UFO!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+	 goodfx
+;
+
+// Hazmat Guys
+
+cyoa: hazmatrescue
+	"cyoa-title.5955151499339972872" i18n.id! "Hazmat Rescue" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.8057377804478264738" i18n.id! Thegroup 0 i18n.arg! .. " escapes the sewer!" 0 i18n.strlit! $) i18n.fmt text!
+	hazmat1 0= hazmata 0= hazmatb 0= or or if
+		($ "text-block.18342764022620950194" i18n.id! Thegroup 0 i18n.arg! .. " left before finding everyone, so there was no reward." 0 i18n.strlit! $) i18n.fmt +crtext
+		morale--all badfx
+	then;
+		0 hazmat1 .party! 0 hazmata .party! 0 hazmatb .party!
+		hazmat1 .alive? hazmata .alive? hazmatb .alive? and and if
+			"cyoa-text.11913092201047906402" i18n.id! "The entire Hazmat Team made it out alive!" 0 i18n.strlit! i18n.id@ +crtext
+			morale2+all
+		else
+			"cyoa-text.15869147735715392984" i18n.id! "Not all of the Hazmat Team made it out, but the help was still appreciated." 0 i18n.strlit! i18n.id@ +crtext
+		then
+
+		hazmat1 .alive? if
+			($ "text-block.17918697631570074283" i18n.id! "Matt" 0 i18n.strlit! pbold .. " reveals a stash of carefully sealed medical supplies!" 1 i18n.strlit! $) i18n.fmt +crtext
+			10 trunk-medical+
+		else
+			($ "text-block.13900891833109831967" i18n.id! "Matt" 0 i18n.strlit! pbold .. " didn't survive his rescue mission." 1 i18n.strlit! $) i18n.fmt +crtext
+		then
+
+		hazmata .alive? if
+			($ "text-block.7531897404324095339" i18n.id! "Matilda" 0 i18n.strlit! pbold .. " shows off a cache of food. It may or may not have been stashed in the sewer..." 1 i18n.strlit! $) i18n.fmt +crtext
+			20 trunk-food+
+		else
+			($ "text-block.10613163061263633379" i18n.id! "Matilda" 0 i18n.strlit! pbold .. " didn't make it out of the sewer." 1 i18n.strlit! $) i18n.fmt +crtext
+		then
+
+		hazmatb .alive? if
+			($ "text-block.13829941886451216668" i18n.id! "Mattie" 0 i18n.strlit! pbold .. " pantomimes some emergency medical techniques." 1 i18n.strlit! $) i18n.fmt +crtext
+			' .medical++ foreach-team-char
+		else
+			($ "text-block.6282842695082972761" i18n.id! "Mattie" 0 i18n.strlit! pbold .. " was left behind." 1 i18n.strlit! $) i18n.fmt +crtext
+		then
+
+;
+
+cyoa: rare1-hazmat
+	"cyoa-title.15875333121752135563" i18n.id! "Hazardous Materials" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee 23 recruitee .specialtype! ricon
+	($ "text-block.14805966386588329241" i18n.id! Thegroup 0 i18n.arg! .. " is driving through an empty city when they see a man in the road. He is in a hazmat suit and is beckoning " 0 i18n.strlit! .. thegroup 1 i18n.arg! .. " for help. As the car gets closer, he opens a manhole and enters the sewer." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		1.5 19 22 rnd 2 3 rnd zforecast
+		// mission{ ' door-no-escape to main-event-mission-location-leave }
+		"events/rareloc/region/hazmat.df" $load-region
+		choice( "choice-block.3262249704178844237" i18n.id! "Go after him!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+// Danger Rangers
+
+cyoa: rangerrescue
+	"cyoa-title.8705147673365574537" i18n.id! "Danger Ranger Fan Club" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13920071232364047382" i18n.id! Thegroup 0 i18n.arg! .. " escapes that swarmed suburb." 0 i18n.strlit! $) i18n.fmt text!
+	rangerp 0= not if
+		0 rangerp .party!
+		rangerp .alive? if
+			($ "text-block.11399312820749747140" i18n.id! "Pink" 0 i18n.strlit! pbold .. " unleashes her Healing Ranger Ray!" 1 i18n.strlit! $) i18n.fmt +crtext
+			6 groupheal
+		else
+			($ "text-block.6245072467075670546" i18n.id! "Pink" 0 i18n.strlit! pbold .. " is no longer there to support the group." 1 i18n.strlit! $) i18n.fmt +crtext
+		then
+	then
+	rangero 0= not if
+		0 rangero .party!
+		rangero .alive? if
+			($ "text-block.9938616024529769449" i18n.id! "Orange" 0 i18n.strlit! pbold .. " bestows some of her energy and fitness." 1 i18n.strlit! $) i18n.fmt +crtext
+			' .fitness++ foreach-team-char
+		else
+			($ "text-block.5585875146138212771" i18n.id! "Orange" 0 i18n.strlit! pbold .. " didn't make it. Their team is lessened." 1 i18n.strlit! $) i18n.fmt +crtext
+		then
+	then
+	rangerg 0= not if
+		0 rangerg .party!
+		rangerg .alive? if
+			($ "text-block.11790802838454949158" i18n.id! "Green" 0 i18n.strlit! pbold .. " grants some of his famous strength." 1 i18n.strlit! $) i18n.fmt +crtext
+			' .strength++ foreach-team-char
+		else
+			($ "text-block.1970890286369838725" i18n.id! "Green" 0 i18n.strlit! pbold .. "'s mighty strength will be missed." 1 i18n.strlit! $) i18n.fmt +crtext
+		then
+	then
+	rangerb 0= not if
+		0 rangerb .party!
+		rangerb .alive? if
+			($ "text-block.14624964334215455507" i18n.id! "Blue" 0 i18n.strlit! pbold .. " gives an inspirational pep talk!" 1 i18n.strlit! $) i18n.fmt +crtext
+			morale2+all
+		else
+			($ "text-block.14504268179468947989" i18n.id! "Blue" 0 i18n.strlit! pbold .. " will no longer provide leadership." 1 i18n.strlit! $) i18n.fmt +crtext
+		then
+	then
+	rangerp 0= rangero 0= rangerg 0= rangerb 0= or or or if
+		($ "text-block.13390315390581428336" i18n.id! Thegroup 0 i18n.arg! .. " feels inadequate over not finding everyone." 0 i18n.strlit! $) i18n.fmt +crtext
+		morale--all badfx
+	else
+		goodfx
+	then
+;
+
+cyoa: rare1-rangers
+	"cyoa-title.14682818454921133198" i18n.id! "Danger Rangers" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee 44 recruitee .specialtype! ricon
+	($ "text-block.18101663541219163042" i18n.id! Thegroup 0 i18n.arg! .. " sees four people in bright, shiny outfits. They're running around punching zombies and doing little poses. They get overwhelmed by the swarm and flee in different directions." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	2.5 8 14 rnd 2 zforecast // former 3
+	"events/rareloc/region/city-rangers.df" $load-region
+		choice( "choice-block.3461235972883508811" i18n.id! "Try to save them" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+// Bryce Li
+
+cyoa-choice: bruce-picked 
+	cchar .weapon_default@ WEAPON_KUNG = if
+		($ "text-block.10853068557998508376" i18n.id! cname 0 i18n.arg! .. " gets taught some master-level techniques! " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " now hits even harder!
+		Now " 1 i18n.strlit! .. chis 2 i18n.arg! .. " hands can hit three targets per attack!" 2 i18n.strlit! $) i18n.fmt text!
+		WEAPON_MASTERKUNG
+	else
+		($ "text-block.12038020252398817079" i18n.id! cname 0 i18n.arg! .. " gets a crash course in martial arts! " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " is able to learn one very handy move.
+		Now " 1 i18n.strlit! .. chis 2 i18n.arg! .. " hands are anti-zombie weapons!" 2 i18n.strlit! $) i18n.fmt text!
+		WEAPON_KUNG
+	then cchar .weapon_default! goodfx
+;
+
+cyoa: brucerescued
+	rescue to recruitee ricon
+	0 rescue .party!
+	recruitee .alive? if
+		"cyoa-title.2432077040858674412" i18n.id! "Enter the Death Road" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.3222664152761403674" i18n.id! rname 0 i18n.arg! .. " gets out of the car once it drives safely past the swarmed city." 0 i18n.strlit! $) i18n.fmt text!
+		solohuman if
+			soloer choosechar
+			cchar .weapon_default@ WEAPON_KUNG = if
+				($ "text-block.4221005005641591891" i18n.id! "In return for the help, he teaches " 0 i18n.strlit! .. cname 0 i18n.arg! .. " an even more advanced form of martial arts!" 1 i18n.strlit! $) i18n.fmt +crtext WEAPON_MASTERKUNG
+			else
+				($ "text-block.10000953498442988590" i18n.id! "In return for the help, he teaches " 0 i18n.strlit! .. cname 0 i18n.arg! .. " how to splat zombies with " 1 i18n.strlit! .. chis 1 i18n.arg! .. " bare hands!" 2 i18n.strlit! $) i18n.fmt +crtext WEAPON_KUNG
+			then cchar .weapon_default! goodfx
+		else		
+			($ "text-block.3135233167683475733" i18n.id! "In thanks for helping " 0 i18n.strlit! .. rhim 0 i18n.arg! .. ", " 1 i18n.strlit! .. rhe 1 i18n.arg! .. " offers to teach one person how to splat zombies bare-handed.
+			Who should get the training?" 2 i18n.strlit! $) i18n.fmt +crtext
+			' bruce-picked cyoa-human-choice
+		then
+	else
+		"cyoa-title.16183288487256244681" i18n.id! "Crushing Defeat" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.6592155372772878834" i18n.id! Thegroup 0 i18n.arg! .. " feels a great sense of loss over " 0 i18n.strlit! .. rname 1 i18n.arg! .. " getting eaten.
+		His martial arts knowledge is now gone." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		morale2-all badfx
+	then
+;
+
+cyoa: rare1-bruce
+	"cyoa-title.17463671867994902687" i18n.id! "Kung Fu to Canada" 0 i18n.strlit! i18n.id@ cyoa-title!
+	char-gen to recruitee 48 recruitee .specialtype! ricon
+	($ "text-block.2921353146844023567" i18n.id! "While driving through a very crowded city, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " sees a survivor sneaking through the crowds. He's doing a pretty good job being sneaky, despite his bright yellow jumpsuit." 1 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	2.2 10 12 rnd 0 1 rnd zforecast // formerly 3.5, 2.7 diff
+	"events/rareloc/region/city-bruce.df" $load-region
+		choice( "choice-block.14583824211191492570" i18n.id! "Try to reach him" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+
+cyoa: rare1-busdepot 
+	"cyoa-title.8300997698142583565" i18n.id! "Old Bus Graveyard" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.17505208348805121504" i18n.id! Thegroup 0 i18n.arg! .. " drives past a large bus garage. Although long-since abandoned, something glimmers still in one of the garages." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.2 8 18 rnd 1 zforecast
+	"events/rareloc/region/busdepot.df" $load-region
+		choice( "choice-block.10405354666252583058" i18n.id! "Forget Your Ticket" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: q-beach 
+	"cyoa-title.13376559082557882587" i18n.id! "Seaside Shanties" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.652392209026744005" i18n.id! Thegroup 0 i18n.arg! .. " finds a beach, as sandy and grainy as in childhood memory. On the approach, the faint sound of sea waves draws near..." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.1 8 18 rnd 1 zforecast
+	"events/inner/region/beach.df" $load-region
+		choice( "choice-block.2135060144236450426" i18n.id! "Get Sand Between Your Toes" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: rare1-warehouse
+	"cyoa-title.4554160337125591937" i18n.id! "Abandoned Warehouse" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.10637107404449576231" i18n.id! Thegroup 0 i18n.arg! .. " stumbles across an old, long forgotten warehouse. The exterior of the building is huge - perhaps something still remains inside?" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.2 20 22 rnd 2 zforecast
+	"events/rareloc/region/arkwares.df" $load-region
+		choice( "choice-block.571794846020167920" i18n.id! "Forget Your Membership Card" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: q-hmp 
+	"cyoa-title.7318945328899958730" i18n.id! "Forgotten Prison" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.12595853501171081503" i18n.id! Thegroup 0 i18n.arg! .. " comes across a prison. Outside, the cameras are still churning left to right. Could somebody still be inside?" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.1 8 18 rnd 1 zforecast
+	
+	50 %chance if 
+		"events/inner/region/hmp.df" $load-region
+	else 
+		"events/inner/region/hmp2.df" $load-region
+	then 
+	\ dear roomgen, 
+	\ i hate you. love, sycamore 
+	
+		choice( "choice-block.8854926517276508694" i18n.id! "Read Your Miranda Rights" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: rare1-marshland
+	"cyoa-title.1212898253440338579" i18n.id! "Putrid Bog" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.12540196747215597474" i18n.id! Thegroup 0 i18n.arg! .. " wanders into a marshland. Past the millions of reeds, various objects seem to be glistening in the water. Maybe they're something valuable?" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.2 10 16 rnd 2 zforecast
+	"events/retina/marshes.df" $load-region
+		choice( "choice-block.17193727525839416797" i18n.id! "Put Your Rainboots On" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+
+cyoa: r-bank 
+	"cyoa-title.1008819196756956580" i18n.id! "Central Bank" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.475504950320444310" i18n.id! Thegroup 0 i18n.arg! .. " comes across a branch's central bank. Although most of the vaults have likely been looted, perhaps something still remains inside?" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.1 7 14 rnd 3 zforecast
+	"events/retina/treasury.df" $load-region
+		choice( "choice-block.157956625342773950" i18n.id! "Evade Taxes" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+
+cyoa: rare1-train
+	"cyoa-title.16781076622495407016" i18n.id! "Maleficent Metro" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.2226824435097493260" i18n.id! Thegroup 0 i18n.arg! .. " is waltzing around an abandoned train station when a metro train shows up. It's one of the new-fangled self-piloting metro trains of the post-2000s era. Who knows where it might go?" 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	
+	($ "text-block.609862578525241919" i18n.id! "After a minute or two, zombies begin to swarm the train." 0 i18n.strlit! $) i18n.fmt +crtext
+\	($ "text-block.12217889671277653413" i18n.id! RAINBOW "HOLDOUT FOR AS LONG AS YOU CAN!" 0 i18n.strlit! .. $) i18n.fmt +crtext 
+
+	50 %chance if 
+		10 to timeofday 
+	else 
+		22 to timeofday
+	then 
+	
+	($ "text-block.13067515466364291990" i18n.id! "HOLDOUT! SURVIVE AS LONG AS POSSIBLE!" 0 i18n.strlit! fbold .. "
+		HORDE SIZE: " 1 i18n.strlit! pbold .. "RUSH HOUR" 2 i18n.strlit! rbold .. "
+		CURRENT TIME: " 3 i18n.strlit! pbold .. timeforecast 0 i18n.arg! .. "
+		HOLDOUT LENGTH: " 4 i18n.strlit! pbold .. "Variable" 5 i18n.strlit! $) i18n.fmt +crtext 
+	($ "text-block.9543699802238687615" i18n.id! "YOU CAN PULL THE STOP LEVERS TO EXIT THE SIEGE!" 0 i18n.strlit! fbold $) i18n.fmt +crtext 
+	\ Doesn't make sense to have a regular siegecast, coz its not a regular siege
+	\ Even down to the way zombies spawn. 
+
+	"events/stomach/train.df" $load-region
+		choice( "choice-block.10405354666252583058" i18n.id! "Forget Your Ticket" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		\ forget your ticket.. like silly sycamore did one time!!! 
+		gas-draw
+;
+
+cyoa: s-citadel 
+	"cyoa-title.4777083172987187534" i18n.id! "Antiquated Citadel" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.18228044631732465889" i18n.id! Thegroup 0 i18n.arg! .. " drives past a checkpoint, right outside of a military citadel. There's boxes of ammo everywhere; clearly some kind of force was holding here. As the group approach the gate, legions of zombies swarm out of nowhere." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	2.1 14 19 rnd 1 siegecast
+	"events/stomach/citadel.df" $load-region
+		choice( "choice-block.1198737758322184783" i18n.id! "Avoid Military Tribunal" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+\ It's definitely not Murkywater from payday2 guys.
+\ Defffffffinitely not. 
+cyoa: s-railyard
+	"cyoa-title.443085534461674698" i18n.id! "Dinguswater Station" 0 i18n.strlit! i18n.id@ cyoa-title! 
+	($ "text-block.13617178569177384780" i18n.id! Thegroup 0 i18n.arg! .. " finds a train depot with lots of containers. Plenty are empty now and for the most part only loadless bogies remain, but maybe some still have loot." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.2 10 16 rnd 2 zforecast
+	"events/stomach/rail_yard.df" $load-region
+		choice( "choice-block.2273375677715356206" i18n.id! "Steal From Dinguswater Again" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+cyoa: s-multistory
+	"cyoa-title.9846920651361441744" i18n.id! "Reserved Parking" 0 i18n.strlit! i18n.id@ cyoa-title! 
+	($ "text-block.16698200060046878417" i18n.id! Thegroup 0 i18n.arg! .. " peeks inside an old concrete parking lot. It's mostly brimming with rusty cars, although perhaps there's a functioning car left in there still." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+	1.2 7 11 rnd 2 zforecast
+	"events/stomach/multistory.df" $load-region
+		choice( "choice-block.4825313352119451983" i18n.id! "Enter Scary Liminal Space" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: premission
+		gas-draw
+;
+
+} }
+
+
+

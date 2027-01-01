@@ -1,0 +1,95 @@
+: grf-hatemondays
+	blurbslot 0= if
+		"blurbsay.2217613375545023522" i18n.id! "I HATE MONDAYS" 0 i18n.strlit! i18n.id@ blurbsay
+		"blurbsay.7072998915328071353" i18n.id! "BUT *muffled* HATE MYSELF" 0 i18n.strlit! i18n.id@ blurbsay
+	then
+;
+
+: grf-suitsmell
+	blurbslot 0= if
+		qmsg ($ "text-block.17821810129378177603" i18n.id! me .name@ 0 i18n.arg! .. " emits a terrible smell." 0 i18n.strlit! $) i18n.fmt txt
+	else
+		blurbslot 2 < if
+			50 %chance if
+				($ "text-block.1674958338561843394" i18n.id! "Wash your suit already!" 0 i18n.strlit! $) i18n.fmt
+			else
+				($ "text-block.1829754318962239631" i18n.id! "Ugh! Why do I have to be next to you?" 0 i18n.strlit! $) i18n.fmt 
+			then
+			blurbsay STAT_MORALE me .stat--
+		then	
+	then
+;
+
+: grf-megasmell 
+	blurbslot 0= if
+		qmsg ($ "text-block.12504387851287109247" i18n.id! me .name@ 0 i18n.arg! .. " emits an indescribable smell." 0 i18n.strlit! $) i18n.fmt txt
+	else
+		STAT_MORALE me .stat--
+	then
+;
+
+	: GRF-oneline1 "colon-def.2235543230580792697" i18n.id! "*muffled sounds through fursuit head*" 0 i18n.strlit! ;
+	: GRF-oneline2 "colon-def.16525471281885206018" i18n.id! "*disturbing muffled guttural noises*" 0 i18n.strlit! ;
+	: GRF-oneline3 "colon-def.12270490537085602705" i18n.id! "*muffled* HRRRRRRRRRRRNG" 0 i18n.strlit! ;
+	: GRF-oneline4 "colon-def.9560948877866603122" i18n.id! "*muffled wounded groaning noises*" 0 i18n.strlit! ;
+	: GRF-oneline5 "colon-def.15305399965627936297" i18n.id! "*muffled* ... LOVE LASAGA [sic] ..." 0 i18n.strlit! ;
+	: GRF-oneline6 "colon-def.11394637667399336411" i18n.id! "I'M... UNHAPPY... JON" 0 i18n.strlit! ;
+	: GRF-oneline7 "colon-def.6778300116452182897" i18n.id! "... I FREAKING HATE [word that sounds like MONDAYS?] ..." 0 i18n.strlit! ;
+	: GRF-oneline8 "colon-def.58842441514686555" i18n.id! "*muffled wheezing*" 0 i18n.strlit! ;
+	: GRF-oneline9 "colon-def.4297861513001938771" i18n.id! "*unintelligible grunts through fursuit*" 0 i18n.strlit! ;
+	: GRF-oneline10 "colon-def.3103141063127607008" i18n.id! "*strange muffled noises*" 0 i18n.strlit! ;
+
+	deck-new
+		card: GRF-oneline1
+		card: GRF-oneline2
+		card: GRF-oneline3
+		card: GRF-oneline4
+		card: GRF-oneline5
+		card: GRF-oneline6
+		card: GRF-oneline7
+		card: GRF-oneline8
+		card: GRF-oneline9
+		card: GRF-oneline10
+	constant GRF-ONELINERS
+	GRF-ONELINERS var grf-oneliners
+	GRF-ONELINERS shuffles to grf-oneliners
+
+: grf-oneliner
+	grf-oneliners depths 0= if GRF-ONELINERS shuffles to grf-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	: GRF-emote1 "colon-def.2304472672755438382" i18n.id! " picks out pieces of filth from the fursuit." 0 i18n.strlit! ;
+	: GRF-emote2 "colon-def.3496012716237698584" i18n.id! " stares off into space." 0 i18n.strlit! ;
+	: GRF-emote3 "colon-def.7924434474878455690" i18n.id! " starts sobbing." 0 i18n.strlit! ;
+	: GRF-emote4 "colon-def.3326743246819003369" i18n.id! " strokes its fursuit." 0 i18n.strlit! ;
+	
+	deck-new
+		card: GRF-emote1
+		card: GRF-emote2
+		card: GRF-emote3
+		card: GRF-emote4
+
+	constant GRF-EMOTES
+	GRF-EMOTES var GRF-emotes
+	GRF-EMOTES shuffles to GRF-emotes
+
+: GRF-emote
+	GRF-emotes depths 0= if GRF-EMOTES shuffles to GRF-emotes then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. GRF-emotes drawcard $) txt
+	then
+;
+
+	deck-new
+	card: grf-hatemondays
+	card: grf-suitsmell
+	card: grf-megasmell
+	10 cards: grf-oneliner
+	4 cards: GRF-emote
+	
+	constant BLURB-GRF-DECK
+	BLURB-GRF-DECK var blurb-grf-deck
+	BLURB-GRF-DECK shuffles to blurb-grf-deck

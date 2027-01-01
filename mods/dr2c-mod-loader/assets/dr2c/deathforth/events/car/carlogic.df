@@ -1,0 +1,329 @@
+// this is called after carstats.df
+events{ road{
+
+: car-lost-old
+	// 0 to car-working
+	0 vehicle.which!
+	walk-music
+	// temporary wear thingy
+	car-max-engine to car-engine
+	car-update-display
+	badfx
+	walk-day-pick
+	// OLD walk-day-chance
+;
+
+: car-boom
+	($ "text-block.1733387760771399813" i18n.id! "CAR OBLITERATED!
+		Trunk weapons lost!" 0 i18n.strlit! rbold $) i18n.fmt +cr +text
+	car-lost trunk.killer
+;
+
+: car-break
+	($ "text-block.15767305162234360083" i18n.id! "CAR DESTROYED!" 0 i18n.strlit! rbold $) i18n.fmt +cr +text
+	car-lost
+;
+
+: car-stolen
+	($ "text-block.7388392991014130605" i18n.id! "CAR STOLEN!" 0 i18n.strlit! rbold $) i18n.fmt +cr +text
+	car-lost
+;
+
+: car-abandon
+	($ "text-block.7576166063959342628" i18n.id! "CAR ABANDONED!" 0 i18n.strlit! rbold $) i18n.fmt +cr +text
+	car-lost
+;
+
+: car-fullhealth
+	car-max-chassis to car-chassis
+;
+
+: car-fulltune
+	car-max-engine to car-engine
+;
+
+: car-gas+
+	trunk-gas+
+	trunk-gas 0 < if
+		0 LOOT_GAS trunk.loot!
+	then
+;
+
+: car-chassis+
+	' car-chassis +!
+	car-chassis car-max-chassis > if
+		car-fullhealth
+	then;
+	car-update-display
+	car-chassis 0 <= if
+		car-break
+	then
+;
+
+: car-armor+
+	dup ' car-max-chassis +!
+	dup car-chassis+
+	1 ' car-armor +!
+;
+
+: car-tune+
+	' car-engine +!
+	car-engine car-max-engine > if
+		car-fulltune
+	then
+;
+
+: car-megatune+
+	dup ' car-max-engine +!
+	dup car-tune+
+;
+
+: car-guzzle 10 car-mpg * car-armor + ;
+: guzzle-mpg 
+	trunk-gas car-guzzle < if
+		trunk-gas
+	else
+		car-guzzle
+	then
+	"GUZZLE: " type dup print
+	-1 * trunk-gas+ 
+;
+
+// Logic for garage-choices
+
+: car-work-randnum
+	cchar .mechanical 7 < if 2 else 1.4 then // For over-max mechanical, get a tighter repair variance
+;
+
+: car-engine-rnd car-max-engine car-work-randnum / car-max-engine rnd ;
+: car-tune-rnd car-engine-rnd car-tune+ ;
+: car-tune-rnd-half car-engine-rnd 2 / car-tune+ ;
+
+: car-chassis-rnd car-max-chassis car-work-randnum / car-max-chassis rnd ;
+: car-weld-rnd car-chassis-rnd car-chassis+ ;
+: car-weld-rnd-half car-chassis-rnd 2 / car-chassis+ ;
+
+: mechanic-diff
+	cchar .mechanical car-repair - 
+;
+: mechanic-silentrepair 
+	mechanic-diff -1 > if car-tune-rnd car-weld-rnd else car-tune-rnd-half car-weld-rnd-half then
+;
+
+: mechanic-weldup // Combine with tuneup
+	mechanic-diff 1 > if
+		car-weld-rnd car-tune-rnd goodfx
+		($ "text-block.12528222051566257312" i18n.id! cHe 0 i18n.arg! .. " expertly repairs the car in no time at all!" 0 i18n.strlit! $) i18n.fmt
+	then;
+	mechanic-diff -1 > if
+		car-weld-rnd car-tune-rnd
+		"The repairs takes a good part of the day."
+	then;
+	mechanic-diff -2 > if
+		car-weld-rnd-half car-tune-rnd-half
+		"The repairs take a good part of the day, and are very difficult."
+	then;
+	($ "text-block.12619832927434665860" i18n.id! cHe 0 i18n.arg! .. " has no idea what " 0 i18n.strlit! .. che 1 i18n.arg! .. "'s doing, and wastes a day's time pretending to work on the car." 1 i18n.strlit! $) i18n.fmt
+;
+: mechanic-day?
+	mechanic-diff 2 < if
+		fullcamp
+	then
+;
+
+// Used to repair a car that's fully broken down
+: mechanic-repair? cchar .mechanical car-repair ;
+: mechanic-repair
+	car-engine-rnd to car-engine
+	1 ' car-repair +!
+;
+: car-tunecheck
+	mechanic-repair? > if
+		($ "text-block.7221460179591916003" i18n.id! cname 0 i18n.arg! .. " easily repairs the car in no time!" 0 i18n.strlit! $) i18n.fmt +cr +text goodfx
+		mechanic-repair mechanicREV
+	then; 
+	mechanic-repair? = if
+		mechanicroll if
+			($ "text-block.4395555021889969867" i18n.id! cHe 0 i18n.arg! .. " somehow manages to get the car running, but it takes a full day." 0 i18n.strlit! $) i18n.fmt +cr +text goodfx
+			cchar .mechanical@ 6 > if
+				($ "text-block.10165905212746602519" i18n.id! "The next time this car breaks down, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " absolutely won't be able to repair it." 1 i18n.strlit! rbold $) i18n.fmt +crtext
+			else
+				($ "text-block.10156243986982716789" i18n.id! "The next time this car breaks down, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " won't be able to repair it unless " 1 i18n.strlit! rbold .. chis rbold 1 i18n.arg! .. " mechanic skill is higher!" 2 i18n.strlit! rbold $) i18n.fmt +crtext
+			then
+			mechanic-repair
+		else
+			($ "text-block.7183692674375470246" i18n.id! cHe 0 i18n.arg! .. " wastes a day trying to repair the car, but it refuses to start." 0 i18n.strlit! $) i18n.fmt +cr +text car-abandon	
+		then
+	else
+		($ "text-block.9977615756912568003" i18n.id! cHe 0 i18n.arg! .. " completely fails to repair the car after wasting a day on it." 0 i18n.strlit! $) i18n.fmt +cr +text car-abandon
+	then mechanicREV +cr fullcamp
+;
+
+: car-strengthcheck
+	strengthroll if
+		($ "text-block.1274515066134433783" i18n.id! cHe 0 i18n.arg! .. " is as surprised as anyone when the engine roars to life!" 0 i18n.strlit! $) i18n.fmt +cr +text
+		mechanic-repair
+		car-chassis cchar .strength - 1 < if
+			"cyoa-text-append.2442062395704927997" i18n.id! "The car doesn't make it far down the road before some part that got punched catches fire." 0 i18n.strlit! i18n.id@ +cr +text
+		then
+		cchar .strength -1 * car-chassis+ strengthREV
+	then;
+		($ "text-block.8283555142774650231" i18n.id! cHe 0 i18n.arg! .. " just manages to break something in the car and some bones in " 0 i18n.strlit! .. chis 1 i18n.arg! .. " hand." 1 i18n.strlit! $) i18n.fmt +cr +text car-abandon morale-- strengthREV strength--
+;
+
+// Road block encounter common stuff
+	
+: detour-roll
+	car-mpg 0 = if
+		"cyoa-text-append.9791914007964459016" i18n.id! "Funny enough, this car takes no gas." 0 i18n.strlit! i18n.id@ +cr +text
+		goodfx
+	then;
+	50 %chance if
+		($ "text-block.4722935970268480480" i18n.id! gThey 0 i18n.arg! .. " get lost for a full day, until finally finding an alternate route." 0 i18n.strlit! $) i18n.fmt
+		+cr +text
+		trunk-gas 70 car-mpg * >= if
+			-55 -70 rnd car-mpg * car-gas+ 
+		else
+			bandit-gas
+		then
+		+cr fullcamp heal-event
+	else
+		"cyoa-text-append.11158259368651866827" i18n.id! "It takes some extra time and gas, but not too much!" 0 i18n.strlit! i18n.id@ +cr +text
+		trunk-gas 30 car-mpg * >= if
+			-25 -30 rnd car-mpg * car-gas+
+		else
+			bandit-gas
+		then
+	then
+;
+
+: car-plowthrough
+	car-armor 0 > if
+		"cyoa-text-append.13077678284407363899" i18n.id! "The car rams right through the obstacle, though some of its makeshift armor ends up falling off." 0 i18n.strlit! i18n.id@ +cr +text goodfx
+		-1 ' car-armor +!
+	else
+		-2 -3 rnd car-chassis+ badfx
+		car-chassis 0 > if
+			"cyoa-text.17707547602475848028" i18n.id! "The car gets through, but takes some damage." 0 i18n.strlit! i18n.id@ +crtext
+		else
+			"cyoa-text.14210157579199593320" i18n.id! "The car got through, but took too much damage. It fell apart a short distance down the road." 0 i18n.strlit! i18n.id@ +crtext
+		then 
+	then
+;
+
+: car-jump
+	car-speed 2 < if
+		"cyoa-text-append.17843044639748351163" i18n.id! "The slow car immediately flips upside down and erupts into flames, not even clearing the obstacle." 0 i18n.strlit! i18n.id@ +cr +text badfx
+		ouch2-all car-break
+	then;
+	car-speed 2 = if
+		"cyoa-text-append.9526655599743135541" i18n.id! "The car barely makes it, but sinks like an anvil and smashes into the ground. Chunks of the car fly in various directions." 0 i18n.strlit! i18n.id@ +cr +text badfx
+		-2 -3 rnd car-chassis+
+		car-chassis 0 > if "cyoa-text.3800384692451818062" i18n.id! "It took a beating, but it's still running!" 0 i18n.strlit! i18n.id@ +crtext then
+	then;
+	car-speed 3 > if
+		"cyoa-text-append.10219172411238117138" i18n.id! "The car builds up incredible speed, hits the jump, and starts flying for awhile due to the rocket boosters! It's exhilarating!" 0 i18n.strlit! i18n.id@ +cr +text goodfx morale2+all
+	then;
+	car-speed 2 > if
+		"cyoa-text-append.14864941261597952037" i18n.id! "The car builds up great speed, hits the jump, and sails right over the obstacle!" 0 i18n.strlit! i18n.id@ +cr +text goodfx
+	then;
+;
+	
+// Option for shooting stuff in a frenzy, needs work later
+
+: car-shoot-ammo? trunk-bullet 0 > trunk-rifle-shell 0 > trunk-shotgun-shell 0 > or or ;
+: car-shoot-check trunk-bullet 29 > trunk-rifle-shell 20 > trunk-shotgun-shell 10 > and and ;
+: car-shoot // improve this later
+	trunk-bullet 0 > if -30 trunk-bullet+ then
+	trunk-rifle-shell 0 > if -20 trunk-rifle-shell+ then
+	trunk-shotgun-shell 0 > if -10 trunk-shotgun-shell+ then
+	trunk-bullet 0 < if
+		0 LOOT_BULLET trunk.loot!
+	then
+	trunk-shotgun-shell 0 < if
+		0 LOOT_SHOTGUN_SHELL trunk.loot!
+	then
+	trunk-rifle-shell 0 < if
+		0 LOOT_RIFLE_SHELL trunk.loot!
+	then
+;
+
+} }
+
+cyoa{ road{ 
+
+// Common used elements for road block encounters
+
+cyoa-choice: car-detour
+	someicon ($ "text-block.1668628113866975012" i18n.id! Thegroup 0 i18n.arg! .. " decides to take a detour! This is usually a bad idea." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	detour-roll
+;
+
+// Used to tune up a car in a garage, before it's broken
+: car-tuneup // partially combined with weldup now
+	car-engine car-max-engine >= if
+		"The car runs like new! " 
+	else
+		car-engine 14 > if
+			"The car runs like it's in good shape. "
+		then
+		car-engine 15 < car-engine 7 > and if
+			"The car has seen better days. "
+		then
+		car-engine 8 < if
+			"The car may still break down at any moment. "
+		then
+	then
+	+crtext
+;
+cyoa-choice: car-weldup
+	($ "text-block.1972908400780004915" i18n.id! cname 0 i18n.arg! .. " tries to repair the car in the hope it goes a little further before breaking down. " 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	mechanic-weldup +text
+	car-chassis car-max-chassis = if
+		"The car looks undamaged!" 
+	else
+		car-chassis 3 < if
+			"The car still looks all busted up."
+		else
+			"The car looks all beat-up, but still sturdy."
+		then
+	then
+	car-tuneup
+	+text mechanicREV mechanic-diff -2 > if mechanic++ then +cr mechanic-day?
+;
+
+// Standard choices in every garage
+: garage-choices
+	mechanicest choosechar
+	choice( "choice-block.12816561874295260822" i18n.id! "Car repair and tune up" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car-weldup
+	// choice( "choice-block.14682202218991203764" i18n.id! "Full tune up" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car-tuneup 
+	choice( "choice-block.5559618004830034423" i18n.id! "Drive away" 0 i18n.strlit! $) i18n.fmt ($ swap )choice 
+;
+
+cyoa: car-nogas
+	"cyoa-title.12262291211790371381" i18n.id! "OUT OF GAS" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.13408238948230091915" i18n.id! "The car has completely run out of gas, and coasts to a stop.
+	" 0 i18n.strlit! .. "CAR ABANDONED!" 1 i18n.strlit! rbold $) i18n.fmt cyoa-text! badfx car-lost
+;
+
+cyoa-choice: car-abandoned
+	image-road-end
+	($ "text-block.13112107508376400333" i18n.id! "Wasting no time, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " decides to ditch the car and walk until they find a new vehicle." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+	car-abandon
+;
+cyoa-choice: car-breakdown-punch
+	($ "text-block.14548203260871823671" i18n.id! cname 0 i18n.arg! .. " opens the car's hood and starts PUNCHING." 0 i18n.strlit! $) i18n.fmt cyoa-text! car-strengthcheck strengthREV
+;
+cyoa-choice: car-breakdown-fix
+	($ "text-block.9713401491852711194" i18n.id! cname 0 i18n.arg! .. " pops the hood of the car." 0 i18n.strlit! $) i18n.fmt cyoa-text! car-tunecheck mechanicREV
+;
+cyoa: car-breakdown
+	"cyoa-title.16843672413455513968" i18n.id! "CAR BREAKDOWN" 0 i18n.strlit! i18n.id@ cyoa-title! image-broken-down-car
+	($ "text-block.4284239653629362121" i18n.id! "The car has broken down from use and abuse. It won't start up again." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+		choice( "choice-block.5994029064171041205" i18n.id! "Abandon the car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car-abandoned
+		mechanicest charchoice( "choice-block.12078637619984529760" i18n.id! " attempts to fix it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car-breakdown-fix
+		someone charchoice( "choice-block.9090836158958741593" i18n.id! " punches the car" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: car-breakdown-punch
+		
+;
+
+} }

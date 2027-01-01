@@ -1,0 +1,62 @@
+: lnk-annoy1
+	blurbslot 0= if // Conversation starter, then everyone in party responds
+		"blurbsay.7144329629935378204" i18n.id! "KYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			50 %chance if
+				($ "text-block.2472898457715503302" i18n.id! "SHUT UP!" 0 i18n.strlit! $) i18n.fmt
+			else
+				($ "text-block.15159158040147126652" i18n.id! "WHAT THE HELL IS WRONG WITH YOU?" 0 i18n.strlit! $) i18n.fmt 
+			then
+			blurbsay STAT_MORALE me .stat--
+		then
+	then
+;
+
+: lnk-annoy2 
+	blurbslot 0= if
+		"blurbsay.17023146332526807921" i18n.id! "KYAAAAAAA! KYAAAAAAAAAAA! KYAAAAAAAAAAAAA!" 0 i18n.strlit! i18n.id@ blurbsay
+		"blurbsay.2766314617390128359" i18n.id! "KYYAAAAAAAAAAAAAAAAAAAAAAAAAUUUUGH!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		50 %chance if
+			STAT_MORALE me .stat--
+		then
+	then
+;
+
+	: LNK-oneline1 "colon-def.15617326359258380930" i18n.id! "KYAAA!" 0 i18n.strlit! ;
+	: LNK-oneline2 "colon-def.8209405121698642719" i18n.id! "KYAAAAA!" 0 i18n.strlit! ;
+	: LNK-oneline3 "colon-def.13849343817613795994" i18n.id! "HYAAAA!" 0 i18n.strlit! ;
+	: LNK-oneline4 "colon-def.663009833382273375" i18n.id! "KYAAAAAAAAAAA!" 0 i18n.strlit! ;
+	: LNK-oneline5 "colon-def.7827265165841381282" i18n.id! "HYWAAA!" 0 i18n.strlit! ;
+	: LNK-oneline6 "colon-def.12381061579257935838" i18n.id! "HAAUUUGH!" 0 i18n.strlit! ;
+	: LNK-oneline7 "colon-def.6408461916644329101" i18n.id! "WAUHG?" 0 i18n.strlit! ;
+
+	deck-new
+		card: LNK-oneline1
+		card: LNK-oneline2
+		card: LNK-oneline3
+		card: LNK-oneline4
+		card: LNK-oneline5
+		card: LNK-oneline6
+		card: LNK-oneline7
+	constant LNK-ONELINERS
+	LNK-ONELINERS var lnk-oneliners
+	LNK-ONELINERS shuffles to lnk-oneliners
+
+: lnk-oneliner
+	lnk-oneliners depths 0= if LNK-ONELINERS shuffles to lnk-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+
+	deck-new
+	card: lnk-annoy1
+	card: lnk-annoy2
+	7 cards: lnk-oneliner
+
+	constant BLURB-LNK-DECK
+	BLURB-LNK-DECK var blurb-lnk-deck
+	BLURB-LNK-DECK shuffles to blurb-lnk-deck

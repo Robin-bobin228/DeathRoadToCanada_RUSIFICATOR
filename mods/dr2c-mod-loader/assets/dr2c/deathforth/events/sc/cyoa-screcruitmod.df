@@ -1,0 +1,997 @@
+(* uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+uses charstatmods.df *)
+
+road{
+
+0 value knight-countdown
+
+}
+
+cyoa{ road{
+
+cyoa-bridge: byz-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: byz-test
+	"裂隙异变" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .bayunzi
+	($ "你们正在公路上行驶，空气中突然裂开一道缝隙，一个女孩从中现身。队伍停下车询问发生了什么。
+	她没有回答，只是默默看着你们。你们决定邀请她加入队伍。" pbold $) cyoa-text! basic-tone
+		choice( "让她加入队伍" )choice: byz-recruit
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: keiki-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: keiki-test
+	"造物者" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .keikiify
+	($ "你们遇见一位奇怪的少女。她说自己能用黏土人偶来守护人类。" pbold $) cyoa-text! basic-tone
+		choice( "让她加入队伍" )choice: keiki-recruit
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: omg-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: omg-test
+	"埴轮少女" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .omg
+	($ "你们在路上发现了一名奇特的少女，于是停下车与她交谈。她说自己和创造者走散了。" pbold $) cyoa-text! basic-tone
+		choice( "让她加入队伍" )choice: omg-recruit
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: ht-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: ht-test
+	"直率之友" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .hetong
+	($ "." pbold $) cyoa-text! basic-tone
+		choice( "招募她" )choice: ht-recruit
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: ts-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: ts-test
+	"傲气少女" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .tenshi
+	($ "." pbold $) cyoa-text! basic-tone
+		choice( "招募她" )choice: ts-recruit
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: ran-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: ran-test
+	"狐狸" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .ranify
+	($ "." pbold $) cyoa-text! basic-tone
+		choice( "招募她" )choice: ran-recruit
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: uuz-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: uuz-test
+	"美食家" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .uuz
+	($ "." pbold $) cyoa-text! basic-tone
+		choice( "招募她" )choice: uuz-recruit
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: mokouify-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: mokouify-test
+	"烈焰" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .mokouify
+	($ "." pbold $) cyoa-text! basic-tone
+		choice( "招募她" )choice: mokouify-recruit
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: lx-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: lx-test
+	"兔兔" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .lingxian
+	($ "一只兔耳少女。" pbold $) cyoa-text! basic-tone
+		choice( "招募她" )choice: ran-recruit
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: aya-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: aya-test
+	"乌鸦" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .wen
+	($ "是一位自称阿雅的少女。" pbold $) cyoa-text! basic-tone
+		choice( "招募她" )choice: aya-recruit
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: alice-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: alice-test
+	"." cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .alice
+	($ "." pbold $) cyoa-text! basic-tone
+		choice( "招募她" )choice: alice-recruit
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: cmq-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: cmq-test
+	"." cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .cmq
+	($ "." pbold $) cyoa-text! basic-tone
+		choice( "招募她" )choice: cmq-recruit
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: xiaoding-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: xiaoding-test
+	"." cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .xiaoding
+	($ "." pbold $) cyoa-text! basic-tone
+		choice( "招募她" )choice: xiaoding-recruit
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: yj-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: yj-test
+	"." cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .yijiu
+	($ "." pbold $) cyoa-text! basic-tone
+		choice( "招募她" )choice: yj-recruit
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: zfz-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: zfz-test
+	"." cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .zoufangzi
+	($ "." pbold $) cyoa-text! basic-tone
+		choice( "招募她" )choice: zfz-recruit
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: mdl-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: mdl-test
+	"." cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .mdl
+	($ "." pbold $) cyoa-text! basic-tone
+		choice( "招募她" )choice: mdl-recruit
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: ql-recruit
+	ricon
+	($ " . " $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: ql-test
+	"." cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .qinglan
+	($ "." pbold $) cyoa-text! basic-tone
+		choice( "招募她" )choice: ql-recruit
+		choice( "不管她" )choice
+;
+
+// 昏暗
+
+cyoa-bridge: sandai-recruit
+	ricon
+	($ "你砸开罐子的瞬间，里面的黏液立刻变成了活生生的史莱姆。嗯，这很合理。
+	看起来它愿意跟着你们一起走。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: sandai-test
+	"一罐黏液" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .sandaiify
+	($ "你们发现了一个泛着绿光的玻璃瓶，里面不断冒泡，仿佛有生命一般。
+	" pbold $) cyoa-text! basic-tone
+		choice( "砸开它" )choice: sandai-recruit
+		choice( "别管它" )choice
+;
+
+cyoa-bridge: soldier-recruit
+	ricon
+	($ " 
+	" .. "我已经锁定你了。
+	他这样说道。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+	    -5 trunk-food+  24 trunk-rifle-shell+
+		recruited
+;
+
+cyoa: soldier-test
+	"蒙面士兵" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .soldierify
+	($ "你们在路上遇到一名蒙面士兵。他端着沉重的脉冲步枪冲向尸群，
+	戴上战术目镜后开始扫射。
+    但当他看到街角那一大群僵尸时，愣了几秒，转头就跑。
+	他发现了你们的车，立刻朝你们冲来。你打算怎么做？" pbold $) cyoa-text! basic-tone
+	trunk-food 4 > if
+		choice( "花 5 份食物招募他" )choice: soldier-recruit
+		then
+		choice( "离他远点" )choice
+;
+
+cyoa-bridge: hakfoo-recruit
+	ricon
+	($ "你扔出去的食物砸中了龙卷风的头部，结果那其实是个红发壮汉。
+	他被食物砸得一愣。你想了想，决定把他拖上车。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+	    -5 trunk-food+
+		recruited
+;
+
+cyoa: hakfoo-test
+	"赤红龙卷" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .hakfooify
+	($ "公路上突然出现一道赤红色龙卷风！而且正朝你们冲来！！！
+	它靠近时还大喊着一些奇怪的招式名。" pbold $) cyoa-text! basic-tone
+	trunk-food 4 > if
+		choice( "朝龙卷风扔 5 份食物" )choice: hakfoo-recruit
+		then
+		choice( "离它远点" )choice
+;
+
+cyoa-bridge: sarber-recruit
+	ricon
+	($ rname .. " 加入了队伍。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		-15 trunk-food+
+		recruited
+;
+
+cyoa: sarber-test
+	"贪吃少女" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .sarberify
+	($ "你们找到一间带着奇怪魔法阵的安全屋休息。夜里，你被断断续续的咀嚼声吵醒。
+	一个穿着奇装异服的金发少女正在偷吃你们的食物。她被抓包后支支吾吾地问你是不是她的主人。
+	你打算怎么办？" pbold $) cyoa-text! basic-tone
+	trunk-food 14 > if
+		choice( "花 15 份食物招募她" )choice: sarber-recruit
+		then
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: miko-recruit
+	ricon
+	($ "她意识到这个世界的货币原来是食物，于是高高兴兴地加入了你们。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		-5 trunk-food+
+		recruited
+;
+
+cyoa: miko-test
+	"红色飞行物" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .mikoify
+	($ "你发现天空中有个红色物体正缓缓飞行。
+	出于好奇你一路跟了过去。等它慢慢降落后，你才发现那竟然是个穿红衣的少女。
+	她看起来非常饿。" pbold $) cyoa-text! basic-tone
+	trunk-food 4 > if
+		choice( "花 5 份食物招募她" )choice: miko-recruit
+		then
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: magus-recruit
+	ricon
+	($ "她对结识新朋友很开心，
+	不过你最好记住，以后总得有人盯着油箱。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		-8 trunk-food+ 50 trunk-gas+
+		recruited
+;
+
+cyoa: magus-test
+	"偷油贼" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .magusify
+	($ "夜里你听到奇怪的动静，连忙冲出车外。
+	你抓到一个正在偷你们汽油的女孩。她又惊又窘，小心翼翼地问能不能赔你一些汽油来换取原谅。" pbold $) cyoa-text! basic-tone
+	trunk-food 7 > if
+		choice( "花 8 份食物招募她" )choice: magus-recruit
+		then
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: maid-recruit
+	ricon
+	($ "她迅速钻进了你们的车。
+	你这才发现她的女仆装里居然藏着几把匕首。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+	    -5 trunk-food+
+		recruited
+;
+
+cyoa: maid-test
+	"坏掉的怀表" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .maidify
+	($ "你们正冒着大雨赶路，在休息站看到一名浑身湿透的女仆少女。
+	奇怪的是，这个休息站里竟然没有僵尸。
+	她说自己重要的怀表坏了，希望能找到会修表的人。" pbold $) cyoa-text! basic-tone
+	trunk-food 4 > if
+		choice( "花 5 份食物招募她" )choice: maid-recruit
+		then
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: wolf-recruit
+	ricon
+	($ "你小心靠近那道光源，
+	却发现发亮的根本不是什么手电筒，
+	而是一位打扮古怪、态度友善、还想加入你们的少女的眼睛。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: wolf-test
+	"露营惊魂" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .wolfify
+	($ "你们正在林间一小块空地露营，突然不远处出现了两个异常明亮的光点，
+	而且对方显然已经发现了你们，正迅速朝这里接近。" pbold $) cyoa-text! basic-tone
+		choice( "表示你没有恶意" )choice: wolf-recruit
+		choice( "收拾东西赶紧走" )choice
+;
+
+cyoa-bridge: wind-recruit
+	ricon
+	($ "能有吃不完的青蛙，听上去似乎也不赖……" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+	    -5 trunk-food+
+		recruited
+;
+
+cyoa: wind-test
+	"青蛙雨" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .windify
+	($ "当你们穿过一片荒地时，天空突然下起雨来。
+	但那并不是普通的雨，而是青蛙雨。
+	随后你们看见一名少女蹲在地上捡青蛙。
+	你问她是否知道这场怪雨的来历，她竟声称这就是她造成的。" pbold $) cyoa-text! basic-tone
+	trunk-food 4 > if
+		choice( "花 5 份食物招募她" )choice: wind-recruit
+		then
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: vampire-recruit
+	ricon
+	($ "好吧，现在车里多了个非常古怪的小女孩，
+	而且总得有人给她提供血液……" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+		-20 trunk-food+
+;
+
+cyoa: vampire-test
+	"又一个吸血鬼" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .vampireify
+	($ "你们刚在营地睡下，锁着的门突然被撞开。
+	冲进来一个自称吸血鬼的女孩，她说自己讨厌太阳，不爱白天出门。
+	她只是出来玩结果迷路了，现在想搭你们的车。你打算怎么办？" pbold $) cyoa-text! basic-tone
+	trunk-food 19 > if
+		choice( "花 20 份食物招募她" )choice: vampire-recruit
+		then
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: gardener-recruit
+	ricon
+	($ rname .. " 看见你跪下道歉，还表示愿意补偿后，终于把刀收了起来。
+	随后她决定和你们一起踏上这条通往死亡的旅程。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: gardener-test
+	"带着幽灵的剑士" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .gardenerify
+	($ "你们在路边遇到一位像是被幽灵跟着的迷路剑士。
+	你们出于好意问她要不要加入队伍。
+	    “我是女的啊啊啊啊啊！！！”她当场拔出武士刀，一副要砍人的样子！" pbold $) cyoa-text! basic-tone
+		choice( "诚恳道歉并拿出食物赔礼" )choice: gardener-recruit
+		choice( "赶紧逃跑" )choice
+;
+
+cyoa-bridge: alchemist-recruit
+	ricon
+	($ "你狐疑地盯着她抱着的那堆书，反复确认里面是不是藏了枪。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+	    -8 trunk-food+  30 trunk-bullet+  20 trunk-shotgun-shell+  30 trunk-rifle-shell+
+		recruited
+;
+
+cyoa: alchemist-test
+	"知识就是力量" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .alchemistify
+	($ "你们探索书店时，遇到一个穿着睡衣、抱着一大堆书的少女。
+	她希望能把这些书一起带去加拿大，
+	并声称自己能把子弹变成魔法。如果你给她一些食物，她就会考虑加入你们！" pbold $) cyoa-text! basic-tone
+	trunk-food 7 > if
+		choice( "花 8 份食物招募她" )choice: alchemist-recruit
+		then
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: crimson-recruit
+	ricon
+	($ "她吸了一口你的血，裙子上也沾到了一些，看起来果然像个吸血鬼。
+	她似乎很喜欢你的血，于是决定把去加拿大当成一次旅行，和你们同行。
+	但她突然皱起鼻子，要求把你们食物里所有沙丁鱼罐头都扔掉（-5 食物）。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+	    -5 trunk-food+
+		recruited
+;
+
+cyoa: crimson-test
+	"吸血鬼再临" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .crimsonify
+	($ "你们在林中溪边看到一只蝙蝠飞过，正准备把它打下来补充食物。
+	可击中蝙蝠的瞬间，它竟变成了一个穿粉裙的少女。
+	你刚停手，她却猛地抽出长枪对准你的喉咙：
+	“凡人，伤害大小姐是要付出代价的！你死定了！”" pbold $) cyoa-text! basic-tone
+	trunk-food 4 > if
+		choice( "求她饶命" )choice: crimson-recruit
+		then
+		choice( "跳进水里" )choice
+;
+
+cyoa-bridge: som-recruit
+	ricon
+	($ "你把他招进了队伍。
+	“有人对毛过敏吗？”他很礼貌地问其他人。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+	    -15 trunk-food+
+		recruited
+;
+
+cyoa: som-test
+	"为了游戏" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .somify
+	($ "你们经过一条街时，车载广播突然播报：如果有 4 个人一起活着抵达加拿大，
+	《Sky Quest 2》就会立刻发售。
+	紧接着，一个狗头男人冲了出来，说自己必须立刻去加拿大，
+	但前提是你得先赞助他买游戏的钱。" pbold $) cyoa-text! basic-tone
+	trunk-food 14 > if
+		choice( "我也喜欢那游戏 -15 食物" )choice: som-recruit
+		then
+		choice( "别胡扯了。" )choice
+;
+
+cyoa-bridge: coven-recruit
+	ricon
+	($ "这位姑娘看起来不太聪明，
+	只要给她食物哄开心，她很快就答应加入队伍。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+	    -15 trunk-food+  30 trunk-rifle-shell+  6 trunk-bullet+
+		recruited
+;
+
+cyoa: coven-test
+	"大爆炸" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .hellcrowify
+	($ "你们探索仓库时突然遭遇爆炸，
+	可奇怪的是，队里居然没人受伤，反倒是周围的僵尸被炸得粉碎。
+	    你们继续深入工厂调查，最后在爆炸中心发现了一名穿着奇装异服、像在玩 cosplay 的少女。" pbold $) cyoa-text! basic-tone
+	trunk-food 14 > if
+		choice( "花 15 份食物招募她" )choice: coven-recruit
+		then
+		choice( "离开工厂废墟" )choice
+;
+
+cyoa-bridge: reaper-recruit
+	ricon
+	($ "
+	" .. "好吧，我又进队了。希望这次别再失败。
+	" pbold .. "他自言自语道。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+	    -15 trunk-food+ 25 trunk-shotgun-shell+
+		recruited
+;
+
+cyoa: reaper-test
+	"神秘黑影" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .reaperify
+	($ "你们在路上听见密集枪声，发现一个穿黑西装的蒙面男人。
+	他每打几枪就把枪一扔，再从大衣里抽出新的枪。
+	枪声吸引来大批僵尸，看起来他快顶不住了。
+	突然，他开始边旋转边大喊，在极短时间里倾泻出海量子弹，清空了周围所有僵尸。
+	随后他注意到了你们，立刻举枪问你们在干什么。" pbold $) cyoa-text! basic-tone
+	trunk-food 14 > if
+		choice( "花 15 份食物招募他" )choice: coven-recruit
+		then
+		choice( "不管他" )choice
+;
+
+cyoa-bridge: oni-recruit
+	ricon
+	($ "显然，你不可能在饭量上赢过这种非人类，
+	但你们已经混熟了，她觉得跟你们一起上路应该会很有意思！" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+	    -15 trunk-food+
+		recruited
+;
+
+cyoa: oni-test
+	"长角恶魔？" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .oniify
+	($ "你是不是误闯进了某间酒馆？那里有一位醉得不成样子的长角少女。
+	她手中的酒葫芦像是无底洞，永远都能倒出酒来，
+	而她的体型还会时而正常、时而巨大。她正摇摇晃晃地朝你走来。" pbold $) cyoa-text! basic-tone
+	trunk-food 14 > if
+		choice( "我还能喝更多。-15 食物" )choice: oni-recruit
+		then
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: rtdoctor-recruit
+	ricon
+	($ rname .. " 调整了一下头盔。
+	" .. "这其实算是一种墨镜。
+	" pbold .. "他再次提醒 " .. thegroup .. " 要避开强光。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+	    -20 trunk-food+
+		recruited
+;
+
+cyoa: rtdoctor-test
+	"罗德岛" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .rtdoctorify
+	($ "你们登上一艘带着奇怪三角标记的破船，里面聚集着许多幸存者。
+	一个穿黑色外套的男人似乎是他们的首领。他失去了记忆，只记得自己曾暴露在某种强烈而诡异的光线下。
+	旁边的女孩告诉你，只要报酬够好，他们就愿意跟你一起去加拿大。" pbold $) cyoa-text! basic-tone
+	trunk-food 19 > if
+		choice( "花 20 份食物招募他" )choice: rtdoctor-recruit
+		then
+		choice( "不管他" )choice
+;
+
+cyoa-bridge: isaac-recruit
+	ricon
+	($ rname .. " 把食物高高举过头顶，
+	一口就全吞了下去！
+	可一上车，他又哭了起来。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+	    -20 trunk-food+
+		recruited
+;
+
+cyoa: isaac-test
+	"满是涂鸦的地下室" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .isaacify
+	($ "你们进入一间平房，发现下面有个满是儿童涂鸦的地下室。
+	地下室里，一个大头男孩正缩在箱子里哭泣，更惊人的是，他的眼泪竟然硬得像石头。
+	如果给他食物，你也许能把他哄上车。不过他现在真的饿坏了，可能会吃掉不少食物。
+	        " pbold $) cyoa-text! basic-tone
+        trunk-food 19 > if
+		choice( "给他 20 份食物" )choice: isaac-recruit
+		then
+		choice( "别管这个孩子" )choice
+;
+
+cyoa-bridge: fish-recruit
+	ricon
+	($ rname .. " 卷起身子，把一顶奇怪的王冠藏了起来。
+	看起来他已经准备好迎接下一场战斗。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+	    -10 trunk-food+
+		recruited
+;
+
+cyoa: fish-test
+	"满是涂鸦的地下室" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .fishify
+	($ "你们来到一处废弃营地，听见远处传来吉他声。
+	一个绿色鱼人正坐在篝火边弹琴，看上去像是经历过无数战场的沧桑老兵。
+	        " pbold $) cyoa-text! basic-tone
+        trunk-food 9 > if
+		choice( "给他 10 份食物" )choice: fish-recruit
+		then
+		choice( "别管他" )choice
+;
+
+cyoa-bridge: ball-recruit
+	ricon
+	($ rname .. " 成功理解了队伍的意思，决定加入你们！" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+	    -10 trunk-food+
+		recruited
+;
+
+cyoa: ball-test
+	"颜色？什么颜色？" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .ballify
+	($ "你们在坍塌建筑里搜刮物资时，意外发现一个圆滚滚的身影。
+	      走近后才发现，那竟是个只有眼睛和两只手的球形生物。
+	      而且它每隔几秒就会变换一次颜色，完全无法解释原因。" pbold $) cyoa-text! basic-tone
+      trunk-food 9 > if
+		choice( "花 10 份食物招募 Newball" )choice: ball-recruit
+		then
+		choice( "别管 Newball" )choice
+;
+
+cyoa-bridge: dnf-recruit
+	ricon
+	($ rname .. " 举起了拳头。
+	" .. "该给这些僵尸上一课了！
+	        你问我为什么用拳头？法师当然都该用拳头！谁会喜欢拿法杖啊。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		-15 trunk-food+
+		recruited
+;
+
+cyoa: dnf-test
+	"近战法师" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .dnfify
+	($ "你们在一座被僵尸包围的小镇里发现一位穿着奇装异服的小姑娘。她看起来像法师，却说着乱七八糟的混合语言。她居然用拳头把僵尸全都打死了。这个奇怪的法师想加入你们，不过得先给她点零食。" pbold $) cyoa-text! basic-tone
+	trunk-food 14 > if
+		choice( "花 15 份食物招募她" )choice: dnf-recruit
+		then
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: alter-recruit
+	ricon
+	($ rname .. " 放下食物后说道：
+	“从者 Sarber，遵从你的召唤。”" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		-10 trunk-food+
+		recruited
+;
+
+cyoa: alter-test
+	"贪嘴少女" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .alterify
+	($ "你们找到一间安全屋过夜，里面画着奇怪的魔法阵。半夜你听见罕见的咀嚼声，醒来后发现一个穿着奇装异服的金发少女正在偷吃食物。你愤怒地一扯她的卷发，却发现她整个人都变黑了。她一边继续吃东西，一边冷冷地问你是不是她的主人。你会怎么回答？" pbold $) cyoa-text! basic-tone
+	trunk-food 9 > if
+		choice( "答应她并给 10 份食物" )choice: alter-recruit
+		then
+		choice( "把她赶走" )choice
+;
+
+cyoa-bridge: brs-recruit
+	ricon
+	($ rname .. " 左眼燃起了蓝色火焰。
+	…………
+	…………战斗……" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		-15 trunk-food+
+		recruited
+;
+
+cyoa: brs-test
+	"黑衣少女" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .brsify
+	($ "你们在路边看到一个披着黑色兜帽的黑衣人。她的左眼突然燃起蓝焰，不知从哪里掏出一把巨枪，对着僵尸猛烈开火。巨大的枪声吸引来更多僵尸。看起来她除了战斗之外什么都不在乎。" pbold $) cyoa-text! basic-tone
+	trunk-food 14 > if
+		choice( "帮她并花 15 份食物招募" )choice: brs-recruit
+		then
+		choice( "不管她" )choice
+;
+
+cyoa-bridge: cyn-recruit
+	ricon
+	($ .. "当猫耳少女加入队伍时，你忽然一阵眩晕，仿佛有什么东西悄悄改变了。" $) cyoa-text! goodfx
+	team-count 3 > if
+		"移除一名队员以腾出位置：" +crtext recruit-replace?
+	then;
+		recruited
+;
+
+cyoa: cyn-test
+	"猫耳少女" cyoa-title!
+	char-gen to recruitee
+	someone choosechar
+	ricon
+	4 recruitee .morale! recruitee .cynify
+	($ "你们在路边看到一位猫耳少女正在逗小猫玩。
+	她的小猫受惊后逃走了，于是你们打算上前搭话。
+	少女周围缭绕着奇怪的气体，让人难以靠近。
+	“我又不是臭鼬，才不会放毒气！”她气冲冲地说道……" pbold $) cyoa-text! basic-tone
+		choice( "邀请她加入队伍" )choice: brs-recruit
+		choice( "不管她" )choice
+;
+
+
+} }

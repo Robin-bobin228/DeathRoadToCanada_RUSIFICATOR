@@ -1,0 +1,25 @@
+uses base.df
+uses charfilt.df
+uses charstats.df
+uses road.df
+
+cyoa{ road{
+
+cyoa: horse-despair
+	bully choosechar cicon
+
+		"cyoa-title.16108953642138188271" i18n.id! "Horsin' Around" 0 i18n.strlit! i18n.id@ cyoa-title!
+		($ "text-block.8038967792253101662" i18n.id! cname 0 i18n.arg! .. " just decides to start running.
+		He runs and runs in one direction and never seems to stop." 0 i18n.strlit! $) i18n.fmt cyoa-text! 
+		solo if 
+			"cyoa-text-append.15277107037041747477" i18n.id! "With no one to hold him back, he's finally free again." 0 i18n.strlit! i18n.id@ +cr +text
+		else
+			($ "text-block.8745362554283183145" i18n.id! Theothers 0 i18n.arg! .. " of the team can only stand back and watch as he disappears over the horizon." 0 i18n.strlit! $) i18n.fmt +cr +text
+		then
+		($ "text-block.5722120206732733819" i18n.id! cname 0 i18n.arg! .. " has left the team." 0 i18n.strlit! $) i18n.fmt +cr +text
+		decruit-bad-silent-takeweapons goodfx
+;
+
+} }
+
+

@@ -1,0 +1,66 @@
+	: DOG-oneline1 "colon-def.386953727426920514" i18n.id! "BARK!" 0 i18n.strlit! ;
+	: DOG-oneline2 "colon-def.15782345963596919687" i18n.id! "BARK! BARK!" 0 i18n.strlit! ;
+	: DOG-oneline3 "colon-def.11415190843104166700" i18n.id! "WOOF!" 0 i18n.strlit! ;
+	: DOG-oneline4 "colon-def.12114540611186129857" i18n.id! "AROOO!" 0 i18n.strlit! ;
+
+	deck-new
+		card: DOG-oneline1
+		card: DOG-oneline2
+		card: DOG-oneline3
+		card: DOG-oneline4
+	constant DOG-ONELINERS
+	DOG-ONELINERS var dog-oneliners
+	DOG-ONELINERS shuffles to dog-oneliners
+
+	: DOG-emote1 "colon-def.5357836163578481609" i18n.id! " looks around in excitement." 0 i18n.strlit! ;
+	: DOG-emote2 "colon-def.12841462148691094424" i18n.id! " puts its head down." 0 i18n.strlit! ;
+	: DOG-emote3 "colon-def.691799847743554475" i18n.id! " pants." 0 i18n.strlit! ;
+	: DOG-emote4 "colon-def.17796014423131643311" i18n.id! " puts its head out the window." 0 i18n.strlit! ;
+	: DOG-emote5 "colon-def.7766083016999056914" i18n.id! " chews on a squeaky toy." 0 i18n.strlit! ;
+	: DOG-emote6 "colon-def.1820927993891191927" i18n.id! " chews on a non-zombie bone." 0 i18n.strlit! ;
+	: DOG-emote7 "colon-def.16897521348018649963" i18n.id! " starts drooling." 0 i18n.strlit! ;
+	: DOG-emote8 "colon-def.2594636443420567981" i18n.id! " barks at random wildlife." 0 i18n.strlit! ;
+	: DOG-emote9 "colon-def.12755405594419178245" i18n.id! " barks at a cat." 0 i18n.strlit! ;
+	: DOG-emote10 "colon-def.13147360752816897330" i18n.id! " falls asleep." 0 i18n.strlit! ;
+	: DOG-emote11 "colon-def.4022772083582150017" i18n.id! " starts sniffing air." 0 i18n.strlit! ;
+	: DOG-emote12 "colon-def.9101287926409526170" i18n.id! " whines." 0 i18n.strlit! ;
+
+
+	deck-new
+		card: DOG-emote1
+		card: DOG-emote2
+		card: DOG-emote3
+		card: DOG-emote4
+		card: DOG-emote5
+		card: DOG-emote6
+		card: DOG-emote7
+		card: DOG-emote8
+		card: DOG-emote9
+		card: DOG-emote10
+		card: DOG-emote11
+		card: DOG-emote12
+	constant DOG-EMOTES
+	DOG-EMOTES var dog-emotes
+	DOG-EMOTES shuffles to dog-emotes
+	
+: dog-oneliner
+	dog-oneliners depths 0= if DOG-ONELINERS shuffles to dog-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+: dog-emote
+	dog-emotes depths 0= if DOG-EMOTES shuffles to dog-emotes then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. dog-emotes drawcard $) txt
+	then
+;
+
+	deck-new
+	12 cards: dog-emote
+	4 cards: dog-oneliner
+
+	constant BLURB-DOG-DECK
+	BLURB-DOG-DECK var blurb-dog-deck
+	BLURB-DOG-DECK shuffles to blurb-dog-deck

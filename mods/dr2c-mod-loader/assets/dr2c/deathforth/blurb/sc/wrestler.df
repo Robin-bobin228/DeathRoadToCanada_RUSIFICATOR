@@ -1,0 +1,136 @@
+: wrestler-sharp1
+	2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.4353766419762039311" i18n.id! "Wrestling is not just a sport, it is an art!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			cwits+ cattitude- or if
+				($ "text-block.9285484393595600023" i18n.id! "The art of wasting furniture!" 0 i18n.strlit! $) i18n.fmt blurbsay
+				"blurbsay.6550763534355976130" i18n.id! "Wrestling is so fake!" 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE 1st-char .stat--
+		else
+			"blurbsay.15144932208793264851" i18n.id! "I agree!" 0 i18n.strlit! i18n.id@ blurbsay
+			STAT_MORALE 1st-char .stat++
+		then then
+	then
+;
+
+: wrestler-tude1
+	2nd-char choosechar
+	blurbslot 0= if
+		"blurbsay.15004811884286901127" i18n.id! "AIN'T NO ZOMBIES PINNING DOWN EL SATAN!" 0 i18n.strlit! i18n.id@ blurbsay
+	else
+		blurbslot 2 < if
+			cattitude- or if
+				($ "text-block.8141792970499569919" i18n.id! "Why do you got to pile drive things all the time?" 0 i18n.strlit! $) i18n.fmt blurbsay
+				"blurbsay.4437884518554928232" i18n.id! "Why can't you just use a gun?!" 0 i18n.strlit! i18n.id@ blurbsay
+				STAT_MORALE 1st-char .stat++
+		else
+			"blurbsay.10065205027490517452" i18n.id! "DARN STRAIGHT!" 0 i18n.strlit! i18n.id@ blurbsay
+			STAT_MORALE 1st-char .stat++
+		then then
+	then
+;
+
+
+: wrestler-carriedaway
+	blurbslot 0= if
+		"blurbsay.14187035905287518813" i18n.id! "TIME FOR THE EL SATAN FIERY INFERNO FINISHER!" 0 i18n.strlit! i18n.id@ blurbsay
+		"blurbsay.16984957297561361192" i18n.id! "Oh, sorry, I got carried away there." 0 i18n.strlit! i18n.id@ blurbsay
+	then
+;
+
+: wrestler-beingunmasked
+	blurbslot 0= if
+		"blurbsay.4638635137977376915" i18n.id! "I'm really not too afraid of being eaten by zombs." 0 i18n.strlit! i18n.id@ blurbsay
+		"blurbsay.10675785341557090618" i18n.id! "My biggest fear is being unmasked." 0 i18n.strlit! i18n.id@ blurbsay
+		qmsg ($ "text-block.6640948763226980101" i18n.id! me .name@ 0 i18n.arg! .. " sheds a single manly tear." 0 i18n.strlit! $) i18n.fmt txt
+	then
+;
+
+: wrestler-suethreat
+	blurbslot 0= if
+		"blurbsay.6164146411329990867" i18n.id! "The EL SATAN ATOMIC PUNCH used to be called the EL SATAN **** ******." 0 i18n.strlit! i18n.id@ blurbsay
+		"blurbsay.17041397565208731964" i18n.id! "I had to change it when another wrestler threatened to sue." 0 i18n.strlit! i18n.id@ blurbsay
+	then
+;
+
+	: WRESTLER-oneline1 "colon-def.12052173251763092282" i18n.id! "I'd like to people say wrestling isn't real NOW." 0 i18n.strlit! ;
+	: WRESTLER-oneline2 "colon-def.5587755703262100869" i18n.id! "I hope to make a wrestling move that deserves to be called ULTIMATE." 0 i18n.strlit! ;
+	: WRESTLER-oneline3 "colon-def.12256760171430007764" i18n.id! "Wish referees were still around so zombs could get disqualified for biting." 0 i18n.strlit! ;
+	: WRESTLER-oneline4 "colon-def.2702679000602189524" i18n.id! "Even after the world ended, wrestling lives on. Makes you think." 0 i18n.strlit! ;
+	: WRESTLER-oneline5 "colon-def.370433481230950316" i18n.id! "I like to think that the wrestlers from my old crew are out there, somewhere." 0 i18n.strlit! ;
+	: WRESTLER-oneline6 "colon-def.733383385578393462" i18n.id! "In the ring and out of the ring, chairs are the ultimate weapon." 0 i18n.strlit! ;
+	: WRESTLER-oneline7 "colon-def.1997559346650129814" i18n.id! "If I could get my hands on a really big ladder as a weapon... man..." 0 i18n.strlit! ;
+	: WRESTLER-oneline8 "colon-def.12998999688444091047" i18n.id! "These zombs haven't been training or eating their veggies." 0 i18n.strlit! ;
+	: WRESTLER-oneline9 "colon-def.13255551150762366470" i18n.id! "The real source of power of a wrestling move is the move's name." 0 i18n.strlit! ;
+	: WRESTLER-oneline10 "colon-def.7922767577127335258" i18n.id! "If we get through this, I'm starting my own wrestling league." 0 i18n.strlit! ;
+	: WRESTLER-oneline11 "colon-def.12198816677233300008" i18n.id! "Wooden ladders are great and everything, I just prefer aluminium ladders." 0 i18n.strlit! ;
+	: WRESTLER-oneline12 "colon-def.181471699143280728" i18n.id! "The wrestling moves I use have been passed down from my family for generations!" 0 i18n.strlit! ;
+	: WRESTLER-oneline13 "colon-def.11093047786286997994" i18n.id! "I'm not worried about the zombies! I'm worried about my championship title!" 0 i18n.strlit! ;
+	: WRESTLER-oneline14 "colon-def.8341473611171383282" i18n.id! "I'd like to see these zombies survive in the wrestling ring!" 0 i18n.strlit! ;
+	: WRESTLER-oneline15 "colon-def.4177341354670317609" i18n.id! "I've been through worse! This is nothing compared to a cage match!" 0 i18n.strlit! ;
+	
+	deck-new
+		card: WRESTLER-oneline1
+		card: WRESTLER-oneline2
+		card: WRESTLER-oneline3
+		card: WRESTLER-oneline4
+		card: WRESTLER-oneline5
+		card: WRESTLER-oneline6
+		card: WRESTLER-oneline7
+		card: WRESTLER-oneline8
+		card: WRESTLER-oneline9
+		card: WRESTLER-oneline10
+		card: WRESTLER-oneline11
+		card: WRESTLER-oneline12
+		card: WRESTLER-oneline13
+		card: WRESTLER-oneline14
+		card: WRESTLER-oneline15
+	constant WRESTLER-ONELINERS
+	WRESTLER-ONELINERS var wrestler-oneliners
+	WRESTLER-ONELINERS shuffles to wrestler-oneliners
+
+: wrestler-oneliner
+	wrestler-oneliners depths 0= if WRESTLER-ONELINERS shuffles to wrestler-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+	
+	: wrestler-emote1 "colon-def.8366174215739393020" i18n.id! " carefully adjusts mask so his identity isn't revealed." 0 i18n.strlit! ;
+	: wrestler-emote2 "colon-def.3021822995764130891" i18n.id! " adjusts his championship wrestling belt." 0 i18n.strlit! ;
+	: wrestler-emote3 "colon-def.16086094582110251627" i18n.id! " talks about the best ladder manufacturers." 0 i18n.strlit! ;
+	: wrestler-emote4 "colon-def.4584065225223976927" i18n.id! " talks about a few of his rivals." 0 i18n.strlit! ;
+	
+	deck-new
+		card: wrestler-emote1
+		card: wrestler-emote2
+		card: wrestler-emote3
+		card: wrestler-emote4
+
+	constant wrestler-EMOTES
+	wrestler-EMOTES var wrestler-emotes
+	wrestler-EMOTES shuffles to wrestler-emotes
+
+: wrestler-emote
+	wrestler-emotes depths 0= if wrestler-EMOTES shuffles to wrestler-emotes then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. wrestler-emotes drawcard $) txt
+	then
+;
+
+
+	deck-new
+	card: wrestler-carriedaway
+	card: wrestler-suethreat
+	card: wrestler-beingunmasked
+	card: wrestler-sharp1
+	card: wrestler-tude1
+	15 cards: wrestler-oneliner
+	4 cards: wrestler-emote
+
+	constant BLURB-WRESTLER-DECK
+	BLURB-WRESTLER-DECK var blurb-wrestler-deck
+	BLURB-WRESTLER-DECK shuffles to blurb-wrestler-deck

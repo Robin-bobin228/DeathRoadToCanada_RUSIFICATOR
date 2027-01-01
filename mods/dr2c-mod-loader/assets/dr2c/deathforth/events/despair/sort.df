@@ -1,0 +1,168 @@
+
+cyoa{
+
+cyoa: despair-oblivious 
+	road{ despair-start! }
+	($ "text-block.3434499697895729433" i18n.id! cname 0 i18n.arg! .. "'s " 0 i18n.strlit! .. "INCREDIBLE POWERS OF POSITIVE THINKING" 1 i18n.strlit! rbold .. " kick in, shielding " 2 i18n.strlit! .. chim 1 i18n.arg! .. " from the horrors of reality." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+	cchar .attitude 5 > if "cyoa-text.14479900243588336797" i18n.id! "Really, things aren't going too bad here!" 0 i18n.strlit! i18n.id@ +crtext then
+	cchar .attitude 5 = if "cyoa-text.13673650920530179020" i18n.id! "Well, things could be worse I guess!" 0 i18n.strlit! i18n.id@ +crtext then
+	morale4+
+	($ "text-block.10892017475267038795" i18n.id! cHe 0 i18n.arg! .. " gains strength from hope!" 0 i18n.strlit! $) i18n.fmt +crtext
+	strength++ shooting++
+	cchar .attitude 5 = if ($ "text-block.6140389509140140427" i18n.id! cname 0 i18n.arg! .. "'s spirit starts to crack! " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " might not be so lucky next time!" 1 i18n.strlit! $) i18n.fmt +crtext then
+	witsattREV attitude-- goodfx
+;
+
+cyoa: despair-superdog
+	"cyoa-title.8300155551887726005" i18n.id! "The Death Road Continues" 0 i18n.strlit! i18n.id@ cyoa-title!
+	bully .notchoosechar
+	bully character# cyoa-char-icon!
+	($ "text-block.1865523589912518817" i18n.id! bname 0 i18n.arg! .. " apologizes to " 0 i18n.strlit! .. cname 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt text!
+	bully notpet? if
+		($ "text-block.15963163105430728329" i18n.id! "I can't go on the Death Road any more! Just remember everything I taught you!
+			You can do it, I believe in you!" 0 i18n.strlit! pbold $) i18n.fmt
+	else
+		($ "text-block.17647846418242883744" i18n.id! bname 0 i18n.arg! .. " " 0 i18n.strlit! .. bully barkmeow 1 i18n.arg! .. "s in a very inspirational way.
+		The crown is being passed on, to " 1 i18n.strlit! .. cname 2 i18n.arg! .. "!" 2 i18n.strlit! $) i18n.fmt	
+	then +crtext
+	($ "text-block.3752936616399713198" i18n.id! cname 0 i18n.arg! .. " gets the keys, puts them in the car ignition, and starts it up. Onward to Canada!" 0 i18n.strlit! $) i18n.fmt +crtext
+	ccat? not if
+		morale3+ strength++ fitness++
+	else
+		($ "text-block.5987917863553396433" i18n.id! cHe 0 i18n.arg! .. " Drives Around, All Over the Town" 0 i18n.strlit! $) i18n.fmt cyoa-title!
+		($ "text-block.7667454333086542186" i18n.id! cHe 0 i18n.arg! .. " never listened to a single thing " 0 i18n.strlit! .. bname 1 i18n.arg! .. " said. " 1 i18n.strlit! .. cname 2 i18n.arg! .. " slowly makes it a few miles down the road, but then drives the car right over a cliff." 2 i18n.strlit! $) i18n.fmt +crtext
+		cchar .kill
+		clear-streak delete-the-game
+		choice( "choice-block.12164569840413117349" i18n.id! "CATS DON'T LISTEN" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: quit-to-title
+		exit
+	then
+	bully .weapons-to-trunk
+	TEAM_STATUS_GOOD_LEFT bully .decruit cchar .dogtosuperdog goodfx
+;
+
+}
+
+events{ road{
+
+	: despair-deck-draw
+		despair-deck depths 0= if DESPAIR-DECK shuffles to despair-deck then drawcard
+	;
+	: despair-solo-deck-draw
+		despair-solo-deck depths 0= if DESPAIR-SOLO-DECK shuffles to despair-solo-deck then drawcard
+	;
+
+	: scdespairlogic
+		bully-st 1 = if
+			mason-despair
+		then;
+		bully-st 3 = if
+			santa-despair
+		then;
+		bully-st 4 = if
+			evilsanta-despair
+		then;
+		bully-st 10 = if
+			madsci-despair
+		then;
+		bully-st 11 = if
+			catlady-despair
+		then;
+		bully-st 15 = if
+			ninja-despair
+		then;
+		bully-st 25 = if
+			tlb-despair
+		then;
+		bully-st 27 = team-count 1 > and if
+			turkey-despair
+		then;
+		bully-st 29 = if
+			clown-despair
+		then;
+		bully-st 31 = if
+			garf-despair
+		then;
+		bully-st 33 = if
+			gnomey-despair
+		then;
+		bully-st 34 = if
+			horse-despair
+		then;
+		bully-st 36 = if
+			alvis-despair
+		then;
+		bully-st 37 = if
+			oldalvis-despair
+		then;
+		bully-st 52 = if
+			lnk-despair 
+		then;
+		bully-st 53 = if
+			knight-despair
+		then;
+		bully-st 58 = if
+			dsyp-despair
+		then;
+		bully-st 59 = if
+			billy-despair
+		then;
+		notsolo if
+			despair-deck-draw
+		else
+			despair-solo-deck-draw
+		then
+	;
+
+: despair-solo-event 
+	bully-st 0 > if scdespairlogic then;
+	despair-solo-deck-draw
+;
+
+: despair-oblivious
+	cyoa{ despair-oblivious }
+;
+
+: despair-superdog
+	cyoa{ despair-superdog }
+;
+
+: despair-omentum
+	bully .brck? if brck-despair true then;
+	bully .cart? if cart-despair true then;
+	bully .johnny? if johnny-despair true then;
+	bully .arq? if arq-despair true then; // <- this one the main reason why it cant just be in scdespairlogic, cuz it doesnt use a specialtype
+	false
+;
+: despair-omentum?; postpone despair-omentum postpone ?; ; immediate
+
+: despair-event 
+	despair-omentum?;
+	bully-st 0 > if scdespairlogic then;
+	
+	// despair-oblivious is handled before this, in road.df
+
+	bully if
+		bully superpet? bully notpet? or if
+			numhums 1 = bully .health@ 2 < and if
+				despair-superdog
+			then;	
+		then
+		
+		bully ispet? if
+			despair-dog-deck depths 0= if DESPAIR-DOG-DECK shuffles to despair-dog-deck then
+			drawcard
+		then;
+	then
+	
+	// morale-total 1 < if	50 %chance if loss-lost else loss-quietly then then;
+	// Above as an alternate method if loss-lost and loss-quietly are removed from deck
+		
+	despair-deck-draw
+	
+	// Comment above line and uncomment below to hijack it for a specific event
+	// argue-insults
+;
+	
+} }
+
+

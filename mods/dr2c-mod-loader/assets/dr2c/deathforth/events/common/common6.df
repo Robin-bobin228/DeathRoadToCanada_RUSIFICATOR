@@ -1,0 +1,417 @@
+
+// ILEUM Update events
+
+cyoa{ road{ 
+
+// Fast Food
+
+: common6-fastfood-burged args( chara ) 
+	<- chara .morale2+
+	<- chara .trait@ "Gourmand" $= if
+		($ "text-block.1730718846302154999" i18n.id! <- chara .name@ 0 i18n.arg! .. "'s fine tastes allow true appreciation of these burgers! VITALITY up, SPEED down!" 0 i18n.strlit! $) i18n.fmt rainbold +crtext
+		<- chara .vitality++ -1 STAT_DEXTERITY <- chara .bonus+
+		// 1 <- chara .scale.body.y!
+		1.6 <- chara .scale.body.x!
+	else
+		<- chara .sting--
+	then
+;
+: common6-fastfood-megaburged args( chara ) 
+	<- chara .morale3+
+	2 <- chara .scale.body.x!
+	<- chara .trait@ "Gourmand" $= if
+		($ "text-block.1730718846302154999" i18n.id! <- chara .name@ 0 i18n.arg! .. "'s fine tastes allow true appreciation of these burgers! VITALITY up, SPEED down!" 0 i18n.strlit! $) i18n.fmt rainbold +crtext
+		<- chara .vitality++ -1 STAT_DEXTERITY <- chara .bonus+
+	else
+		<- chara .sting2-
+	then
+;
+
+
+cyoa-choice: common6-fastfood-burgin
+	($ "text-block.9527817312748341024" i18n.id! cname 0 i18n.arg! .. " finds a box of Big McDowell burgers. 100 years could pass, and not even bugs or mold would get anywhere near those things. " 0 i18n.strlit! .. gHe 1 i18n.arg! .. " digs in!" 1 i18n.strlit! $) i18n.fmt text!
+	($ "text-block.10770449860381457918" i18n.id! cname 0 i18n.arg! .. " goes overboard and eats WAY too much of this 'food'." 0 i18n.strlit! $) i18n.fmt +crtext
+		cchar common6-fastfood-megaburged
+		
+	notsolo if
+		($ "text-block.15593607981264298943" i18n.id! Everyone 0 i18n.arg! .. " really enjoys those burgers, but they're not great for the old internal organs." 0 i18n.strlit! $) i18n.fmt +crtext
+		cchar ' common6-fastfood-burged foreach-team-char-except
+	then goodfx
+;
+
+cyoa-choice: common6-fastfood-toys
+	($ "text-block.931642092593478310" i18n.id! Thegroup 0 i18n.arg! .. " finds one remaining kid's meal toy. It's a good one!" 0 i18n.strlit! $) i18n.fmt text!
+	60 %chance if
+		1 WEAPON_PUKEYBALL trunk.weapon+
+		"PUKEYBALL found!"
+	else
+		50 %chance if
+			1 WEAPON_GRENADE trunk.weapon+
+			"CHILDREN'S GRENADE (safe for children) found!"
+		else
+			1 WEAPON_BLUEROBOT trunk.weapon+
+			"BLUE ROBOT found!"
+		then
+	then
+	pbold +crtext goodfx 
+;
+
+cyoa: common6-fastfood
+	"cyoa-title.7493293851759614520" i18n.id! "The Big McDowell" 0 i18n.strlit! i18n.id@ cyoa-title! choosehuman cicon
+	($ "text-block.11929529021662352508" i18n.id! Thegroup 0 i18n.arg! .. " loots a McDowell's, which was the most popular restaurant in the United States before civilization fell. Even after all this time, the food found here is still preserved due to all the chemicals." 0 i18n.strlit! $) i18n.fmt text! "cyoa-text.5386120616761089909" i18n.id! "WARNING: Burging is not great for your health but won't kill you." 0 i18n.strlit! i18n.id@ rbold +crtext
+		choice( "choice-block.17789981889089312382" i18n.id! "Find and eat burgers, pay the burg price" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common6-fastfood-burgin
+		choice( "choice-block.14000109941392345210" i18n.id! "Search for kid's meal toys instead" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common6-fastfood-toys
+;
+
+
+// Cloud Watching
+
+: common6-cloud-go
+	($ "text-block.3759397400386400952" i18n.id! " NICE!
+	" 0 i18n.strlit! rainbold .. cname 0 i18n.arg! .. " is uplifted and inspired by this!" 1 i18n.strlit! $) i18n.fmt +text morale++ goodfx
+;
+
+cyoa-choice: common6-cloud-bicep
+	"cyoa-text.14043140326737211096" i18n.id! "The clouds look like a gigantic amount of biceps attached to each other, flexing in pumpitude." 0 i18n.strlit! i18n.id@ text!
+	common6-cloud-go strength++
+;
+
+cyoa-choice: common6-cloud-canada
+	"cyoa-text.8868671571052426613" i18n.id! "The clouds look exactly like the country of Canada!" 0 i18n.strlit! i18n.id@ text!
+	($ "text-block.11397341798536839006" i18n.id! "NICE! " 0 i18n.strlit! rainbold .. Thegroup 0 i18n.arg! .. " is inspired by this unmistakable omen!" 1 i18n.strlit! $) i18n.fmt +crtext morale++ morale++all
+;
+
+cyoa-choice: common6-cloud-bazooka
+	"cyoa-text.15025226745868828045" i18n.id! "The cloud looks like an enormous bazooka, ready to blow up a Maximum Cheesed MegaHorde of zombies." 0 i18n.strlit! i18n.id@ text!
+	common6-cloud-go shooting++ 
+;
+
+cyoa-choice: common6-cloud-car
+	"cyoa-text.13244272675924840846" i18n.id! "The clouds look like a car that's exploding..." 0 i18n.strlit! i18n.id@ text!
+	common6-cloud-go mechanic++
+	"cyoa-text.16296652940393183843" i18n.id! "Thinking about it a little more, this is really kind of a downer." 0 i18n.strlit! i18n.id@ +crtext morale-- badfx
+;
+
+cyoa-choice: common6-cloud-fit
+	"cyoa-text.12906419991025656380" i18n.id! "The cloud looks like a big sweatband, like the sky is doing cardio, possibly jazzercising." 0 i18n.strlit! i18n.id@ text!
+	common6-cloud-go fitness++
+;
+
+cyoa-choice: common6-cloud-butt
+	($ "text-block.382199919923852860" i18n.id! "That cloud " 0 i18n.strlit! .. "JUST SO HAPPENS" 1 i18n.strlit! rbold .. " to look like a butt. Real mature." 2 i18n.strlit! $) i18n.fmt text!
+	morale++ goodfx
+	"cyoa-text.4537045077325147136" i18n.id! "REAL mature." 0 i18n.strlit! i18n.id@ rbold +crtext
+;
+
+cyoa-choice: common6-cloud-doom
+	"cyoa-text.847592606034400859" i18n.id! "The clouds look exactly like your impending failure on the Death Road. What a bummer." 0 i18n.strlit! i18n.id@ text!
+	morale-- badfx
+;
+
+cyoa-choice: common6-cloud-dad
+	($ "text-block.4205424132653022518" i18n.id! "That cloud looks exactly like " 0 i18n.strlit! .. cname 0 i18n.arg! .. "'s dad!" 1 i18n.strlit! .. " NICE!" 2 i18n.strlit! rainbold $) i18n.fmt text!
+	morale++ goodfx
+	($ "text-block.4458550228855601537" i18n.id! "NICE!" 0 i18n.strlit! rbold $) i18n.fmt +crtext ($ "text-block.18306509823630284758" i18n.id! "NICE!" 0 i18n.strlit! bbold $) i18n.fmt +crtext
+	morale++ goodfx
+	($ "text-block.7982994063669303644" i18n.id! "NICE!" 0 i18n.strlit! fbold $) i18n.fmt +crtext morale++
+	"cyoa-text.3380952884844025670" i18n.id! "Looks like it's your lucky day!" 0 i18n.strlit! i18n.id@ +crtext
+;
+
+cyoa-choice: common6-cloud-cloud
+	"cyoa-text.7344826642711429459" i18n.id! "The cloud looks like a cloud.
+	I'm disappointed that you picked this, by the way." 0 i18n.strlit! i18n.id@ text!
+	morale-- badfx
+;
+
+cyoa-choice: common6-cloud-bees
+	"cyoa-text.8169303988982651489" i18n.id! "The cloud looks an enormous swarm of bees.
+	It is, in fact, an enormous swarm of bees." 0 i18n.strlit! i18n.id@ text!
+	($ "text-block.12392033148465363448" i18n.id! "AAAAAAAAAAAAAAAAH!" 0 i18n.strlit! fbold $) i18n.fmt +crtext sting--all morale--all bitefx
+;
+
+cyoa-choice: common6-cloud-rain
+	"cyoa-text.15885392962931010451" i18n.id! "The cloud looks like it's going to rain.
+	And then it does." 0 i18n.strlit! i18n.id@ text!
+	morale-- badfx 0.4 1 frnd weather! -1 1 frnd wind_force!
+;
+
+cyoa-choice: common6-cloud-zombie
+	"cyoa-text.12198475679562547814" i18n.id! "The clouds look like an enormous swarm of zombies!
+	What a bad omen!" 0 i18n.strlit! i18n.id@ text! morale-- badfx
+	($ "text-block.6314471057280804737" i18n.id! "The thought of this makes " 0 i18n.strlit! .. cname 0 i18n.arg! .. " brace " 1 i18n.strlit! .. chim 1 i18n.arg! .. "self for the future." 2 i18n.strlit! $) i18n.fmt +crtext
+	cchar damage 0 > if ($ "text-block.15448412407814872336" i18n.id! cname 0 i18n.arg! .. " recovers some health!" 0 i18n.strlit! $) i18n.fmt +crtext health++ then
+	cmorale- if morale++ then
+;
+
+0 var 4-clouds-stack
+0 var clouds-pick-stack
+
+: cyoa-4-clouds
+	4-clouds-stack sizes for 4-clouds-stack drawcard next drop
+;
+
+deck-new
+	"choice.4562652602920517300" i18n.id! "Canada" 0 i18n.strlit! i18n.id@ choice-card: common6-cloud-canada
+	"choice.9162213388079408725" i18n.id! "A Giant Bazooka" 0 i18n.strlit! i18n.id@ choice-card: common6-cloud-bazooka
+	"choice.15343311290515001772" i18n.id! "Several Big Flexing Biceps" 0 i18n.strlit! i18n.id@ choice-card: common6-cloud-bicep
+	"choice.13852534654622139572" i18n.id! "An Exploding Car" 0 i18n.strlit! i18n.id@ choice-card: common6-cloud-car
+	"choice.913993250066384097" i18n.id! "A Sweatband" 0 i18n.strlit! i18n.id@ choice-card: common6-cloud-fit
+	"choice.1611633097327588762" i18n.id! "A Butt" 0 i18n.strlit! i18n.id@ choice-card: common6-cloud-butt
+	"choice.17886596654536046420" i18n.id! "Your Impending Doom" 0 i18n.strlit! i18n.id@ choice-card: common6-cloud-doom
+	"choice.8365640026153375814" i18n.id! "Your Dad" 0 i18n.strlit! i18n.id@ choice-card: common6-cloud-dad
+	"choice.14847705464777416226" i18n.id! "A Buzzing Swarm of Bees" 0 i18n.strlit! i18n.id@ choice-card: common6-cloud-bees
+	"choice.12023494892938131850" i18n.id! "A Cloud" 0 i18n.strlit! i18n.id@ choice-card: common6-cloud-cloud
+	"choice.15986551443029365278" i18n.id! "Rain" 0 i18n.strlit! i18n.id@ choice-card: common6-cloud-rain
+	"choice.11517100178469820503" i18n.id! "A Zombie Horde" 0 i18n.strlit! i18n.id@ choice-card: common6-cloud-zombie
+		value clouds-pick-stack-base
+		clouds-pick-stack-base shuffles to clouds-pick-stack
+
+: draw-4-clouds 3 stack sizes for // was originally 4, hence the name
+		clouds-pick-stack depths 0= if clouds-pick-stack-base shuffles to clouds-pick-stack then
+		pops nip shove
+	next
+	to 4-clouds-stack
+;
+
+: pick-4-clouds
+	draw-4-clouds
+	cyoa-4-clouds
+;
+
+cyoa: common6-cloud
+
+	"cyoa-title.11670556164026303102" i18n.id! "Cloud Watching" 0 i18n.strlit! i18n.id@ cyoa-title! someicon
+	($ "text-block.13777293483138319886" i18n.id! "When traveling down a peaceful yet boring stretch of road, " 0 i18n.strlit! .. cname 0 i18n.arg! .. " sees a weird cloud!
+	The cloud looks just like:" 1 i18n.strlit! $) i18n.fmt text!
+		pick-4-clouds
+
+;
+
+// Working Computer
+
+cyoa-choice: common6-computer-internet
+	($ "text-block.12640250623474863215" i18n.id! "The computer makes strange, piercing noises and distorted chirps. What the heck is going on?" 0 i18n.strlit! $) i18n.fmt text!
+	mechanicest choosechar cicon
+	cmechanic+ if
+		($ "text-block.7379600047069511087" i18n.id! cname 0 i18n.arg! .. " expertly gets the computer to work. It was the hardest thing " 0 i18n.strlit! .. che 1 i18n.arg! .. " has ever done." 1 i18n.strlit! $) i18n.fmt +crtext mechanicREV mechanic++ mechanicREV morale++
+		"cyoa-text.7497291973411600718" i18n.id! "The internet seems to be down, though. How come???" 0 i18n.strlit! i18n.id@ +crtext cchar morale--all-except goodfx
+	else
+		($ "text-block.10358873964755933485" i18n.id! cname 0 i18n.arg! .. " fiddles with the ancient computer. It is a complete and utter mystery. " 0 i18n.strlit! .. cname 1 i18n.arg! .. " starts to make headway into understanding very old computers and, somehow, car repair." 1 i18n.strlit! $) i18n.fmt +crtext mechanic++
+		"cyoa-text.12773898443954672915" i18n.id! "Then the power shuts off." 0 i18n.strlit! i18n.id@ +crtext morale--all
+	then badfx
+;
+
+cyoa-choice: common6-computer-qbasic
+	($ "text-block.13245590180012862340" i18n.id! Thegroup 0 i18n.arg! .. " plays a game about gorillas throwing bananas at each other. It is incredible. The power eventually runs out, but until then, the experience is magical." 0 i18n.strlit! $) i18n.fmt text! morale++all goodfx
+;
+
+cyoa-choice: common6-computer-gas
+	($ "text-block.13695993171282384244" i18n.id! Thegroup 0 i18n.arg! .. " siphons the gas out of the house's generator. There's a good amount left.
+	The power shuts down, along with the chance to go on the internet." 0 i18n.strlit! $) i18n.fmt text! 25 40 rnd trunk-gas+ badfx morale--all
+;
+
+cyoa: common6-computer
+	"cyoa-title.10598151168279461931" i18n.id! "Last Computer, Last Chance for Internet" 0 i18n.strlit! i18n.id@ cyoa-title! someicon
+	($ "text-block.12474312028290980654" i18n.id! "In a house with a generator attached, " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " stumbles onto a working computer. It's one of the older style ones, when the monitors were built like an enormous brick with glass on the front.
+	" 1 i18n.strlit! .. Thegroup 1 i18n.arg! .. " salivates. Finally, " 2 i18n.strlit! .. "FINALLY" 3 i18n.strlit! rbold .. ", a chance to watch Youtube videos!" 4 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.5819020857868001826" i18n.id! "Try to get on the internet" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common6-computer-internet
+		choice( "choice-block.15339271445657835087" i18n.id! "Play QBasic games instead" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common6-computer-qbasic
+		choice( "choice-block.14035811029871717191" i18n.id! "Siphon the generator" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common6-computer-gas
+;
+
+// Other party's car
+
+0 stack
+	"shove.2204730517897762424" i18n.id! "Why the HECK are skeletons driving a car??" 0 i18n.strlit! i18n.id@ shove
+	"shove.18013091444162651197" i18n.id! "Looks like these nerds got trapped in the BONE ZONE!" 0 i18n.strlit! i18n.id@ shove
+	"shove.13897850724684473258" i18n.id! "Hoisted... by their own peatarts...." 0 i18n.strlit! i18n.id@ shove
+	"shove.16255364397609122448" i18n.id! "Looks like someone got OWNED." 0 i18n.strlit! i18n.id@ shove
+	"shove.558450336354812846" i18n.id! "Whatever! Better them than me!" 0 i18n.strlit! i18n.id@ shove
+	"shove.18357384308051294987" i18n.id! "Looks like we're FINALLY getting an answer to the BIG QUESTIONS!" 0 i18n.strlit! i18n.id@ shove
+	"shove.11889885818706975103" i18n.id! "It's the circle of life and death... on the road of death....." 0 i18n.strlit! i18n.id@ shove
+	"shove.7395924315166631954" i18n.id! "If only these dinguses had a sweet belt buckle like me, they wouldn't have turned into skeletons!" 0 i18n.strlit! i18n.id@ shove
+	"shove.7849344743395475593" i18n.id! "They probably were jerks or something, I don't know." 0 i18n.strlit! i18n.id@ shove
+	"shove.17613026810852885817" i18n.id! "I wonder if things would be better or worse if it was a skeleton apocalypse instead." 0 i18n.strlit! i18n.id@ shove
+	"shove.16685704340579277627" i18n.id! "I wonder why we don't just try to eat the bones? It would help with food supplies." 0 i18n.strlit! i18n.id@ shove
+	"shove.17596700851108273848" i18n.id! "When you think about it, skeletons really are a 'social construct'..." 0 i18n.strlit! i18n.id@ shove
+	"shove.17324533963306244345" i18n.id! "NOW things are starting to get spicy!" 0 i18n.strlit! i18n.id@ shove
+value common6-othercar-line-base
+common6-othercar-line-base shuffles var common6-othercar-line
+
+: common6-othercar-say
+	common6-othercar-line depths 0= if common6-othercar-line-base shuffles to common6-othercar-line then pops nip
+;
+
+cyoa-choice: common6-othercar-lwit
+	($ common6-othercar-say bbold $) text!
+	solo if 
+		($ "text-block.2978560138731743908" i18n.id! "Someone had to say this, and that someone was ME" 0 i18n.strlit! bbold .. ", says " 1 i18n.strlit! .. cname 0 i18n.arg! .. " to no one in particular, unless " 2 i18n.strlit! .. che 1 i18n.arg! .. " was talking to the skeletons." 3 i18n.strlit! $) i18n.fmt +crtext
+	else 
+		($ "text-block.14695965650578026081" i18n.id! "Everyone quietly contemplates " 0 i18n.strlit! .. cname 0 i18n.arg! .. "'s philosophical insight." 1 i18n.strlit! $) i18n.fmt +crtext
+	then morale++ goodfx
+;
+
+: common6-othercar-witspeech args( @ )
+	<- @ .cmorale+ if
+		<- @ .morale--
+	else
+		<- @ .cmorale- if
+			<- @ .morale++
+		else
+			($ "text-block.11607360312058168164" i18n.id! <- @ .colourname 0 i18n.arg! .. " has mixed feelings about the speech." 0 i18n.strlit! $) i18n.fmt +crtext 
+		then
+	then
+;
+
+cyoa-choice: common6-othercar-hwit
+	($ "text-block.10639680402709620092" i18n.id! cname 0 i18n.arg! .. " gives an inspirational and contemplative speech about how we all have skeletons inside of us, and how ignoring these " 0 i18n.strlit! .. "inner skeletons" 1 i18n.strlit! bbold .. " is what makes life precious." 2 i18n.strlit! $) i18n.fmt text!
+	solo if
+		($ "text-block.7570940693242722054" i18n.id! "Man, I really nailed this speech" 0 i18n.strlit! bbold .. ", says " 1 i18n.strlit! .. cname 0 i18n.arg! .. " to an audience of absolutely no one." 2 i18n.strlit! $) i18n.fmt +crtext morale++ goodfx
+	else
+		"cyoa-text.15993981583391920650" i18n.id! "This is uplifting and confusing/depressing at the same time." 0 i18n.strlit! i18n.id@ +crtext ' common6-othercar-witspeech foreach-team-char	
+	then
+	
+	
+	// inspirational speech that gives morale if low, but reduces it if high
+;
+
+cyoa-choice: common6-othercar-repair
+	($ "text-block.15033084709539990603" i18n.id! cname 0 i18n.arg! .. " retrieves parts and scrap to use on the car. " 0 i18n.strlit! $) i18n.fmt text!
+	cchar .mechanical low if
+		($ "text-block.6707162041036906643" i18n.id! cHe 0 i18n.arg! .. " is terrible at this, and manages to bust up " 0 i18n.strlit! .. chis 1 i18n.arg! .. " hands!" 1 i18n.strlit! $) i18n.fmt +text morale-- strength-- bitefx
+	then 
+	mechanic-weldup +crtext
+	car-chassis car-max-chassis = if
+		"The car looks undamaged!" 
+	else
+		car-chassis 3 < if
+			"The car still looks all busted up."
+		else
+			"The car looks all beat-up, but still sturdy."
+		then
+	then
+	car-tuneup
+	+text mechanicREV mechanic-diff -2 > if mechanic++ then +cr mechanic-day?
+;
+
+cyoa-choice: common6-othercar-loot
+	($ "text-block.10632712830961435956" i18n.id! Thegroup 0 i18n.arg! .. " takes what supplies " 0 i18n.strlit! .. gthey 1 i18n.arg! .. " can find from the car." 1 i18n.strlit! $) i18n.fmt text! ammosearch1 homesearch1
+	"cyoa-text.1833255123782073232" i18n.id! "The trunk is COMPLETELY stuffed with rolls of toilet paper! Unfortunately, it's all rotten and full of bugs. What a letdown." 0 i18n.strlit! i18n.id@ +crtext morale2-all badfx
+;
+
+cyoa: common6-othercar
+	"cyoa-title.11518213725425705668" i18n.id! "Death Car to Right Here" 0 i18n.strlit! i18n.id@ cyoa-title! someicon
+	($ "text-block.3749553425146843298" i18n.id! Thegroup 0 i18n.arg! .. " runs into another car, much like " 0 i18n.strlit! .. ghis 1 i18n.arg! .. " car. It's rotting, nearly totaled, and it is full of " 1 i18n.strlit! .. "SKELETONS" 2 i18n.strlit! rbold .. " and probably a bunch of bugs and other gross things.
+	Yet another sign that many attempt the Death Road to Canada, and not very many make it." 3 i18n.strlit! $) i18n.fmt text!
+		dumbest-pass if dumbest charchoice( "choice-block.15164032696160716533" i18n.id! ": Be philosophical" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common6-othercar-lwit then
+		smartest-pass if smartest charchoice( "choice-block.15164032696160716533" i18n.id! ": Be philosophical" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common6-othercar-hwit then
+		mechanicest charchoice( "choice-block.12010902142668694160" i18n.id! ": Dismantle car for parts" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common6-othercar-repair
+		choice( "choice-block.3809607939470587242" i18n.id! "Search car for loot" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common6-othercar-loot
+		choice( "choice-block.15114717562296152660" i18n.id! "Leave car alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+// Special Burger (Rare)
+
+0 value burgtype
+0 3 rnd to burgtype
+
+cyoa-choice: common6-burg-pick
+	($ "text-block.5383191198194682944" i18n.id! cname 0 i18n.arg! .. " devours that burg! " 0 i18n.strlit! .. "IT WAS A CRITICAL HIT!!!" 1 i18n.strlit! fbold $) i18n.fmt text! goodfx
+	"cyoa-text.11705105512099653550" i18n.id! "THE " 0 i18n.strlit! i18n.id@ bbold +crtext burgtype case
+		0 of "XTRA SPICY WONKOR" endof
+		1 of "WONKOR MAXIMUM" endof
+		2 of "GREASED WONKOR SLIDER" endof
+		3 of "MIRACLE WONKOR" endof
+	endcase bbold +text "cyoa-text-append.11238689414941588813" i18n.id! " CONFERS ITS BLESSING" 0 i18n.strlit! i18n.id@ bbold +text
+	burgtype case
+		0 of cchar isfireproof? if 
+			"cyoa-text.1752727890593316163" i18n.id! "HOT ENOUGH FOR YA? SPICE ENDORPHIN RUSH!" 0 i18n.strlit! i18n.id@ fbold +crtext
+			strength++ vitality++ fitness++		
+		else 
+			cchar statmod{ .fireproof }
+			sting2-
+			"cyoa-text.17992916875142501300" i18n.id! "NOW THINGS ARE STARTING TO GET SPICY!" 0 i18n.strlit! i18n.id@ fbold +crtext
+			"cyoa-text.17207016839718003311" i18n.id! "HEAT IMMUNITY GRANTED!" 0 i18n.strlit! i18n.id@ rbold +crtext
+			0.4 cchar .tint.skin.g!
+			0.4 cchar .tint.skin.b!
+		then endof
+		1 of strength++ vitality++ 1.2 cchar .scale.body.y! 1.3 cchar .scale.body.x! endof
+		2 of fitness++ dexterity++ 2 cchar .tint.skin.r! endof
+		3 of vitality++ vitality++ cchar .fullheal 2 cchar .tint.skin.b! endof
+	endcase morale4+
+	"cyoa-text.6825934264529155548" i18n.id! "Could this be a gift from the Gods of Burgs?" 0 i18n.strlit! i18n.id@ +crtext
+;
+
+// XTRA SPICY WONKOR - fireproof sting-- morale2+
+
+cyoa: common6-burg-rare
+	"cyoa-title.13285652894688562265" i18n.id! "Extra Deluxe Ultima Wonkor Burger" 0 i18n.strlit! i18n.id@ cyoa-title! someicon
+	($ "text-block.11923177804997274606" i18n.id! Thegroup 0 i18n.arg! .. " takes shelter in a Wonkor Burger, which was a chain of burg" 0 i18n.strlit! .. "*" 1 i18n.strlit! rbold .. " restaurants before the apocalypse. Unfortunately, they served real food, so it should all be spoiled by now.
+	To " 2 i18n.strlit! .. ghis 1 i18n.arg! .. " great surprise, there's an untouched and still hot Wonkor Burger right on a table. " 3 i18n.strlit! $) i18n.fmt text!
+	burgtype case
+		0 of "It is the XTRA SPICY WONKOR, world famous as a burg of pain, but also... hope?" endof
+		1 of "It is known as the WONKOR MAXIMUM, a gigantic limited edition burg of power." endof
+		2 of "It is the GREASED WONKOR SLIDER, a tricky burg that might slip out of your hands." endof
+		3 of "It is the MIRACLE WONKOR, designed as the perfect burg for both health and taste." endof
+	endcase bbold +text 
+	solo not if "cyoa-text-append.3673951751896635159" i18n.id! " Who will eat this burg?" 0 i18n.strlit! i18n.id@ +text then
+	
+	($ "text-block.12051505153941750032" i18n.id! "*Translator's note: 'Burg' means 'burger'." 0 i18n.strlit! rbold $) i18n.fmt +crtext
+		solo if
+			cchar charchoice( "choice-block.14899213414455783813" i18n.id! ": Eat that Burg" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common6-burg-pick
+			choice( "choice-block.2255716696916258242" i18n.id! "Foolishly Abandon Burg" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: badfx
+		else ' common6-burg-pick cyoa-team-choice then
+;
+
+// Coal Walking corporate retreat picnic (Rare)
+
+cyoa-choice: common6-coal-pick
+	cchar isfireproof? if
+		($ "text-block.10568048019564790350" i18n.id! cname 0 i18n.arg! .. " feels nothing from the burning coals, except for a faint sense of superiority." 0 i18n.strlit! $) i18n.fmt text! goodfx morale2+
+		notsolo if ($ "text-block.14071688058358428037" i18n.id! Everyone 0 i18n.arg! .. " feels vaguely disappointed by this, somehow." 0 i18n.strlit! $) i18n.fmt +crtext then
+	then;
+	($ "text-block.9393662681373419229" i18n.id! cname 0 i18n.arg! .. " nearly instantly trips and hits the burning coals face-first." 0 i18n.strlit! $) i18n.fmt text! bitefx sting--
+	($ "text-block.14952690379691111238" i18n.id! "This experience toughens up " 0 i18n.strlit! .. chis 0 i18n.arg! .. " skin! And also humiliates " 1 i18n.strlit! .. chim 1 i18n.arg! .. "!" 2 i18n.strlit! $) i18n.fmt +crtext vitality++ morale--
+	notsolo if ($ "text-block.6652441282153124546" i18n.id! Everyone 0 i18n.arg! .. " has a good laugh." 0 i18n.strlit! $) i18n.fmt +crtext cchar morale++all-except 
+	else
+		"cyoa-text.4591691272775905290" i18n.id! "Well, at least no one saw it." 0 i18n.strlit! i18n.id@ +crtext morale++
+	then goodfx
+;
+
+cyoa-choice: common6-coal-pick4
+	"cyoa-text.10074953733387481247" i18n.id! "Who gets to walk on the coals?" 0 i18n.strlit! i18n.id@ text!
+	' common6-coal-pick cyoa-team-choice
+;
+
+cyoa: common6-coal-rare
+	"cyoa-title.13122087238300060934" i18n.id! "Trust Building Exercise" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.3292844258271173558" i18n.id! Thegroup 0 i18n.arg! .. " finds a picnic site with tables laid out. There's a lot of food lying around, a portion of which is still good." 0 i18n.strlit! $) i18n.fmt text! 7 10 rnd trunk-food+
+	"cyoa-text.6595843092103758408" i18n.id! "This was a company retreat, with coals set up for people to walk on to build morale and trust with each other or some such nonsense. They could still be lit up." 0 i18n.strlit! i18n.id@ +crtext
+		choice( "choice-block.10575670131652947059" i18n.id! "Just leave this place" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		solo if
+			soloer charchoice( "choice-block.8217367549130488502" i18n.id! ": Walk on burning coals" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common6-coal-pick
+		then;
+		"cyoa-text-append.5160875665976230062" i18n.id! " Who should walk on burning coals?" 0 i18n.strlit! i18n.id@ +text
+	team-count 3 > if
+		' common6-coal-pick 2 #cyoa-team-choice
+		choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: common6-coal-pick4
+	else
+		' common6-coal-pick 3 #cyoa-team-choice
+	then		
+;
+
+} }
+
+// Blank
+(*
+cyoa-choice: common6--
+
+;
+
+cyoa: common6-
+	"cyoa-title.7610740842974171016" i18n.id! " " 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.15801628374258362215" i18n.id! " " 0 i18n.strlit! $) i18n.fmt text!
+		choice( "choice-block.210545438009727287" i18n.id! " " 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.210545438009727287" i18n.id! " " 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+*)

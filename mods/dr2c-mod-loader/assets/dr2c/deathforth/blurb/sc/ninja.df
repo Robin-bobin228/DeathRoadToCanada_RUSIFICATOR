@@ -1,0 +1,60 @@
+	: NINJA-oneline1 "colon-def.14133705483469957726" i18n.id! "If only our foe wasn't so easy to cut in half." 0 i18n.strlit! ;
+	: NINJA-oneline2 "colon-def.16707372295429737293" i18n.id! "It's not the blade, it's the person who wields it." 0 i18n.strlit! ;
+	: NINJA-oneline3 "colon-def.13622073588336773183" i18n.id! "Hmmm......." 0 i18n.strlit! ;
+
+	deck-new
+		card: NINJA-oneline1
+		card: NINJA-oneline2
+		card: NINJA-oneline3
+	constant NINJA-ONELINERS
+	NINJA-ONELINERS var ninja-oneliners
+	NINJA-ONELINERS shuffles to ninja-oneliners
+
+	: NINJA-emote1 "colon-def.12811742198739563979" i18n.id! " swings her blade out the window and beheads a zombie." 0 i18n.strlit! ;
+	: NINJA-emote2 "colon-def.7100511086752772037" i18n.id! " unsheathes her blade slightly, then clicks it back in softly." 0 i18n.strlit! ;
+	: NINJA-emote3 "colon-def.12935698601476696740" i18n.id! " silently rewraps her fancy headband." 0 i18n.strlit! ;
+	: NINJA-emote4 "colon-def.10539532866050856747" i18n.id! " gets her headband stuck in the seat." 0 i18n.strlit! ;
+	: NINJA-emote5 "colon-def.13001555216063771877" i18n.id! " clucks her tongue to herself." 0 i18n.strlit! ;
+	: NINJA-emote6 "colon-def.16238287942424790802" i18n.id! " stares off into the distant horizon." 0 i18n.strlit! ;
+	: NINJA-emote7 "colon-def.12789184604302710179" i18n.id! " unbuckles and buckles her seatbelt without a sound." 0 i18n.strlit! ;
+	: NINJA-emote8 "colon-def.13589737758137030394" i18n.id! " sits silently." 0 i18n.strlit! ;
+	: NINJA-emote9 "colon-def.16962174896957037787" i18n.id! " refuses to sing during sing-along." 0 i18n.strlit! ;
+	: NINJA-emote10 "colon-def.7504528758436991161" i18n.id! " silently sharpens her sword." 0 i18n.strlit! ;
+
+	deck-new
+		card: NINJA-emote1
+		card: NINJA-emote2
+		card: NINJA-emote3
+		card: NINJA-emote4
+		card: NINJA-emote5
+		card: NINJA-emote6
+		card: NINJA-emote7
+		card: NINJA-emote8
+		card: NINJA-emote9
+		card: NINJA-emote10
+	constant NINJA-EMOTES
+	NINJA-EMOTES var ninja-emotes
+	NINJA-EMOTES shuffles to ninja-emotes	
+	
+: ninja-oneliner
+	ninja-oneliners depths 0= if NINJA-ONELINERS shuffles to ninja-oneliners then
+	blurbslot 0= if
+		drawcard blurbsay
+	then
+;
+
+: ninja-emote
+	ninja-emotes depths 0= if NINJA-EMOTES shuffles to ninja-emotes then
+	blurbslot 0= if
+		qmsg ($ me .name@ .. ninja-emotes drawcard $) txt
+	then
+;
+
+	deck-new
+	6 cards: ...say
+	10 cards: ninja-emote
+	3 cards: ninja-oneliner
+
+	constant BLURB-NINJA-DECK
+	BLURB-NINJA-DECK var blurb-ninja-deck
+	BLURB-NINJA-DECK shuffles to blurb-ninja-deck

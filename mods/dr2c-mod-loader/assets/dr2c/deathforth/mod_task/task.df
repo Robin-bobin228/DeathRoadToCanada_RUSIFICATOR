@@ -1,0 +1,26 @@
+uses mod_task/task_base.df
+
+
+
+// Example
+
+
+// task-effect: ;
+// task-title: 
+// task-desc: 
+
+// [context-word]
+// task-title-set
+// task-desc-set
+
+
+0 value food-need
+task-effect: need-food locals( diff )
+    "Need food" [context-word] task-title-set
+    1 9 rnd -> diff
+    <- diff ' food-need +!
+    ($ "I need " .. <- diff .. " food" $) [context-word] task-desc-set
+;
+
+task-title: Food
+task-desc: I need food

@@ -1,0 +1,417 @@
+
+cyoa{ road{
+
+// Fire escape
+
+cyoa-choice: camp3-fire-paranoid
+	($ "text-block.15376854267092798321" i18n.id! cname 0 i18n.arg! .. " ALWAYS has a fire safety plan prepared. It doesn't matter where " 0 i18n.strlit! .. che 1 i18n.arg! .. " is, " 1 i18n.strlit! .. cname 2 i18n.arg! .. " constantly thinks up new fire safety plans.
+	All supplies were saved! " 2 i18n.strlit! $) i18n.fmt text! notsolo if "cyoa-text-append.17127325779762893558" i18n.id! "No one was injured." 0 i18n.strlit! i18n.id@ +text then goodfx morale++ witsattREV
+	+cr fullcamp
+;
+
+: isfireproof? statmod{ .fireproof? }
+	// old way - .trait@ "Fireproof" $= 
+;
+
+cyoa-choice: camp3-fire-pick
+	cchar isfireproof? if
+		($ "text-block.12181429470852161657" i18n.id! cname 0 i18n.arg! .. " is completely fireproof.
+		 " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " saves the supplies at a leisurely pace. No hurry!" 1 i18n.strlit! $) i18n.fmt text!
+		 notsolo if ($ "text-block.7929647093995356447" i18n.id! Theothers 0 i18n.arg! .. " escape" 0 i18n.strlit! .. g2s 1 i18n.arg! .. ", no one is harmed." 1 i18n.strlit! $) i18n.fmt +crtext then
+		 +cr fullcamp
+	then;
+	
+	($ "text-block.2968282495193441566" i18n.id! cname 0 i18n.arg! .. " tries to keep calm and observant." 0 i18n.strlit! $) i18n.fmt text!
+			
+	ctemper- if
+		($ "text-block.1824763007674592819" i18n.id! cHe 0 i18n.arg! .. " can't keep calm at all! " 0 i18n.strlit! .. Thegroup 1 i18n.arg! .. " panics!" 1 i18n.strlit! $) i18n.fmt +crtext badfx morale2-all
+	else
+		temper+roll if
+			($ "text-block.8171529207993205163" i18n.id! cHe 0 i18n.arg! .. " keeps very calm!" 0 i18n.strlit! $) i18n.fmt +crtext goodfx
+		else
+			($ "text-block.15182850031509228911" i18n.id! cHe 0 i18n.arg! .. " panics, and this wastes precious time" 0 i18n.strlit! $) i18n.fmt +crtext morale--all badfx
+		then temperREV
+	then
+	
+	wits+roll if
+		($ "text-block.5302522736838011359" i18n.id! cHe 0 i18n.arg! .. " plans a fast way out. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " leave" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " unhurt!" 2 i18n.strlit! $) i18n.fmt +crtext
+	else
+		($ "text-block.11732387718766371173" i18n.id! cHe 0 i18n.arg! .. " goes the wrong way. " 0 i18n.strlit! .. Thegroup 1 i18n.arg! .. " gets burned!" 1 i18n.strlit! $) i18n.fmt +crtext ouch--all bitefx
+	then witsREV
+	
+	choosehuman alive? if
+		($ "text-block.17475644819681466459" i18n.id! Thegroup 0 i18n.arg! .. " gets away! " 0 i18n.strlit! $) i18n.fmt +crtext fullcamp
+	then 
+;
+
+cyoa-bridge: camp3-fire-choose
+	solo if
+		soloer choosechar camp3-fire-pick
+	then;
+		picon
+		"cyoa-text.1863462831393147088" i18n.id! "Who plans and leads the escape?" 0 i18n.strlit! i18n.id@ text!
+		' camp3-fire-pick cyoa-team-choice
+;
+
+cyoa-choice: camp3-fire-ditch
+	($ "text-block.13939715830770325673" i18n.id! Thegroup 0 i18n.arg! .. " runs out of that situation. Unfortunately, a lot of supplies got left behind that weren't in the car." 0 i18n.strlit! $) i18n.fmt text! bandit-ammomed2 bandit-food2 badfx +cr fullcamp
+;
+
+cyoa: camp3-fire
+	image-dog-on-fire
+	"cyoa-title.9472798238828804939" i18n.id! "Fire!" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.6357297721864098399" i18n.id! Thegroup 0 i18n.arg! .. " goes against " 0 i18n.strlit! .. ghis 1 i18n.arg! .. " judgement and camps in a city apartment, because there's no zombies around." 1 i18n.strlit! $) i18n.fmt text!
+	($ "text-block.7750586629471175973" i18n.id! "When " 0 i18n.strlit! .. gthey 0 i18n.arg! .. " wake" 1 i18n.strlit! .. g1s 1 i18n.arg! .. " up, the building is on fire. " 2 i18n.strlit! $) i18n.fmt +crtext 1 600 tone
+		most-paranoid if
+			charchoice( "choice-block.18302383764757478257" i18n.id! " is cool about fire safety" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-fire-paranoid
+		else
+			choice( "choice-block.1353174548541520511" i18n.id! "Plan out escape" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-fire-choose
+		then
+		choice( "choice-block.17748007485473740554" i18n.id! "Run out NOW" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-fire-ditch
+;
+
+// Grocery store trust exercise
+
+cyoa-choice: camp3-grocery-pick
+	($ "text-block.9759388904675283455" i18n.id! Theothers 0 i18n.arg! .. " stand" 0 i18n.strlit! .. g2s 1 i18n.arg! .. " guard outside for the looters as " 1 i18n.strlit! .. cname 2 i18n.arg! .. " searches the grocery store." 2 i18n.strlit! $) i18n.fmt text!
+	cloyalty- if cchar to bully
+		cchar .morale 3 < if 
+			($ "text-block.16141568564962320656" i18n.id! cname 0 i18n.arg! .. " grabs the food in there and then sneaks away, never to return. What a weasel!" 0 i18n.strlit! $) i18n.fmt +crtext
+			loyaltyREV decruit-bad
+		else
+			($ "text-block.4010129483604365401" i18n.id! cname 0 i18n.arg! .. " says there wasn't any food in there." 0 i18n.strlit! $) i18n.fmt +crtext cchar morale--all-except badfx
+			most-paranoid if choosechar
+				cloyalty- not if
+				($ "text-block.15947889891590540821" i18n.id! cname 0 i18n.arg! .. " suspects that this is a lie! " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " starts keeping an eye on " 1 i18n.strlit! .. bname 2 i18n.arg! .. "." 2 i18n.strlit! $) i18n.fmt +crtext bully .loyaltyREV
+				then
+			then
+		then +cr fullcamp
+	then;
+	($ "text-block.18180406492419554624" i18n.id! cname 0 i18n.arg! .. " brings back some food!" 0 i18n.strlit! $) i18n.fmt +crtext
+	morale++ cloyalty+ if 6 9 else 50 %chance if 3 6 else 2 9 then then trunk-food+ goodfx +cr fullcamp
+;
+
+cyoa-choice: camp3-grocery-solo
+	someicon
+	($ "text-block.16478422087241401772" i18n.id! cname 0 i18n.arg! .. " grabs some cans of food that were on the shelves, avoiding a sparse amount of zombies. Another group of looters come in.
+	The looters start shooting! They really want those cans of food!
+	" 0 i18n.strlit! .. cname 1 i18n.arg! .. " runs back to the camp for a fight. They never follow, but " 1 i18n.strlit! .. cname 2 i18n.arg! .. " stays up the whole night." 2 i18n.strlit! $) i18n.fmt text! 3 4 rnd trunk-food+ badfx +cr tiredcamp
+;
+
+cyoa-choice: camp3-grocery-no
+	($ "text-block.14556095565799732797" i18n.id! Thegroup 0 i18n.arg! .. " wisely chooses to not get into a big fight about some cans of food. There will be other grocery stores, with less humans to worry about." 0 i18n.strlit! $) i18n.fmt text! +cr fullcamp
+;
+
+cyoa-bridge: camp3-grocery-pick4
+	someicon
+	"cyoa-text.18252694406117940199" i18n.id! "Who should loot the grocery store?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' camp3-grocery-pick cyoa-team-choice
+;
+
+cyoa: camp3-grocery
+	image-mob-at-store
+	($ "text-block.17797948650634158722" i18n.id! Thegroup 0 i18n.arg! .. " sets up camp outside a grocery store. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " notice" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " another group has been following " 2 i18n.strlit! .. ghim 3 i18n.arg! .. " and will probably attempt to loot the place." 3 i18n.strlit! $) i18n.fmt cyoa-text!
+		solo if
+			"cyoa-title.15696069133795991933" i18n.id! "Parking Lot Camping" 0 i18n.strlit! i18n.id@ cyoa-title!
+			choice( "choice-block.9072366753518993845" i18n.id! "Try to loot the grocery store" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-grocery-solo
+		else
+			"cyoa-title.9202445753895062834" i18n.id! "Grocery Trust Exercise" 0 i18n.strlit! i18n.id@ cyoa-title!
+			($ "text-block.7606364015320402557" i18n.id! "Send one person in to loot?" 0 i18n.strlit! $) i18n.fmt +crtext
+			// The other" .. g3s .. " will stand guard."
+			team-count 3 > if
+				' camp3-grocery-pick 2 #cyoa-team-choice
+				choice( "choice-block.10787598045774167586" i18n.id! "Pick someone else" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-grocery-pick4
+			else
+				' camp3-grocery-pick 3 #cyoa-team-choice
+			then
+		then
+		choice( "choice-block.5433875458727775048" i18n.id! "Let them have it, avoid trouble" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-grocery-no
+;
+
+// Sharing camp with other survivor group
+
+cyoa-choice: camp3-crowd-paranoid
+	($ "text-block.2376617234159174632" i18n.id! cname 0 i18n.arg! .. " does not trust anyone in the camp. " 0 i18n.strlit! .. cHe 1 i18n.arg! .. " stays up all night, watching for any signs of trouble. Nothing happens, and " 1 i18n.strlit! .. che 2 i18n.arg! .. " is exhausted in the morning." 2 i18n.strlit! $) i18n.fmt cyoa-text! +cr chowtime sleep-except witsattREV
+;
+
+cyoa-choice: camp3-crowd-rob
+	($ "text-block.13475684336223375712" i18n.id! cname 0 i18n.arg! .. " has an easy time robbing the peaceful camp. " 0 i18n.strlit! .. Thegroup 1 i18n.arg! .. " quickly steals food and then speeds off. " 1 i18n.strlit! .. gThey 2 i18n.arg! .. " drive" 2 i18n.strlit! .. g1s 3 i18n.arg! .. " through the night and " 3 i18n.strlit! .. gare 4 i18n.arg! .. " tired the next day." 4 i18n.strlit! $) i18n.fmt cyoa-text!
+	8 15 rnd trunk-food+
+	aholeREV
+	// notsolo if ($ "text-block.10810798326829308377" i18n.id! Theothersare 0 i18n.arg! .. " dragged into it." 0 i18n.strlit! $) i18n.fmt +crtext then
+	rob-guilt +cr tiredcamp
+;
+
+cyoa-choice: camp3-crowd-coolit
+	cpet? if
+		($ "text-block.12966758308291814907" i18n.id! cname 0 i18n.arg! .. " goes to the middle of the crowded camp and starts " 0 i18n.strlit! .. "FARTING UP A STORM." 1 i18n.strlit! rbold $) i18n.fmt
+	else
+		($ "text-block.11691237409628582789" i18n.id! cname 0 i18n.arg! .. " stands on a little box and tells the entire camp to " 0 i18n.strlit! .. "COOL IT." 1 i18n.strlit! pbold $) i18n.fmt
+	then text!
+	cool-it-7 if
+		"cyoa-text.11549307343153660622" i18n.id! "The other groups in the camp take this as a sign that they should RELAX and CUT LOOSE more and they hold a big feast!" 0 i18n.strlit! i18n.id@ +crtext
+		cooled-it goodfx sleep 15 trunk-food+ morale3+all
+	else cool-it++
+		($ "text-block.1962906399330091077" i18n.id! "Everyone in the camp almost immediately turns on " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. ". " 1 i18n.strlit! .. gTheyare 1 i18n.arg! .. " ejected, and make" 2 i18n.strlit! .. g1s 2 i18n.arg! .. " camp in a much less comfortable spot." 3 i18n.strlit! $) i18n.fmt +crtext
+		morale--all +cr fullcamp
+	then witsattREV 	
+;
+
+cyoa-choice: camp3-crowd-camp
+	($ "text-block.9589817691765169114" i18n.id! Thegroup 0 i18n.arg! .. " takes a risk and goes to sleep in the crowded camp." 0 i18n.strlit! $) i18n.fmt cyoa-text!
+	60 %chance if "cyoa-text.12484562986767478139" i18n.id! "Nothing unusual happens." 0 i18n.strlit! i18n.id@ +crtext
+	else
+		50 %chance if
+			"cyoa-text.16366065739272304980" i18n.id! "One of the other groups learns about the trip to Canada. They give some supplies, because they say you'll need it more than they will." 0 i18n.strlit! i18n.id@ +crtext ammosearch1 5 8 rnd trunk-food+ 2 6 rnd trunk-medical+ morale++all
+		else
+			50 %chance if
+				someicon
+				($ "text-block.320567990889485407" i18n.id! "Someone, and we'll never know who, did the hand in warm water prank to " 0 i18n.strlit! .. cname 0 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt +crtext badfx morale2-
+			else
+				"cyoa-text.9300076331011555257" i18n.id! "In the morning, the other groups are gone and supplies are missing!" 0 i18n.strlit! i18n.id@ +crtext badfx bandit-ammomed2
+			then
+		then
+	then +cr fullcamp
+;
+
+cyoa-choice: camp3-crowd-tired
+	($ "text-block.5679765018873100361" i18n.id! Thegroup 0 i18n.arg! .. " can't bring themselves to trust this many strangers. " 0 i18n.strlit! .. gThey 1 i18n.arg! .. " decide" 1 i18n.strlit! .. g1s 2 i18n.arg! .. " it's safer to drive away as soon as " 2 i18n.strlit! .. gthey 3 i18n.arg! .. " can." 3 i18n.strlit! $) i18n.fmt cyoa-text! +cr tiredcamp
+;
+
+cyoa: camp3-crowd
+	image-wandering-off
+	"cyoa-title.7671613602421246642" i18n.id! "Crowded Campsite" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.17730159702770656088" i18n.id! Thegroup 0 i18n.arg! .. " finds a large campsite that is occupied by a few carloads of other survivors. Camping with strangers is risky, but there's nowhere else to go.
+	None are heading to Canada." 0 i18n.strlit! $) i18n.fmt cyoa-text! basic-tone
+		choice( "choice-block.2521773118696129344" i18n.id! "Camp with them" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-crowd-camp
+		most-paranoid if
+			charchoice( "choice-block.8546921456883636325" i18n.id! " doesn't trust them" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-crowd-paranoid
+		then
+		most-ahole if
+			charchoice( "choice-block.7900065108606496198" i18n.id! " robs them and runs" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-crowd-rob
+		then
+		most-grating if
+			charchoice( "choice-block.16366926442794745087" i18n.id! " tells camp to 'COOL IT'" 0 i18n.strlit! fcoolit $) i18n.fmt ($ swap )choice: camp3-crowd-coolit
+		then
+		choice( "choice-block.8443462387864439103" i18n.id! "Drive off with no sleep" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-crowd-tired
+;
+
+// Repair shop camp
+
+cyoa-choice: camp3-tinker-go
+	($ "text-block.12689496887663522468" i18n.id! cname 0 i18n.arg! .. " spends all night taking stuff apart and putting them back together. It's very noisy.
+	" 0 i18n.strlit! .. Thegroup 1 i18n.arg! .. " will be very tired tomorrow!" 1 i18n.strlit! $) i18n.fmt text!
+	mechanicREV mechanic++ nosleep goodfx
+;
+
+cyoa: camp3-tinker-pick
+	solohuman if
+		choosehuman camp3-tinker-go
+	then;
+	"cyoa-text.10570161992809993986" i18n.id! "Who should tinker with the broken machinery?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' camp3-tinker-go cyoa-human-choice
+;
+
+cyoa: camp3-tinker
+	// Have someone tinker. They can get a point of mechanical skill in exchange for group sleeplessness.
+	"cyoa-title.245228395266060795" i18n.id! "Non-Useless Junk Shop" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.9794799684571523917" i18n.id! Thegroup 0 i18n.arg! .. " camps in a sturdy building. It seems to be an old repair shop, with busted machinery laying around.
+	This would be a great time to train with repairing things, but that would make a lot of noise." 0 i18n.strlit! $) i18n.fmt text! +cr fullcamp
+		choice( "choice-block.13998508575714988693" i18n.id! "Just go to sleep" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.2607109098693668359" i18n.id! "Tinker all night" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-tinker-pick
+;
+
+// Precious antique cans
+
+: camp3-cans-check args( @ )
+	<- @ .cloyalty- if 
+		($ "text-block.6473602012075531805" i18n.id! <- @ .colourname 0 i18n.arg! .. " doesn't care." 0 i18n.strlit! $) i18n.fmt +crtext
+		<- @ .loyaltyREV 
+	then;
+	<- @ .morale-- 
+
+;
+
+cyoa-choice: camp3-cans-bort
+	char-gen to recruitee ricon recruitee .bortify
+	"cyoa-text.17821101504042860739" i18n.id! "The secret ritual has been completed!" 0 i18n.strlit! i18n.id@ fbold text!
+	"cyoa-text.14141661723385489403" i18n.id! "Bort has been summoned..." 0 i18n.strlit! i18n.id@ rbold +crtext
+	cooled-it goblin-laugh
+	team-count 3 > if
+		($ "text-block.1566403329319256341" i18n.id! "The group is full, but Bort has been summoned. Who gets to leave?" 0 i18n.strlit! $) i18n.fmt +crtext
+			' recruit-replace cyoa-team-choice
+	then;
+		recruited
+;
+
+cyoa-blank: camp3-cans-shoot
+		($ "text-block.7923462599307159064" i18n.id! Thegroup 0 i18n.arg! .. " gets some shooting practice by blasting the cans." 0 i18n.strlit! $) i18n.fmt text!
+		' .shooting++ foreach-team-char
+		($ "text-block.13940846118504101334" i18n.id! "A man in red long johns runs onto the field with a pitchfork.
+		" 0 i18n.strlit! .. "My cans! My precious antique cans! Oh, look what you done to em!" 1 i18n.strlit! rbold .. " He shakes the pitchfork as he yells." 2 i18n.strlit! $) i18n.fmt +crtext goodfx badfx
+		' camp3-cans-check foreach-team-char
+		choice( "choice-block.16458871582071151716" i18n.id! "d'oh" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		choice( "choice-block.15883613716388528978" i18n.id! "HAW haw!" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		cool-it-7 if
+			most-grating if
+				charchoice( "choice-block.2950318935601193942" i18n.id! ": DON'T HAVE COW MAN!" 0 i18n.strlit! rbold $) i18n.fmt ($ swap )choice: camp3-cans-bort
+			then
+		then
+;
+
+cyoa: camp3-cans
+	image-camp-2
+	"cyoa-title.13087453368240440837" i18n.id! "Big Field" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.16664451929784893588" i18n.id! Thegroup 0 i18n.arg! .. " camps out in a big field." 0 i18n.strlit! $) i18n.fmt cyoa-text! +cr fullcamp
+		choice( "choice-block.2070688013106058422" i18n.id! "Leave the camp" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		roadtrip-has-firearm? if 
+			"cyoa-title.10000949408194901788" i18n.id! "Can Shooting Practice" 0 i18n.strlit! i18n.id@ cyoa-title!
+			($ "text-block.1751582970143927970" i18n.id! gThey 0 i18n.arg! .. " find" 0 i18n.strlit! .. g1s 1 i18n.arg! .. " a row of cans sitting on a wooden fence." 1 i18n.strlit! $) i18n.fmt +crtext
+			choice( "choice-block.18415964240105652416" i18n.id! "Shoot the cans" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-cans-shoot
+		then
+;
+
+// Setting up barricades before sleeping
+
+cyoa-choice: camp3-trap-pick
+	($ "text-block.16576122185262535146" i18n.id! cname 0 i18n.arg! .. " barricades the flimsy house." 0 i18n.strlit! $) i18n.fmt text!
+	mechanic+roll if
+		($ "text-block.3426466758567577191" i18n.id! cHe 0 i18n.arg! .. " quickly reinforces problem spots. They now seem very secure!" 0 i18n.strlit! $) i18n.fmt +crtext goodfx mechanicREV cchar .mechanical@ 4 < if mechanic++ then +cr fullcamp
+	then;
+	wits+roll if
+		($ "text-block.2193470110014954715" i18n.id! cHe 0 i18n.arg! .. " improvises. The results don't look pretty, but manage to keep the zombies out." 0 i18n.strlit! $) i18n.fmt +crtext goodfx witsREV mechanicREV cchar .mechanical@ 3 < if mechanic++ then +cr fullcamp
+	then;
+		($ "text-block.12433781729494287868" i18n.id! cHe 0 i18n.arg! .. " nails some planks on some doors, but they keep falling off." 0 i18n.strlit! $) i18n.fmt +crtext witsREV mechanicREV +cr fullcamp
+		($ "text-block.9877233390380457119" i18n.id! Thegroup 0 i18n.arg! .. " is attacked during the night!" 0 i18n.strlit! $) i18n.fmt +crtext ouch--all bitefx
+;
+
+cyoa-choice: camp3-trap-no
+	($ "text-block.887666426055243585" i18n.id! "Not trusting " 0 i18n.strlit! .. ghis 0 i18n.arg! .. " ability to barricade the house, " 1 i18n.strlit! .. cname 1 i18n.arg! .. " stays on watch all night instead. " 2 i18n.strlit! $) i18n.fmt text!
+	cchar statmod{ .soundsleep? } if
+		($ "text-block.2257779441304904609" i18n.id! cHe 0 i18n.arg! .. " manages to still function the next day." 0 i18n.strlit! $) i18n.fmt
+	else
+		($ "text-block.11730912198844164552" i18n.id! cHe 0 i18n.arg! .. " is exhausted in the morning." 0 i18n.strlit! $) i18n.fmt
+	then +text
+	sleep-except +cr chowtime
+	
+;
+
+cyoa-bridge: camp3-trap-watch
+	someicon
+	solo if
+		soloer choosechar camp3-trap-no
+	then;
+	"cyoa-text.2367207105782061139" i18n.id! "Who should stay on watch for the night?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' camp3-trap-no cyoa-team-choice
+;
+
+cyoa-bridge: camp3-trap-list
+	someicon
+	"cyoa-text.5239076796910132904" i18n.id! "Who should barricade the house?" 0 i18n.strlit! i18n.id@ cyoa-text!
+	' camp3-trap-pick cyoa-team-choice
+;
+
+cyoa: camp3-trap
+	"cyoa-title.7571144839115385187" i18n.id! "Barricading Before Bed" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.152130132554321380" i18n.id! "At the end of the day, " 0 i18n.strlit! .. Thegroup 0 i18n.arg! .. " hides in a drafty old house. Some zombies roam around outside, and the doors of the house are barely on their hinges.
+	Should someone barricade the house?" 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		numhums 4 < if
+			' camp3-trap-pick cyoa-human-choice
+		else
+			choice( "choice-block.4404819186843205457" i18n.id! "Pick someone to secure it" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-trap-list
+		then
+		choice( "choice-block.257681710140541412" i18n.id! "Stay on watch all night" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-trap-watch
+;
+
+// Moosing around
+
+cyoa-choice: camp3-moose-heal
+	($ "text-block.3185326566212283775" i18n.id! cname 0 i18n.arg! .. " tries to help the injured moose." 0 i18n.strlit! $) i18n.fmt text!
+	trunk-medical 1 < if
+		($ "text-block.2660813362949071615" i18n.id! cname 0 i18n.arg! .. " forgot that there were no medical supplies! The moose appreciates the gesture anyway, so it only mauls " 0 i18n.strlit! .. chim 1 i18n.arg! .. " half as hard for getting close." 1 i18n.strlit! $) i18n.fmt +crtext ouch-- bitefx
+	then;
+	medical+roll if
+		($ "text-block.2603169206897629430" i18n.id! cHe 0 i18n.arg! .. " patches it up a little. The moose is too confused by this gesture of kindness to maul " 0 i18n.strlit! .. chim 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt +crtext goodfx -1 trunk-medical+ medicalREV morale2+ loyaltyREV loyalty++
+	then;
+		($ "text-block.8067623879202835459" i18n.id! cHe 0 i18n.arg! .. " doesn't know much about caring for a moose and ends up angering it! The moose flings out a hard kick to " 0 i18n.strlit! .. cname 1 i18n.arg! .. "." 1 i18n.strlit! $) i18n.fmt +crtext morale-- ouch-- medicalREV bitefx
+;
+
+cyoa-choice: camp3-moose-shoot
+	($ "text-block.8928218957473286767" i18n.id! cname 0 i18n.arg! .. " tries to shoot the moose. This isn't very sportsmanlike!" 0 i18n.strlit! $) i18n.fmt text!
+	roadtrip-has-firearm? not if
+		($ "text-block.9694049181727906052" i18n.id! Thegroup 0 i18n.arg! .. " doesn't have any sort of weapon that shoots! The moose and " 0 i18n.strlit! .. cname 1 i18n.arg! .. " have a good chuckle. Then the moose starts mauling everyone." 1 i18n.strlit! $) i18n.fmt +crtext ouch2-all bitefx
+	then;
+	cshooting+ shootingroll or if
+		($ "text-block.9302148801969151894" i18n.id! cHe 0 i18n.arg! .. " blasts the moose. " 0 i18n.strlit! .. Thegroup 1 i18n.arg! .. " gets what stringy meat " 1 i18n.strlit! .. gthey 2 i18n.arg! .. " can from it before having to leave." 2 i18n.strlit! $) i18n.fmt +crtext goodfx
+		shootingREV 12 trunk-food+
+	then;
+		($ "text-block.11957136570709986086" i18n.id! cHe 0 i18n.arg! .. " whiffs the shot! The moose is not happy about this, and stomps " 0 i18n.strlit! .. chim 1 i18n.arg! .. " up real bad." 1 i18n.strlit! $) i18n.fmt +crtext morale-- ouch2- shootingREV bitefx		
+;
+
+cyoa-choice: camp3-moose-wrestle
+	($ "text-block.1546643311852372486" i18n.id! cname 0 i18n.arg! .. " wrestles the moose! Arms lock with hooves in a test of strength and willpower!" 0 i18n.strlit! $) i18n.fmt text!
+	cstrength+ strengthroll or if
+		($ "text-block.2609600022765343801" i18n.id! cHe 0 i18n.arg! .. " wins this pointless contest! It's a triumph over nature. The moose seethes over the loss and saunters away." 0 i18n.strlit! $) i18n.fmt +crtext goodfx
+		cchar .strength@ 5 > if fitness++ fitnessREV strengthREV else strength++ strengthREV then morale++
+	then;
+		($ "text-block.11197723354340873016" i18n.id! cHe 0 i18n.arg! .. " doesn't win! In a blatant disregard for wrestling rules, the moose crushes " 0 i18n.strlit! .. chim 1 i18n.arg! .. " with its hooves." 1 i18n.strlit! $) i18n.fmt +crtext morale-- ouch2- strengthREV bitefx
+;
+
+cyoa: camp3-moose-2
+	image-camp-1
+	"cyoa-title.577955085766454360" i18n.id! "The Morning Moose" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.8579121319408518873" i18n.id! "In the morning, there's a moose outside the camp! It looks injured, and is just glaring at " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. ".
+	Even injured, a moose is a really powerful creature. Probably best to not mess with it." 1 i18n.strlit! $) i18n.fmt cyoa-text!
+		choice( "choice-block.10480775132497834701" i18n.id! "Leave moose alone" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+		medicalest charchoice( "choice-block.6572297193565926827" i18n.id! " treats its injury" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-moose-heal
+		shootest charchoice( "choice-block.6099145283613833791" i18n.id! " shoots the moose" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-moose-shoot
+		strongest charchoice( "choice-block.5258506381014897148" i18n.id! " wrestles the moose" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-moose-wrestle
+;
+
+cyoa: camp3-moose
+	image-camp-1
+	"cyoa-title.16070796350399211556" i18n.id! "Moose in the Morning" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.15970526943210105224" i18n.id! Thegroup 0 i18n.arg! .. " camps for the night, off a quiet stretch of the road." 0 i18n.strlit! $) i18n.fmt cyoa-text! +cr fullcamp
+		choice( "choice-block.11421031966273966699" i18n.id! "OK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice: camp3-moose-2
+;
+
+: camp3-precanada-saying
+	0 stack
+		"shove.13480513412776520922" i18n.id! " feels good about the odds!" 0 i18n.strlit! i18n.id@ shove
+		"shove.16053329743408245749" i18n.id! " doesn't think there's THAT many zombies." 0 i18n.strlit! i18n.id@ shove
+		"shove.12379729837090368996" i18n.id! " is ready to splat some zombs!" 0 i18n.strlit! i18n.id@ shove
+		"shove.5459166677549931063" i18n.id! " is raring to go!" 0 i18n.strlit! i18n.id@ shove
+		"shove.6809380997072431625" i18n.id! " feels pumped up for tomorrow!" 0 i18n.strlit! i18n.id@ shove
+		"shove.7736757983273528264" i18n.id! " is excited about Canada!" 0 i18n.strlit! i18n.id@ shove
+		"shove.8978833097522395982" i18n.id! " can't wait!" 0 i18n.strlit! i18n.id@ shove
+	shuffles pops nip
+;
+		
+: camp3-precanada-check args( @ )
+	<- @ .cmorale+ if 
+		($ <- @ .colourname .. camp3-precanada-saying $) +crtext
+		<- @ .dexterity++
+	then
+;
+
+cyoa: camp3-precanada
+	"cyoa-title.16654817590083111811" i18n.id! "Last Rest Before Canada" 0 i18n.strlit! i18n.id@ cyoa-title!
+	($ "text-block.10255805547774904605" i18n.id! Thegroup 0 i18n.arg! .. " prepares for the brutal day ahead of " 0 i18n.strlit! .. ghim 1 i18n.arg! .. ". Canada is close, but the zombie forecast is bad!" 1 i18n.strlit! $) i18n.fmt cyoa-text! +cr fullcamp
+	fullmeal if
+		($ "text-block.3441571696062605851" i18n.id! "There's food left for " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " to eat a second meal." 1 i18n.strlit! $) i18n.fmt +crtext
+		chowday
+		' .morale2+ foreach-team-char
+	else
+		halfmeal if
+			($ "text-block.14453020122599753559" i18n.id! "There's food left for " 0 i18n.strlit! .. thegroup 0 i18n.arg! .. " to eat extra." 1 i18n.strlit! $) i18n.fmt +crtext
+			chowday
+			' .morale++ foreach-team-char
+		then
+	then
+		' camp3-precanada-check foreach-team-char
+		choice( "choice-block.11421031966273966699" i18n.id! "OK" 0 i18n.strlit! $) i18n.fmt ($ swap )choice
+;
+
+} }
+
+
